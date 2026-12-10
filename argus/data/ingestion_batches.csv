@@ -1,0 +1,2 @@
+batch_id,loaded_at,source_label,row_count,dq_score,maker_id,checker_id,checker_status,notes
+SEED_BATCH_001,2026-10-18 09:03:40.796709,synthetic_generator_v1,3804,97.5,generator,,pending,Synthetic seed batch — generator v1

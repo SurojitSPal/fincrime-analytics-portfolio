@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGUS lead pack - run {{ run.run_id }}</title>
+<style>
+  :root {
+    --ink: #1c2430; --muted: #5b6675; --line: #d6dbe3; --paper: #ffffff; --wash: #f4f6f9;
+    --accent: #1f4e79; --warn-bg: #fff6e0; --warn-line: #e0b340; --bad: #9b2c2c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--wash); color: var(--ink);
+         font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 24px 20px 56px; }
+  .banner { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 6px;
+            padding: 10px 14px; font-weight: 600; }
+  h1 { font-size: 26px; margin: 22px 0 4px; color: var(--accent); }
+  h2 { font-size: 18px; margin: 34px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+  .meta { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .tile { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .tile .n { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .tile .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line);
+          font-size: 13.5px; margin: 8px 0 4px; }
+  th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--wash); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+  .note { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+  .box { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+         border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 12px;
+         background: var(--wash); border: 1px solid var(--line); }
+  .tag.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+  ul.plain { margin: 6px 0 6px 18px; padding: 0; }
+  ul.plain li { margin: 3px 0; }
+  .hash { word-break: break-all; }
+  @media print { body { background: #fff; } .page { padding: 0; } h2 { break-after: avoid; } table { break-inside: auto; }
+                 tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="banner">SYNTHETIC DATA &middot; INVESTIGATIVE LEADS, NOT VERDICTS &middot; No finding below is a conclusion about any person or account.</div>
+
+<h1>ARGUS lead pack &mdash; run {{ run.run_id }}</h1>
+<div class="meta">
+  For investigator / MLRO review &middot; method {{ run.method_version }} &middot;
+  run scored {{ run.run_timestamp.strftime("%Y-%m-%d %H:%M") }} &middot;
+  report generated {{ generated_at }} &middot; prepared by {{ prepared_by }}
+</div>
+<div class="box">
+  <strong>How to read this pack.</strong> Three tiers are kept apart.
+  <em>Observed:</em> counts taken directly from complaint hops (complaints, senders, timestamps).
+  <em>Associated:</em> a score or a shared-device cluster, which ranks or groups accounts but does not show intent.
+  <em>Inferred:</em> nothing in this pack. It is not a suspicious-transaction report and not a board MI pack;
+  any decision to file or escalate belongs to a person.
+</div>
+
+<h2>1. Summary</h2>
+<div class="grid">
+  <div class="tile"><div class="n">{{ hubs|length }}</div><div class="l">Probable hubs (leads)</div></div>
+  <div class="tile"><div class="n">{{ active_accounts }}</div><div class="l">Accounts in at least one complaint</div></div>
+  <div class="tile"><div class="n">{{ "%.1f"|format(hub_rate) }}%</div><div class="l">Hub rate of active accounts</div></div>
+  <div class="tile"><div class="n">{{ run.accounts_scored }}</div><div class="l">Accounts scored</div></div>
+  <div class="tile"><div class="n">{{ batches|length }}</div><div class="l">Approved batches included</div></div>
+  <div class="tile"><div class="n">{{ clusters|length }}</div><div class="l">Shared device/IP clusters</div></div>
+</div>
+
+<h2>2. Provenance: what this run was built from</h2>
+<p class="note">Only batches a checker approved enter a run. Each row below is a batch included in run {{ run.run_id }}.</p>
+<table>
+  <tr><th>Batch</th><th class="num">New rows</th><th class="num">DQ</th><th class="num">Complete</th><th class="num">Ref. integrity</th><th class="num">Duplicates</th><th>Maker</th><th>Checker</th><th>Review</th></tr>
+  {% for b in batches %}
+  <tr>
+    <td class="mono">{{ b.batch_id }}</td>
+    <td class="num">{{ b.row_count }}</td>
+    <td class="num">{{ "%.2f"|format(b.dq_score) if b.dq_score is not none else "-" }}</td>
+    {% if b.components_recorded %}
+    <td class="num">{{ "%.2f"|format(b.dq_completeness_pct) }}%</td>
+    <td class="num">{{ "%.2f"|format(b.dq_referential_pct) }}%</td>
+    <td class="num">{{ "%.2f"|format(b.dq_duplicate_pct) }}%</td>
+    {% else %}
+    <td class="num" colspan="3"><span class="tag warn">components not recorded (pre-Phase-5 batch)</span></td>
+    {% endif %}
+    <td>{{ b.maker_id or "-" }}</td>
+    <td>{{ b.checker_id or "-" }}</td>
+    <td>{{ b.checker_status }}{% if b.reviewed_at %} {{ b.reviewed_at.strftime("%Y-%m-%d") }}{% endif %}
+      {% if b.self_reviewed %}<br><span class="tag warn">{{ self_label }}</span>{% endif %}
+      {% if b.review_text %}<br><span class="note">{{ b.review_text }}</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<table>
+  <tr><th colspan="2">Run parameters (stored with the run)</th></tr>
+  <tr><td>Method version</td><td>{{ params.method_version }}</td></tr>
+  <tr><td>Hub score weights (fan-in / complaints / velocity)</td><td>{{ params.fan_in_weight }} / {{ params.complaint_weight }} / {{ params.velocity_weight }}</td></tr>
+  <tr><td>Hub rule</td><td>an account is a probable hub if it appears in at least {{ params.hub_complaint_threshold }} distinct complaints, <strong>or</strong> its hub score is at least {{ params.hub_score_threshold }}</td></tr>
+  <tr><td>Fastest-drain scope</td><td>{{ params.drain_scope|replace("_", " ") }}</td></tr>
+  <tr><td>Device/IP link needs</td><td>seen in at least {{ params.min_complaints_for_device_link }} different complaints</td></tr>
+  <tr><td>Scorer code fingerprint (SHA-256)</td><td class="mono hash">{{ params.scorer_code_sha256 }}</td></tr>
+</table>
+
+<h2>3. Leads: probable hubs</h2>
+<p class="note">
+  {{ hubs|length }} account{{ "" if hubs|length == 1 else "s" }} met the hub rule.
+  The complaint-count rule alone identified {{ via_count_only + via_both }} of them;
+  the score alone added {{ via_score_only }}.
+  The score ranks hubs; it did not decide who is one{% if via_score_only == 0 %} in this run{% endif %}.
+  "Fastest drain" is the shortest gap between money arriving in the account and the same complaint's money leaving it;
+  n/a means the account never both received and forwarded within one complaint.
+</p>
+<table>
+  <tr><th class="num">#</th><th>Account</th><th class="num">Hub score</th><th class="num">Distinct complaints</th><th class="num">Distinct senders</th><th class="num">Incoming hops</th><th class="num">Fastest drain</th><th>Rule met</th></tr>
+  {% for h in hubs %}
+  <tr>
+    <td class="num">{{ h.rank }}</td>
+    <td class="mono">{{ h.account_id }}</td>
+    <td class="num">{{ "%.1f"|format(h.score) }}</td>
+    <td class="num">{{ h.complaints }}</td>
+    <td class="num">{{ h.senders }}</td>
+    <td class="num">{{ h.incoming_hops }}</td>
+    <td class="num">{{ h.drain_text }}</td>
+    <td>{{ h.rule }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>4. Shared device / IP clusters (separate, weaker evidence)</h2>
+{% if clusters %}
+<p class="note">Accounts that share a device or IP seen in at least {{ params.min_complaints_for_device_link }} different complaints.
+  This is circumstantial: it does not show that money moved between these accounts. Cluster labels are assigned per run and are not stable across runs.</p>
+<table>
+  <tr><th>Cluster</th><th class="num">Accounts</th><th>Members</th></tr>
+  {% for c in clusters %}
+  <tr><td class="mono">{{ c.cluster_id }}</td><td class="num">{{ c.size }}</td><td class="mono">{{ c.accounts|join(", ") }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="note">No account met the shared device/IP rule in this run.</p>
+{% endif %}
+
+<h2>5. Benford's Law check (first digit, all hop amounts)</h2>
+{% if benford %}
+<table>
+  <tr><th>Amounts tested</th><th class="num">Chi-square</th><th class="num">Critical value (8 df, 5%)</th><th class="num">MAD</th><th>MAD conformity</th></tr>
+  <tr><td>{{ benford.n }}</td><td class="num">{{ "%.2f"|format(benford.chi) }}</td><td class="num">{{ "%.2f"|format(benford.chi_critical) }}</td>
+      <td class="num">{{ "%.5f"|format(benford.mad) }}</td><td>{{ benford.level }}</td></tr>
+</table>
+<p class="note">
+  {% if benford.disagree %}The two measures point in slightly different directions on this sample, and both are shown without choosing between them.
+  {% else %}Both measures point the same way on this sample.{% endif %}
+  A statistical association across the whole amount set, not evidence about any account. Tested once across all hops because there are too few transactions per account for a valid per-account test.
+</p>
+{% else %}
+<p class="note">No Benford result stored for this run.</p>
+{% endif %}
+
+<h2>6. Limitations</h2>
+<ul class="plain">
+  <li>All data is synthetic. Nothing here describes real customers, complaints or institutions.</li>
+  <li>The hub rate ({{ "%.1f"|format(hub_rate) }}% of active accounts) reflects how the synthetic dataset was built, not a real-world prevalence.</li>
+  <li>Hub status was decided by the complaint-count rule for {{ via_count_only + via_both }} of {{ hubs|length }} hubs. Hub score and thresholds are domain settings, not statistical certainties.</li>
+  <li>Device evidence is thin: {{ device_evidence.with_device }} of {{ device_evidence.hops }} hops in the included batches carry a device fingerprint ({{ device_evidence.distinct_devices }} distinct), and {{ device_evidence.repeated_ip }} IP hash{{ "" if device_evidence.repeated_ip == 1 else "es" }} repeat{{ "s" if device_evidence.repeated_ip == 1 else "" }}.</li>
+  <li>Fastest drain is measured inside one complaint's money trail. {{ "%.0f"|format(on_hour_pct) }}% of hop timestamps in the included batches fall exactly on the hour, so very short gaps may reflect timestamp rounding rather than behaviour.</li>
+  {% for b in batches if not b.components_recorded %}
+  {% if loop.first %}<li>Some batches pre-date stored DQ components; for those only the composite DQ score was checked at approval.</li>{% endif %}
+  {% endfor %}
+  {% for b in batches if b.self_reviewed %}
+  {% if loop.first %}<li>One or more batches were reviewed by the person who loaded them and are marked as self-approved above. This simulates segregation of duties in a solo project and is not an independent review.</li>{% endif %}
+  {% endfor %}
+</ul>
+
+<h2>7. Integrity</h2>
+<div class="box">
+  <p>The audit log is a hash chain: each row's hash covers the previous row's hash and its own fields, so editing or removing an earlier row is detectable. It is tamper-<em>evident</em>, not tamper-proof: someone able to rewrite every row could rebuild the chain, and removing only the newest rows would not break it. The head hash below is therefore recorded here, outside the database.</p>
+  <table>
+    <tr><td>Audit chain at generation</td><td>verified OK &middot; {{ chain.rows }} rows ({{ chain.v1_rows }} v1, {{ chain.v2_rows }} v2)</td></tr>
+    <tr><td>Chain head hash (just before this report's own event)</td><td class="mono hash">{{ chain.head_hash }}</td></tr>
+    <tr><td>Template</td><td>{{ template_version }}</td></tr>
+  </table>
+  <p class="note">This file's own SHA-256 is not printed here: a file cannot contain its own hash. It was written to the audit log (event <code>report_generated</code>, tied to run {{ run.run_id }}) and shown when the report was generated.
+  To check a copy: <code>python generate_report.py --verify-report &lt;file&gt;</code>. A printed or PDF copy is a convenience copy and is not covered by that check.</p>
+</div>
+
+</div>
+</body>
+</html>

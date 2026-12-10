@@ -1,0 +1,10 @@
+action,group,why
+Transaction put on hold,Held,Money frozen in the account at this layer
+Money transfer TO,Moved on,Money left for another account (next layer)
+Withdrawal through ATM,Cashed out,Money taken out as cash at an ATM
+Aadhaar Enabled Payment System,Cashed out,AePS is a cash withdrawal through a banking correspondent; change to Moved on if you treat it as a transfer
+Other,Other / no money action,No money movement recorded
+Others [ <=500],Other / no money action,Small amounts the bank did not act on
+Reassign back to LEA,Sent back (reassigned),Returned to the police without a money action
+Reassign back to Bank,Sent back (reassigned),Passed to another bank without a money action
+Response received by Bank,Other / no money action,Bank replied; no money movement recorded
