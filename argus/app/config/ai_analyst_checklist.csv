@@ -1,0 +1,6 @@
+check_id,points,question
+C1,20,"Do the inflows not fit the customer's profile and declared income or business?"
+C2,20,"Did money leave quickly (same or next day) by transfer, ATM or AePS?"
+C3,20,"Is the account linked to several unrelated victims or to accounts already confirmed as mules?"
+C4,20,"After a look at the account, is there no plausible genuine reason (business, family, salary) for these credits?"
+C5,20,"Is there an onboarding or access red flag (recent opening, shared device or IP, changed mobile, third-party operation)?"

@@ -44,6 +44,44 @@ h1,h2,h3,h4,p,span,label,div {{ font-family: {FONT}; }}
 @media (max-width:1400px) {{ .kpi .v {{ font-size:1.45rem; }} .kpi .l {{ font-size:.68rem; }} .hero h1 {{ font-size:1.3rem; }} .block-container {{ padding-left:1rem; padding-right:1rem; }} }}
 .foot {{ color:{MUTED}; font-size:.76rem; text-align:center; margin-top:18px; }}
 [data-testid="stMetric"] {{ background:{PANEL}; border-radius:12px; padding:8px 12px; }}
+/* ---- browser-style page tabs (st.radio at the top of the page) ---- */
+.block-container div[role="radiogroup"] {{ gap:4px !important; border-bottom:2px solid #2F6BFF; padding:0 6px; flex-wrap:nowrap; overflow-x:auto; }}
+.block-container div[role="radiogroup"] > label {{ margin:0 !important; padding:9px 22px 8px !important; background:#101C40; border:1px solid #2A4080;
+  border-bottom:none; border-radius:12px 12px 0 0; min-width:170px; justify-content:center; cursor:pointer; transition:background .15s; }}
+.block-container div[role="radiogroup"] > label:hover {{ background:#1B2D5E; }}
+.block-container div[role="radiogroup"] > label > div:first-child {{ display:none; }}
+.block-container div[role="radiogroup"] > label p {{ font-weight:600; color:{MUTED}; font-size:.92rem; white-space:nowrap; }}
+.block-container div[role="radiogroup"] > label:has(input:checked) {{ background:linear-gradient(180deg,#2F6BFF 0%,#1D3A9C 100%); border-color:#2F6BFF; }}
+.block-container div[role="radiogroup"] > label:has(input:checked) p {{ color:#fff; }}
+/* ---- top 10 hotspot state sketches ---- */
+.hs-head {{ color:{TEXT}; font-weight:800; font-size:1.02rem; margin:2px 0 0 2px; }}
+.hs-sub {{ color:{MUTED}; font-size:.76rem; margin:0 0 8px 2px; }}
+.hs-card {{ background:{PANEL}; border:1px solid #2A4080; border-left:5px solid var(--c,#3A4C86); border-radius:12px; padding:8px 10px 8px; margin-bottom:10px; }}
+.hs-top {{ display:flex; align-items:center; gap:8px; }}
+.hs-rank {{ background:var(--c); color:#0B1530; font-weight:800; border-radius:50%; width:26px; height:26px; display:inline-flex;
+  align-items:center; justify-content:center; font-size:.85rem; flex:none; }}
+.hs-name {{ color:{TEXT}; font-weight:700; font-size:.95rem; }}
+.hs-val {{ color:var(--c); font-weight:800; font-size:.92rem; margin-top:2px; }}
+.hs-meta {{ color:{MUTED}; font-size:.74rem; }}
+/* ---- Phase 10: executive panel look (navy panels, gold titles, big white numbers) ---- */
+.stApp {{ background: linear-gradient(160deg, #0A1430 0%, #0E1E4A 45%, #0A1430 100%) !important; }}
+[data-testid="stVerticalBlockBorderWrapper"] {{ background: linear-gradient(180deg, rgba(27,45,94,.92) 0%, rgba(17,30,66,.92) 100%);
+  border: 1px solid #2E4A8F !important; border-radius: 10px !important; box-shadow: 0 4px 16px rgba(0,0,0,.28); }}
+.hdr-t {{ color:#FFFFFF; font-weight:800; font-size:calc(1.9rem * var(--k,1)); letter-spacing:.6px; line-height:1.15; padding-top:4px; }}
+.hdr-s {{ color:{MUTED}; font-size:.8rem; margin-top:2px; }}
+.kb {{ display:flex; gap:0; background: linear-gradient(180deg,#1B2D5E 0%,#111E42 100%); border:1px solid #2E4A8F; border-radius:10px;
+  padding:14px 6px 12px; margin:2px 0 8px; box-shadow:0 4px 16px rgba(0,0,0,.28); }}
+.kb-i {{ flex:1; text-align:center; border-right:1px solid rgba(160,180,230,.16); padding:0 6px; }}
+.kb-i:last-child {{ border-right:none; }}
+.kb-l {{ color:#F5C451; font-weight:700; font-size:calc(1rem * var(--k,1)); }}
+.kb-v {{ color:#FFFFFF; font-weight:800; font-size:calc(2.1rem * var(--k,1)); line-height:1.2; margin-top:4px; }}
+.kb-s {{ color:{MUTED}; font-size:.76rem; margin-top:2px; }}
+.pt {{ color:#F5C451; font-weight:700; font-size:.92rem; margin:2px 0 6px 2px; }}
+.hero {{ background: linear-gradient(180deg,#1B2D5E 0%,#111E42 100%) !important; border:1px solid #2E4A8F; box-shadow:0 4px 16px rgba(0,0,0,.28); }}
+.hero h1 {{ color:#F5C451 !important; }}
+.hs-head {{ color:#F5C451 !important; }}
+.hs-card {{ background: linear-gradient(180deg,#1B2D5E 0%,#111E42 100%) !important; border-color:#2E4A8F !important; }}
+@media (max-width:1400px) {{ .kb-v {{ font-size:1.6rem; }} .kb-l {{ font-size:.85rem; }} .hdr-t {{ font-size:1.4rem; }} }}
 </style>
 """
 

@@ -88,7 +88,7 @@ streamlit run app.py
 
 Press **Demo** to load fictional records, or download the **Template** to see the expected file layout. On Windows with Anaconda you can double-click `ARGUS_Dashboard.bat` instead.
 
-**Full governed pipeline (PostgreSQL):** follow [`docs/PHASE5_RUNBOOK.md`](docs/PHASE5_RUNBOOK.md) to set up the database, roles and approval step, then [`docs/PHASE6_RUNBOOK.md`](docs/PHASE6_RUNBOOK.md) for the district view. Tests:
+**Full governed pipeline (PostgreSQL):** follow [`docs/PHASE5_RUNBOOK.md`](docs/PHASE5_RUNBOOK.md) to set up the database, roles and approval step, then [`docs/PHASE6_RUNBOOK.md`](docs/PHASE6_RUNBOOK.md) for the district view. To load an NCRP-format complaint dump, see the [NCRP loader note](docs/NCRP_LOADER_NOTE.md). Tests:
 
 ```
 cd argus

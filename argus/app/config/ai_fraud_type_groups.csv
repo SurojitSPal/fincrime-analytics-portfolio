@@ -1,0 +1,9 @@
+fraud_type,organised,why
+Investment Scam/Trading Scam,Y,"Run by organised groups through chains of mule accounts"
+Digital Arrest Scam,Y,"Run by organised groups; large sums moved fast through mules"
+Fraud Call/Vishing,N,"Often one-off callers; change to Y if your data shows organised rings"
+UPI Related Frauds,N,"Broad category: mixes organised and one-off fraud"
+Internet Banking Related Fraud,N,"Broad category"
+Debit/Credit Card Fraud/Sim Swap Fraud,N,"Broad category"
+E-Wallet Related Fraud,N,"Broad category"
+Online Shopping / Buyer-Seller Fraud,N,"Often a dispute with a real seller, not a mule"
