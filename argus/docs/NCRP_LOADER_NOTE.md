@@ -32,6 +32,8 @@ The check needs no database and must end with `ALL CHECKS PASSED`.
 
 Keep real dumps outside the repo folder, and never commit them.
 
-## Known issue: Phase 8 database steps
+## Phase 8 and the Phase 5 roles
 
-Phase 8 has not yet been run against the Phase 5 roles. From reading the code, `ingest/load_account_profile.py` and the `ml/` scripts that use the database are expected to fail when run as `argus_maker`: they create or alter tables, and the profile loader also sets the approval columns, which the maker role may not do. The profile loader also writes its audit row with the old Phase 2 recipe instead of `governance/audit_chain.py`. Fix these before Phase 8 steps 5 to 10. `load_ncrp_dump.py` is not affected.
+The Phase 8 scripts run as `argus_maker`, so `sql/schema_phase8.sql` must be run once as the postgres user first ([`PHASE8_RUNBOOK.md`](PHASE8_RUNBOOK.md), step 5). Account profiles load as a pending batch with a row on the main audit chain, just like an NCRP dump.
+
+Tested end to end on 2026-12-11 with fictional data and the Phase 5 roles, in a separate throwaway PostgreSQL 18 database.

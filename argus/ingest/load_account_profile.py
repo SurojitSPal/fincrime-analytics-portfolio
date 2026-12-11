@@ -25,7 +25,6 @@ AI scripts use only APPROVED profile batches.
 
 Synthetic data only in the repo.
 """
-import hashlib
 import os
 import re
 import sys
@@ -34,10 +33,10 @@ from pathlib import Path
 
 import pandas as pd
 
-import load_ncrp_dump as ncrp
+import load_ncrp_dump as ncrp  # also puts the argus folder on sys.path
+from governance import audit_chain  # the shared Phase 5 audit writer
 
 HERE = Path(__file__).resolve().parent
-SCHEMA_FILE = HERE.parent / "sql" / "schema_phase8.sql"
 SOURCE_LABEL = "account_profile_v1"
 MAKER_ID = "surojit"
 
@@ -97,6 +96,7 @@ def transform(df, key):
     # One row per account: the last one in the file wins.
     recs = list({r["account_key"]: r for r in out}.values())
     return recs, {"rows": len(df), "unreadable_accounts": unreadable,
+                  "repeated_accounts": len(out) - len(recs),
                   "no_open_date": sum(1 for r in recs if r["open_date"] is None)}
 
 
@@ -121,27 +121,37 @@ def main(path):
                             dbname=os.getenv("DB_NAME"), user=os.getenv("DB_USER"),
                             password=os.getenv("DB_PASSWORD"))
     cur = conn.cursor()
-    cur.execute(SCHEMA_FILE.read_text(encoding="utf-8"))
+    # Creating tables is the database owner's job, not the maker's (Phase 5 roles).
+    cur.execute("SELECT to_regclass('public.account_profiles')")
+    if cur.fetchone()[0] is None:
+        conn.close()
+        sys.exit("The account_profiles table does not exist yet. Run sql/schema_phase8.sql once as "
+                 "the postgres user. See PHASE8_RUNBOOK.md, step 5.")
+
     batch_id = "PROF_" + datetime.now().strftime("%Y%m%d%H%M%S")
     score = round(100 * (1 - stats["no_open_date"] / max(len(recs), 1)), 1)
+    # The data-quality parts the Phase 5 approval gate checks. Completeness: both required
+    # fields present (a row with no readable account number counts against it).
+    # Referential: every row kept has an account fingerprint, so it is always 100.
+    complete = round(100 * (len(recs) - stats["no_open_date"])
+                     / max(len(recs) + stats["unreadable_accounts"], 1), 2)
+    repeated = round(100 * stats["repeated_accounts"] / max(stats["rows"], 1), 2)
+    # checker_id / checker_status are deliberately not named: the maker's database
+    # role may not set them, so every batch starts as 'pending'.
     cur.execute("INSERT INTO ingestion_batches (batch_id, source_label, row_count, dq_score, "
-                "maker_id, checker_id, checker_status, notes) "
-                "VALUES (%s, %s, %s, %s, %s, NULL, 'pending', %s)",
+                "maker_id, notes, dq_completeness_pct, dq_referential_pct, dq_duplicate_pct) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
                 (batch_id, SOURCE_LABEL, len(recs), score, MAKER_ID,
-                 "Phase 8 account profile load"))
+                 "Phase 8 account profile load", complete, 100.0, repeated))
     execute_values(cur, f"INSERT INTO account_profiles (batch_id, {', '.join(COLUMNS)}) VALUES %s",
                    [tuple([batch_id] + [r[c] for c in COLUMNS]) for r in recs], page_size=1000)
-    cur.execute("SELECT this_hash FROM audit_log ORDER BY log_id DESC LIMIT 1")
-    last = cur.fetchone()
-    prev_hash = last[0] if last else ncrp.GENESIS_HASH
-    event_type, stamp = "ingest", datetime.now().isoformat()
-    this_hash = hashlib.sha256(f"{prev_hash}{batch_id}{event_type}{len(recs)}{stamp}".encode()).hexdigest()
-    cur.execute("INSERT INTO audit_log (prev_hash, this_hash, event_type, batch_id, event_timestamp) "
-                "VALUES (%s, %s, %s, %s, %s)", (prev_hash, this_hash, event_type, batch_id, stamp))
+    event = audit_chain.append_event(
+        cur, "ingest", batch_id=batch_id, actor=MAKER_ID,
+        detail=f"source={SOURCE_LABEL}", row_count=len(recs))
     conn.commit()
     conn.close()
     print(f"dq_score: {score} (accounts with an opening date)")
-    print(f"audit_log: prev_hash={prev_hash[:12]}...  this_hash={this_hash[:12]}...")
+    print(f"audit_log: prev_hash={event['prev_hash'][:12]}...  this_hash={event['this_hash'][:12]}...")
     print(f"Done. Batch {batch_id} is 'pending' until it is approved.")
 
 

@@ -108,7 +108,7 @@ What this says:
 | `argus/app/config/ai_fraud_type_groups.csv` | Version 2: which fraud types count as organised scams (Y/N, with the reason). |
 | `argus/ingest/load_account_profile.py` | Version 2: loads the account profile file (opening date, contact changes, dormancy, device, mobile, IP). Drops every other column. Account number, device, mobile and IP are stored as fingerprints only. Maker-checker like the NCRP loader. |
 | `argus/app/pages/4_AI_risk_score.py` | The new page (read-only): queue, analyst reviews, how the score works, run history. |
-| `argus/sql/schema_phase8.sql` | Five new tables: runs, scores, reviews, AI audit chain, account profiles. The scripts run it for you. |
+| `argus/sql/schema_phase8.sql` | Five new tables: runs, scores, reviews, AI audit chain, account profiles. Run once as the postgres user (step 5). |
 | `argus/ml/ml_common.py` | Shared helpers for the scripts below. |
 | `argus/ml/check_ai_risk_score.py` | Self-check: 40 checks, no database needed. |
 | `argus/ml/train_risk_model.py` | Learns from approved batches (and, with `--feedback`, the analysts' decisions), saves the model as a small text file. If a current model exists, the new one is saved as the challenger. |
@@ -166,6 +166,14 @@ python validate_risk_model.py
 The first makes `argus\data\synthetic_ml_batch_A.xlsx`, `_B`, `_C`, `synthetic_ml_accounts.xlsx` (the fictional account profiles) and `synthetic_ml_truth.csv` (the answer key; never load it into the database). The second prints the test report and saves it in `argus\ml\validation\`. Your figures should match the tables above. It saves nothing over your models.
 
 ## Step 5. Load and approve the three batches
+
+First time only: create the Phase 8 tables (Phase 7's must already exist). It asks for your postgres password (nothing shows while you type).
+
+```
+"C:\Program Files\PostgreSQL\18\bin\psql" -U postgres -d argus -f ..\sql\schema_phase8.sql
+```
+
+The scripts run as `argus_maker`, which may not create tables or approve batches (Phase 5 segregation of duties).
 
 ```
 cd ..\ingest
@@ -292,8 +300,9 @@ Push these: everything in the table "The new files" above. Do not push `argus\da
 
 ## If something goes wrong
 
+- **"Missing database table(s)"**, **"table does not exist yet"** or **`permission denied for table ai_...`**: run the create-table command in step 5 again; it re-applies the permissions and changes no data.
 - **"Only N accounts on one side"**: the training data is too small, or your label rule confirms almost none or almost all. Load more batches.
-- **The page says it cannot read the AI tables**: run step 6 once; it creates the tables and lets the app read them.
+- **The page says it cannot read the AI tables**: run the create-table command in step 5; it also lets the app read them.
 - **`PROBLEM` from verify_ai_chain**: stop and send me the output. Do not re-score until it is explained.
 - **"No accounts to compare on"**: the challenger was trained on all the data. Train it again with `--hold-back-days 84`.
 - **"This model file has no reference data"** from the drift check: the current model was trained before version 2. Train once (step 6) and the drift check works from then on.
@@ -302,7 +311,7 @@ Push these: everything in the table "The new files" above. Do not push `argus\da
 ## Open questions (yours to decide)
 
 1. **A real account profile file.** Version 2 is ready for it. Can you get, for the accounts in the NCRP dump, the columns listed under "Using real NCRP data"? Even opening date and last mobile change alone would help.
-2. **Phase 2 audit log.** Phase 8 keeps its own hash chain because I could not see your Phase 2 audit code. If you send `load_batch.py`, I can also write each run into the main `audit_log` so the Phase 2 check covers it.
+2. **Main audit log.** The account profile loader writes to the main `audit_log` through `governance/audit_chain.py`. The model runs keep their own hash chain (`verify_ai_chain.py`). Should they go into the main log too? That would need new event types in the Phase 5 rules.
 3. **Link rule threshold on real data.** The rule is on at 2 confirmed mules. Once real data runs, check in the analyst outcomes how many link-rule accounts go for deeper investigation; if few do, raise the setting to 3.
 
 ## Questions to be able to answer unaided

@@ -23,7 +23,8 @@ APP_DIR = ARGUS_DIR / "app"
 INGEST_DIR = ARGUS_DIR / "ingest"
 MODELS_DIR = ML_DIR / "models"
 REPORTS_DIR = ARGUS_DIR / "reports"
-SCHEMA_FILE = ARGUS_DIR / "sql" / "schema_phase8.sql"
+AI_TABLES = ("ai_model_runs", "ai_risk_scores", "ai_analyst_reviews", "ai_audit_chain",
+             "account_profiles")
 CURRENT_MODEL = MODELS_DIR / "current_model.json"
 LOCAL_RUN_LOG = MODELS_DIR / "run_log.csv"
 GENESIS_HASH = "0" * 64
@@ -55,9 +56,18 @@ def connect():
     e = env()
     conn = psycopg2.connect(host=e.get("DB_HOST"), port=e.get("DB_PORT"), dbname=e.get("DB_NAME"),
                             user=e.get("DB_USER"), password=e.get("DB_PASSWORD"))
+    # Creating tables is the database owner's job, not the maker's (Phase 5 roles).
     cur = conn.cursor()
-    cur.execute(SCHEMA_FILE.read_text(encoding="utf-8"))
-    conn.commit()
+    missing = []
+    for table in AI_TABLES:
+        cur.execute("SELECT to_regclass(%s)", (f"public.{table}",))
+        if cur.fetchone()[0] is None:
+            missing.append(table)
+    conn.rollback()
+    if missing:
+        conn.close()
+        sys.exit("Missing database table(s): " + ", ".join(missing) + ". Run sql/schema_phase8.sql "
+                 "once as the postgres user. See PHASE8_RUNBOOK.md, step 5.")
     return conn
 
 
