@@ -9,6 +9,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+import streamlit as st
 from plotly.subplots import make_subplots
 
 import charts as C
@@ -194,15 +195,19 @@ def channel_donut(v, unit):
         return C.empty("No channel column")
     div = C.UNITS[unit][0]
     cols = ["#2F6BFF", "#22C7FF", "#8E6CEF", "#FFB25B", "#4FE3A1", "#F472B6", "#FF6B7A"]
-    fig = go.Figure(go.Pie(labels=c["channel"], values=c["amount"] / div, hole=0.55, sort=False, direction="clockwise",
+    # Layout: the donut on the left, values in the legend on the right, so no label can overlap or be cut off.
+    vals = c["amount"] / div
+    names = [f"{ch} · {val:,.1f} ({val / vals.sum() * 100:.1f}%)" for ch, val in zip(c["channel"], vals)]
+    fig = go.Figure(go.Pie(labels=names, values=vals, hole=0.58, sort=False, direction="clockwise",
                            marker=dict(colors=cols[:len(c)], line=dict(color=T.PANEL, width=2)),
-                           texttemplate="%{value:,.1f}<br>(%{percent})", textposition="outside", textfont=dict(color=T.TEXT, size=11),
+                           texttemplate="%{percent:.0%}", textposition="inside", textfont=dict(color="#0B1530", size=11),
                            customdata=c["hops"], hovertemplate="%{label}<br>%{value:,.2f} " + C.UNITS[unit][1] +
-                           "<br>%{customdata} transfers<br>%{percent}<extra></extra>"))
-    fig.add_annotation(text=f"<b>{C.money(c['amount'].sum(), unit, 0)}</b><br><span style='font-size:11px;color:{T.MUTED}'>moved</span>",
-                       showarrow=False, font=dict(size=14, color=T.TEXT))
+                           "<br>%{customdata} transfers<extra></extra>", domain=dict(x=[0, 0.56], y=[0, 1])))
+    fig.add_annotation(x=0.28, y=0.5, xref="paper", yref="paper", xanchor="center", yanchor="middle", showarrow=False,
+                       text=f"<b>{C.money(c['amount'].sum(), unit, 0)}</b><br><span style='font-size:11px;color:{T.MUTED}'>moved</span>",
+                       font=dict(size=13, color=T.TEXT))
     fig = _panel(fig, f"Channel-wise money moved ({C.UNITS[unit][1]})", PANEL_H, legend=True)
-    fig.update_layout(legend=dict(orientation="v", x=0, y=0, xanchor="left", yanchor="bottom", font=dict(color=T.MUTED, size=11)))
+    fig.update_layout(legend=dict(orientation="v", x=0.6, y=0.5, xanchor="left", yanchor="middle", font=dict(color=T.TEXT, size=11)))
     return fig
 
 
@@ -369,6 +374,14 @@ def style_state_channel(t):
             return ["font-weight: 700; background-color: #0E1A3C; color: #F5C451"] * len(row)
         return [_blue(val, mx) if col in chans else "font-weight: 700; color: #F5C451" for col, val in row.items()]
     return t.style.apply(f, axis=1).format("{:,.0f}")
+
+
+# Narrow numeric columns so all six fit the panel without a horizontal scroll (headers wrap to the short names below).
+SUBCAT_COLUMNS = {"_index": st.column_config.Column(width=86),
+                  "Complaints": st.column_config.Column("Compl.", width=54), "Records": st.column_config.Column("Records", width=54),
+                  "Disputed (₹ lakh)": st.column_config.Column(width=70), "Disputed (₹ crore)": st.column_config.Column(width=70),
+                  "Hub-linked": st.column_config.Column("Hub-linked", width=60), "Hub-linked %": st.column_config.Column("Hub %", width=50),
+                  "Avg deepest layer": st.column_config.Column("Avg layer", width=58)}
 
 
 def style_subcat(t, unit):
