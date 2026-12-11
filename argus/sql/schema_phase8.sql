@@ -1,8 +1,9 @@
 -- ARGUS Phase 8: tables for the AI mule risk score.
 --
--- You do not need to run this by hand: the ml/ scripts run it every time
--- they start. Every statement is "IF NOT EXISTS", so running it twice
--- changes nothing.
+-- Run once as the postgres user, after the Phase 5 and Phase 7 schemas and roles:
+--     psql -U postgres -d argus -f argus/sql/schema_phase8.sql
+-- (The scripts run as argus_maker, which may not create tables.)
+-- Every statement is safe to run twice.
 --
 -- What is stored:
 --   ai_model_runs        one row per training run or scoring run: model
@@ -99,11 +100,22 @@ CREATE TABLE IF NOT EXISTS account_profiles (
     PRIMARY KEY (batch_id, account_key)
 );
 
--- The app's read-only role can read the new tables. Nothing else changes.
+-- The app's read-only role can read the new tables. The maker's scripts can read
+-- and add rows, but never change or delete one. The checker can read a profile
+-- batch before approving it.
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'argus_app') THEN
         GRANT SELECT ON ai_model_runs, ai_risk_scores, ai_analyst_reviews, ai_audit_chain TO argus_app;
         GRANT SELECT ON account_profiles TO argus_app;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'argus_maker') THEN
+        GRANT SELECT, INSERT ON ai_model_runs, ai_risk_scores, ai_analyst_reviews,
+                                ai_audit_chain, account_profiles TO argus_maker;
+        GRANT USAGE ON SEQUENCE ai_analyst_reviews_review_id_seq,
+                                ai_audit_chain_log_id_seq TO argus_maker;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'argus_checker') THEN
+        GRANT SELECT ON account_profiles TO argus_checker;
     END IF;
 END $$;
