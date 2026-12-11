@@ -6,6 +6,7 @@ Exploration mode: nothing is stored, audit-chained or approved. Leads, never ver
 from __future__ import annotations
 
 import hashlib
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,7 @@ import charts as C
 import panels as P
 import engine as E
 import qa
+import qa_ncrp as QN
 import theme as T
 
 st.set_page_config(page_title="ARGUS | Mule-Network Intelligence", page_icon="🛰️", layout="wide", initial_sidebar_state="expanded")
@@ -38,9 +40,14 @@ def chip(text, level="ok"):
     return f'<span class="chip {level}">{text}</span>'
 
 
+CLOCK = {"known": True}       # False when the file's dates carry no time of day
+
+
 def fmt_drain(sec):
     if sec is None or pd.isna(sec):
         return "n/a"
+    if not CLOCK["known"]:          # dates only: a gap under a day cannot be measured, so say it in days
+        return "same day" if sec < 86400 else f"{sec / 86400:.0f} days"
     if sec < 60:
         return f"{sec:.0f} sec"
     if sec < 3600:
@@ -59,7 +66,7 @@ def read_workbook(name: str, data: bytes):
 def build(hops_raw: pd.DataFrame, mapping_json: str, comp_raw, comp_mapping_json: str):
     import json
     ds = E.prepare(hops_raw, json.loads(mapping_json), comp_raw, json.loads(comp_mapping_json) if comp_mapping_json else None)
-    return ds, E.score_accounts(ds.hops)
+    return ds, E.score_accounts(ds.hops, ds.ncrp)
 
 
 def load_demo():
@@ -75,9 +82,16 @@ sb.markdown("## 🛰️ ARGUS")
 sb.caption("Mule-network intelligence | exploration mode")
 sb.markdown("### 1 · Load your file")
 up = sb.file_uploader("Excel or CSV (.xlsx, .xls, .csv)", type=["xlsx", "xlsm", "xls", "csv"], label_visibility="collapsed")
+if up is None and os.environ.get("ARGUS_TEST_FILE"):      # automated tests only: AppTest cannot click an upload box
+    class _F:
+        name = Path(os.environ["ARGUS_TEST_FILE"]).name
+
+        def getvalue(self):
+            return Path(os.environ["ARGUS_TEST_FILE"]).read_bytes()
+    up = _F()
 c1, c2 = sb.columns(2)
-use_demo = c1.button("Demo", use_container_width=True)
-c2.download_button("Template", E.make_template_xlsx(), "ARGUS_template.xlsx", use_container_width=True,
+use_demo = c1.button("Demo", width="stretch")
+c2.download_button("Template", E.make_template_xlsx(), "ARGUS_template.xlsx", width="stretch",
                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 if use_demo:
     st.session_state["demo"] = True
@@ -165,10 +179,8 @@ with sb.expander("Hub rule (same as the governed scorer)"):
     s_cut = st.slider("Hub score at or above", 40, 100, E.DEFAULT_SCORE_CUTOFF)
     c_cut = st.slider("or complaints touching account at or above", 2, 20, E.DEFAULT_COMPLAINT_CUTOFF)
 scores, alias = E.apply_hub_rule(scores_all, s_cut, c_cut)
+CLOCK["known"] = bool(ds.health.get("clock_known", True))
 
-metric = sb.selectbox("Hotspot states ranked by", ["hub_linked", "complaints", "loss"],
-                      format_func=lambda m: {"complaints": "Complaints", "loss": "Loss", "hub_linked": "Hub-linked complaints (mule-affected)"}[m],
-                      help="Orders the top 10 state sketches on the Dashboard tab. Hub-linked = the victim's money reached a probable mule hub.")
 show_d = sb.toggle("District dots in state sketches", value=True)
 fit = sb.radio("Screen fit", ["Compact (laptop)", "Standard", "Large display"], index=1, horizontal=False,
                help="Scales the charts and number tiles to your screen. Pick Compact for a small laptop, Large for a big monitor or projector.")
@@ -178,46 +190,71 @@ st.markdown(f"<style>:root{{--k:{_k}}}</style>", unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ header: title and global filters (all tabs)
 comp = ds.complaints
+R_all = ds.rows if ds.ncrp else None
 states = sorted(comp["state"].dropna().unique())
-chans = sorted(ds.hops["channel"].dropna().unique())
+subcats = sorted(comp["subcategory"].dropna().unique()) if comp["subcategory"].notna().any() else []
+modi = sorted(comp["modus"].dropna().unique()) if comp["modus"].notna().any() else []
+chans = sorted(ds.hops["channel"].dropna().unique()) if ds.hops["channel"].ne("Unknown").any() else []
 rd = comp["reported"].dropna()
-with st.container(border=True):
-    hc = st.columns([2.3, 1.1, 1.1, 1.5])
-    hc[0].markdown(f'<div class="hdr-t">ARGUS · MULE-NETWORK DASHBOARD</div><div class="hdr-s">{source_label} · '
-                   f'{len(comp):,} complaints · {len(ds.hops):,} transfers · leads, never verdicts</div>', unsafe_allow_html=True)
+with st.container(key="hdr"):
+    hc = st.columns([2.5, 1.15, 1.15, 1.15, 1.45], gap="small", vertical_alignment="bottom")
+    hc[0].markdown(f'<div class="hdr-t" title="ARGUS · Mule-network dashboard">ARGUS · Mule-network dashboard</div>'
+                   f'<div class="hdr-s">{source_label} · {len(comp):,} complaints · '
+                   f'{(len(R_all) if R_all is not None else len(ds.hops)):,} {"records" if ds.ncrp else "transfers"} · leads, never verdicts</div>',
+                   unsafe_allow_html=True)
     sel_states = hc[1].multiselect("Victim state", states, placeholder="All states", key="f_state")
-    sel_chans = hc[2].multiselect("Payment channel", chans, placeholder="All channels", key="f_chan")
+    if subcats:
+        sel_sub = hc[2].multiselect("Sub category", subcats, placeholder="All sub categories", key="f_sub")
+        sel_chans = []
+    else:
+        sel_sub = []
+        sel_chans = hc[2].multiselect("Payment channel", chans, placeholder="All channels", key="f_chan", disabled=not chans)
+    sel_mo = hc[3].multiselect("Modus operandi", modi, placeholder="All modus" if modi else "Not in file", key="f_mo", disabled=not modi)
     if len(rd) and rd.min() != rd.max():
-        dr = hc[3].date_input("Reported between", (rd.min().date(), rd.max().date()), min_value=rd.min().date(),
-                              max_value=rd.max().date(), key="f_dates")
+        dr = hc[4].date_input("Complaint date between" if ds.ncrp else "Reported between", (rd.min().date(), rd.max().date()),
+                              min_value=rd.min().date(), max_value=rd.max().date(), key="f_dates")
     else:
         dr = ()
 
 # cross-filters set by clicking a chart on the Dashboard tab
 xf = st.session_state.setdefault("xf", {})
+xf.pop("band", None)                      # loss bands were replaced by layer bars in Phase 11
 ok = pd.Series(True, index=comp.index)
 if sel_states:
     ok &= comp["state"].isin(sel_states)
+if sel_sub:
+    ok &= comp["subcategory"].isin(sel_sub)
+if sel_mo:
+    ok &= comp["modus"].isin(sel_mo)
 if sel_chans:
     ok &= comp["complaint_id"].isin(ds.hops.loc[ds.hops["channel"].isin(sel_chans), "complaint_id"])
 if isinstance(dr, (tuple, list)) and len(dr) == 2:
     ok &= comp["reported"].isna() | ((comp["reported"].dt.date >= dr[0]) & (comp["reported"].dt.date <= dr[1]))
 if xf.get("state"):
     ok &= comp["state"] == xf["state"]
+if xf.get("subcat"):
+    col_, val_ = xf["subcat"]
+    ok &= comp[col_].fillna("(not recorded)") == val_
 if xf.get("month"):
     ok &= comp["reported"].dt.to_period("M").dt.to_timestamp() == pd.Timestamp(xf["month"])
-if xf.get("band"):
-    ok &= (comp["loss"] >= xf["band"][0]) & (comp["loss"] < xf["band"][1])
+if xf.get("layer") is not None:
+    Lb = int(xf["layer"])
+    if ds.ncrp:
+        lay = R_all.dropna(subset=["layer"])
+        hit = lay.loc[(lay["layer"] >= 4) if Lb >= 4 else (lay["layer"] == Lb), "complaint_id"]
+    else:
+        hit = ds.hops.loc[(ds.hops["seq"] >= 4) if Lb >= 4 else (ds.hops["seq"] == Lb), "complaint_id"]
+    ok &= comp["complaint_id"].isin(hit)
 ids = comp.loc[ok, "complaint_id"]
 
 if xf:
-    names = {"state": "State", "month": "Month", "band": "Loss band"}
+    names = {"state": "State", "month": "Month", "layer": "Layer", "subcat": "Category"}
     shown = {"state": lambda x: x, "month": lambda x: pd.Timestamp(x).strftime("%b %Y"),
-             "band": lambda x: f"₹ {x[0] / 1000:,.0f}k to {x[1] / 1000:,.0f}k"}
+             "layer": lambda x: P.LAYER_NAMES[min(int(x), 4)], "subcat": lambda x: x[1]}
     xc = st.columns([6, 1])
-    xc[0].markdown("Cross-filter from chart clicks: " + "".join(chip(f"{names[key]}: {shown[key](val)}", "warn") for key, val in xf.items()),
-                   unsafe_allow_html=True)
-    if xc[1].button("Clear clicks", use_container_width=True):
+    xc[0].markdown("Cross-filter from chart clicks: " + "".join(chip(f"{names[key]}: {shown[key](val)}", "warn")
+                                                               for key, val in xf.items() if key in names), unsafe_allow_html=True)
+    if xc[1].button("Clear clicks", width="stretch"):
         st.session_state["xf"] = {}
         st.session_state["nav_n"] = st.session_state.get("nav_n", 0) + 1
         st.rerun()
@@ -283,93 +320,136 @@ if page == PAGES[0]:
     main, right = st.columns([3.3, 1], gap="medium")
     with main:
         kp = P.kpis(ds, v)
-        st.markdown(P.kpi_band_html(kp, unit), unsafe_allow_html=True)
+        st.markdown(P.kpi_band_html(kp, unit, ds.ncrp), unsafe_allow_html=True)
         hl = ds.health
+
+        def pct_chip(name, val, good=90):
+            if val is None:
+                return chip(f"{name}: not in file", "warn")
+            return chip(f"{name} {val:.0f}%", "ok" if val >= good else "warn" if val > 0 else "bad")
         chips = [chip(f"Rows used {hl['rows_used']:,}/{hl['rows_read']:,}", "ok" if hl["rows_used"] == hl["rows_read"] else "warn"),
-                 chip(f"State known {hl['state_known_pct']:.0f}%", "ok" if hl["state_known_pct"] >= 90 else "warn" if hl["state_known_pct"] > 0 else "bad"),
-                 chip(f"Time known {hl['time_known_pct']:.0f}%", "ok" if hl["time_known_pct"] >= 90 else "warn" if hl["time_known_pct"] > 0 else "bad"),
-                 chip(f"Channel known {hl['channel_known_pct']:.0f}%", "ok" if hl["channel_known_pct"] >= 90 else "warn"),
-                 chip(f"Data quality score {hl['score']:.0f}/100", "ok" if hl["score"] >= 90 else "warn" if hl["score"] >= 70 else "bad")]
+                 pct_chip("State known", hl["state_known_pct"]), pct_chip("Date known", hl["time_known_pct"])]
+        if ds.ncrp:
+            chips.append(pct_chip("Account known", hl.get("account_known_pct")))
+        chips.append(pct_chip("Channel known", hl["channel_known_pct"]))
+        if not hl.get("clock_known", True):
+            chips.append(chip("Dates have no time of day", "warn"))
+        chips.append(chip(f"Data quality score {hl['score']:.0f}/100", "ok" if hl["score"] >= 90 else "warn" if hl["score"] >= 70 else "bad"))
         st.markdown("".join(chips), unsafe_allow_html=True)
         for n in ds.notes:
             st.caption("ℹ️ " + n)
         nk = st.session_state["nav_n"]
 
-        r1 = st.columns([1, 1.25, 1.35], gap="small")
-        with r1[0].container(border=True):
-            st.plotly_chart(P.channel_donut(v, unit), use_container_width=True, config=PLAIN)
-        with r1[1].container(border=True):
-            widths = {"₹ 10k": 10_000, "₹ 25k": 25_000, "₹ 50k": 50_000, "₹ 1 lakh": 100_000}
-            wlab = st.select_slider("Loss band width", list(widths), value="₹ 25k", key="band_w")
-            bands = P.loss_bands(v, widths[wlab])
-            ev = st.plotly_chart(P.loss_band_bars(bands, widths[wlab], (xf.get("band") or [None])[0]), use_container_width=True,
-                                 on_select="rerun", selection_mode="points", key=f"bands_{nk}", config=PLAIN)
-            pt = picked(ev)
-            if pt and pt.get("customdata"):
-                set_xf("band", (float(pt["customdata"][0]), float(pt["customdata"][1])))
-        with r1[2].container(border=True):
-            st.markdown('<div class="pt">Victim state × payment channel (complaints) · click a row to filter</div>', unsafe_allow_html=True)
-            sct = P.state_channel_table(ds, v, ids)
-            if sct.empty:
-                st.info("No state or channel column in the file.")
+        r1 = st.columns([1, 1.15, 1.45], gap="small")
+        with r1[0].container(key="pnl_r1a"):
+            if ds.ncrp:
+                st.plotly_chart(P.action_donut(v), width="stretch", config=PLAIN)
             else:
-                sel = st.dataframe(P.style_state_channel(sct), use_container_width=True, height=318, on_select="rerun",
+                st.plotly_chart(P.channel_donut(v, unit), width="stretch", config=PLAIN)
+        with r1[1].container(key="pnl_r1b"):
+            meas = st.radio("Show", ["Records", "Complaints", "Amount"], horizontal=True, key="lay_m", label_visibility="collapsed")
+            lc = P.layer_counts(ds, v)
+            sel_lab = None if xf.get("layer") is None else P.LAYER_NAMES[min(int(xf["layer"]), 4)]
+            ev = st.plotly_chart(P.layer_bars(lc, meas.lower(), unit, sel_lab), width="stretch", on_select="rerun",
+                                 selection_mode="points", key=f"layers_{nk}", config=PLAIN)
+            pt = picked(ev)
+            if pt and pt.get("x") in P.LAYER_NAMES:
+                set_xf("layer", P.LAYER_NAMES.index(pt["x"]))
+        with r1[2].container(key="pnl_r1c"):
+            sct, scol = P.subcat_table(v)
+            label = {"subcategory": "Sub category of complaint", "modus": "Modus operandi", "state": "Victim state"}.get(scol, "")
+            st.markdown(f'<div class="pt">{label} · click a row to filter</div>', unsafe_allow_html=True)
+            if sct is None or (hasattr(sct, "empty") and sct.empty):
+                st.info("No sub category, modus or state column in the file.")
+            else:
+                sel = st.dataframe(P.style_subcat(sct, unit), width="stretch", height=P.PANEL_H - 34, on_select="rerun",
                                    selection_mode="single-row", key=f"sct_{nk}")
                 if sel.selection.rows:
-                    stt = sct.index[sel.selection.rows[0]]
-                    if stt != "Grand total":
-                        set_xf("state", stt)
+                    val = sct.index[sel.selection.rows[0]]
+                    if val != "Grand total":
+                        if scol == "state":
+                            set_xf("state", val)
+                        else:
+                            set_xf("subcat", (scol, val))
 
         r2 = st.columns([1, 1.6], gap="small")
-        with r2[0].container(border=True):
-            ev = st.plotly_chart(P.top_hub_bars(v, unit, show_ids), use_container_width=True, on_select="rerun", selection_mode="points",
+        with r2[0].container(key="pnl_r2a"):
+            ev = st.plotly_chart(P.top_hub_bars(v, unit, show_ids), width="stretch", on_select="rerun", selection_mode="points",
                                  key=f"top_hubs_{nk}", config=PLAIN)
             open_hub(ev)
-        with r2[1].container(border=True):
-            st.plotly_chart(P.depth_donuts(P.depth_groups(ds, v, ids)), use_container_width=True, config=PLAIN)
+        with r2[1].container(key="pnl_r2b"):
+            st.plotly_chart(P.depth_donuts(P.depth_groups(ds, v, ids), ds.ncrp), width="stretch", config=PLAIN)
 
         r3 = st.columns([1.3, 1], gap="small")
-        with r3[0].container(border=True):
-            ev = st.plotly_chart(P.month_trend(v, unit, xf.get("month")), use_container_width=True, on_select="rerun",
+        with r3[0].container(key="pnl_r3a"):
+            ev = st.plotly_chart(P.month_trend(v, unit, xf.get("month")), width="stretch", on_select="rerun",
                                  selection_mode="points", key=f"month_{nk}", config=PLAIN)
             pt = picked(ev)
             if pt and pt.get("customdata"):
                 cd = pt["customdata"]
                 set_xf("month", cd[0] if isinstance(cd, (list, tuple)) else cd)
-        with r3[1].container(border=True):
-            st.plotly_chart(P.hour_heat(v), use_container_width=True, config=PLAIN)
-        st.caption("Click a loss-band bar, a month bar or a table row to filter every number on this page; click a hub bar to open its profile. "
+        with r3[1].container(key="pnl_r3b"):
+            st.plotly_chart(P.hour_heat(v), width="stretch", config=PLAIN)
+        st.caption("Click a layer bar, a month bar or a table row to filter every number on this page; click a hub bar to open its profile. "
                    "Use Clear clicks above to undo.")
 
     with right:
-        st.markdown(C.hotspot_column_html(v, unit, metric, 10, show_d), unsafe_allow_html=True)
-        st.caption("Each state is drawn on its own, scaled to fit its card, so sizes are not comparable between cards. "
-                   "Dots are districts (bigger = more complaints). Victim-side geography only: mule accounts carry no location in this data. "
-                   "Outlines are display-grade, per the project's Survey of India depiction.")
+        with st.container(key="hscol"):
+            st.markdown(C.hotspot_head_html(10), unsafe_allow_html=True)
+            metric = st.selectbox("Ranked by", list(C.HOTSPOT_OPTIONS), format_func=C.HOTSPOT_OPTIONS.get, key="hs_metric",
+                                  help="Orders the 10 state sketches. Hub-linked = the victim's money reached a probable mule hub.")
+            st.markdown(C.hotspot_list_html(v, unit, metric, 10, show_d), unsafe_allow_html=True)
+            st.caption("Each state is scaled to fit its card, so sizes are not comparable. Dots are districts (bigger = more complaints). "
+                       "Victim-side geography: mule accounts carry no location in this data. Display-grade outlines.")
 
 # ================================================================== TAB 2 · Ask ARGUS (question boxes)
 elif page == PAGES[1]:
-    hero("Ask ARGUS", "Pick a question in any box. Answers are worked out from the loaded file, on this computer.",
+    hero("Ask ARGUS", "Pick a question in any box. Answers are worked out from the loaded file, on this computer, for the filters set above.",
          "Nothing is sent anywhere")
-    groups = [("📍 Places", ["state_loss", "state_complaints", "state_hub", "district"]),
-              ("🕸️ Mule hubs", ["hub_money", "hub_complaints", "hub_fast", "hub_share", "hub_top5"]),
-              ("💸 Money flow and timing", ["channel", "month", "hours", "layers"]),
-              ("🧪 Data checks", ["benford", "quality"])]
-    for row in (groups[:2], groups[2:]):
-        cols = st.columns(2, gap="medium")
-        for col, (gname, qids) in zip(cols, row):
-            with col.container(border=True):
-                st.markdown(f'<div class="card-title" style="margin-bottom:6px">{gname}</div>', unsafe_allow_html=True)
-                qid = st.selectbox(gname, qids, index=None, format_func=lambda i: qa.QUESTIONS[i], placeholder="Choose a question...",
-                                   key=f"q_{gname}", label_visibility="collapsed")
-                if qid is None:
-                    st.info("The answer will appear here.")
-                else:
-                    text, table = qa.answer(qid, v, unit, show_ids, ds.health)
-                    st.success(text)
-                    if table is not None:
-                        st.dataframe(table, use_container_width=True, hide_index=True)
-    st.caption("Investigative leads, not verdicts. Based on the filters currently set in the left panel.")
+    if ds.ncrp:
+        qctx = QN.Ctx(v, unit, show_ids, alias)
+        gl = QN.GROUPS
+        for i in range(0, len(gl), 2):
+            cols = st.columns(2, gap="medium")
+            for col, (gname, gsub, rng) in zip(cols, gl[i:i + 2]):
+                with col.container(border=True, key=f"pnl_q{i}_{gname[-4:].strip()}"):
+                    st.markdown(f'<div class="card-title" style="margin-bottom:2px">{gname} '
+                                f'<span style="font-weight:400;color:{T.MUTED};font-size:.8rem">· {gsub} · Q{rng.start} to Q{rng.stop - 1}</span></div>',
+                                unsafe_allow_html=True)
+                    qn = st.selectbox(gname, list(rng), index=None, format_func=lambda n: f"{n}. {QN.Q[n]}",
+                                      placeholder="Choose a question...", key=f"qn_{rng.start}", label_visibility="collapsed")
+                    if qn is None:
+                        st.caption("The answer will appear here.")
+                    else:
+                        head, table, note = QN.answer(qn, qctx)
+                        (st.warning if "cannot be answered" in head or "could not be worked out" in head else st.success)(head)
+                        if table is not None and len(table):
+                            st.dataframe(table, width="stretch", hide_index=False, height=min(38 + 35 * len(table), 330))
+                        if note:
+                            st.caption(note)
+        st.caption("Investigative leads, not verdicts. Account numbers show as XXXX and the last 4 digits unless 'Show real account IDs' is on.")
+    else:
+        st.info("The 115 NCRP questions need an NCRP export (one row per account per layer, with 'Money transfer TO' columns). "
+                "This file is a transfer list, so the shorter question set below is used.")
+        groups = [("📍 Places", ["state_loss", "state_complaints", "state_hub", "district"]),
+                  ("🕸️ Mule hubs", ["hub_money", "hub_complaints", "hub_fast", "hub_share", "hub_top5"]),
+                  ("💸 Money flow and timing", ["channel", "month", "hours", "layers"]),
+                  ("🧪 Data checks", ["benford", "quality"])]
+        for row in (groups[:2], groups[2:]):
+            cols = st.columns(2, gap="medium")
+            for col, (gname, qids) in zip(cols, row):
+                with col.container(border=True):
+                    st.markdown(f'<div class="card-title" style="margin-bottom:6px">{gname}</div>', unsafe_allow_html=True)
+                    qid = st.selectbox(gname, qids, index=None, format_func=lambda i: qa.QUESTIONS[i], placeholder="Choose a question...",
+                                       key=f"q_{gname}", label_visibility="collapsed")
+                    if qid is None:
+                        st.info("The answer will appear here.")
+                    else:
+                        text, table = qa.answer(qid, v, unit, show_ids, ds.health)
+                        st.success(text)
+                        if table is not None:
+                            st.dataframe(table, width="stretch", hide_index=True)
+        st.caption("Investigative leads, not verdicts. Based on the filters currently set.")
 
 # ================================================================== TAB 3 · Hub map & details
 elif page == PAGES[2]:
@@ -391,52 +471,56 @@ elif page == PAGES[2]:
         kpi(cols[4], "Unique senders", f"{kk['unique_senders']:,}", f"{kk['unique_receivers']:,} unique receivers", T.KPI_COLOURS[4])
         kpi(cols[5], "Fastest pass-through", fmt_drain(kk["fastest_drain"]), f"typical {fmt_drain(p['median_gap'])}", T.KPI_COLOURS[5])
         st.markdown("")
-        st.plotly_chart(C.hub_signals(p, s_cut), use_container_width=True, config=PLAIN)
+        st.plotly_chart(C.hub_signals(p, s_cut), width="stretch", config=PLAIN)
         r1 = st.columns(2)
-        r1[0].plotly_chart(C.hub_flow(p, unit), use_container_width=True, config=PLAIN)
-        r1[1].plotly_chart(C.hub_states(p, unit), use_container_width=True, config=PLAIN)
+        r1[0].plotly_chart(C.hub_flow(p, unit), width="stretch", config=PLAIN)
+        r1[1].plotly_chart(C.hub_states(p, unit), width="stretch", config=PLAIN)
         r2 = st.columns(4)
-        r2[0].plotly_chart(C.hub_layers(p, unit), use_container_width=True, config=PLAIN)
-        r2[1].plotly_chart(C.hub_hours(p), use_container_width=True, config=PLAIN)
-        r2[2].plotly_chart(C.hub_gaps(p), use_container_width=True, config=PLAIN)
-        r2[3].plotly_chart(C.hub_channels(p, unit), use_container_width=True, config=PLAIN)
+        r2[0].plotly_chart(C.hub_layers(p, unit), width="stretch", config=PLAIN)
+        r2[1].plotly_chart(C.hub_hours(p), width="stretch", config=PLAIN)
+        r2[2].plotly_chart(C.hub_gaps(p), width="stretch", config=PLAIN)
+        r2[3].plotly_chart(C.hub_channels(p, unit), width="stretch", config=PLAIN)
         div = C.UNITS[unit][0]
         ml = C.UNITS[unit][1]
         t1, t2, t3 = st.tabs(["⬆️ Who sent money in", "⬇️ Where money went", "📒 Every transfer"])
         with t1:
             u = p["upstream"]
             st.dataframe(pd.DataFrame({"Sender": u["Sender"], "Is another hub": u["is_hub"].map({True: "Yes", False: ""}),
-                                       "Transfers": u["transfers"], f"Amount ({ml})": (u["money"] / div).round(2)}), use_container_width=True, hide_index=True, height=320)
+                                       "Transfers": u["transfers"], f"Amount ({ml})": (u["money"] / div).round(2)}), width="stretch", hide_index=True, height=320)
         with t2:
             d = p["downstream"]
             st.dataframe(pd.DataFrame({"Receiver": d["Receiver"], "Is another hub": d["is_hub"].map({True: "Yes", False: ""}),
-                                       "Transfers": d["transfers"], f"Amount ({ml})": (d["money"] / div).round(2)}), use_container_width=True, hide_index=True, height=320)
+                                       "Transfers": d["transfers"], f"Amount ({ml})": (d["money"] / div).round(2)}), width="stretch", hide_index=True, height=320)
         with t3:
             L = p["ledger"].copy()
             L["Amount"] = (L["Amount"] / div).round(3)
             L = L.rename(columns={"Amount": f"Amount ({ml})"})
-            st.dataframe(L, use_container_width=True, hide_index=True, height=360)
+            st.dataframe(L, width="stretch", hide_index=True, height=360)
             st.download_button("Download this hub's transfers (CSV)", L.to_csv(index=False).encode("utf-8-sig"), f"argus_{p['display']}_transfers.csv", "text/csv")
         if show_ids:
             st.warning("Real account IDs are on screen and in downloads. Handle under your organisation's data policy.")
     else:
         hero("Hub map & details", f"{k['hubs']:,} probable mule hubs · click a bubble or a table row to open a hub's profile",
              "Investigative leads, not verdicts")
-        ev2 = st.plotly_chart(C.hub_bubble(v, show_ids), use_container_width=True, on_select="rerun", selection_mode="points",
+        ev2 = st.plotly_chart(C.hub_bubble(v, show_ids), width="stretch", on_select="rerun", selection_mode="points",
                               key=f"bubble_{st.session_state['nav_n']}", config=PLAIN)
         open_hub(ev2)
         st.markdown('<div class="note">Each row is an <b>investigative lead</b>: an account whose pattern matches the mule-hub rule. '
                     'It is not a finding that the account holder committed an offence.</div>', unsafe_allow_html=True)
         h = v["hubs"].copy()
+        n_out = int((~h["in_view"]).sum())
+        if n_out and not st.toggle(f"Also show the {n_out:,} hubs with no complaint in the current filters", key="hub_all"):
+            h = h[h["in_view"]]
         div = C.UNITS[unit][0]
         out = pd.DataFrame({
-            "Hub": h["hub_label"], "Hub score": h["mule_hub_score"].round(1), "Complaints": h["complaints"],
+            "Hub": h["hub_label"], "Hub score": h["mule_hub_score"].round(1), "Complaints (in view)": h["complaints"],
+            "Complaints (whole file)": h["complaints_all"],
             "Unique senders": h["fan_in_unique_count"], f"Received ({C.UNITS[unit][1]})": (h["received"] / div).round(2),
             f"Sent on ({C.UNITS[unit][1]})": (h["sent_on"] / div).round(2), "Fastest pass-through": h["min_drain_seconds"].map(fmt_drain)})
         if show_ids:
             out.insert(1, "Account ID", h["account_id"])
         st.caption("Click a row to open that hub's profile.")
-        sel = st.dataframe(out, use_container_width=True, hide_index=True, height=480, on_select="rerun", selection_mode="single-row",
+        sel = st.dataframe(out, width="stretch", hide_index=True, height=480, on_select="rerun", selection_mode="single-row",
                            key=f"hubtable_{st.session_state['nav_n']}")
         if sel.selection.rows:
             st.session_state["hub_open"] = h.iloc[sel.selection.rows[0]]["account_id"]
@@ -448,18 +532,34 @@ elif page == PAGES[2]:
 # ================================================================== TAB 4 · Money flow & checks
 elif page == PAGES[3]:
     hero("Money flow & checks", "Where the money goes, how fast hubs move it, and whether the amounts look natural")
-    st.plotly_chart(C.sankey(v, unit), use_container_width=True, config=PLAIN)
+    st.plotly_chart(C.sankey(v, unit), width="stretch", config=PLAIN)
+    if ds.ncrp:
+        st.caption("Flows exist only where the file records 'Money transfer TO'. " + QN.answer(50, QN.Ctx(v, unit))[0])
     r = st.columns(3)
-    r[0].plotly_chart(C.top_states(v, unit), use_container_width=True, config=PLAIN)
-    r[1].plotly_chart(C.drain(v), use_container_width=True, config=PLAIN)
-    r[2].plotly_chart(C.depth(v), use_container_width=True, config=PLAIN)
+    r[0].plotly_chart(C.top_states(v, unit), width="stretch", config=PLAIN)
+    r[1].plotly_chart(C.drain(v), width="stretch", config=PLAIN)
+    r[2].plotly_chart(C.depth(v), width="stretch", config=PLAIN)
     r = st.columns(2)
-    r[0].plotly_chart(C.pareto(v, show_ids, unit), use_container_width=True, config=PLAIN)
-    r[1].plotly_chart(C.benford(v), use_container_width=True, config=PLAIN)
+    r[0].plotly_chart(C.pareto(v, show_ids, unit), width="stretch", config=PLAIN)
+    r[1].plotly_chart(C.benford(v), width="stretch", config=PLAIN)
 
 # ================================================================== TAB 5 · Layers
 elif page == PAGES[4]:
     hero("Layers", "How far the money travels from the victim, layer by layer")
+    if ds.ncrp:
+        lc = P.layer_counts(ds, v)
+        div_ = C.UNITS[unit][0]
+        ul = C.UNITS[unit][1]
+        tot_r, tot_c = max(lc["records"].sum(), 1), max(len(v["complaints"]), 1)
+        st.markdown('<div class="note">From the file\'s own <b>Layers</b> column. Layer 0 is the victim\'s own account, Layer 1 the first '
+                    'receiving account, and so on. Disputed amount here is added row by row, so it repeats down the layers.</div>',
+                    unsafe_allow_html=True)
+        st.dataframe(pd.DataFrame({
+            "Layer": lc["layer"], "Records": lc["records"], "% of records": (lc["records"] / tot_r * 100).round(1),
+            "Complaints reaching": lc["complaints"], "% of complaints": (lc["complaints"] / tot_c * 100).round(1),
+            f"Transaction amount ({ul})": (lc["amount"] / div_).round(2), f"Disputed, row sum ({ul})": (lc["disputed"] / div_).round(2),
+            f"Sent onward ({ul})": (lc["onward"] / div_).round(2)}), width="stretch", hide_index=True)
+        st.markdown("##### Transfer chain rebuilt from 'Money transfer TO'")
     st.markdown('<div class="note">Layer 0 is the victim. Layer 1 is the first receiving (mule) account, Layers 2 and 3 are the next hops, '
                 'and Other layers are hop 4 onward. Colours: green under 40%, yellow 40 to 80%, red over 80%.</div>', unsafe_allow_html=True)
     L = v["layers"]
@@ -478,10 +578,10 @@ elif page == PAGES[4]:
                              f"Money ({unit_label})": "{:,.2f}", "% of reported loss": "{:.0f}%"})
     _apply = getattr(sty, "map", None) or sty.applymap
     sty = _apply(_band, subset=["% of complaints", "% of reported loss"])
-    st.dataframe(sty, use_container_width=True, hide_index=True)
+    st.dataframe(sty, width="stretch", hide_index=True)
     st.caption("Accounts are distinct accounts at that layer (Layer 0 counts one victim per complaint). Money is the sum of transfers at that layer. "
                "If the file's transfers cover only part of each complaint's loss, '% of reported loss' will look low.")
-    st.plotly_chart(C.layers_chart(v), use_container_width=True, config=PLAIN)
+    st.plotly_chart(C.layers_chart(v), width="stretch", config=PLAIN)
 
 # ================================================================== TAB 6 · About & limits
 else:
@@ -496,6 +596,11 @@ checked against that scorer on synthetic data by an automated test.
 - Scores are computed over the accounts in the uploaded file; a full production run includes more accounts, so scaling can differ slightly.
 - Victim-side geography only. Mule accounts carry no location here, so the hotspot states are the victims' states, not where the mules sit.
 - The Ask ARGUS boxes are ready-made questions answered by fixed calculations on the file. No AI service is called.
+  With an NCRP export, the 115 questions in 8 groups are used; if a question needs a column the file lacks, the answer says so.
+- NCRP exports: each row is one account at one layer. ARGUS links a row to the row one layer up whose "Money transfer TO"
+  account (or UTR) matches it, so a "sender" exists only where the file records that onward transfer. Each victim counts as its own sender.
+- The disputed amount of a complaint is counted once (its first-layer rows), never added down the layers.
+- If the dates carry no time of day, pass-through speed is shown in days and the hour chart is not meaningful.
 - District dots use approximate centres. Boundaries are display-grade, not survey-grade.
 - Money values are as reported in the file (no reconciliation to bank ledgers).
 - Output is a lead for an investigator, never a verdict on a person.

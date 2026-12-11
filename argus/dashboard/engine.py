@@ -57,9 +57,9 @@ FIELDS = {
         "txntimestamp", "timestamp", "transactiondatetime", "transactiondate", "txndate", "txndatetime",
         "datetime", "transactiontime", "transferdate", "date", "time")),
     "hop_sequence": ("Layer / hop number", False, (
-        "hopsequence", "hop", "layer", "layerno", "layernumber", "sequence", "seq", "step", "hopno")),
+        "hopsequence", "hop", "layer", "layers", "layerno", "layernumber", "sequence", "seq", "step", "hopno")),
     "channel": ("Payment channel", False, (
-        "channel", "paymentmode", "paymentchannel", "txnmode", "transactionmode", "mode", "txntype",
+        "channel", "paymentmode", "modeofpayment", "paymentchannel", "txnmode", "transactionmode", "mode", "txntype",
         "transactiontype")),
     "victim_state": ("Victim state", False, (
         "victimstate", "complaintstate", "statename", "state")),
@@ -72,9 +72,29 @@ FIELDS = {
         "reporteddate", "complaintdate", "datereported", "reportdate", "incidentdate")),
     "device": ("Device fingerprint", False, ("devicefingerprint", "deviceid", "device")),
     "ip": ("IP address (hashed)", False, ("ipaddresshash", "ipaddress", "ip")),
+    # ---- NCRP export fields (Phase 11). Any of these switches on the NCRP views and the 115 questions.
+    "disputed": ("Disputed amount", False, ("disputedamount", "amountindispute", "disputeamount")),
+    "utr": ("Transaction ID / UTR", False, (
+        "transactionidutrnumber", "transactionidutr", "utrnumber", "utrno", "utr", "transactionid", "txnid", "rrn")),
+    "action": ("Action", False, ("action", "actionstatus", "status")),
+    "subcategory": ("Sub category of complaint", False, (
+        "subcategoryofcomplaint", "subcategory", "complaintsubcategory", "fraudtype", "category", "crimetype")),
+    "modus": ("Modus operandi", False, ("pmodusoperandiname", "modusoperandiname", "modusoperandi", "modus", "mo")),
+    "onward_bank": ("Money transfer TO bank", False, ("moneytransfertobank", "onwardbank", "beneficiarybank", "tobank")),
+    "onward_account": ("Money transfer TO account", False, (
+        "moneytransfertoaccount", "moneytransfertoaccountnumber", "onwardaccount", "nextaccount")),
+    "onward_utr": ("Money transfer TO transaction ID / UTR", False, (
+        "moneytransfertotransactionidutrnumber", "moneytransfertotransactionid", "moneytransfertoutr", "onwardutr")),
+    "onward_amount": ("Money transfer TO amount", False, ("moneytransfertoamount", "onwardamount", "onwardtransferamount")),
+    "escalation_date": ("Date of reporting / escalation", False, (
+        "dateandtimeofreportingescalation", "dateamptimeofreportingescalation", "datetimeofreportingescalation",
+        "reportingescalationdate", "escalationdate", "dateofreporting")),
+    "action_date": ("Action taken date", False, ("actiontakendate", "actiondate", "dateofaction")),
 }
+NCRP_FIELDS = ["disputed", "utr", "action", "subcategory", "modus", "onward_bank", "onward_account", "onward_utr",
+               "onward_amount", "escalation_date", "action_date"]
 HOP_FIELDS = ["complaint_id", "to_account", "amount", "from_account", "timestamp", "hop_sequence",
-              "channel", "victim_state", "victim_district", "complaint_loss", "reported_date", "device", "ip"]
+              "channel", "victim_state", "victim_district", "complaint_loss", "reported_date", "device", "ip"] + NCRP_FIELDS
 COMPLAINT_FIELDS = ["complaint_id", "victim_state", "victim_district", "complaint_loss", "reported_date"]
 
 
@@ -315,117 +335,270 @@ class Dataset:
     complaints: pd.DataFrame      # complaint_id, state, district, loss, reported, first_ts
     notes: list = field(default_factory=list)
     health: dict = field(default_factory=dict)
+    rows: pd.DataFrame | None = None   # Phase 11: every record of the file, cleaned (one row per file row)
+    ncrp: bool = False                 # True when the file is an NCRP export with "Money transfer TO" columns
 
 
-def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | None = None,
-            comp_mapping: dict | None = None) -> Dataset:
-    """Clean a raw hops table (and optional complaints table) into a Dataset."""
-    notes = []
-    miss = missing_required(mapping)
-    if miss:
-        raise ValueError("Please map these required columns: " + ", ".join(miss))
+def parse_layer(series: pd.Series) -> pd.Series:
+    """'2', 2.0, 'Layer 2', 'L2' -> 2. Anything without a number -> NaN."""
+    def f(x):
+        if x is None or (not isinstance(x, str) and pd.isna(x)):
+            return np.nan
+        if isinstance(x, (int, float, np.integer, np.floating)):
+            return float(x)
+        m = re.search(r"-?\d+", str(x))
+        return float(m.group()) if m else np.nan
+    return series.map(f).astype(float)
 
+
+def account_key(series: pd.Series) -> pd.Series:
+    """Matching key for account numbers: letters and digits only, upper case, leading zeros dropped.
+    '0012 3456', "'123456" and '123456' all give '123456'. Used only to MATCH rows, never shown."""
+    def f(x):
+        if x is None or (not isinstance(x, str) and pd.isna(x)):
+            return None
+        if isinstance(x, float) and x.is_integer():
+            x = int(x)
+        k = re.sub(r"[^0-9A-Za-z]", "", str(x)).upper().lstrip("0")
+        return k or None
+    return series.map(f)
+
+
+def _first_valid(s: pd.Series):
+    s = s.dropna()
+    s = s[s.astype(str).str.strip() != ""]
+    return s.iloc[0] if len(s) else None
+
+
+def ncrp_edges(R: pd.DataFrame) -> pd.DataFrame:
+    """Turn NCRP records into sender -> receiver transfers (the hop table the scorer needs).
+
+    An NCRP row at layer N says: money reached 'Account Number' (incoming transfer, Transaction Amount),
+    and, when the action is a transfer, it left for 'Money transfer TO Account' (onward transfer).
+    1. Incoming edge for every row at layer >= 1: the sender is the layer N-1 row of the SAME complaint whose
+       onward account (or onward UTR) matches this row. Layer 1 with no match: the victim. Layer 0 rows are
+       the victim's own account, so they get no incoming edge.
+    2. Onward edge for a row whose onward account does NOT appear as a row one layer down in the same
+       complaint (the file stops there): Account Number -> onward account, Money transfer TO Amount.
+    So every transfer appears once. Matching is exact on the cleaned account / UTR; nothing is guessed.
+    """
+    r = R.reset_index(drop=True).copy()
+    r["rid"] = np.arange(len(r))
+    lay = r["layer"]
+    nxt = r.dropna(subset=["onward_key"])[["rid", "complaint_id", "layer", "account", "onward_key"]]
+    # (1) find each row's sender through the previous layer's onward account
+    cur = r.dropna(subset=["acct_key"])[["rid", "complaint_id", "layer", "acct_key", "utr_key"]].copy()
+    cur["prev_layer"] = cur["layer"] - 1
+    m1 = cur.merge(nxt.rename(columns={"rid": "prid", "layer": "prev_layer", "account": "sender", "onward_key": "acct_key"}),
+                   on=["complaint_id", "prev_layer", "acct_key"], how="left").drop_duplicates("rid")
+    sender = m1.set_index("rid")["sender"]
+    if "onward_utr_key" in r and r["onward_utr_key"].notna().any():
+        nu = r.dropna(subset=["onward_utr_key"])[["complaint_id", "account", "onward_utr_key"]]
+        miss = cur[~cur["rid"].isin(sender.dropna().index)].dropna(subset=["utr_key"])
+        m2 = miss.merge(nu.rename(columns={"account": "sender2", "onward_utr_key": "utr_key"}), on=["complaint_id", "utr_key"],
+                        how="left").drop_duplicates("rid").set_index("rid")["sender2"].dropna()
+        sender = sender.copy()
+        sender.loc[m2.index] = m2
+    r["from_id"] = r["rid"].map(sender)
+    inc = r[(lay.fillna(1) >= 1) & r["account"].notna()].copy()
+    inc = inc.assign(to_id=inc["account"], amount=inc["amount"], seq=inc["layer"], edge="incoming")
+    # (2) onward transfers whose receiver has no row one layer down in the same complaint
+    have_next = r.dropna(subset=["acct_key"])[["complaint_id", "layer", "acct_key"]].assign(_h=1)
+    have_next["layer"] = have_next["layer"] - 1
+    o = r.dropna(subset=["onward_key"]).merge(have_next.rename(columns={"acct_key": "onward_key"}).drop_duplicates(),
+                                               on=["complaint_id", "layer", "onward_key"], how="left")
+    o = o[o["_h"].isna()].drop(columns="_h")
+    ts_o = o["action_ts"].where(o["action_ts"].notna(), o["ts"]) if "action_ts" in o else o["ts"]
+    out = o.assign(from_id=o["account"], to_id=o["onward_account"], amount=o["onward_amount"],
+                   seq=o["layer"].fillna(0) + 1, ts=ts_o, edge="onward")
+    cols = ["complaint_id", "from_id", "to_id", "amount", "ts", "seq", "channel", "device", "ip", "edge", "rid"]
+    return pd.concat([inc[cols], out[cols]], ignore_index=True)
+
+
+def records(hops_df: pd.DataFrame, mapping: dict) -> pd.DataFrame:
+    """Every row of the file, cleaned, with standard column names. Nothing is dropped here."""
     def col(f):
         c = mapping.get(f)
         return hops_df[c] if c and c in hops_df.columns else pd.Series([None] * len(hops_df), index=hops_df.index, dtype=object)
 
-    h = pd.DataFrame({
+    def txt(f):
+        return col(f).map(lambda x: None if x is None or (not isinstance(x, str) and pd.isna(x)) or str(x).strip().lower() in _BLANK
+                          else re.sub(r"\s+", " ", str(x)).strip())
+    R = pd.DataFrame({
         "complaint_id": _clean_id(col("complaint_id")),
+        "account": _clean_id(col("to_account")),
+        "account_raw": col("to_account"),
         "from_id": _clean_id(col("from_account")),
-        "to_id": _clean_id(col("to_account")),
         "amount": _clean_amount(col("amount")),
+        "disputed": _clean_amount(col("disputed")),
         "ts": _clean_ts(col("timestamp")),
-        "seq_raw": pd.to_numeric(col("hop_sequence"), errors="coerce"),
+        "layer": parse_layer(col("hop_sequence")),
         "channel": col("channel"),
         "device": _clean_id(col("device")),
         "ip": _clean_id(col("ip")),
-    })
-    n0 = len(h)
-    bad_id = h["complaint_id"].isna() | h["to_id"].isna()
-    bad_amt = ~(h["amount"] > 0)
-    drop = bad_id | bad_amt
-    if drop.any():
-        notes.append(f"{int(drop.sum())} of {n0} rows were ignored (blank complaint ID or receiving account, "
-                     f"or amount missing or not positive).")
-    keep_idx = h.index[~drop]
-    h = h.loc[keep_idx].copy()
-    src = hops_df.loc[keep_idx]
+        "utr": _clean_id(col("utr")),
+        "action": txt("action"),
+        "subcategory": txt("subcategory"),
+        "modus": txt("modus"),
+        "onward_bank": txt("onward_bank"),
+        "onward_account": _clean_id(col("onward_account")),
+        "onward_account_raw": col("onward_account"),
+        "onward_utr": _clean_id(col("onward_utr")),
+        "onward_amount": _clean_amount(col("onward_amount")),
+        "state_raw": col("victim_state"),
+        "district_raw": col("victim_district"),
+        "loss_raw": col("complaint_loss"),
+        "complaint_date": _clean_ts(col("reported_date")),
+        "escalation_ts": _clean_ts(col("escalation_date")),
+        "action_ts": _clean_ts(col("action_date")),
+    }).reset_index(drop=True)
+    R["channel"] = R["channel"].map(lambda x: "Unknown" if x is None or (not isinstance(x, str) and pd.isna(x)) or str(x).strip() == ""
+                                    else str(x).strip().upper())
+    R["acct_key"] = account_key(R["account"])
+    R["onward_key"] = account_key(R["onward_account"])
+    R["utr_key"] = account_key(R["utr"])
+    R["onward_utr_key"] = account_key(R["onward_utr"])
+    return R
+
+
+def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | None = None,
+            comp_mapping: dict | None = None) -> Dataset:
+    """Clean a raw hops table (and optional complaints table) into a Dataset.
+
+    Two kinds of file:
+    - a transfer list (one row = one transfer, with a receiving account): used as it is;
+    - an NCRP export (one row = one account at one layer, with "Money transfer TO" columns): turned into
+      sender -> receiver transfers by ncrp_edges(), so fan-in and pass-through speed can be measured.
+    """
+    notes = []
+    miss = missing_required(mapping)
+    if miss:
+        raise ValueError("Please map these required columns: " + ", ".join(miss))
+    R = records(hops_df, mapping)
+    n0 = len(R)
+    ncrp = bool(mapping.get("onward_account"))
+    R = R[R["complaint_id"].notna()].reset_index(drop=True)
+
+    if ncrp:
+        if R["layer"].isna().all():
+            raise ValueError("This looks like an NCRP export, but no layer column was matched. Please match 'Layer / hop number'.")
+        e = ncrp_edges(R)
+        bad = ~(e["amount"] > 0) | e["to_id"].isna()
+        if bad.any():
+            notes.append(f"{int(bad.sum())} transfers had no amount or no receiving account and were left out of the hub scoring "
+                         f"(they still count in Ask ARGUS).")
+        h = e[~bad].copy()
+        no_acct = int(R["account"].isna().sum())
+        if no_acct:
+            notes.append(f"{no_acct} of {n0} rows have no Account Number; they count in complaint totals but cannot join the money trail.")
+        linked = int(h["from_id"].notna().sum())
+        notes.append(f"NCRP file: {len(h):,} transfers built from {len(R):,} rows; {linked:,} have a known sending account "
+                     f"(matched through Money transfer TO account or UTR within the same complaint).")
+    else:
+        h = R.assign(to_id=R["account"], seq_raw=R["layer"])
+        bad_id = h["to_id"].isna()
+        bad_amt = ~(h["amount"] > 0)
+        drop = bad_id | bad_amt
+        if drop.any() or n0 != len(R):
+            notes.append(f"{int(drop.sum()) + n0 - len(R)} of {n0} rows were ignored (blank complaint ID or receiving account, "
+                         f"or amount missing or not positive).")
+        h = h[~drop].copy()
+        if not mapping.get("from_account"):
+            notes.append("No sending-account column matched: pass-through speed and fan-in from named senders cannot be measured, "
+                         "so hub scores rest mainly on complaint counts.")
+        h = h.reset_index(drop=True)
+        h["order"] = np.arange(len(h))
+        if h["seq_raw"].notna().any():
+            h["seq"] = h["seq_raw"].fillna(0).astype(int)
+        else:
+            h = h.sort_values(["complaint_id", "ts", "order"], kind="stable")
+            h["seq"] = h.groupby("complaint_id").cumcount() + 1
+            h = h.sort_values("order")
+        h["rid"] = h.index
     if len(h) == 0:
         raise ValueError("No usable rows after cleaning. Check the column mapping.")
-
-    if not mapping.get("from_account"):
-        notes.append("No sending-account column matched: pass-through speed and fan-in from named senders cannot be measured, "
-                     "so hub scores rest mainly on complaint counts.")
-    h["channel"] = h["channel"].map(lambda x: "Unknown" if x is None or (not isinstance(x, str) and pd.isna(x)) or str(x).strip() == ""
-                                    else str(x).strip().upper())
+    h["seq"] = pd.to_numeric(h["seq"], errors="coerce").fillna(0).astype(int)
+    h = h[["complaint_id", "from_id", "to_id", "amount", "ts", "seq", "channel", "device", "ip"]].reset_index(drop=True)
     if h["ts"].isna().all():
         notes.append("No usable date/time column: timing charts and the fast pass-through signal are off.")
     elif h["ts"].isna().any():
-        notes.append(f"{int(h['ts'].isna().sum())} rows have a date/time that could not be read.")
+        notes.append(f"{int(h['ts'].isna().sum())} transfers have a date/time that could not be read.")
 
-    # hop number: the file's own layer if present, otherwise order by time, otherwise row order
-    h = h.reset_index(drop=True)
-    h["order"] = np.arange(len(h))
-    if h["seq_raw"].notna().any():
-        h["seq"] = h["seq_raw"].fillna(0).astype(int)
-    else:
-        h = h.sort_values(["complaint_id", "ts", "order"], kind="stable")
-        h["seq"] = h.groupby("complaint_id").cumcount() + 1
-        h = h.sort_values("order")
-    h = h.drop(columns=["seq_raw", "order"]).reset_index(drop=True)
-    src = src.reset_index(drop=True)
+    # ---- complaints (one row per acknowledgement / complaint ID) ---------------
+    ids = R["complaint_id"].unique() if ncrp else h["complaint_id"].unique()
+    comp = pd.DataFrame({"complaint_id": ids}).set_index("complaint_id")
+    Rs = R[R["complaint_id"].isin(set(ids))].sort_values(["complaint_id", "layer"], kind="stable", na_position="last")
+    g = Rs.groupby("complaint_id")
+    comp["first_ts"] = g["ts"].min() if ncrp else h.groupby("complaint_id")["ts"].min()
+    for f, src_col in (("victim_state", "state_raw"), ("victim_district", "district_raw"), ("complaint_loss", "loss_raw"),
+                       ("reported_date", "complaint_date"), ("subcategory", "subcategory"), ("modus", "modus")):
+        comp[f] = g[src_col].agg(_first_valid)
 
-    # ---- complaints -----------------------------------------------------------
-    first_hop = h.sort_values(["complaint_id", "seq", "ts"], kind="stable").groupby("complaint_id").head(1).set_index("complaint_id")
-    comp = pd.DataFrame({"complaint_id": h["complaint_id"].unique()}).set_index("complaint_id")
-    comp["first_ts"] = h.groupby("complaint_id")["ts"].min()
-    comp["first_amount"] = first_hop["amount"]
-
-    def pull(df, cmap, f):
-        c = cmap.get(f) if cmap else None
-        return df[c] if c and c in df.columns else None
-
-    have = {}
     if complaints_df is not None and comp_mapping and comp_mapping.get("complaint_id"):
         cdf = complaints_df.copy()
         cdf["_cid"] = _clean_id(cdf[comp_mapping["complaint_id"]])
         cdf = cdf.dropna(subset=["_cid"]).drop_duplicates("_cid").set_index("_cid")
         for f in ("victim_state", "victim_district", "complaint_loss", "reported_date"):
-            s = pull(cdf, comp_mapping, f)
-            if s is not None:
-                have[f] = s.reindex(comp.index)
-    for f in ("victim_state", "victim_district", "complaint_loss", "reported_date"):
-        if f in have or not mapping.get(f) or mapping[f] not in src.columns:
-            continue
-        s = pd.Series(src[mapping[f]].values, index=h["complaint_id"].values)
-        have[f] = s[~s.index.duplicated(keep="first")].reindex(comp.index)
-
-    comp["state_raw"] = have.get("victim_state", pd.Series([None] * len(comp), index=comp.index))
-    comp["district_raw"] = have.get("victim_district", pd.Series([None] * len(comp), index=comp.index))
+            c = comp_mapping.get(f)
+            if c and c in cdf.columns:
+                vals = cdf[c].reindex(comp.index)
+                comp[f] = vals.where(vals.notna(), comp[f]) if f != "reported_date" else vals
+    comp["state_raw"], comp["district_raw"] = comp["victim_state"], comp["victim_district"]
     comp["state"], bad_states = normalise_state(comp["state_raw"])
     if bad_states:
         notes.append(f"{len(bad_states)} state name(s) not recognised and left off the map: " + ", ".join(bad_states[:5]) + ("..." if len(bad_states) > 5 else ""))
     comp["district"] = comp["district_raw"].map(lambda x: None if x is None or (not isinstance(x, str) and pd.isna(x)) else str(x).strip())
-    if "complaint_loss" in have:
-        comp["loss"] = _clean_amount(have["complaint_loss"])
-        comp["loss"] = comp["loss"].fillna(comp["first_amount"])
-    else:
-        comp["loss"] = comp["first_amount"]
-        notes.append("No complaint-loss column: loss per complaint is taken as the amount of its FIRST hop.")
-    comp["reported"] = _clean_ts(have["reported_date"]) if "reported_date" in have else pd.NaT
-    comp["reported"] = comp["reported"].fillna(comp["first_ts"])
-    comp = comp.reset_index()[["complaint_id", "state", "district", "loss", "reported", "first_ts"]]
 
+    # loss per complaint
+    if ncrp:
+        # NCRP rule (same as the Phase 7 page): Disputed Amount on the complaint's first-layer rows,
+        # Transaction Amount where Disputed Amount is blank. Counted ONCE per complaint, never per row.
+        top = Rs[Rs["layer"] == Rs.groupby("complaint_id")["layer"].transform("min")]
+        amt = top["disputed"].where(top["disputed"].notna(), top["amount"])
+        comp["loss"] = amt.groupby(top["complaint_id"]).sum(min_count=1).reindex(comp.index).fillna(0.0)
+    else:
+        first_hop = h.sort_values(["complaint_id", "seq", "ts"], kind="stable").groupby("complaint_id").head(1).set_index("complaint_id")
+        if comp["complaint_loss"].notna().any():
+            comp["loss"] = _clean_amount(comp["complaint_loss"]).fillna(first_hop["amount"].reindex(comp.index))
+        else:
+            comp["loss"] = first_hop["amount"].reindex(comp.index)
+            notes.append("No complaint-loss column: loss per complaint is taken as the amount of its FIRST hop.")
+    comp["reported"] = _clean_ts(comp["reported_date"]) if comp["reported_date"].dtype == object else comp["reported_date"]
+    comp["reported"] = pd.to_datetime(comp["reported"], errors="coerce").fillna(comp["first_ts"])
+
+    # trail facts per complaint (used by the layer charts and the questions)
+    comp["records"] = g.size().reindex(comp.index).fillna(0).astype(int)
+    if ncrp:
+        comp["max_layer"] = g["layer"].max().reindex(comp.index)
+        comp["n_layers"] = g["layer"].nunique().reindex(comp.index).fillna(0).astype(int)
+        has_on = R.assign(o=R["onward_account"].notna() | (R["onward_amount"] > 0)).groupby("complaint_id")["o"].any()
+        comp["has_onward"] = has_on.reindex(comp.index).fillna(False).astype(bool)
+    else:
+        comp["max_layer"] = h.groupby("complaint_id")["seq"].max().reindex(comp.index)
+        comp["n_layers"] = h.groupby("complaint_id")["seq"].nunique().reindex(comp.index).fillna(0).astype(int)
+        comp["has_onward"] = (comp["n_layers"] > 1)
+    comp = comp.reset_index()[["complaint_id", "state", "district", "loss", "reported", "first_ts", "subcategory", "modus",
+                               "records", "max_layer", "n_layers", "has_onward"]]
+
+    has_channel = bool(mapping.get("channel"))
     health = {
-        "rows_read": n0, "rows_used": len(h), "complaints": len(comp),
+        "rows_read": n0, "rows_used": len(R) if ncrp else len(h), "complaints": len(comp),
         "state_known_pct": float(comp["state"].notna().mean() * 100),
         "district_known_pct": float(comp["district"].notna().mean() * 100),
         "time_known_pct": float(h["ts"].notna().mean() * 100),
-        "channel_known_pct": float((h["channel"] != "Unknown").mean() * 100),
+        "channel_known_pct": float((h["channel"] != "Unknown").mean() * 100) if has_channel else None,
+        "account_known_pct": float(R["account"].notna().mean() * 100),
+        "ncrp": ncrp,
+        # True when the dates carry a clock time; date-only files give pass-through speed in days, not minutes
+        "clock_known": bool(((h["ts"].dt.hour != 0) | (h["ts"].dt.minute != 0)).any()) if h["ts"].notna().any() else False,
     }
-    health["score"] = round(np.mean([100 * len(h) / n0, health["state_known_pct"], health["time_known_pct"],
-                                     health["channel_known_pct"]]), 1)
-    return Dataset(hops=h, complaints=comp, notes=notes, health=health)
+    parts = [100 * health["rows_used"] / n0 if n0 else 0, health["state_known_pct"], health["time_known_pct"]]
+    if has_channel:
+        parts.append(health["channel_known_pct"])
+    if ncrp:
+        parts.append(health["account_known_pct"])
+    health["score"] = round(float(np.mean(parts)), 1)
+    return Dataset(hops=h, complaints=comp, notes=notes, health=health, rows=R, ncrp=ncrp)
 
 
 # ---------------------------------------------------------------------------------
@@ -438,15 +611,18 @@ def _log1p_minmax(series: pd.Series, invert=False) -> pd.Series:
     return (100 - scaled) if invert else scaled
 
 
-def score_accounts(hops: pd.DataFrame) -> pd.DataFrame:
-    """One row per account in the file with the Phase 3 signals and score (no hub flag yet)."""
+def score_accounts(hops: pd.DataFrame, ncrp: bool = False) -> pd.DataFrame:
+    """One row per account in the file with the Phase 3 signals and score (no hub flag yet).
+    ncrp=True: a transfer with no known sender came from that complaint's victim, so each complaint counts
+    as its own sender (many victims paying one account = high fan-in). Off for transfer lists, so the
+    numbers stay identical to the governed Phase 3 scorer."""
     acc = pd.Index(sorted(set(hops["to_id"].dropna()) | set(hops["from_id"].dropna())), name="account_id")
     # complaints touched (as sender OR receiver)
     touched = pd.concat([hops[["complaint_id", "to_id"]].rename(columns={"to_id": "a"}),
                          hops[["complaint_id", "from_id"]].rename(columns={"from_id": "a"})]).dropna()
     complaints = touched.groupby("a")["complaint_id"].nunique().reindex(acc, fill_value=0)
     fan_in_total = hops.groupby("to_id").size().reindex(acc, fill_value=0)
-    src = hops["from_id"].fillna("EXTERNAL_SOURCE")
+    src = hops["from_id"].fillna("VICTIM:" + hops["complaint_id"].astype(str)) if ncrp else hops["from_id"].fillna("EXTERNAL_SOURCE")
     fan_in_unique = hops.assign(src=src).groupby("to_id")["src"].nunique().reindex(acc, fill_value=0)
 
     # fastest drain: credit -> first debit of the SAME account in the SAME complaint
@@ -661,11 +837,22 @@ def build_view(ds: Dataset, scores: pd.DataFrame, alias: dict, complaint_ids) ->
     recv = h[h["to_id"].isin(hub_ids)].groupby("to_id")["amount"].sum()
     sent = h[h["from_id"].isin(hub_ids)].groupby("from_id")["amount"].sum()
     comp_n = hub_touch.groupby("a")["complaint_id"].nunique()
-    ht = scores[scores["is_hub"]][["account_id", "hub_label", "mule_hub_score", "fan_in_unique_count", "min_drain_seconds"]].copy()
+    ht = scores[scores["is_hub"]][["account_id", "hub_label", "mule_hub_score", "fan_in_unique_count", "min_drain_seconds",
+                                   "distinct_complaint_count"]].copy()
+    ht = ht.rename(columns={"distinct_complaint_count": "complaints_all"})
     ht["complaints"] = ht["account_id"].map(comp_n).fillna(0).astype(int)
     ht["received"] = ht["account_id"].map(recv).fillna(0.0)
     ht["sent_on"] = ht["account_id"].map(sent).fillna(0.0)
-    v["hubs"] = ht.sort_values("mule_hub_score", ascending=False).reset_index(drop=True)
+    # hubs with complaints inside the current filters first (busiest first), then the rest of the file's hubs
+    ht["in_view"] = ht["complaints"] > 0
+    v["hubs"] = ht.sort_values(["in_view", "complaints", "received", "mule_hub_score"], ascending=False).reset_index(drop=True)
+    v["ncrp"] = ds.ncrp
+    v["rows"] = ds.rows[ds.rows["complaint_id"].isin(ids)] if ds.rows is not None else None
+    if v["rows"] is not None and ds.ncrp:
+        R = v["rows"]
+        v["kpi"]["records"] = len(R)
+        v["kpi"]["beneficiary_accounts"] = int(R["onward_key"].nunique())
+        v["kpi"]["onward_amount"] = float(R["onward_amount"].sum())
 
     # pareto of funds received by hubs
     p = ht.sort_values("received", ascending=False).reset_index(drop=True)
@@ -728,7 +915,19 @@ def build_view(ds: Dataset, scores: pd.DataFrame, alias: dict, complaint_ids) ->
     flows["state_s"] = np.where(flows["state"].isin(top_states), flows["state"], "Other states")
     flows["hub"] = flows["to_id"].map(alias)
     v["sankey_a"] = flows.groupby(["state_s", "hub"])["amount"].sum().reset_index()
-    v["sankey_b"] = flows.groupby(["hub", "channel"])["amount"].sum().reset_index()
+    if ds.ncrp and v["rows"] is not None:
+        # NCRP: where the hub sent money next = the bank in "Money transfer TO Bank" on the hub's own rows (as recorded)
+        R = v["rows"]
+        out = R[R["account"].isin(top_hubs["account_id"]) & (R["onward_amount"] > 0)].copy()
+        out["hub"] = out["account"].map(alias)
+        out["channel"] = out["onward_bank"].fillna("Bank not given").map(lambda b: f"→ {b}")
+        tb = out.groupby("channel")["onward_amount"].sum().sort_values(ascending=False).head(8).index
+        out["channel"] = np.where(out["channel"].isin(tb), out["channel"], "→ Other banks")
+        v["sankey_b"] = out.groupby(["hub", "channel"])["onward_amount"].sum().reset_index().rename(columns={"onward_amount": "amount"})
+        v["sankey_end"] = "next bank"
+    else:
+        v["sankey_b"] = flows.groupby(["hub", "channel"])["amount"].sum().reset_index()
+        v["sankey_end"] = "channel"
     return v
 
 
