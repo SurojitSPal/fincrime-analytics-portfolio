@@ -1,112 +1,96 @@
-# ARGUS Dashboard · Phase 10 build guide
+# ARGUS Dashboard · Phase 11 build guide
 
-How the Dashboard tab was rebuilt in the style of the reference HR dashboard (navy panels, gold titles, one KPI band, panelled charts, a formatted table), using only the fields in the ARGUS data. Every figure below comes from the fictional demo files `argus/data/complaint_hops.csv` and `argus/data/complaints.csv`. No bank data, names or figures.
+Phase 11 makes the dashboard read an NCRP export as it comes (the ViewTransactions sheet, one row per account per layer) and answers your 115 questions from it. Every figure in this guide comes from a **fictional** test file built by `generator/generate_ncrp_dump.py` (900 complaints, 1,430 rows). No bank data, names or figures. Your real file stays on your PC.
 
-## 1. Dataset and fields
+## 1. The NCRP export and what each column does
 
-The dashboard reads one file (Excel or CSV) with a transfers sheet and an optional complaints sheet. The demo uses two CSVs.
+| NCRP column | ARGUS field | Used for |
+|---|---|---|
+| Acknowledgement No. | complaint_id | one complaint |
+| Sub Category of Complaint | subcategory | header filter, sub category table, Q7, Q59, Q88, Q91 |
+| pmodus_operandi_name | modus | header filter, fraud typology questions (Q81 to Q92) |
+| Transaction Date | ts | month and weekday charts, time questions |
+| Complaint Date | complaint_date | date filter, monthly trend, Q93 to Q100 |
+| Date & time of reporting / escalation | escalation_ts | Q100 |
+| State, District | state, district | state filter, hotspot sketches, place questions |
+| Account Number | account | the account the row is about (the original account) |
+| Transaction Id / UTR Number | utr | links a row to the onward transfer that fed it |
+| Layers | layer | Layer 0 to 4+ bars, depth donuts, Layers tab |
+| Transaction Amount | amount | money received by the account |
+| Disputed Amount | disputed | complaint loss (counted once, see section 3) |
+| Action | action | "What happened to the money" donut, Q103 to Q115 |
+| Money transfer TO Bank / Account / UTR / Amount | onward_bank, onward_account, onward_utr, onward_amount | where the money went next (beneficiary) |
+| Action Taken Date | action_date | kept for later; not on the dashboard |
 
-**complaint_hops.csv** (3,004 rows, one row per money transfer)
+Columns that NCRP does **not** have, and what that means:
+- **Payment channel (UPI, IMPS...)**: not in the export. The Channel chip says "not in file" and is left out of the data quality score. The channel donut is replaced by the Action donut.
+- **Sender account on the same row**: NCRP never puts the sender on the row. ARGUS rebuilds it (section 2).
+- **Time of day**: if Transaction Date has no time, the hour chart is not meaningful and pass-through speed is shown in days ("same day").
 
-| Column | Type | Role | Used for |
-|---|---|---|---|
-| hop_id | number | ID | not used |
-| complaint_id | text | dimension (key) | joins transfers to complaints |
-| hop_sequence | number 1-8 | dimension | layer of the transfer |
-| from_account_id | text | dimension | sender (hub score, pass-through) |
-| to_account_id | text | dimension | receiver (mule account) |
-| amount | number (₹) | measure | money moved |
-| channel | text (UPI, IMPS, NEFT, CARD, CASH) | dimension | channel donut, state × channel table, filter |
-| txn_timestamp | date-time | dimension | weekday × hour heatmap, pass-through speed |
-| device_fingerprint | text | dimension | not used on the dashboard |
-| ip_address_hash | text | dimension | not used on the dashboard |
-| batch_id | text | ID | not used |
+## 2. How ARGUS rebuilds the money trail
 
-**complaints.csv** (800 rows, one row per complaint)
+1. Each row says: account A (at layer L) received this amount, and (if the Action is a money transfer) sent money on to account B.
+2. ARGUS links that row to the row at layer L+1 in the same complaint whose Account Number is B (or, failing that, whose UTR matches the onward UTR). That gives a transfer A → B.
+3. If no such row exists, the transfer A → B is still kept from the "Money transfer TO" columns.
+4. A Layer 1 account with no Layer 0 row is fed by the victim. Each victim counts as **its own sender**, so an account fed by 30 victims has 30 unique senders (Phase 10 counted them as one "external source", which is why every hub showed 1 sender).
 
-| Column | Type | Role | Used for |
-|---|---|---|---|
-| complaint_id | text | dimension (key) | join |
-| reported_date | date | dimension | date filter, monthly trend |
-| victim_state | text (16 states) | dimension | state filter, table rows, hotspot sketches |
-| victim_district | text (20 districts) | dimension | district dots in the sketches |
-| total_amount_lost | number (₹) | measure | reported loss, loss bands |
-| batch_id | text | ID | not used |
-
-Dimensions: complaint, state, district, channel, layer, sender, receiver, date and time.
-Measures: amount, total_amount_lost, and counts of complaints, transfers and accounts.
-
-## 2. Data quality (demo files)
-
-- No missing values in complaint_id, amount, channel, txn_timestamp, victim_state, victim_district, total_amount_lost or reported_date.
-- from_account_id is blank in 856 rows: all 800 first-layer rows (the sender is the victim, so this is expected) plus 56 rows at layers 2 and 3 (a real gap).
-- device_fingerprint is blank in 2,892 of 3,004 rows (96%), so it is left off the dashboard.
-- ip_address_hash is different on every row, so it cannot link accounts.
-- Only 20 districts across 16 states (1 to 3 per state), so the district dots are sparse.
-- Complaints run Oct 2025 to Sep 2026; transfers run to 5 Oct 2026.
-- All amounts are positive (smallest ₹6.15). Channel values are lower case in the file and shown in capitals.
-- The app's own checks appear as chips under the KPI band (rows used, state, time and channel known, data quality score).
+Account numbers are matched after removing spaces, dashes, apostrophes and leading zeros.
 
 ## 3. Calculated fields
 
 | Field | Formula | Where |
 |---|---|---|
-| loss | total_amount_lost; if blank, the amount of the complaint's first transfer | engine.prepare |
+| complaint loss | Disputed Amount on the complaint's first-layer rows (Transaction Amount where blank), counted **once per complaint** | engine.prepare |
+| layer bucket | Layers column: 0, 1, 2, 3, 4 and above | panels.layer_counts |
+| deepest layer | highest layer recorded in the complaint | engine.prepare |
+| has onward | any row of the complaint has a Money transfer TO account or amount | engine.prepare |
 | probable hub | hub score ≥ 70 or 5+ complaints touch the account (sidebar can change both) | engine.apply_hub_rule |
-| hub score | 0.4 × fan-in + 0.4 × complaints + 0.2 × speed, each scaled 0-100 | engine.score_accounts |
-| hub_linked | 1 if any transfer of the complaint is to or from a probable hub | engine.build_view |
-| transfers per complaint | count of transfer rows for the complaint | panels.depth_groups |
-| loss band | floor(loss ÷ band width) × band width | panels.loss_bands |
-| month | reported date rounded down to the month | engine.build_view |
+| hub score | 0.4 × fan-in + 0.4 × complaints + 0.2 × speed, each scaled 0 to 100 | engine.score_accounts |
+| hub-linked | any transfer of the complaint is to or from a probable hub | engine.build_view |
+| action group | Action text mapped to Held, Moved on, Cashed out, Sent back, Other, No action (edit `reference/ncrp_action_groups.csv`) | panels.action_group |
 
 ## 4. KPIs (top band, all follow the filters)
 
-| KPI | Formula | Sub-line |
+| KPI | Formula | Fictional test file, no filters |
 |---|---|---|
-| Complaints | distinct complaint_id after filters | % of all complaints in the file |
-| Reported loss | sum of loss | average per complaint |
-| Hub-linked complaints | count where hub_linked = 1 | % of complaints |
-| Loss tied to hubs | sum of loss where hub_linked = 1 ÷ sum of loss × 100 | |
-| Hubs in play | probable hubs touched by the filtered complaints | out of all probable hubs in the file |
-| Receiving accounts | distinct to_account_id in the filtered transfers | transfers per complaint (average) |
+| Complaints | distinct acknowledgement numbers | 900 |
+| Disputed amount | sum of complaint loss | ₹ 845.2 lakh |
+| Hub-linked complaints | complaints touching a probable hub | 899 |
+| Amount tied to hubs | disputed amount of hub-linked complaints ÷ all disputed amount | 100.0% |
+| Hubs in play | probable hubs touched by the filtered complaints | 84 |
+| Receiving accounts | distinct accounts that received money (layer 1 and deeper) | 108 |
 
-Demo, no filters: 800 complaints, ₹ 1,180.8 lakh, 365 hub-linked, 47.2%, 25 hubs, 1,744 receiving accounts.
+The test file reuses a small pool of mule accounts on purpose, so nearly every complaint touches a hub. Expect lower, more useful figures on real data.
 
-## 5. Panels: chart to column map
+## 5. Dashboard panels
 
-| Panel (reference equivalent) | Chart | Columns |
+| Panel | Chart | Columns |
 |---|---|---|
-| Channel-wise money moved (Department-wise attrition) | donut | channel, sum of amount |
-| No. of complaints by loss band (Employees by age group) | vertical bars, band width control | total_amount_lost, complaint_id |
-| Victim state × payment channel (Job satisfaction table) | table, blue shading by value, grand total row | victim_state, channel, complaint_id |
-| Top 10 probable mule hubs by money received (Education field-wise attrition) | horizontal bars | to_account_id, amount, hub rule |
-| Hub-linked rate by trail length (Attrition by gender for age groups) | row of donuts | transfers per complaint, hub_linked |
-| Monthly trend | bars plus line | reported_date, complaint_id, loss |
-| When does the money move? | heatmap | txn_timestamp (weekday, hour) |
-| Top 10 mule hotspot states (right column, Phase 9) | state outline sketches | victim_state, victim_district, hub_linked |
-
-The table cell counts complaints with at least one transfer on that channel. One complaint can use several channels, so a row's cells can add up to more than its Complaints column.
+| What happened to the money | donut | Action (grouped) |
+| Layer-wise records / complaints / amount | bars, Layer 0, 1, 2, 3, 4+ (switch above the chart) | Layers, Transaction Amount, Acknowledgement No. |
+| Sub category of complaint | table with grand total and blue shading | Sub Category (falls back to modus, then state) |
+| Top 10 probable mule hubs by money received | horizontal bars | Account Number, Transaction Amount, hub rule |
+| Hub-linked rate by deepest layer | 5 donuts, number in the centre, label and % under each | deepest layer, hub-linked |
+| Monthly trend | bars plus line | Complaint Date, complaint loss |
+| When does the money move? | heatmap | Transaction Date (weekday, hour) |
+| Top 10 mule hotspot states (right column) | state sketches, ranked by the selector under the title | State, District, hub-linked |
 
 ## 6. Interactions
 
-- **Header filters** (all tabs): victim state, payment channel (a complaint stays if any of its transfers used the channel), reported date range.
-- **Cross-filter clicks** (Dashboard tab): click a loss-band bar, a month bar or a row of the state × channel table. Every KPI and panel on every tab recalculates. The active clicks show as chips under the header; Clear clicks removes them.
-- **Drill-down**: click a hub bar and the Hub map & details tab opens that hub's profile.
-- **Sidebar**: file loading, money unit, real IDs on or off, hub rule cut-offs, hotspot ranking measure, district dots, screen fit.
+- **Header filters** (all tabs): victim state, sub category, modus operandi, complaint date range.
+- **Clicks** (Dashboard tab): a layer bar (complaints with a record at that layer), a month bar, or a table row. Everything recalculates; chips show what is clicked; Clear clicks resets.
+- **Hub tab**: shows only hubs touched by the current filters, with a switch to show the rest. "Complaints (in view)" follows the filters; "Complaints (whole file)" does not.
 
-## 7. How the Streamlit dashboard is put together
+## 7. Ask ARGUS (115 questions)
 
-Tableau builds worksheets and drops them on a dashboard. In Streamlit:
+`dashboard/qa_ncrp.py` holds the 115 questions in your 8 groups (Places 1 to 14, Mule hubs 15 to 30, Money flow 31 to 50, Network linkages 51 to 60, Data checks 61 to 80, Fraud typology 81 to 92, Time 93 to 102, Action 103 to 115). Each answer is a fixed calculation on the filtered rows, with a headline, a table where useful, and a note on the formula. If a question needs a column your file does not have, the answer names the missing column instead of guessing. Account numbers show as XXXX plus the last 4 digits (hubs as Hub01...) unless "Show real account IDs" is on.
 
-1. **Worksheets** are functions in `dashboard/panels.py`. Each takes the filtered data and returns one chart or table (for example `channel_donut`, `loss_band_bars`, `state_channel_table`).
-2. **Data source and calculated fields** live in `dashboard/engine.py` (`prepare`, `score_accounts`, `apply_hub_rule`, `build_view`).
-3. **Filters** sit in the header of `dashboard/app.py`. They produce the list of complaint IDs, and `engine.build_view` recalculates everything for that list.
-4. **Layout**: `st.columns` gives the grid; each panel is wrapped in `st.container(border=True)`, which `theme.py` styles as a navy panel.
-5. **Actions**: `st.plotly_chart(..., on_select="rerun")` and `st.dataframe(..., on_select="rerun")` return the clicked point or row; the app stores it in `st.session_state["xf"]` and reruns.
-6. **Look**: colours and panel CSS are in `dashboard/theme.py`; gold titles and donut colours are at the top of `panels.py`.
+Definitions used: original account = Account Number; beneficiary account = Money transfer TO Account; cluster = complaints that share an account or a UTR, directly or through a chain.
 
 ## 8. Limits
 
-- Fictional demo data only. Hotspot states are victim states; mule accounts carry no location in this data.
 - Leads, never verdicts. Nothing is stored or approved by this dashboard.
-- Pie and donut slices and heatmap cells are not clickable for filtering (Streamlit only passes clicks from bars, points and table rows); use the header filters for channel.
+- Hotspot states are victim states; mule accounts carry no location in NCRP data.
+- A "sender" exists only where the file records the onward transfer. Gaps in Money transfer TO columns mean missing links, not missing money.
+- Disputed amount repeats on lower layers in NCRP. ARGUS counts it once per complaint for KPIs; the layer table also shows the row-by-row sum, labelled as such.
+- Donut and heatmap cells are not clickable for filtering (Streamlit passes clicks only from bars, points and table rows).

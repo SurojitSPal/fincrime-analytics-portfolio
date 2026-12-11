@@ -283,7 +283,7 @@ def sankey(v, unit="lakh"):
                               node=dict(label=nodes, color=[cols[n] for n in nodes], pad=14, thickness=16, line=dict(color="#fff", width=0.4)),
                               link=dict(source=src, target=tgt, value=val, color=rgba,
                                         hovertemplate="%{source.label} → %{target.label}<br>%{value:,.2f} " + UNITS[unit][1] + "<extra></extra>")))
-    return _base(fig, f"Where the money comes from and goes ({UNITS[unit][1]}): victim state → hub → channel", 460)
+    return _base(fig, f"Where the money comes from and goes ({UNITS[unit][1]}): victim state → hub → {v.get('sankey_end', 'channel')}", 460)
 
 
 def layers_chart(v):
@@ -407,11 +407,11 @@ def hotspot_states(v, metric="hub_linked", n=10):
     return s
 
 
-def state_sketch_svg(name, v, colour, show_districts=True, w=300, h=150):
+def state_sketch_svg(name, v, colour, show_districts=True, w=300, h=150, fill=False):
     """One state drawn on its own as an outline sketch, scaled to fit the box, with its district hotspots as dots."""
     rings = _state_rings(name)
     if not rings:
-        return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}"><text x="{w/2}" y="{h/2}" fill="{T.MUTED}" '
+        return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{"100%" if fill else h}"><text x="{w/2}" y="{h/2}" fill="{T.MUTED}" '
                 f'font-size="12" text-anchor="middle">Outline not available</text></svg>')
     allpts = np.vstack(rings)
     lat0 = np.deg2rad(allpts[:, 1].mean())
@@ -430,7 +430,7 @@ def state_sketch_svg(name, v, colour, show_districts=True, w=300, h=150):
         q = proj(a) * sc + [ox, oy]
         return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in q) + " Z"
     d = " ".join(path(r) for r in rings)
-    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">',
+    parts = [f'<svg class="hs-svg" viewBox="0 0 {w} {h}" width="100%" height="{"100%" if fill else h}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">',
              # sketch look: soft wide under-stroke, faint fill, crisp outline, a dashed pencil echo
              f'<path d="{d}" fill="{colour}" fill-opacity="0.13" stroke="{colour}" stroke-opacity="0.22" stroke-width="6" stroke-linejoin="round"/>',
              f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="1.8" stroke-linejoin="round"/>',
@@ -472,3 +472,28 @@ def hotspot_column_html(v, unit="lakh", metric="hub_linked", n=10, show_district
             f'{state_sketch_svg(r["state"], v, colour, show_districts)}'
             f'<div class="hs-val">{val}</div><div class="hs-meta">{meta}</div></div>')
     return "".join(cards)
+
+
+HOTSPOT_OPTIONS = {"hub_linked": "Hub-linked complaints (mule-affected)", "complaints": "Complaints", "loss": "Disputed / reported amount"}
+
+
+def hotspot_head_html(n=10):
+    return f'<div class="hs-head">Top {n} mule hotspot states</div>'
+
+
+def hotspot_list_html(v, unit="lakh", metric="hub_linked", n=10, show_districts=True):
+    """Phase 11 compact cards: sketch on the left, rank, name and numbers on the right. The list stretches to the
+    height of the dashboard column (CSS in theme.py), so the 10th card ends where the last chart ends."""
+    s = hotspot_states(v, metric, n)
+    if s.empty:
+        return '<div class="hs-list"><div class="hs-card"><div class="hs-meta">No state column in the file</div></div></div>'
+    cards = []
+    for _, r in s.iterrows():
+        colour = T.band_colour(r["pct_of_top"])
+        val = money(r["loss"], unit, 1) if metric == "loss" else f'{int(r[metric]):,} {"hub-linked" if metric == "hub_linked" else "complaints"}'
+        meta = f'{int(r["complaints"]):,} complaints · {money(r["loss"], unit, 1)}' if metric != "complaints" else money(r["loss"], unit, 1)
+        cards.append(
+            f'<div class="hs-card hs-c2" style="--c:{colour}"><div class="hs-sk">{state_sketch_svg(r["state"], v, colour, show_districts, 200, 120, True)}</div>'
+            f'<div class="hs-tx"><div class="hs-top"><span class="hs-rank">{int(r["rank"])}</span><span class="hs-name">{r["state"]}</span></div>'
+            f'<div class="hs-val">{val}</div><div class="hs-meta">{meta}</div></div></div>')
+    return '<div class="hs-list">' + "".join(cards) + "</div>"

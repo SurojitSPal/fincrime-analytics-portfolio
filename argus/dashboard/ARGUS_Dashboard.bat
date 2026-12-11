@@ -34,6 +34,15 @@ if errorlevel 1 (
   pip install streamlit plotly openpyxl pandas
 )
 
+rem Phase 11 needs Streamlit 1.50 or newer (panel styling and the fit-to-screen column)
+python -c "import streamlit,sys; v=tuple(int(x) for x in streamlit.__version__.split('.')[:2]); sys.exit(0 if v>=(1,50) else 1)" 2>nul
+if errorlevel 1 (
+  echo Your Streamlit is older than 1.50. The dashboard needs a newer one.
+  echo Press any key to update it now, or close this window to stop.
+  pause >nul
+  pip install --upgrade "streamlit>=1.50"
+)
+
 echo Starting ARGUS. This window closes by itself when the dashboard is ready.
 start "ARGUS server" /min cmd /c ""%ACT%" base && streamlit run app.py --server.port 8765 --server.headless true > "%CD%\argus_server.log" 2>&1"
 

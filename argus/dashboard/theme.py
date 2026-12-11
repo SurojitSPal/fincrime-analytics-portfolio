@@ -82,6 +82,37 @@ h1,h2,h3,h4,p,span,label,div {{ font-family: {FONT}; }}
 .hs-head {{ color:#F5C451 !important; }}
 .hs-card {{ background: linear-gradient(180deg,#1B2D5E 0%,#111E42 100%) !important; border-color:#2E4A8F !important; }}
 @media (max-width:1400px) {{ .kb-v {{ font-size:1.6rem; }} .kb-l {{ font-size:.85rem; }} .hdr-t {{ font-size:1.4rem; }} }}
+/* ---- Phase 11: fit to screen, header, KPI band, panels for Streamlit 1.40+, hotspot column ---- */
+.block-container {{ max-width: 100% !important; padding-left: 1.1rem !important; padding-right: 1.1rem !important; padding-top: 2.6rem !important; }}
+.hdr-t {{ font-size: clamp(1.05rem, 1.55vw, 1.6rem) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25 !important; }}
+.hdr-s {{ font-size: .76rem !important; line-height: 1.35; white-space: normal; overflow: visible; }}
+.kb {{ align-items: stretch; }}
+.kb-i {{ display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }}
+.kb-l {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(.72rem, .95vw, 1rem) !important; line-height: 1.3; }}
+.kb-v {{ white-space: nowrap; font-size: clamp(1.15rem, 2.05vw, 2.1rem) !important; line-height: 1.2; margin-top: 6px; }}
+.kb-u {{ font-size: .5em; font-weight: 700; color: {MUTED}; margin-left: 4px; }}
+.kb-s {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+[class*="st-key-pnl"] {{ background: linear-gradient(180deg, rgba(27,45,94,.92) 0%, rgba(17,30,66,.92) 100%) !important;
+  border: 1px solid #2E4A8F !important; border-radius: 10px !important; box-shadow: 0 4px 16px rgba(0,0,0,.28); padding: 8px 10px !important; }}
+.st-key-hdr {{ background: linear-gradient(180deg, rgba(27,45,94,.92) 0%, rgba(17,30,66,.92) 100%) !important;
+  border: 1px solid #2E4A8F !important; border-radius: 10px !important; padding: 8px 12px !important; }}
+/* the right-hand column takes the height of the dashboard column; the 10 cards share it equally */
+.stHorizontalBlock:has(.st-key-hscol), [data-testid="stHorizontalBlock"]:has(.st-key-hscol) {{ align-items: stretch !important; }}
+.stColumn:has(.st-key-hscol), [data-testid="stColumn"]:has(.st-key-hscol), [data-testid="column"]:has(.st-key-hscol) {{ position: relative; align-self: stretch; }}
+.st-key-hscol {{ position: absolute !important; inset: 0; display: flex !important; flex-direction: column; overflow-y: auto; overflow-x: hidden; gap: 4px !important; }}
+.st-key-hscol > div:has(.hs-list) {{ flex: 1 1 0 !important; min-height: 0; }}
+.st-key-hscol > div:has(.hs-list) *:has(.hs-list) {{ height: 100%; }}
+.st-key-hscol .stSelectbox {{ margin-top: -4px; }}
+.hs-list {{ height: 100%; display: flex; flex-direction: column; gap: 6px; }}
+.hs-c2 {{ flex: 1 1 0; min-height: 58px; display: flex !important; align-items: center; gap: 8px; margin-bottom: 0 !important; padding: 4px 8px !important; overflow: hidden; }}
+.hs-sk {{ flex: 0 0 44%; height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }}
+.hs-sk svg {{ width: 100%; height: 100%; max-height: 100%; }}
+.hs-tx {{ flex: 1 1 auto; min-width: 0; }}
+.hs-c2 .hs-name {{ font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.hs-c2 .hs-val {{ font-size: .82rem; }}
+.hs-c2 .hs-meta {{ font-size: .7rem; }}
+.hs-c2 .hs-rank {{ width: 22px; height: 22px; font-size: .78rem; }}
+@media (max-width: 900px) {{ .st-key-hscol {{ position: static !important; }} .hs-c2 {{ min-height: 110px; }} }}
 </style>
 """
 
