@@ -102,7 +102,12 @@ h1,h2,h3,h4,p,span,label,div {{ font-family: {FONT}; }}
 .st-key-hscol {{ position: absolute !important; inset: 0; display: flex !important; flex-direction: column; overflow-y: auto; overflow-x: hidden; gap: 4px !important; }}
 .st-key-hscol > div:has(.hs-list) {{ flex: 1 1 0 !important; min-height: 0; }}
 .st-key-hscol > div:has(.hs-list) *:has(.hs-list) {{ height: 100%; }}
-.st-key-hscol .stSelectbox {{ margin-top: -4px; }}
+.st-key-hscol .stSelectbox {{ margin-top: 2px; }}
+.st-key-hscol .hs-head {{ margin-bottom: 8px !important; line-height: 1.3; }}
+/* the Records / Complaints / Amount switch sits in a narrow panel: smaller tabs so all three fit */
+.st-key-pnl_r1b div[role="radiogroup"] {{ flex-wrap: wrap !important; overflow-x: visible !important; }}
+.st-key-pnl_r1b div[role="radiogroup"] > label {{ padding: 6px 10px 5px !important; min-width: 0 !important; flex: 1 1 auto; }}
+.st-key-pnl_r1b div[role="radiogroup"] > label p {{ font-size: .82rem !important; }}
 .hs-list {{ height: 100%; display: flex; flex-direction: column; gap: 6px; }}
 .hs-c2 {{ flex: 1 1 0; min-height: 58px; display: flex !important; align-items: center; gap: 8px; margin-bottom: 0 !important; padding: 4px 8px !important; overflow: hidden; }}
 .hs-sk {{ flex: 0 0 44%; height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }}

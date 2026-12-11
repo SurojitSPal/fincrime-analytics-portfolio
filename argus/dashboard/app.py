@@ -363,7 +363,7 @@ if page == PAGES[0]:
                 st.info("No sub category, modus or state column in the file.")
             else:
                 sel = st.dataframe(P.style_subcat(sct, unit), width="stretch", height=P.PANEL_H - 34, on_select="rerun",
-                                   selection_mode="single-row", key=f"sct_{nk}")
+                                   selection_mode="single-row", key=f"sct_{nk}", column_config=P.SUBCAT_COLUMNS)
                 if sel.selection.rows:
                     val = sct.index[sel.selection.rows[0]]
                     if val != "Grand total":
