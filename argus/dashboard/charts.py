@@ -379,3 +379,96 @@ def hub_channels(p, unit="lakh"):
     fig = go.Figure(go.Pie(labels=d["channel"], values=d["money"], hole=0.55, marker=dict(colors=T.PALETTE), textinfo="label+percent",
                            textfont=dict(color="#fff")))
     return _base(fig, "Channels money arrives by", 300)
+
+
+# ---------------------------------------------------------------- top 10 hotspot state sketches (tab 1, right column)
+HOTSPOT_LABEL = {"hub_linked": "hub-linked complaints", "complaints": "complaints", "loss": "loss"}
+
+
+def _state_rings(name):
+    """Outer rings of one state from the boundary file (holes left out for a clean sketch)."""
+    for f in _geo()["features"]:
+        p = f["properties"]
+        if p.get("kind") == "state" and p.get("name") == name:
+            g = f["geometry"]
+            polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+            return [np.asarray(poly[0], dtype=float) for poly in polys if len(poly) and len(poly[0]) > 2]
+    return []
+
+
+def hotspot_states(v, metric="hub_linked", n=10):
+    """Top n states by the chosen measure, highest first. Victim-side geography."""
+    s = v["states"]
+    if s.empty or metric not in s:
+        return s.head(0)
+    s = s[s[metric] > 0].sort_values([metric, "complaints"], ascending=False).head(n).reset_index(drop=True)
+    s["rank"] = s.index + 1
+    s["pct_of_top"] = _pct_of_max(s[metric]) if len(s) else s[metric]
+    return s
+
+
+def state_sketch_svg(name, v, colour, show_districts=True, w=300, h=150):
+    """One state drawn on its own as an outline sketch, scaled to fit the box, with its district hotspots as dots."""
+    rings = _state_rings(name)
+    if not rings:
+        return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}"><text x="{w/2}" y="{h/2}" fill="{T.MUTED}" '
+                f'font-size="12" text-anchor="middle">Outline not available</text></svg>')
+    allpts = np.vstack(rings)
+    lat0 = np.deg2rad(allpts[:, 1].mean())
+    kx = np.cos(lat0)                                  # simple equal-area-ish squeeze so shapes look right
+
+    def proj(a):
+        return np.c_[a[:, 0] * kx, -a[:, 1]]
+    P = proj(allpts)
+    (x0, y0), (x1, y1) = P.min(0), P.max(0)
+    pad = 8
+    sc = min((w - 2 * pad) / max(x1 - x0, 1e-6), (h - 2 * pad) / max(y1 - y0, 1e-6))
+    ox = (w - (x1 - x0) * sc) / 2 - x0 * sc
+    oy = (h - (y1 - y0) * sc) / 2 - y0 * sc
+
+    def path(a):
+        q = proj(a) * sc + [ox, oy]
+        return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in q) + " Z"
+    d = " ".join(path(r) for r in rings)
+    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">',
+             # sketch look: soft wide under-stroke, faint fill, crisp outline, a dashed pencil echo
+             f'<path d="{d}" fill="{colour}" fill-opacity="0.13" stroke="{colour}" stroke-opacity="0.22" stroke-width="6" stroke-linejoin="round"/>',
+             f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="1.8" stroke-linejoin="round"/>',
+             f'<path d="{d}" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="0.7" stroke-dasharray="3 3" '
+             f'transform="translate(1.2,1.2)"/>']
+    if show_districts:
+        alld = v["districts"].dropna(subset=["lat", "lon"])
+        dd = alld[alld["state"] == name]
+        if len(dd):
+            mx = max(alld["complaints"].max(), 1)          # same scale in every card: % of the busiest district anywhere
+            pct = dd["complaints"].astype(float) / mx * 100
+            q = proj(dd[["lon", "lat"]].to_numpy(float)) * sc + [ox, oy]
+            for (x, y), c, p_, dn in sorted(zip(q.tolist(), dd["complaints"], pct, dd["district"]), key=lambda t: t[1]):
+                r = 2.5 + 6 * np.sqrt(c / mx)
+                parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{T.band_colour(p_)}" fill-opacity="0.9" '
+                             f'stroke="#0B1530" stroke-width="1"><title>{dn}: {c} complaints</title></circle>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def hotspot_column_html(v, unit="lakh", metric="hub_linked", n=10, show_districts=True):
+    """The far-right column of tab 1: top n states, rank 1 at the top, each as its own sketch card."""
+    s = hotspot_states(v, metric, n)
+    head = (f'<div class="hs-head">Top {n} mule hotspot states</div>'
+            f'<div class="hs-sub">Ranked by {HOTSPOT_LABEL[metric]} · victim state</div>')
+    if s.empty:
+        return head + '<div class="hs-card"><div class="hs-meta">No state column in the file</div></div>'
+    cards = [head]
+    for _, r in s.iterrows():
+        colour = T.band_colour(r["pct_of_top"])
+        if metric == "loss":
+            val = money(r["loss"], unit, 1)
+        else:
+            val = f'{int(r[metric]):,} {HOTSPOT_LABEL[metric]}'
+        meta = f'{int(r["complaints"]):,} complaints · {money(r["loss"], unit, 1)}'
+        cards.append(
+            f'<div class="hs-card" style="--c:{colour}"><div class="hs-top"><span class="hs-rank">{int(r["rank"])}</span>'
+            f'<span class="hs-name">{r["state"]}</span></div>'
+            f'{state_sketch_svg(r["state"], v, colour, show_districts)}'
+            f'<div class="hs-val">{val}</div><div class="hs-meta">{meta}</div></div>')
+    return "".join(cards)

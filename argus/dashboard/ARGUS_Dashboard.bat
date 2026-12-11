@@ -3,9 +3,16 @@ rem ============================================================
 rem  ARGUS Dashboard launcher - double-click, no Anaconda Prompt
 rem  Opens the dashboard in its own window at http://localhost:8765
 rem  To stop: close the minimised "ARGUS server" window.
+rem  If something goes wrong, read argus_server.log in this folder.
 rem ============================================================
 title ARGUS Dashboard launcher
 cd /d "%~dp0"
+if not exist app.py cd /d "%USERPROFILE%\Documents\GitHub\fincrime-analytics-portfolio\argus\dashboard"
+if not exist app.py (
+  echo Could not find the ARGUS dashboard folder. Use a SHORTCUT to the file inside argus\dashboard, not a copy.
+  pause
+  exit /b 1
+)
 
 set "ACT="
 for %%P in ("%USERPROFILE%\anaconda3" "%USERPROFILE%\miniconda3" "%USERPROFILE%\AppData\Local\anaconda3" "C:\ProgramData\anaconda3" "C:\ProgramData\miniconda3") do (
@@ -17,20 +24,36 @@ if not defined ACT (
   exit /b 1
 )
 
-rem already running? then just open the window
 netstat -ano | findstr ":8765 " | findstr LISTENING >nul
 if %errorlevel%==0 goto open
 
 call "%ACT%" base
 python -c "import streamlit, plotly, openpyxl, pandas" 2>nul
 if errorlevel 1 (
-  echo First run: installing the few packages the dashboard needs...
+  echo First run: installing the few packages the dashboard needs. Please wait...
   pip install streamlit plotly openpyxl pandas
 )
 
-start "ARGUS server" /min cmd /c ""%ACT%" base && streamlit run app.py --server.port 8765 --server.headless true"
-echo Starting ARGUS... (about 8 seconds)
-ping -n 9 127.0.0.1 >nul
+echo Starting ARGUS. This window closes by itself when the dashboard is ready.
+start "ARGUS server" /min cmd /c ""%ACT%" base && streamlit run app.py --server.port 8765 --server.headless true > "%CD%\argus_server.log" 2>&1"
+
+set /a tries=0
+:wait
+netstat -ano | findstr ":8765 " | findstr LISTENING >nul
+if %errorlevel%==0 goto open
+set /a tries+=1
+if %tries% GEQ 90 goto failed
+ping -n 2 127.0.0.1 >nul
+goto wait
+
+:failed
+echo.
+echo ARGUS did not start within 90 seconds. Last lines of the log:
+echo ------------------------------------------------------------
+if exist "%CD%\argus_server.log" (powershell -NoProfile -Command "Get-Content -Tail 15 '%CD%\argus_server.log'") else (echo no log file was written)
+echo ------------------------------------------------------------
+pause
+exit /b 1
 
 :open
 start "" msedge --app=http://localhost:8765

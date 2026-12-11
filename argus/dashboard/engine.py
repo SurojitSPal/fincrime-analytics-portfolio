@@ -764,7 +764,7 @@ def make_template_xlsx() -> bytes:
                                     "Fictional demo rows only. Delete them and paste your own data."]})
     buf = io.BytesIO()
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
-        hops.to_excel(xw, "hops", index=False)
-        comps.to_excel(xw, "complaints", index=False)
-        readme.to_excel(xw, "README", index=False)
+        hops.to_excel(xw, sheet_name="hops", index=False)
+        comps.to_excel(xw, sheet_name="complaints", index=False)
+        readme.to_excel(xw, sheet_name="README", index=False)
     return buf.getvalue()
