@@ -224,18 +224,38 @@ def _clean_amount(series: pd.Series) -> pd.Series:
 
 
 def _clean_ts(series: pd.Series) -> pd.Series:
-    """ISO dates (2025-11-22) are read as written; everything else is read day-first (05/01/2026 = 5 Jan)."""
+    """Each value is read on its own, so one column may mix formats.
+
+    - datetime / Timestamp values are kept as they are;
+    - numbers 20000-80000 are Excel serial dates (days since 1899-12-30);
+    - ISO strings (2025-11-22 ...) are read as written;
+    - every other string is read day-first (05/01/2026 = 5 Jan).
+    Blanks and unreadable values become NaT.
+    """
     import warnings
-    s = series.astype(object)
-    iso = s.map(lambda x: isinstance(x, str) and bool(re.match(r"^\d{4}-\d{2}-\d{2}", x.strip())))
-    out = pd.Series(pd.NaT, index=s.index, dtype="datetime64[ns]")
+    from datetime import date, datetime
+
+    def one(x):
+        if x is None:
+            return pd.NaT
+        if isinstance(x, (datetime, date, pd.Timestamp, np.datetime64)):
+            return pd.to_datetime(x, errors="coerce")
+        if isinstance(x, (int, float, np.integer, np.floating)) and not isinstance(x, bool):
+            if pd.isna(x) or not 20000 <= x <= 80000:
+                return pd.NaT
+            return pd.to_datetime(x, unit="D", origin="1899-12-30", errors="coerce")
+        x = str(x).strip()
+        if x.lower() in _BLANK:
+            return pd.NaT
+        if re.match(r"^\d{4}-\d{2}-\d{2}", x):
+            return pd.to_datetime(x, errors="coerce", format="mixed")
+        return pd.to_datetime(x, errors="coerce", dayfirst=True, format="mixed")
+
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        if iso.any():
-            out[iso] = pd.to_datetime(s[iso], errors="coerce")
-        if (~iso).any():
-            out[~iso] = pd.to_datetime(s[~iso], errors="coerce", dayfirst=True)
-    return out
+        vals = [one(x) for x in series.astype(object)]
+        out = pd.to_datetime(pd.Series(vals, index=series.index, dtype=object), errors="coerce")
+    return out.astype("datetime64[ns]")
 
 
 # state names: canonical list comes from the boundary file, so the map always matches

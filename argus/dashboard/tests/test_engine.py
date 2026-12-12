@@ -106,6 +106,16 @@ def test_dayfirst_never_flips_iso_dates():
     assert ds.hops["ts"].iloc[0].month == 11 and ds.hops["ts"].iloc[0].day == 22
 
 
+def test_dates_in_mixed_formats_are_all_read():
+    from datetime import datetime
+    s = pd.Series(["01/04/2025 10:15:00", "25/11/2026", "02/12/2026 09:00", datetime(2026, 12, 1), 46000,
+                   "2026-11-22", None, "NA"], dtype=object)
+    out = engine._clean_ts(s)
+    assert out.notna().sum() == 6
+    assert out.max() == pd.Timestamp("2026-12-02 09:00")
+    assert out.iloc[1] == pd.Timestamp("2026-11-25")
+
+
 def test_engine_matches_the_governed_scorer_on_seed_data():
     ref = _load_reference()
     ds, _ = _seed_dataset()
