@@ -8,6 +8,7 @@ textColor = "#EAF0FF"
 [server]
 maxUploadSize = 200
 headless = true
+address = "127.0.0.1"
 
 [browser]
 gatherUsageStats = false
