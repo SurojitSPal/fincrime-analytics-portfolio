@@ -15,6 +15,7 @@ import streamlit as st
 import charts as C
 import panels as P
 import engine as E
+import pdf_report as PR
 import qa
 import qa_ncrp as QN
 import theme as T
@@ -301,6 +302,74 @@ def hero(head, sub, badge="Exploration mode · leads, never verdicts"):
 
 summary = f'{source_label} &nbsp;·&nbsp; {k["complaints"]:,} complaints &nbsp;·&nbsp; {len(ds.hops):,} transfers'
 
+
+# ------------------------------------------------------------------ PDF versions of the downloads (built in memory, never saved)
+def _d(x) -> str:
+    return pd.Timestamp(x).strftime("%d %b %Y")
+
+
+def file_date_range() -> str:
+    return f"{_d(rd.min())} to {_d(rd.max())}" if len(rd) else "No complaint dates in the file"
+
+
+def view_date_range() -> str:
+    if isinstance(dr, (tuple, list)) and len(dr) == 2:
+        return f"{_d(dr[0])} to {_d(dr[1])} (complaint date)"
+    return file_date_range()
+
+
+def filters_used(whole_file: bool = False) -> list[str]:
+    """The filters and settings behind a report, in words, for the PDF header."""
+    out = []
+    if whole_file:
+        out.append("None: this report uses the whole file (state, date and click filters do not apply)")
+    else:
+        out.append("Victim state: " + (", ".join(sel_states) if sel_states else "all"))
+        if subcats:
+            out.append("Sub category: " + (", ".join(sel_sub) if sel_sub else "all"))
+        elif chans:
+            out.append("Payment channel: " + (", ".join(sel_chans) if sel_chans else "all"))
+        if modi:
+            out.append("Modus operandi: " + (", ".join(sel_mo) if sel_mo else "all"))
+        for key, val in xf.items():
+            if key == "state":
+                out.append(f"Chart click: state {val}")
+            elif key == "month":
+                out.append(f"Chart click: month {pd.Timestamp(val).strftime('%b %Y')}")
+            elif key == "layer" and val is not None:
+                out.append(f"Chart click: layer {P.LAYER_NAMES[min(int(val), 4)]}")
+            elif key == "subcat":
+                out.append(f"Chart click: {val[1]}")
+    out.append(f"Hub rule: score at or above {s_cut}, or {c_cut} or more complaints · money in ₹ {unit} · "
+               + ("REAL account IDs shown" if show_ids else "account IDs masked"))
+    return out
+
+
+@st.cache_data(show_spinner="Preparing PDF...", max_entries=16)
+def leads_pdf(out: pd.DataFrame, file_name: str, date_range: str, filters: tuple, facts: tuple, money: str, minute: str) -> bytes:
+    label = "Account ID" if "Account ID" in out.columns else "Hub"
+    rep = PR.Report("Hub leads", file_name, date_range, list(filters), list(facts),
+                    PR.leads_charts(out, "Hub score", "Complaints (whole file)", f"Received ({money})", label),
+                    [PR.Table("Probable mule hubs", out)], generated=pd.Timestamp(minute).to_pydatetime())
+    return PR.build_pdf(rep)
+
+
+@st.cache_data(show_spinner="Preparing PDF...", max_entries=16)
+def hub_pdf(_p: dict, hub_key: str, tables: tuple, file_name: str, date_range: str, filters: tuple, facts: tuple,
+            unit_: str, minute: str) -> bytes:
+    div, money = C.UNITS[unit_]
+    rep = PR.Report(f"Hub profile · {_p['display']}", file_name, date_range, list(filters), list(facts),
+                    PR.hub_charts(_p, div, money), [PR.Table(t, df) for t, df in tables],
+                    generated=pd.Timestamp(minute).to_pydatetime())
+    return PR.build_pdf(rep)
+
+
+def pdf_name(csv_name: str) -> str:
+    return csv_name.rsplit(".", 1)[0] + ".pdf"
+
+
+NOW_MIN = pd.Timestamp.now().floor("min").isoformat()   # PDFs are rebuilt at most once a minute for the same view
+
 # ================================================================== TAB 1 · Dashboard
 def set_xf(key, val):
     st.session_state["xf"][key] = val
@@ -496,7 +565,28 @@ elif page == PAGES[2]:
             L["Amount"] = (L["Amount"] / div).round(3)
             L = L.rename(columns={"Amount": f"Amount ({ml})"})
             st.dataframe(L, width="stretch", hide_index=True, height=360)
-            st.download_button("Download this hub's transfers (CSV)", L.to_csv(index=False).encode("utf-8-sig"), f"argus_{p['display']}_transfers.csv", "text/csv")
+            csv_name = f"argus_{p['display']}_transfers.csv"
+            dl = st.columns([1, 1, 2])
+            dl[0].download_button("Download this hub's transfers (CSV)", L.to_csv(index=False).encode("utf-8-sig"), csv_name, "text/csv")
+            u_t = pd.DataFrame({"Sender": u["Sender"], "Is another hub": u["is_hub"].map({True: "Yes", False: ""}),
+                                "Transfers": u["transfers"], f"Amount ({ml})": (u["money"] / div).round(2)})
+            d_t = pd.DataFrame({"Receiver": d["Receiver"], "Is another hub": d["is_hub"].map({True: "Yes", False: ""}),
+                                "Transfers": d["transfers"], f"Amount ({ml})": (d["money"] / div).round(2)})
+            tspan = L["Time"].dropna()
+            hub_dates = f"{file_date_range()} (whole file)" + (f"; this hub's transfers {_d(tspan.min())} to {_d(tspan.max())}" if len(tspan) else "")
+            hub_facts = (f"Rank {p['rank']} of {p['n_hubs']} probable hubs · hub score {p['score']:.1f} · flagged because "
+                         f"{' and '.join(p['reasons']) or 'of the current cut-offs'}",
+                         f"Complaints touched {kk['complaints']:,} · victim loss {C.money(p['victim_loss'], unit, 1)}",
+                         f"Money in {C.money(kk['received'], unit, 1)} ({kk['in_txns']:,} transfers) · money out "
+                         f"{C.money(kk['sent_on'], unit, 1)} ({kk['out_txns']:,} transfers, {kk['pass_through_pct']:.0f}% passed on) · "
+                         f"left in account {C.money(kk['retained'], unit, 1)}",
+                         f"Unique senders {kk['unique_senders']:,} · unique receivers {kk['unique_receivers']:,} · fastest pass-through "
+                         f"{fmt_drain(kk['fastest_drain'])} · typical {fmt_drain(p['median_gap'])}")
+            hub_key = f"{source_label}|{p['hub_id']}|{show_ids}|{unit}|{s_cut}|{c_cut}"
+            dl[1].download_button("Download PDF", hub_pdf(p, hub_key, (("Who sent money in", u_t), ("Where money went", d_t),
+                                                                       ("Every transfer", L)),
+                                                          source_label, hub_dates, tuple(filters_used(whole_file=True)), hub_facts, unit, NOW_MIN),
+                                  pdf_name(csv_name), "application/pdf", key="pdf_hub")
         if show_ids:
             st.warning("Real account IDs are on screen and in downloads. Handle under your organisation's data policy.")
     else:
@@ -525,7 +615,14 @@ elif page == PAGES[2]:
         if sel.selection.rows:
             st.session_state["hub_open"] = h.iloc[sel.selection.rows[0]]["account_id"]
             st.rerun()
-        st.download_button("Download this table (CSV)", out.to_csv(index=False).encode("utf-8-sig"), "argus_hub_leads.csv", "text/csv")
+        dl = st.columns([1, 1, 3])
+        dl[0].download_button("Download this table (CSV)", out.to_csv(index=False).encode("utf-8-sig"), "argus_hub_leads.csv", "text/csv")
+        left_out = len(v["hubs"]) - len(out)
+        lead_facts = (f"{len(out):,} probable mule hubs listed" + (f" ({left_out:,} with no complaint in these filters left out)" if left_out else "")
+                      + f" · {k['complaints']:,} complaints in view",)
+        dl[1].download_button("Download PDF", leads_pdf(out, source_label, view_date_range(), tuple(filters_used()), lead_facts,
+                                                        C.UNITS[unit][1], NOW_MIN),
+                              "argus_hub_leads.pdf", "application/pdf", key="pdf_leads")
         if show_ids:
             st.warning("Real account IDs are on screen and in this download. Handle under your organisation's data policy.")
 
