@@ -1,9 +1,22 @@
 # ARGUS Dashboard (click and upload)
 
-Double-click `ARGUS_Dashboard.bat`. A window opens at http://localhost:8765. Load an Excel or CSV file, or press **Demo**.
+Double-click `ARGUS_Dashboard.bat`. A window opens at http://localhost:8765, served on this computer only (127.0.0.1, not on the network). Load an Excel or CSV file, an NCRP-format export, or press **Demo** for fictional records.
 
-Exploration mode: nothing is stored, audit-chained or approved. Leads, never verdicts. Real case data only on an approved machine; keep *Show real account IDs* off for screen-shares.
+Exploration mode: nothing is stored, audit-chained or approved. Leads, never verdicts. The uploaded file is not saved or sent anywhere, and PDF reports are built in memory. Real case data only on an approved machine; keep *Show real account IDs* off for screen-shares and printouts.
 
-Files: `app.py` (screen), `engine.py` (cleaning and scoring), `charts.py`, `theme.py`, `reference/` (India boundary and centroids), `tests/` (run `python -m pytest tests -q` from this folder).
+## Tabs
+
+- **Dashboard:** header filters (victim state, sub category, modus operandi, complaint date), KPI band, layer bars, five donuts, sub-category table, top hubs, monthly trend, weekday and hour heatmap, and the top 10 mule hotspot states on the right. Click a bar or row to filter.
+- **Ask ARGUS:** ready-made questions in boxes: 115 in 8 groups for an NCRP-format file, 15 for the demo layout. Each answer is a fixed calculation on the loaded file. A missing column is named, never guessed. No AI service is called.
+- **Hub map & details:** hub bubble map, hub lead table and each hub's profile, with CSV and PDF downloads.
+- **Money flow & checks:** flow-of-funds chart, top states, pass-through speed, layer depth, Pareto and a Benford first-digit check.
+- **Layers:** how far the money travels from the victim, layer by layer.
+- **About & limits:** what the dashboard is and is not.
+
+## Files
+
+`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
+
+Install with `pip install -r requirements.txt`.
 
 The scoring uses the same signals and weights as `analysis/score_network.py` (phase3_v3). A test compares the two on the synthetic seed data.

@@ -29,7 +29,7 @@ One locked toolset is used across every project (see root README). Tools are add
 Every project phase follows the same disciplined rhythm:
 
 1. **Build** — the artifact (code, dataset, dashboard, document) is produced
-2. **Run it yourself** — independently re-executed, not just reviewed
+2. **Test it** — run against synthetic data with its own self-checks and tests, and the results reviewed, not just read
 3. **Defence sheet** — a structured set of questions an expert interviewer would ask, answered in writing
 4. **Confirm fluency** — able to explain and defend the artifact from memory, not from notes
 5. **Advance** — only then does the next phase begin
@@ -48,4 +48,4 @@ TYPHON's synthetic generator is the shared foundation: THEMIS extends it (a purp
 
 ## Status discipline
 
-A project phase is marked complete in this repository only once it has cleared the full four-beat rhythm above. Where a phase is still in blueprint or build, that is stated plainly — this portfolio's credibility depends on never overclaiming completion.
+A project phase is marked built in this repository only once it runs and passes its tests on synthetic data, and its results have been reviewed. Where a phase is still in blueprint or build, that is stated plainly — this portfolio's credibility depends on never overclaiming completion.

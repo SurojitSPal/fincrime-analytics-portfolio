@@ -12,7 +12,7 @@ A portfolio of financial-crime analytics projects built on real-world AML/CFT an
 
 [![ARGUS dashboard on synthetic demo data](argus/docs/images/01_dashboard.png)](./argus)
 
-**[ARGUS](./argus)** links cyber-fraud complaints on shared accounts to surface probable mule hubs and explain why each one was flagged. The records shown are fictional.
+**[ARGUS](./argus)** links cyber-fraud complaints on shared accounts to surface probable mule hubs and explain why each one was flagged. The records shown are fictional. ARGUS uses no generative AI; its one machine-learning model is an explainable risk score (Phase 8).
 
 ## Why this portfolio exists
 
@@ -26,7 +26,7 @@ Each project follows a mythological naming convention and is built end-to-end �
 
 | Project | Focus | Status |
 |---|---|---|
-| [`argus/`](./argus) | Cyber-fraud network intelligence — mule-network reconstruction from complaint data, graph analytics, syndicate detection | **Built (Phases 1 to 7), on synthetic data.** [See the screenshots](./argus#screenshots) |
+| [`argus/`](./argus) | Cyber-fraud network intelligence — mule-network reconstruction from complaint data, graph analytics, syndicate detection | **Built (Phases 1 to 11), on synthetic data.** [See the screenshots](./argus#screenshots) |
 | [`themis/`](./themis) | Transaction-monitoring threshold effectiveness and tuning — calibration evidence, coverage/gap analysis, interactive tuning console | Built: phases 0 to 7 (ATLAS data-quality check, rule engine, tuning agents, change register, release gate), runs in no-model mode; Blueprint v2.0 in repo |
 | [`typhon/`](./typhon) | Hybrid rules + ML + GenAI alert triage and SAR-drafting framework | Spec locked (5,000-row / 98-account synthetic dataset, PostgreSQL schema); generator code to be (re)built |
 | [`nemesis/`](./nemesis) | Adversarial robustness red-teaming of TYPHON's detection logic | Unit 1 spec locked (four-tab workbook); workbook to be (re)built |

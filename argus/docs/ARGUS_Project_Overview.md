@@ -12,7 +12,7 @@ Author: Surojit S Pal, CAMS
 
 **The 60-second opening** (the one to have ready cold for any interview):
 
-> "ARGUS reconstructs cyber-fraud mule networks from NCRP complaint data. Each complaint shows only one victim's money trail, but the same mule accounts recur across many complaints — so by stitching thousands of complaints together on their shared accounts, ARGUS reveals the mule hubs, the syndicates, and the geographic hotspots that no single complaint shows. In the synthetic data, a handful of hub accounts sit behind dozens of separate victims. It scores accounts as investigative leads — never verdicts — validates its findings statistically, and presents them through dashboards, a query box, and generated intelligence reports."
+> "ARGUS reconstructs cyber-fraud mule networks from NCRP complaint data. Each complaint shows only one victim's money trail, but the same mule accounts recur across many complaints — so by stitching complaints together on their shared accounts, ARGUS reveals the mule hubs, the syndicates, and the geographic hotspots that no single complaint shows. In the synthetic data, a handful of hub accounts sit behind dozens of separate victims. It scores accounts as investigative leads — never verdicts — validates its findings statistically, and presents them through dashboards, ready-made questions answered from the data, and generated lead packs."
 
 **Core problem solved, in one sentence:** cyber-fraud proceeds fragment across many accounts and banks within hours, and each victim complaint captures only one thread of the trail; ARGUS aggregates thousands of complaints into a network view that surfaces the shared mule hubs, syndicates, and hotspots that no single complaint reveals.
 
@@ -39,25 +39,25 @@ ARGUS is a **dynamic application backed by PostgreSQL**, not a one-shot analysis
 
 ## 5. Toolset and substitutions
 
-Locked toolset: Excel, SQL/PostgreSQL, Python (Pandas, NumPy, scikit-learn, NetworkX), Tableau, Power BI, GenAI, Streamlit.
+Used in ARGUS: PostgreSQL, Python (Pandas, NumPy, NetworkX), Streamlit and Plotly, plus scikit-learn for the Phase 8 AI risk score only. The wider portfolio toolset (Excel, Tableau, Power BI, GenAI) is for the other projects; ARGUS uses no generative AI or language model.
 
 | Excluded (signals a production platform ARGUS isn't) | Substitution and reason |
 |---|---|
 | Neo4j / Cypher | Python NetworkX — right-sized for the data; identical centrality/community metrics with no infrastructure overhead; Neo4j documented as the production migration path at million-node scale |
 | FastAPI / React / Docker | Streamlit — single-user, local, interactive; no claim to a served platform |
-| XGBoost / LightGBM | scikit-learn logistic regression / random forest |
-| SHAP | Transparent coefficient / feature-weight explanation |
-| ARIMA / SARIMA / Prophet | Moving averages and time-series decomposition |
-| HDBSCAN | K-Means / DBSCAN foundations |
+| XGBoost / LightGBM | Hub score (Phases 3 to 7): a transparent weighted score (fan-in, distinct complaints, pass-through speed). AI risk score (Phase 8): scikit-learn logistic regression, chosen because every weight can be read and explained |
+| SHAP | Not needed: the hub score shows its signals and weights, and the Phase 8 score gives its reasons from the model's own weights |
+| ARIMA / SARIMA / Prophet | Not used: no forecasting (cut from scope) |
+| HDBSCAN | Not used: device/IP clusters come from shared links in the network graph |
 | R, Azure | Not used — stays inside the course-certified toolset |
 
 ## 6. Dashboard visual target
 
-Dark navy theme, KPI strip on top with bright accent numbers, balanced grid below — ARGUS-appropriate chart choices (ranked hub bars, network graph, district map) replacing generic donut charts.
+Dark navy theme with a header of filters (victim state, sub category, modus operandi, complaint date), a KPI band, and panels below: layer bars, five donuts, a sub-category table, ranked hub bars, a monthly trend and a weekday-hour heatmap, with the top 10 mule hotspot states drawn as state sketches on the right. Separate tabs for Ask ARGUS, the hub map and hub profiles, money flow and checks, layers, and limits.
 
 ## 7. Committed enhancements (locked)
 
-Benford's Law · network-growth-over-time · what-if threshold slider · district-level map (district names only — no finer geography, per data governance) · natural-language query box (Level 1 query-library) · data quality score · maker-checker fields · hash-chained audit log · confidence/completeness flag · run manifest.
+Benford's Law · network-growth-over-time (planned, needs more than one batch) · what-if threshold slider · district-level map (district names only — no finer geography, per data governance) · "Ask ARGUS" ready-made questions (a fixed library answered by fixed calculations or pre-written queries; no AI model) · data quality score · maker-checker fields · hash-chained audit log · confidence/completeness flag · run manifest.
 
 Four enhancements mirror governance controls common in bank fraud-monitoring systems: maker-checker, hash-chained audit log, data quality score, periodic reporting.
 
@@ -68,13 +68,13 @@ Four enhancements mirror governance controls common in bank fraud-monitoring sys
 Tell it in the order that tells a story, not the order it was built:
 
 1. Command-centre dashboard — the headline numbers
-2. Drill into the network graph — let the top hub speak for itself
+2. Open the top hub's profile — who sent money in, where it went, every transfer
 3. A traced fund-flow from victim to exit
 4. The hotspot map
-5. Type a question into the natural-language query box and let it answer live
-6. Generate a report
+5. Pick a question in Ask ARGUS and let it answer live from the data
+6. Download the hub lead table as a PDF, or generate the HTML lead pack
 
-The arc: *here is the scale, here is the hub, here is how money moved, here is where, ask it anything, here is the fileable output.*
+The arc: *here is the scale, here is the hub, here is how money moved, here is where, ask it a question, here is the fileable output.*
 
 ## 9. Defence Q&A (pre-answered)
 
@@ -82,19 +82,20 @@ The arc: *here is the scale, here is the hub, here is how money moved, here is w
 |---|---|
 | Did you build this yourself? | "I designed it and made every analytical decision; I used AI for implementation, as your team does — and I can defend every part." |
 | Why should a score not be a verdict? | A statement-level pattern is evidence, not proof; without KYC and counterparty resolution the honest output is a lead. |
-| How do you know the GenAI isn't inventing facts? | It can't — it only reports what a real database query returns; the model picks the query, never the answer. |
+| Does Ask ARGUS use AI? | No. Its questions are a fixed list. Each answer is a fixed calculation on the loaded file (or a pre-written query in the database app). No free-text SQL and no language model, so it cannot invent an answer; a missing column is named, never guessed. |
 | Why synthetic / de-identified data? | Legal and ethical necessity, and it lets the method be validated against known ground truth. |
-| What doesn't it do? | Real-time detection, device/KYC linkage, live feeds — all documented as the production roadmap, deliberately not claimed. |
+| What doesn't it do? | Real-time detection, full KYC and counterparty resolution, live feeds — all documented as the production roadmap, deliberately not claimed. Phase 8 reads only a limited account profile file (opening date, contact changes, device, mobile, IP). |
+| Is the AI risk score a black box? | No. It is one logistic regression: every signal has a readable weight, every score comes with its reasons, and an analyst decides. A new model replaces the old one only after a champion/challenger test and a second person's approval. Tested on fictional data only. |
 | Why NetworkX not Neo4j? | Right-sized for the data; identical metrics with no infrastructure overhead; Neo4j documented as the production migration path. |
 | Why PostgreSQL not SQL Server? | PostgreSQL is free, matches the course toolset, and the persistent/accumulating design doesn't depend on the specific RDBMS — the T-SQL migration is a documented, low-cost path if a target employer's stack calls for it. |
 
 ## 10. The honesty thread
 
-Every strong defence answer traces back to one habit: refusing to overclaim. The synthetic-data framing, the lead-not-verdict language, the documented boundaries, the verified (never-inventing) GenAI layer — all of it is the same discipline. It is also, not coincidentally, exactly the discipline a financial-crime employer is screening for. The thing that makes ARGUS defensible is the same thing that makes its author employable in this field.
+Every strong defence answer traces back to one habit: refusing to overclaim. The synthetic-data framing, the lead-not-verdict language, the documented boundaries, the ready-made questions with no AI behind them — all of it is the same discipline. It is also, not coincidentally, exactly the discipline a financial-crime employer is screening for. The thing that makes ARGUS defensible is the same thing that makes its author employable in this field.
 
 ## 11. Build rhythm
 
-Four-beat rhythm per phase: **build → run yourself → defence sheet → confirm fluency → advance.** Running the code and seeing it break (and fixing it) is where real fluency forms — watching is not understanding. One chat/session per phase with a handoff note between sessions, to manage context and keep each phase genuinely defended before the next begins.
+Rhythm per phase: **design → Claude builds to the design → test on synthetic data → review and send back what needs changing → defence sheet → advance.** Seeing a test fail and the fix that follows is where real fluency forms — watching is not understanding. One chat/session per phase with a handoff note between sessions, to manage context and keep each phase genuinely defended before the next begins.
 
 ## 12. What to reread before any interview
 
