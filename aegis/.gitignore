@@ -1,0 +1,3 @@
+# AEGIS state stays on this machine: audit trail, approvals, run outputs, packs
+aegis_data/
+__pycache__/

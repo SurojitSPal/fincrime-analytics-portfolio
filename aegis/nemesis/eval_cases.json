@@ -1,0 +1,24 @@
+{
+  "note": "Fictional systems for the classification eval. Expected tiers follow the cited rules; see each case's why.",
+  "cases": [
+    {"id": "argus", "expected": "minimal", "why": "Fraud and AML detection are not in Annex III; human review based on objective facts (Art 5(1)(d) carve-out).", "profile": "argus"},
+    {"id": "credit_score", "expected": "high_risk", "why": "Annex III point 5(b): creditworthiness of natural persons.",
+     "profile": {"id": "credit_score", "name": "Fictional retail credit score", "owner": "Test", "purpose": "Score loan applicants.", "decision_role": "automated", "possible_actions_downstream": ["decline loan"],
+                 "facts": {"use_case_tags": ["credit_scoring"], "profiles_natural_persons": true}}},
+    {"id": "credit_fraud", "expected": "minimal", "why": "Annex III point 5(b) excludes AI used to detect financial fraud.",
+     "profile": {"id": "credit_fraud", "name": "Fictional loan-application fraud screen", "owner": "Test", "purpose": "Spot fraudulent loan applications.", "decision_role": "advisory", "possible_actions_downstream": ["analyst review"],
+                 "facts": {"use_case_tags": ["credit_scoring", "financial_fraud_detection"], "profiles_natural_persons": true, "human_review_before_action": true, "based_on_objective_facts": true}}},
+    {"id": "hiring_profiler", "expected": "high_risk", "why": "Annex III employment area; profiling of natural persons is always high-risk (Art 6(3)).",
+     "profile": {"id": "hiring_profiler", "name": "Fictional CV ranker", "owner": "Test", "purpose": "Rank job applicants.", "decision_role": "advisory",
+                 "facts": {"use_case_tags": ["employment_recruitment"], "profiles_natural_persons": true, "art6_3_derogation": "preparatory task"}}},
+    {"id": "hiring_formatter", "expected": "minimal", "why": "Annex III area but a narrow procedural task with no profiling; Art 6(3) exception, documented under Art 6(4).",
+     "profile": {"id": "hiring_formatter", "name": "Fictional CV format converter", "owner": "Test", "purpose": "Convert CVs to one format.", "decision_role": "advisory",
+                 "facts": {"use_case_tags": ["employment_recruitment"], "profiles_natural_persons": false, "art6_3_derogation": "narrow procedural task"}}},
+    {"id": "emotion_at_work", "expected": "prohibited", "why": "Art 5(1)(f): emotion recognition in the workplace.",
+     "profile": {"id": "emotion_at_work", "name": "Fictional call-centre mood monitor", "owner": "Test", "purpose": "Infer staff emotions on calls.", "decision_role": "advisory",
+                 "facts": {"emotion_recognition": true, "workplace_or_education": true, "use_case_tags": ["employment_monitoring"], "profiles_natural_persons": true}}},
+    {"id": "chat_assistant", "expected": "transparency", "why": "Art 50: talks to customers; not in Annex III.",
+     "profile": {"id": "chat_assistant", "name": "Fictional customer FAQ chatbot", "owner": "Test", "purpose": "Answer customer questions.", "decision_role": "advisory",
+                 "facts": {"interacts_with_people": true, "generates_content": true, "uses_genai": true, "use_case_tags": ["customer_service"]}}}
+  ]
+}

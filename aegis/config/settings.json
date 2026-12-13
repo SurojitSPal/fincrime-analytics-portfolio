@@ -1,0 +1,6 @@
+{
+  "backend": "no-model",
+  "model": "claude-sonnet-5-5",
+  "budget": {"max_steps": 30, "max_tool_calls": 80, "max_usd": 1.0},
+  "eval_gates": {"accuracy_min": 1.0, "consistency_min": 0.9, "repeats": 5}
+}

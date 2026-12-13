@@ -1,0 +1,9 @@
+# AEGIS + shared agent layer (agentcore). Versions checked 12 Dec 2026.
+claude-agent-sdk>=0.2.193   # only needed for --backend claude
+mcp>=2.3.0                  # MCP Python SDK 2.x (spec 2026-07-28)
+pydantic>=2.13
+jsonschema>=4.26
+anyio>=4
+pytest>=9
+streamlit>=1.68             # approval screen (optional)
+# Argus's own self-check (test T1) also needs what Argus already uses: pandas, scikit-learn, openpyxl, tabulate

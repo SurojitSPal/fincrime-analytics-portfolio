@@ -1,0 +1,30 @@
+{
+  "id": "argus",
+  "name": "ARGUS mule-account risk score",
+  "owner": "Surojit S Pal",
+  "attested_by": "Surojit S Pal",
+  "attested_on": "PENDING: owner to confirm these facts",
+  "purpose": "Find likely mule accounts in cyber-fraud complaints (NCRP-style data) and queue them for analyst review.",
+  "decision_role": "advisory",
+  "users": ["fraud analysts", "FRMC reviewers"],
+  "affected_people": ["holders of accounts named in cyber-fraud complaints"],
+  "possible_actions_downstream": ["analyst review", "debit freeze or lien after human decision", "report to authorities after human decision"],
+  "facts": {
+    "eu_market": false,
+    "use_case_tags": ["financial_fraud_detection", "aml_mule_detection"],
+    "evaluates_creditworthiness": false,
+    "prices_life_health_insurance": false,
+    "interacts_with_people": false,
+    "generates_content": false,
+    "emotion_recognition": false,
+    "biometric": false,
+    "uses_genai": false,
+    "profiles_natural_persons": true,
+    "solely_profiling_crime_prediction": false,
+    "based_on_objective_facts": true,
+    "human_review_before_action": true
+  },
+  "code_root": "argus",
+  "material_patterns": ["app/ai_risk_score.py", "app/ncrp_analysis.py", "ml/*.py", "app/config/ai_*.csv", "ml/models/*", "prompts/*", "ingest/*.py"],
+  "ignore_patterns": ["__pycache__/*", "*.pyc", "data/*"]
+}
