@@ -1,0 +1,9 @@
+{
+  "note": "backend: no-model (default, free, repeatable) or claude (paid; needs the owner's go-ahead and ANTHROPIC_API_KEY). model: the Claude model name for a paid run; null uses the shared layer's default.",
+  "backend": "no-model",
+  "model": null,
+  "max_usd_per_agent": 0.5,
+  "max_usd_per_run": 3.0,
+  "max_steps": 10,
+  "max_tool_calls": 40
+}

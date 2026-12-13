@@ -1,0 +1,12 @@
+cde_id,table_name,field,dimension,rule,threshold_pct,owner_role,why_critical
+CDE-01,transactions,txn_id,uniqueness,Each transaction ID appears once in the monitoring feed,100,TM Data Owner,Duplicates double amounts and counts and raise false alerts
+CDE-02,transactions,account_id,completeness,Every source account with activity has activity in the feed,100,TM Data Owner,An account missing from the feed is never monitored
+CDE-03,transactions,account_id,validity,Every feed transaction points to a known account,100,TM Data Owner,Orphan transactions are dropped by scenario joins
+CDE-04,transactions,amount,validity,Daily feed amount per channel matches source within 0.5%,99.5,TM Data Owner,Wrong amounts move every threshold scenario
+CDE-05,transactions,channel,validity,Channel code is in the reference list,100,TM Data Owner,Cash and ATM scenarios filter on channel
+CDE-06,transactions,counterparty_id,completeness,Counterparty is filled on every credit and debit,99.5,TM Data Owner,Fan-in scenarios count distinct counterparties
+CDE-07,transactions,ingest_ts,timeliness,Transaction reaches the feed by the next day,99.5,TM Data Owner,Late rows miss the daily monitoring run
+CDE-08,transactions,row_count,reconciliation,Daily row count in feed matches source,100,TM Data Owner,Count breaks show dropped or replayed batches
+CDE-09,accounts,segment,completeness,Every account has a segment code,100,Customer Data Owner,Segment-scoped scenarios skip accounts without one
+CDE-10,accounts,segment,validity,Segment code is in the reference list,100,Customer Data Owner,Unknown codes fall out of every segment scope
+CDE-11,accounts,open_date,completeness,Every account has an open date,100,Customer Data Owner,New-account scenarios need the open date

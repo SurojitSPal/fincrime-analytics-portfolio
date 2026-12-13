@@ -54,6 +54,14 @@ Thumbs.db
 
 argus/reports/
 
+# Agent run outputs, local secrets and data dumps (AEGIS / THEMIS)
+aegis_data/
+THEMIS_run_*/
+.env
+*.sqlite
+*.jsonl
+*.dump
+
 # Real NCRP profiling area: never commit (DPDP Act / employer data policy)
 argus/local_real/
 **/local_real/

@@ -1,0 +1,8 @@
+defect_id,kind,what_goes_wrong,real_world_pattern
+D1,SAME_DAY_DROP,Accounts opened and used on the same day send no transactions to the feed,FCA Final Notice to Metro Bank (Nov 2024): same-day open-and-use accounts fell out of the monitoring feed
+D2,LATE_DAY,One business day of transactions arrives four days late and misses the daily run,Batch delay at a source system
+D3,BAD_CHANNEL,Some cash rows arrive with an unmapped channel code (CSH),Code change at a branch system without a mapping update
+D4,NULL_COUNTERPARTY,Instant credits lose the counterparty for three weeks; the TM system maps blanks to one UNKNOWN party,Upstream field mapping change
+D5,DUPLICATES,One day's batch is loaded twice with the same transaction IDs,Batch replay after a failed job
+D6,MISSING_SEGMENT,One fortnight onboarding batch of new-to-bank accounts arrives with no segment code,New onboarding channel not populating the field
+D7,DECIMAL_SHIFT,Cash amounts for two weeks arrive in cents instead of euros,Unit change at source not reflected in the feed

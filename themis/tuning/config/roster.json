@@ -1,0 +1,8 @@
+{
+  "note": "Who may decide THEMIS items. Surojit S Pal is real (the designer and TM Scenario Owner in this demo); every other person is fictional. 'owner' decides incidents (held agent output). Synthetic project only.",
+  "people": [
+    {"name": "Surojit S Pal", "roles": ["tm_scenario_owner", "owner"]},
+    {"name": "K Iyer (fictional)", "roles": ["model_validation"]},
+    {"name": "FCRC Chair (fictional)", "roles": ["committee_chair"]}
+  ]
+}

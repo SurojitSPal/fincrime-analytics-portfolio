@@ -1,0 +1,38 @@
+kind,typology_code,behaviour_code,target_scenario,segment_code,band,count,story
+positive,STR,STR-B1,THM-01,RET,above,3,Cash placed in sub-ceiling deposits then wired away
+positive,STR,STR-B1,THM-01,SME,above,2,Front business mixing cash in sub-ceiling deposits
+positive,STR,STR-B1,THM-01,HRO,above,1,Cash worker placing third-party cash
+positive,STR,STR-B1,THM-01,HRO,btl,4,Same pattern kept smaller: total sits in the 70-100% band
+positive,STR,STR-B2,THM-02,RET,above,2,Funds split into instant transfers under 5000
+positive,STR,STR-B2,THM-02,RET,btl,2,Same split kept just under the total
+positive,STR,STR-B3,,RET,gap,2,Split across cash and transfers so no single-channel rule counts enough
+positive,STR,STR-B3,,HRO,gap,2,Split across cash and transfers so no single-channel rule counts enough
+positive,RPM,RPM-B1,THM-03,RET,above,4,Account used as a conduit: in and out within hours
+positive,RPM,RPM-B1,THM-04,RET,above,2,High-value conduit (also meets THM-03)
+positive,RPM,RPM-B1,THM-03,RET,btl,4,Conduit with credits kept under 5000
+positive,MUL,MUL-B1,THM-05,RET,above,5,Mule collecting from many victims
+positive,MUL,MUL-B1,THM-05,NTB,btl,5,New mule collecting smaller sums (global threshold under-fires)
+positive,MUL,MUL-B2,THM-06,RET,above,2,Mule collects then withdraws cash
+positive,MUL,MUL-B2,THM-06,NTB,above,2,Mule collects from 8+ senders then withdraws cash (also meets THM-05)
+positive,MUL,MUL-B3,THM-12,NTB,above,3,Account opened to receive scam proceeds
+positive,MUL,MUL-B4,THM-11,RET,above,3,Salaried account suddenly receiving far above profile
+positive,DOR,DOR-B1,THM-07,RET,above,5,Dormant account bought or taken over then used
+positive,DOR,DOR-B1,THM-07,RET,btl,3,Same with smaller first inflows
+positive,DOR,DOR-B2,THM-08,RET,above,3,Dormant account reactivated as a conduit
+positive,THG,THG-B1,THM-09,RET,above,5,Outbound payments kept under the single-payment limit
+positive,THG,THG-B1,THM-09,RET,btl,3,Three such payments only (count in the 70-100% band)
+positive,THG,THG-B2,THM-10,HRO,above,3,Cash deposits kept just under the ceiling
+positive,THG,THG-B3,,RET,gap,3,ATM withdrawals kept just under the daily limit: no rule for this
+decoy,RPM,RPM-B1,THM-03,SME,above,14,Genuine: large customer payment then supplier payments
+decoy,RPM,RPM-B1,THM-04,SME,above,6,Genuine: very large customer payment then supplier payments
+decoy,RPM,RPM-B1,THM-03,RET,btl,15,Genuine: money moved to own savings elsewhere
+decoy,STR,STR-B1,THM-01,SME,above,10,Genuine cash-taking business banking takings
+decoy,STR,STR-B1,THM-01,HRO,btl,8,Genuine cash worker banking earnings
+decoy,MUL,MUL-B1,THM-05,RET,btl,8,Genuine group collection (gift or shared trip)
+decoy,MUL,MUL-B1,THM-05,SME,above,5,Genuine busy week of small customer receipts
+decoy,DOR,DOR-B1,THM-07,RET,above,6,Genuine: dormant account receives sale proceeds
+decoy,DOR,DOR-B1,THM-07,RET,btl,6,Genuine: dormant account receives a refund or gift
+decoy,THG,THG-B1,THM-09,RET,btl,6,Genuine: rent or tuition just under the limit
+decoy,THG,THG-B1,THM-09,RET,above,3,Genuine: builder paid in stage payments
+decoy,MUL,MUL-B4,THM-11,SME,above,6,Genuine seasonal month for a small business
+decoy,MUL,MUL-B3,THM-12,NTB,above,6,Genuine: customer moves savings from another bank

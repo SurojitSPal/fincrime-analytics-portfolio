@@ -1,0 +1,9 @@
+{
+  "note": "backend: no-model (default, free, repeatable) or claude (paid; needs the owner's go-ahead and ANTHROPIC_API_KEY). model: one line to change the Claude model for a paid run; null uses the shared layer's default. A full five-agent Claude run is budgeted at about USD 10 to 15.",
+  "backend": "no-model",
+  "model": null,
+  "max_usd_per_agent": 4.0,
+  "max_usd_per_run": 15.0,
+  "max_steps": 10,
+  "max_tool_calls": 150
+}

@@ -1,0 +1,9 @@
+{
+  "note": "Who may approve ATLAS proposals. Surojit S Pal is real (the designer and TM Scenario Owner in this demo); every other person is fictional. Synthetic project only.",
+  "people": [
+    {"name": "Surojit S Pal", "roles": ["tm_scenario_owner"]},
+    {"name": "R Mehta (fictional)", "roles": ["tm_data_owner"]},
+    {"name": "K Iyer (fictional)", "roles": ["model_validation"]},
+    {"name": "FCRC Chair (fictional)", "roles": ["committee_chair"]}
+  ]
+}

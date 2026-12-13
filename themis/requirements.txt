@@ -1,0 +1,11 @@
+pandas>=2.0
+numpy>=1.24
+psycopg2-binary>=2.9
+pytest>=7.0
+# ATLAS (Phase 0) and later agent phases, via the shared agent layer (agentcore)
+pydantic>=2.0
+jsonschema>=4.0
+# only for a paid Claude run, on the owner's go-ahead:
+# claude-agent-sdk
+# THEMIS approval screen (runs on your own machine only, 127.0.0.1)
+streamlit>=1.30

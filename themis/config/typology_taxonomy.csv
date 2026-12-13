@@ -1,0 +1,14 @@
+typology_code,typology_name,behaviour_code,behaviour_name
+STR,Structuring,STR-B1,Cash deposits kept under the reporting ceiling
+STR,Structuring,STR-B2,Inbound transfers split under a per-transfer level
+STR,Structuring,STR-B3,Split across channels (cash plus transfers)
+RPM,Rapid movement / pass-through,RPM-B1,Credit moved out again within hours
+MUL,Mule inflow,MUL-B1,Many senders into one account
+MUL,Mule inflow,MUL-B2,Many senders then cash withdrawn
+MUL,Mule inflow,MUL-B3,High inflow on a newly opened account
+MUL,Mule inflow,MUL-B4,Credits far above the declared profile
+DOR,Dormant-account reactivation,DOR-B1,Dormant account wakes with a large inflow
+DOR,Dormant-account reactivation,DOR-B2,Dormant account wakes and passes money straight out
+THG,Threshold-hugging,THG-B1,Payments just under a single-payment limit
+THG,Threshold-hugging,THG-B2,Cash deposits just under the reporting ceiling
+THG,Threshold-hugging,THG-B3,ATM withdrawals just under the daily limit

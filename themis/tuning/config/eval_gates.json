@@ -1,0 +1,8 @@
+{
+  "note": "Release gate for a model-backed run (blueprint v2.0, section 9). These bars are a PROPOSAL: the TM Scenario Owner and Independent Model Validation must sign them off before a paid run is allowed to count as a release.",
+  "status": "proposal",
+  "accuracy_min_pct": 90,
+  "consistency_min_pct": 80,
+  "repeats": 5,
+  "release_roles": ["tm_scenario_owner", "model_validation"]
+}

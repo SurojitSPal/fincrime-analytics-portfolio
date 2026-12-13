@@ -1,0 +1,12 @@
+setting,value,note
+seed,20261212,Same seed gives byte-identical files
+n_accounts,800,Blueprint section 9: 500 to 1000
+data_start,2025-07-01,12 months so monthly and quarterly packs have 4 quarters
+data_end,2026-06-30,
+ntb_open_from,2026-01-01,New-to-bank accounts open in the last 6 months
+ntb_open_to,2026-05-31,
+currency,EUR,Fictional amounts in euro; not any bank's figures
+above_ratio_low,1.05,Engineered 'above the line' cases sit at 1.05x to 1.6x the threshold
+above_ratio_high,1.6,
+btl_ratio_low,0.72,Engineered 'below the line' cases sit inside the 70-100% band (blueprint decision 3)
+btl_ratio_high,0.97,

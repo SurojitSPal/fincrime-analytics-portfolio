@@ -1,0 +1,12 @@
+field,code,meaning
+channel,card,Card payment
+channel,sepa,SEPA credit transfer
+channel,instant,SEPA instant transfer
+channel,atm,ATM withdrawal
+channel,cash,Branch cash deposit or withdrawal
+direction,C,Credit (money in)
+direction,D,Debit (money out)
+segment,RET,Retail
+segment,SME,Small and medium business
+segment,HRO,High-risk occupation
+segment,NTB,New to bank

@@ -27,7 +27,7 @@ Each project follows a mythological naming convention and is built end-to-end �
 | Project | Focus | Status |
 |---|---|---|
 | [`argus/`](./argus) | Cyber-fraud network intelligence — mule-network reconstruction from complaint data, graph analytics, syndicate detection | **Built (Phases 1 to 7), on synthetic data.** [See the screenshots](./argus#screenshots) |
-| [`themis/`](./themis) | Transaction-monitoring threshold effectiveness and tuning — calibration evidence, coverage/gap analysis, interactive tuning console | Full 22-section Solution Blueprint v1.1 locked and in repo; build not yet started |
+| [`themis/`](./themis) | Transaction-monitoring threshold effectiveness and tuning — calibration evidence, coverage/gap analysis, interactive tuning console | Built: phases 0 to 7 (ATLAS data-quality check, rule engine, tuning agents, change register, release gate), runs in no-model mode; Blueprint v2.0 in repo |
 | [`typhon/`](./typhon) | Hybrid rules + ML + GenAI alert triage and SAR-drafting framework | Spec locked (5,000-row / 98-account synthetic dataset, PostgreSQL schema); generator code to be (re)built |
 | [`nemesis/`](./nemesis) | Adversarial robustness red-teaming of TYPHON's detection logic | Unit 1 spec locked (four-tab workbook); workbook to be (re)built |
 
@@ -48,6 +48,18 @@ Reference frameworks drawn on throughout: FATF, Europol, FinCEN, EBA, Chainalysi
 ## Analytical language standards
 
 Throughout this portfolio: confirmed fact, observed pattern, statistical association, and model inference are kept strictly separate. Outputs are framed as probability-tiered investigative leads, not verdicts. Honesty about limitations — including false positives and incomplete coverage — is treated as a deliverable in its own right, not a weakness to hide.
+
+## THEMIS: agentic transaction-monitoring scenario tuning
+
+THEMIS answers one question a TM team faces every year: are our scenarios tuned to catch what they are meant to catch, and how would we change them safely? One tuning cycle finds coverage gaps and overlaps, scores every scenario, proposes changes on the tuning months, tests them on months the proposer never saw, writes the change memo and puts every change in front of named approvers. Only an approved change reaches the rulebook, and it can be rolled back in one step. Synthetic data only.
+
+Details, results and run steps: [`themis/README.md`](./themis/README.md).
+
+## AEGIS: agentic AI governance for financial-crime models
+
+Designed by Surojit S Pal; code written by Claude to his specification. Fictional data only.
+
+Five agents (inventory, classification, model card, monitoring, change), one fixed code supervisor and one human approval queue. Built on the shared [`agentcore/`](./agentcore) layer, which THEMIS and ATLAS also use. Details: [`aegis/README.md`](./aegis/README.md).
 
 ---
 

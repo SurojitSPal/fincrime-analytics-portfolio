@@ -1,0 +1,5 @@
+segment_code,segment_name,share_pct,description
+RET,Retail,65,"Salaried individuals: one salary credit a month, card spending, rent and bills"
+SME,SME,17.5,"Small businesses: many customer receipts, supplier and payroll payments; some take cash"
+HRO,High-risk occupation,7.5,"Self-employed in cash-heavy work: irregular cash and client receipts"
+NTB,New-to-bank,10,"Opened during the last 6 months of the data window; short history"

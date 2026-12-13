@@ -1,0 +1,11 @@
+data/
+load/.env
+__pycache__/
+.pytest_cache/
+reports/
+*.sqlite
+*.jsonl
+*.env
+.env
+*.dump
+*.backup
