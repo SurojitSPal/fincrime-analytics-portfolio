@@ -36,6 +36,9 @@ def lab():
 def isolated_store(tmp_path, monkeypatch):
     monkeypatch.setenv("SCENARIO_LAB_VERSIONS", str(tmp_path / "versions.json"))
     monkeypatch.setenv("SCENARIO_LAB_OUTBOX", str(tmp_path / "outbox"))
+    monkeypatch.setenv("SCENARIO_LAB_DISPOSITIONS", str(tmp_path / "dispositions" / "dispositions.jsonl"))
+    monkeypatch.setenv("SCENARIO_LAB_STR_DRAFTS", str(tmp_path / "str_drafts"))
+    monkeypatch.setenv("AEGIS_HOME", str(tmp_path / "aegis_data"))
 
 
 # ------------------------------------------------------------------ generator

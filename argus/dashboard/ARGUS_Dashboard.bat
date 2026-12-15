@@ -2,8 +2,10 @@
 rem ============================================================
 rem  ARGUS Dashboard launcher - double-click, no Anaconda Prompt
 rem  Opens the dashboard in its own window at http://localhost:8765
-rem  Also starts the Scenario lab (http://127.0.0.1:8766) for the sidebar link.
-rem  To stop: close the minimised "ARGUS server" and "ARGUS lab server" windows.
+rem  Also starts the Scenario lab (http://127.0.0.1:8766) and the Review desk
+rem  (http://127.0.0.1:8767) for the sidebar links.
+rem  To stop: close the minimised "ARGUS server", "ARGUS lab server" and
+rem  "ARGUS review desk server" windows.
 rem  If something goes wrong, read argus_server.log in this folder.
 rem ============================================================
 title ARGUS Dashboard launcher
@@ -70,6 +72,11 @@ rem Also start the Scenario lab (argus\scenario_lab, synthetic data only) for th
 netstat -ano | findstr ":8766 " | findstr LISTENING >nul
 if errorlevel 1 if exist "%CD%\..\scenario_lab\lab_app.py" (
   start "ARGUS lab server" /min /d "%CD%\..\scenario_lab" cmd /c ""%ACT%" base && streamlit run lab_app.py --server.port 8766 --server.address 127.0.0.1 --server.headless true"
+)
+rem Also start the Review desk (alert review, below-the-line testing, STR drafter; synthetic data only) for the sidebar links
+netstat -ano | findstr ":8767 " | findstr LISTENING >nul
+if errorlevel 1 if exist "%CD%\..\scenario_lab\review_desk_app.py" (
+  start "ARGUS review desk server" /min /d "%CD%\..\scenario_lab" cmd /c ""%ACT%" base && streamlit run review_desk_app.py --server.port 8767 --server.address 127.0.0.1 --server.headless true"
 )
 start "" msedge --app=http://localhost:8765
 if errorlevel 1 start "" http://localhost:8765

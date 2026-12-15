@@ -104,19 +104,36 @@ def aegis_available() -> tuple[bool, str]:
     return ws is not None, msg
 
 
-def submit_change(record: dict, title: str) -> dict:
-    """Send a tested scenario to AEGIS for owner + reviewer sign-off. Never approves."""
+def submit_item(kind: str, subject: str, title: str, payload: dict, maker: str, roles: list[str], outbox_name: str) -> dict:
+    """Send any item to the AEGIS approval queue as pending. Never approves. Without AEGIS, saves it as JSON in
+    governance_outbox/ so nothing is lost."""
     ws, msg = _aegis_workspace()
     if ws is None:
         out = Path(os.environ.get("SCENARIO_LAB_OUTBOX") or HERE / "governance_outbox")
         out.mkdir(parents=True, exist_ok=True)
-        name = f"{record['scenario_id']}_v{record['version']}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-        (out / name).write_text(json.dumps(record, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
-        return dict(ok=True, where="outbox", id=name, message=f"{msg}. Saved the change record to {out.name}/{name}. Copy the repo's aegis and agentcore folders next to argus to use the queue.")
-    item_id = ws.queue.submit("scenario_change", SUBJECT, title, json.loads(json.dumps(record, default=str)),
-                              maker=MAKER, required_roles=["owner", "reviewer"])
+        name = f"{outbox_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        (out / name).write_text(json.dumps(dict(kind=kind, subject=subject, title=title, required_roles=roles, payload=payload),
+                                           indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+        return dict(ok=True, where="outbox", id=name, message=f"{msg}. Saved it to {out.name}/{name}. Copy the repo's aegis and agentcore folders next to argus to use the queue.")
+    item_id = ws.queue.submit(kind, subject, title, json.loads(json.dumps(payload, default=str)), maker=maker, required_roles=roles)
+    who = " and the ".join(roles)
     return dict(ok=True, where="aegis", id=item_id,
-                message=f"Sent to the AEGIS approval queue as {item_id}. It needs the owner and the reviewer to sign in AEGIS.")
+                message=f"Sent to the AEGIS approval queue as {item_id}. It needs the {who} to sign in AEGIS.")
+
+
+def submit_change(record: dict, title: str) -> dict:
+    """Send a tested scenario to AEGIS for owner + reviewer sign-off. Never approves."""
+    return submit_item("scenario_change", SUBJECT, title, record, MAKER, ["owner", "reviewer"],
+                       outbox_name=f"{record['scenario_id']}_v{record['version']}")
+
+
+def aegis_list(kind: str, subject: str) -> list[dict]:
+    ws, _ = _aegis_workspace()
+    if ws is None:
+        return []
+    return [dict(id=i["id"], title=i["title"], status=i["status"], created=i["created_at"],
+                 signed=", ".join(f"{d['role']}: {d['decided_by']} ({d['decision']})" for d in i["decisions"]) or "none yet")
+            for i in ws.queue.list(kind=kind, subject=subject)]
 
 
 def aegis_items() -> list[dict]:

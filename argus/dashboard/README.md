@@ -17,9 +17,13 @@ Exploration mode: nothing is stored, audit-chained or approved. Leads, never ver
 
 The sidebar has **🧪 Open Scenario lab**, on every screen. It opens the Scenario lab (`argus/scenario_lab`, synthetic data only) in a new tab at http://127.0.0.1:8766. `ARGUS_Dashboard.bat` starts the lab server next to the dashboard; if the lab is not running, the sidebar shows **Start Scenario lab** instead. No dashboard data is sent to the lab.
 
+## Review desk
+
+Under the lab button the sidebar has three direct links: **🔎 Alert review**, **📉 Below-the-line testing** and **📝 STR drafter**. Each opens that tab of the Review desk (`argus/scenario_lab/review_desk_app.py`, synthetic data only) in a new tab at http://127.0.0.1:8767. `ARGUS_Dashboard.bat` starts it next to the dashboard; if it is not running, the sidebar shows **Start Review desk** instead. No dashboard data is sent to it, and it never files anything.
+
 ## Files
 
-`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `lab_link.py` (Scenario lab sidebar entry), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
+`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `lab_link.py` (Scenario lab and Review desk sidebar entries), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
 
 Install with `pip install -r requirements.txt`.
 

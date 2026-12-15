@@ -7,6 +7,10 @@ measure caught / missed / wrongly flagged, tune, save a version, export the spec
 - Guide: `docs/SCENARIO_LAB_GUIDE.md` · Sources: `docs/SOURCES.md`
 - Tests: `python -m pytest tests -q`
 - Synthetic data only. It never reads NCRP or any real file.
+- Review desk (separate app, http://127.0.0.1:8767): double-click `ARGUS_Review_Desk.bat`, or open a tab from the ARGUS
+  dashboard sidebar. Four tabs: Alert review (investigator decisions, precision per rule, THEMIS export), Below-the-line
+  (one threshold at a time, estimates from decisions, recommendation), STR drafter (narrative to AEGIS as pending, never
+  filed), How it works. Runbook: `UPGRADES_RUNBOOK.md`.
 
 | File | What it does |
 |---|---|
@@ -17,4 +21,8 @@ measure caught / missed / wrongly flagged, tune, save a version, export the spec
 | `versions.py` | Version history with reason, test data and a fingerprint of the settings |
 | `spec.py` | Scenario specification (Word, printable page, Markdown) and the AEGIS change record |
 | `integrations.py` | Finds THEMIS (tier rules) and AEGIS (approval queue) in the repo |
-| `lab_app.py` | The Streamlit app |
+| `lab_app.py` | The Scenario lab Streamlit app |
+| `dispositions.py` | Investigator decisions in a hash-chained file; precision, reasons, tuning from decisions, THEMIS feed |
+| `btl.py` | Below-the-line testing one threshold at a time; estimates from decisions; recommendation; BTL sample |
+| `str_drafter.py` | STR narrative draft from a true-positive alert; optional guarded AI rephrase (off); sends to AEGIS |
+| `review_desk_app.py` | The Review desk Streamlit app (the three tools above) |

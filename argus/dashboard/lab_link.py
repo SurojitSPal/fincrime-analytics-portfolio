@@ -2,7 +2,8 @@
 
 The lab is its own Streamlit app on http://127.0.0.1:8766 (synthetic data only).
 ARGUS_Dashboard.bat starts it next to the dashboard; if it is not running, the
-sidebar offers a button that starts it the same way. The dashboard never sends
+sidebar offers a button that starts it the same way. The Review desk (review_desk_app.py,
+http://127.0.0.1:8767) is handled the same way, with one direct link per tab. The dashboard never sends
 any data to the lab: the link only opens the lab in a new tab.
 """
 from __future__ import annotations
@@ -52,6 +53,67 @@ def start_lab(wait_s: float = 25.0) -> bool:
     return False
 
 
+# ------------------------------------------------------------------ Review desk (Dec 2026 upgrades)
+DESK_FILE, DESK_PORT = "review_desk_app.py", 8767
+DESK_URL = f"http://{HOST}:{DESK_PORT}"
+DESK_TABS = [("🔎 Alert review", "review", "Mark alerts true or false positive; precision and reasons per rule."),
+             ("📉 Below-the-line testing", "btl", "Lower one threshold at a time; extra alerts and real hits."),
+             ("📝 STR drafter", "str", "Draft the narrative from a true positive; sign-off in AEGIS, never filed.")]
+
+
+def desk_installed() -> bool:
+    return (LAB_DIR / DESK_FILE).exists()
+
+
+def desk_running(timeout: float = 0.3) -> bool:
+    try:
+        with socket.create_connection((HOST, DESK_PORT), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def start_desk(wait_s: float = 25.0) -> bool:
+    """Start the Review desk server in a minimised 'ARGUS review desk server' window."""
+    if desk_running():
+        return True
+    if not desk_installed():
+        return False
+    args = f'-m streamlit run {DESK_FILE} --server.port {DESK_PORT} --server.address {HOST} --server.headless true'
+    if sys.platform == "win32":
+        subprocess.Popen(f'start "ARGUS review desk server" /min cmd /c ""{sys.executable}" {args}"', shell=True, cwd=str(LAB_DIR))
+    else:
+        subprocess.Popen([sys.executable, *args.split()], cwd=str(LAB_DIR),
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    end = time.time() + wait_s
+    while time.time() < end:
+        if desk_running():
+            return True
+        time.sleep(0.5)
+    return False
+
+
+def render_desk(sb) -> None:
+    """Direct links to each tab of the Review desk (its own app, synthetic data only)."""
+    if not desk_installed():
+        return
+    sb.markdown("**Review desk**")
+    if desk_running():
+        for label, key, tip in DESK_TABS:
+            sb.link_button(f"{label} ↗", f"{DESK_URL}/?tab={key}", width="stretch", help=tip)
+        sb.caption("Each opens in a new tab, on fictional data.")
+    else:
+        if sb.button("🔎 Start Review desk", width="stretch", key="desk_start",
+                     help="Starts the Review desk server (synthetic data only) in a minimised window."):
+            with st.spinner("Starting the Review desk..."):
+                ok = start_desk()
+            if not ok:
+                sb.warning("The Review desk did not start. Try argus\\scenario_lab\\ARGUS_Review_Desk.bat.")
+            else:
+                st.rerun()
+        sb.caption("Alert review, below-the-line testing and STR drafter. Start it here, then open a tab.")
+
+
 def render(sb) -> None:
     """Draw the Scenario lab entry in the dashboard sidebar."""
     if not lab_installed():
@@ -69,3 +131,4 @@ def render(sb) -> None:
             else:
                 st.rerun()
         sb.caption("Scenario lab is not running. Start it here, then open it.")
+    render_desk(sb)
