@@ -15,6 +15,7 @@ import streamlit as st
 import charts as C
 import panels as P
 import engine as E
+import lab_link
 import pdf_report as PR
 import qa
 import qa_ncrp as QN
@@ -81,6 +82,7 @@ def load_demo():
 sb = st.sidebar
 sb.markdown("## 🛰️ ARGUS")
 sb.caption("Mule-network intelligence | exploration mode")
+lab_link.render(sb)                                        # Scenario lab entry (argus/scenario_lab), on every screen
 sb.markdown("### 1 · Load your file")
 up = sb.file_uploader("Excel or CSV (.xlsx, .xls, .csv)", type=["xlsx", "xlsm", "xls", "csv"], label_visibility="collapsed")
 if up is None and os.environ.get("ARGUS_TEST_FILE"):      # automated tests only: AppTest cannot click an upload box
@@ -111,12 +113,18 @@ if up is not None:
         st.error(f"Could not read this file: {e}")
         st.stop()
     names = list(tables)
-    sb.markdown("### 2 · Check the matching")
-    hs = sb.selectbox("Sheet with the transfers", names, index=names.index(auto_h))
-    cs_opts = ["(none)"] + [n for n in names if n != hs]
-    cs = sb.selectbox("Sheet with complaints (optional)", cs_opts, index=cs_opts.index(auto_c) if auto_c in cs_opts else 0)
-    raw = tables[hs]
-    hr = sb.number_input("Header row", 1, max(1, min(30, len(raw))), E.detect_header_row(raw) + 1, key=f"hr_{up.name}_{hs}") - 1
+    # Sheets and header row are auto-detected; the controls stay tucked away unless someone needs to correct them.
+    with sb.expander("File settings (only if something looks wrong)", expanded=False):
+        if len(names) > 1:
+            hs = st.selectbox("Sheet with the transfers", names, index=names.index(auto_h))
+            cs_opts = ["(none)"] + [n for n in names if n != hs]
+            cs = st.selectbox("Sheet with complaints (optional)", cs_opts, index=cs_opts.index(auto_c) if auto_c in cs_opts else 0)
+        else:
+            hs = names[0]
+            cs = "(none)"
+            st.caption(f"One sheet in this file: {hs}")
+        raw = tables[hs]
+        hr = st.number_input("Header row", 1, max(1, min(30, len(raw))), E.detect_header_row(raw) + 1, key=f"hr_{up.name}_{hs}") - 1
     hops_raw = E.with_header(raw, hr)
     guess = E.guess_mapping(hops_raw.columns)
     opts = ["(not in file)"] + list(hops_raw.columns)

@@ -1,0 +1,160 @@
+[
+ {
+  "scenario_id": "S1",
+  "version": 1,
+  "saved_at": "2026-12-15T01:05:16+00:00",
+  "author": "Surojit S Pal",
+  "reason": "v1: file defaults (merchant senders 25, merchant cash share 0.9)",
+  "status": "Draft",
+  "settings": {
+   "params": {
+    "credit_window_hours": 72,
+    "cashout_window_hours": 48,
+    "cashout_channels": "ATM;UPI_ATM",
+    "min_distinct_remitters": 5,
+    "min_credit_total": 50000,
+    "min_cashout_ratio": 0.7
+   },
+   "overrides": {
+    "min_distinct_remitters": {
+     "merchant": 25
+    },
+    "min_cashout_ratio": {
+     "merchant": 0.9
+    }
+   },
+   "population": [
+    "salaried",
+    "student",
+    "senior",
+    "self_employed",
+    "merchant"
+   ]
+  },
+  "fingerprint": "3021fa505f6eeacef1bc6c13e7be47f1735d2e772d29b1dcc73c0e133b6ee8f7",
+  "data": {
+   "n_genuine": 1200,
+   "mules_per_typology": 20,
+   "lookalikes_per_typology": 20,
+   "difficulty": "Realistic",
+   "seed": 7,
+   "typologies": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9"
+   ],
+   "period_start": "2026-01-01",
+   "period_days": 90
+  },
+  "results": {
+   "n_alerts": 47,
+   "n_aimed": 40,
+   "n_caught": 28,
+   "n_missed": 12,
+   "n_also": 0,
+   "n_wrong": 19,
+   "n_wrong_lookalike": 19,
+   "precision": 0.5957,
+   "recall": 0.7,
+   "f1": 0.6437,
+   "yield_pct": 59.6,
+   "capture_pct": 70.0,
+   "btl_pct": 10.0,
+   "tier": "Green",
+   "band_accounts": 5,
+   "band_mules": 4,
+   "median_hours_to_detect": 122.4225,
+   "alerts_per_true_hit": 1.6786,
+   "analyst_hours": 23.5,
+   "hours_per_true_hit": 0.8393
+  },
+  "changed_from": null,
+  "changes": []
+ },
+ {
+  "scenario_id": "S1",
+  "version": 2,
+  "saved_at": "2026-12-15T01:05:17+00:00",
+  "author": "Surojit S Pal",
+  "reason": "merchants over-fire; raised merchant sender threshold to 39",
+  "status": "Draft",
+  "settings": {
+   "params": {
+    "credit_window_hours": 72,
+    "cashout_window_hours": 48,
+    "cashout_channels": "ATM;UPI_ATM",
+    "min_distinct_remitters": 5,
+    "min_credit_total": 50000,
+    "min_cashout_ratio": 0.7
+   },
+   "overrides": {
+    "min_distinct_remitters": {
+     "merchant": 39.0
+    },
+    "min_cashout_ratio": {
+     "merchant": 0.9
+    }
+   },
+   "population": [
+    "salaried",
+    "student",
+    "senior",
+    "self_employed",
+    "merchant"
+   ]
+  },
+  "fingerprint": "cffaef9fa9a66b78b71530979e3807683667decf3e0abe32b1056220e50b9bc1",
+  "data": {
+   "n_genuine": 1200,
+   "mules_per_typology": 20,
+   "lookalikes_per_typology": 20,
+   "difficulty": "Realistic",
+   "seed": 7,
+   "typologies": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9"
+   ],
+   "period_start": "2026-01-01",
+   "period_days": 90
+  },
+  "results": {
+   "n_alerts": 28,
+   "n_aimed": 40,
+   "n_caught": 28,
+   "n_missed": 12,
+   "n_also": 0,
+   "n_wrong": 0,
+   "n_wrong_lookalike": 0,
+   "precision": 1.0,
+   "recall": 0.7,
+   "f1": 0.8235,
+   "yield_pct": 100.0,
+   "capture_pct": 70.0,
+   "btl_pct": 10.0,
+   "tier": "Green",
+   "band_accounts": 23,
+   "band_mules": 4,
+   "median_hours_to_detect": 122.4225,
+   "alerts_per_true_hit": 1.0,
+   "analyst_hours": 14.0,
+   "hours_per_true_hit": 0.5
+  },
+  "changed_from": 1,
+  "changes": [
+   "min_distinct_remitters [merchant]: 25 -> 39.0"
+  ]
+ }
+]

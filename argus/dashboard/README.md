@@ -13,9 +13,13 @@ Exploration mode: nothing is stored, audit-chained or approved. Leads, never ver
 - **Layers:** how far the money travels from the victim, layer by layer.
 - **About & limits:** what the dashboard is and is not.
 
+## Scenario lab
+
+The sidebar has **🧪 Open Scenario lab**, on every screen. It opens the Scenario lab (`argus/scenario_lab`, synthetic data only) in a new tab at http://127.0.0.1:8766. `ARGUS_Dashboard.bat` starts the lab server next to the dashboard; if the lab is not running, the sidebar shows **Start Scenario lab** instead. No dashboard data is sent to the lab.
+
 ## Files
 
-`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
+`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `lab_link.py` (Scenario lab sidebar entry), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
 
 Install with `pip install -r requirements.txt`.
 
