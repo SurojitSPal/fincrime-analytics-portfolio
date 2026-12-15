@@ -1,0 +1,6 @@
+streamlit>=1.50
+plotly>=5.18
+pandas>=2.0
+numpy
+# optional: Word export of the scenario spec
+# python-docx

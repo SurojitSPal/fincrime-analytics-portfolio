@@ -1,0 +1,49 @@
+scenario_id,scenario_name,parameter,label,kind,unit,value,segment,help
+S1,"Rapid in, cash out",population,Customer segments in scope,population,,all,,Segments the rule runs on. Planted mules outside scope count as missed.
+S1,"Rapid in, cash out",credit_window_hours,Credit window,window,hours,72,,How long after the first credit the lab counts incoming money.
+S1,"Rapid in, cash out",cashout_window_hours,Cash-out window,window,hours,48,,Extra hours after the credit window in which cash leaving is counted.
+S1,"Rapid in, cash out",cashout_channels,Cash-out channels,choice,,ATM;UPI_ATM,,ATM = card withdrawals. UPI_ATM = cardless UPI withdrawals at an ATM.
+S1,"Rapid in, cash out",min_distinct_remitters,Different senders at least,threshold,count,5,,Number of different people paying in inside the window.
+S1,"Rapid in, cash out",min_credit_total,Money in at least,threshold,₹,50000,,Total third-party credits inside the window.
+S1,"Rapid in, cash out",min_cashout_ratio,Share taken out as cash at least,threshold,ratio,0.7,,Cash out divided by money in (0.7 = 70%).
+S1,"Rapid in, cash out",min_distinct_remitters,Different senders at least,threshold,count,25,merchant,Shops get many payers every day: a higher bar for merchants.
+S1,"Rapid in, cash out",min_cashout_ratio,Share taken out as cash at least,threshold,ratio,0.9,merchant,Shops draw takings as cash: a higher bar for merchants.
+S2,Pass-through layering,population,Customer segments in scope,population,,all,,Segments the rule runs on.
+S2,Pass-through layering,window_hours,Window,window,hours,24,,Hours after a credit in which money in and money sent on are counted.
+S2,Pass-through layering,new_payees_only,Count only new payees,choice,,1,,1 = only payments to people the account never paid before count as sent on.
+S2,Pass-through layering,min_credit_count,Credits at least,threshold,count,2,,Number of third-party credits inside the window.
+S2,Pass-through layering,min_credit_total,Money in at least,threshold,₹,100000,,Total third-party credits inside the window.
+S2,Pass-through layering,min_onward_ratio,Share sent on at least,threshold,ratio,0.85,,Value sent on divided by value received.
+S3,Dormant account reactivation,population,Customer segments in scope,population,,all,,Segments the rule runs on.
+S3,Dormant account reactivation,reactivation_window_days,Reactivation window,window,days,7,,Days after the first new transaction in which money in and out are counted.
+S3,Dormant account reactivation,min_dormant_days,Silent for at least,threshold,days,180,,Days with no transaction before the account wakes up (30 or more).
+S3,Dormant account reactivation,min_credit_total,Money in at least,threshold,₹,100000,,Third-party credits in the reactivation window.
+S3,Dormant account reactivation,min_out_ratio,Share moved out at least,threshold,ratio,0.5,,Debits divided by credits in the reactivation window.
+S4,Cash structuring below the PAN amount,population,Customer segments in scope,population,,all,,Segments the rule runs on.
+S4,Cash structuring below the PAN amount,reference_amount,Reference amount,window,₹,50000,,The amount people try to stay under (public PAN amount for cash deposits).
+S4,Cash structuring below the PAN amount,band_pct,Band below the amount,window,%,20,,Deposits between this % below the reference amount and just under it count.
+S4,Cash structuring below the PAN amount,window_days,Window,window,days,7,,Days in which band deposits are counted.
+S4,Cash structuring below the PAN amount,min_deposits,Band deposits at least,threshold,count,3,,Number of cash deposits in the band inside the window.
+S4,Cash structuring below the PAN amount,min_branches,Different branches at least,threshold,count,2,,Branches used for those deposits.
+S5,Crypto and P2P off-ramp,population,Customer segments in scope,population,,all,,Segments the rule runs on.
+S5,Crypto and P2P off-ramp,window_hours,Window,window,hours,72,,Hours after a credit in which money in is counted (crypto transfers: 24 hours more).
+S5,Crypto and P2P off-ramp,min_distinct_remitters,Different senders at least,threshold,count,3,,Number of different people paying in.
+S5,Crypto and P2P off-ramp,min_credit_total,Money in at least,threshold,₹,50000,,Total third-party credits inside the window.
+S5,Crypto and P2P off-ramp,min_vda_ratio,Share sent to crypto at least,threshold,ratio,0.6,,Transfers to crypto exchanges or P2P sellers divided by money in.
+S6,"New account, large credit, fast exit",population,Customer segments in scope,population,,all,,Segments the rule runs on.
+S6,"New account, large credit, fast exit",exit_window_hours,Exit window,window,hours,24,,Hours after the large credit in which money leaving is counted.
+S6,"New account, large credit, fast exit",exclude_own_transfers,Ignore transfers to own accounts,choice,,1,,1 = moving money to the customer's own deposit does not count as leaving.
+S6,"New account, large credit, fast exit",max_account_age_days,Account age at most,threshold,days,90,,Days since account opening at the time of the credit.
+S6,"New account, large credit, fast exit",min_single_credit,Single credit at least,threshold,₹,200000,,Size of one third-party credit.
+S6,"New account, large credit, fast exit",min_income_multiple,Times monthly income at least,threshold,x,5,,Credit divided by declared monthly income.
+S6,"New account, large credit, fast exit",min_exit_ratio,Share gone at least,threshold,ratio,0.8,,Debits in the exit window divided by the credit.
+S7,Betting and gaming layering,population,Customer segments in scope,population,,all,,Segments the rule runs on.
+S7,Betting and gaming layering,window_days,Window,window,days,7,,Days in which gaming credits are counted.
+S7,Betting and gaming layering,min_gaming_credits,Gaming credits at least,threshold,count,10,,Credits from gaming or payment collectors.
+S7,Betting and gaming layering,min_gaming_total,Gaming money in at least,threshold,₹,50000,,Total of those credits.
+S7,Betting and gaming layering,min_onward_ratio,Share sent on at least,threshold,ratio,0.7,,Value passed on to individuals divided by gaming money in.
+S8,Shared device mule cluster,population,Customer segments in scope,population,,all,,Segments the rule runs on.
+S8,Shared device mule cluster,window_days,Window,window,days,30,,Days in which third-party credits are counted.
+S8,Shared device mule cluster,min_accounts_on_device,Accounts on one device at least,threshold,count,4,,Distinct accounts that used one of this account's devices (itself included).
+S8,Shared device mule cluster,min_third_party_credits,Third-party credits at least,threshold,count,3,,Credits from individuals inside the window.
+S8,Shared device mule cluster,min_onward_ratio,Share sent on at least,threshold,ratio,0.6,,Value sent on divided by credits from individuals.
