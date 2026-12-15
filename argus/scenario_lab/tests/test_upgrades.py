@@ -35,6 +35,8 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setenv("SCENARIO_LAB_OUTBOX", str(tmp_path / "outbox"))
     monkeypatch.setenv("AEGIS_HOME", str(tmp_path / "aegis_data"))
     monkeypatch.setenv("ARGUS_REPO", str(tmp_path / "no_repo"))      # no AEGIS here, so sends go to the outbox
+    monkeypatch.setenv("SCENARIO_LAB_VERSIONS", str(tmp_path / "versions" / "versions.json"))
+    monkeypatch.setenv("SCENARIO_LAB_MEMO_PACKS", str(tmp_path / "memo_packs"))
     monkeypatch.delenv("ARGUS_STR_LLM", raising=False)
 
 
@@ -327,7 +329,7 @@ def test_str_draft_lands_pending_in_aegis(lab, tmp_path, monkeypatch):
 
 
 # ------------------------------------------------------------ Review desk app and dashboard links
-DESK_TABS = ["🔎 Alert review", "📉 Below-the-line", "📝 STR drafter", "ℹ️ How it works"]
+DESK_TABS = ["🔎 Alert review", "📉 Below-the-line", "📝 STR drafter", "🗂 Tuning memos", "ℹ️ How it works"]
 
 
 def test_dashboard_links_match_desk_tabs():
@@ -335,10 +337,10 @@ def test_dashboard_links_match_desk_tabs():
     link = (LAB.parent / "dashboard" / "lab_link.py")
     if not link.exists():
         pytest.skip("dashboard folder not beside scenario_lab")
-    keys_link = set(re.findall(r'"[^"]+", "(review|btl|str|how)", "', link.read_text(encoding="utf-8")))
+    keys_link = set(re.findall(r'"[^"]+", "(review|btl|str|memo|how)", "', link.read_text(encoding="utf-8")))
     desk = (LAB / "review_desk_app.py").read_text(encoding="utf-8")
     keys_desk = set(re.findall(r'"(\w+)": "[^"]+"', desk.split("TABS = {", 1)[1].split("}", 1)[0]))
-    assert keys_link == {"review", "btl", "str"} and keys_link <= keys_desk
+    assert keys_link == {"review", "btl", "str", "memo"} and keys_link <= keys_desk
 
 
 def test_review_desk_tabs_load_and_run_end_to_end():

@@ -1,14 +1,15 @@
-"""ARGUS Review desk: the three Dec 2026 upgrades in their own app, beside the Scenario lab.
+"""ARGUS Review desk: the Dec 2026 upgrades in their own app, beside the Scenario lab.
 
-Four tabs on the left: Alert review (disposition loop), Below-the-line testing, STR drafter, How it works.
+Five tabs on the left: Alert review (disposition loop), Below-the-line testing, STR drafter, Tuning memos, How it works.
 Synthetic data only, built by generator.py with the same settings as the Scenario lab, so the same seed gives the same
 alerts and the same decisions in both. Runs on http://127.0.0.1:8767. The ARGUS dashboard sidebar links straight to
-each tab with ?tab=review, ?tab=btl, ?tab=str or ?tab=how.
+each tab with ?tab=review, ?tab=btl, ?tab=str, ?tab=memo or ?tab=how.
 
 Run from this folder:  streamlit run review_desk_app.py --server.port 8767
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -24,8 +25,10 @@ import dispositions as D  # noqa: E402
 import generator as G  # noqa: E402
 import integrations as I  # noqa: E402
 import lab as L  # noqa: E402
+import memo_pack as MP  # noqa: E402
 import rules as R  # noqa: E402
 import str_drafter as STR  # noqa: E402
+import versions as V_  # noqa: E402
 from typologies import label as tlabel  # noqa: E402
 
 _dash = HERE.parent / "dashboard"
@@ -85,7 +88,8 @@ if "cfg" not in st.session_state:
     st.session_state["cfg"] = R.load_config()
 cfg = st.session_state["cfg"]
 
-TABS = {"review": "🔎 Alert review", "btl": "📉 Below-the-line", "str": "📝 STR drafter", "how": "ℹ️ How it works"}
+TABS = {"review": "🔎 Alert review", "btl": "📉 Below-the-line", "str": "📝 STR drafter", "memo": "🗂 Tuning memos",
+        "how": "ℹ️ How it works"}
 want = st.query_params.get("tab", "review")
 sb = st.sidebar
 sb.markdown("## 🔎 ARGUS Review desk")
@@ -345,6 +349,58 @@ elif tab == TABS["btl"]:
     with st.expander("All thresholds together (lab answer key)"):
         st.dataframe(lab.btl_ladder(sid, setting), hide_index=True)
 
+# ================================================================== TAB · Tuning memos
+elif tab == TABS["memo"]:
+    st.caption("One page of evidence per threshold change: what changed and why, the Scenario lab result before and after on the "
+               "same test data, investigators' decisions, the below-the-line view, and the AEGIS sign-off. Each memo uses the test "
+               "data saved with the version, not the sliders on the left.")
+    say(MP.DOC_ONLY)
+    m1, m2 = st.columns([1, 1])
+    scope = m1.radio("Changes to show", [f"Only {sid}", "All scenarios"], horizontal=True, key="memo_scope")
+    memo_sim = m2.checkbox("Count decisions made by the simulated investigator", value=True, key="memo_sim",
+                           help="Untick to count only decisions typed by a named person. Simulated decisions never count as evidence "
+                                "in the checklist either way.")
+    pairs = MP.changes(None if scope.startswith("All") else sid)
+    if not pairs:
+        st.info("No threshold change saved yet" + ("" if scope.startswith("All") else f" for {sid}") + ". In the Scenario lab, save two "
+                "different versions of a scenario on the Versions page; each change then gets a memo here.")
+    else:
+        lst = pd.DataFrame([dict(scenario=n["scenario_id"], change=f"v{o['version']} to v{n['version']}",
+                                 what="; ".join(V_.diff(o["settings"], n["settings"])), saved=n["saved_at"], by=n["author"],
+                                 reason=n["reason"], aegis=MP.aegis_signoffs(n["scenario_id"], n["version"], n.get("fingerprint"))["status"])
+                            for o, n in pairs])
+        st.dataframe(lst, hide_index=True)
+        pick = st.selectbox("Memo to open", list(range(len(pairs))), index=len(pairs) - 1, key="memo_pick",
+                            format_func=lambda i: f"{pairs[i][1]['scenario_id']} v{pairs[i][0]['version']} to v{pairs[i][1]['version']}: "
+                                                  f"{pairs[i][1]['reason'][:60]}")
+        older, newer = pairs[pick]
+        with st.spinner("Re-running both versions on their test data..."):
+            ev = MP.gather(newer["scenario_id"], older, newer, include_simulated=memo_sim, minutes_per_alert=minutes)
+        (st.success if ev["readiness"] == "Evidence complete" else st.warning)(f"{ev['memo_id']} · {ev['readiness']}")
+        gen = MP.now_utc()
+        d1, d2, d3 = st.columns(3)
+        d1.download_button("Download memo (HTML, print to PDF)", MP.render_html(ev, gen), f"{ev['memo_id']}.html", "text/html",
+                           width="stretch")
+        d2.download_button("Download memo (Markdown)", MP.render_markdown(ev, gen), f"{ev['memo_id']}.md", "text/markdown",
+                           width="stretch")
+        d3.download_button("Download evidence (JSON)", json.dumps(ev, indent=1, ensure_ascii=False), f"{ev['memo_id']}.json",
+                           "application/json", width="stretch")
+        with st.container(border=True):
+            st.markdown(MP.render_markdown(ev, gen))
+    st.markdown("#### Memo pack")
+    st.caption("Every change in scope, one memo each, with an index, the evidence files and a SHA-256 manifest, in one zip. "
+               "Saved in scenario_lab/memo_packs (kept out of git).")
+    if st.button("Build memo pack", type="primary", disabled=not pairs):
+        with st.spinner("Building the pack..."):
+            res = MP.build_pack(None if scope.startswith("All") else sid, include_simulated=memo_sim, minutes_per_alert=minutes)
+        st.session_state["memo_pack"] = (res["zip"].name, res["zip"].read_bytes(), len(res["memos"]))
+    mp = st.session_state.get("memo_pack")
+    if mp:
+        st.success(f"Built {mp[0]} with {mp[2]} memo(s).")
+        st.download_button("Download memo pack (zip)", mp[1], mp[0], "application/zip")
+    st.link_button("🧪 Save a new version in the Scenario lab ↗", LAB_URL)
+
+
 # ================================================================== TAB · How it works
 else:
     st.markdown("""
@@ -362,6 +418,10 @@ else:
    window only, and sends it to AEGIS as pending. The Principal Officer (owner) and a reviewer sign in AEGIS.
    ARGUS never files a report. An optional AI rephrase is off by default; if switched on, a guard rejects any new
    figure, date or account number and keeps the template text.
+4. **Tuning memos.** One page of evidence per threshold change saved in the Scenario lab: what changed and why,
+   both versions re-run on the same test data (and checked against the saved result), the investigators' decisions on
+   the affected alerts, the below-the-line view and the AEGIS sign-off, read only. Download one memo, or the whole pack
+   as a zip with a SHA-256 manifest. The memo is a document only: it never approves, files or changes anything.
 
 **Words**
 - **Precision from decisions**: what a bank can measure without an answer key. It cannot show missed mules, which is why

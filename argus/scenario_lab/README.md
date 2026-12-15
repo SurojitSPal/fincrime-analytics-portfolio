@@ -8,9 +8,10 @@ measure caught / missed / wrongly flagged, tune, save a version, export the spec
 - Tests: `python -m pytest tests -q`
 - Synthetic data only. It never reads NCRP or any real file.
 - Review desk (separate app, http://127.0.0.1:8767): double-click `ARGUS_Review_Desk.bat`, or open a tab from the ARGUS
-  dashboard sidebar. Four tabs: Alert review (investigator decisions, precision per rule, THEMIS export), Below-the-line
+  dashboard sidebar. Five tabs: Alert review (investigator decisions, precision per rule, THEMIS export), Below-the-line
   (one threshold at a time, estimates from decisions, recommendation), STR drafter (narrative to AEGIS as pending, never
-  filed), How it works. Runbook: `UPGRADES_RUNBOOK.md`.
+  filed), Tuning memos (one page of evidence per threshold change with the AEGIS sign-off, document only), How it works.
+  Runbooks: `UPGRADES_RUNBOOK.md`, `MEMO_RUNBOOK.md`.
 
 | File | What it does |
 |---|---|
@@ -25,4 +26,5 @@ measure caught / missed / wrongly flagged, tune, save a version, export the spec
 | `dispositions.py` | Investigator decisions in a hash-chained file; precision, reasons, tuning from decisions, THEMIS feed |
 | `btl.py` | Below-the-line testing one threshold at a time; estimates from decisions; recommendation; BTL sample |
 | `str_drafter.py` | STR narrative draft from a true-positive alert; optional guarded AI rephrase (off); sends to AEGIS |
-| `review_desk_app.py` | The Review desk Streamlit app (the three tools above) |
+| `memo_pack.py` | Tuning memo per threshold change (lab before/after, decisions, below the line, AEGIS sign-off read only); pack with manifest. CLI: `python memo_pack.py` |
+| `review_desk_app.py` | The Review desk Streamlit app (the tools above) |

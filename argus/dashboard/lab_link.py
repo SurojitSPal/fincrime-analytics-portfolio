@@ -58,7 +58,8 @@ DESK_FILE, DESK_PORT = "review_desk_app.py", 8767
 DESK_URL = f"http://{HOST}:{DESK_PORT}"
 DESK_TABS = [("🔎 Alert review", "review", "Mark alerts true or false positive; precision and reasons per rule."),
              ("📉 Below-the-line testing", "btl", "Lower one threshold at a time; extra alerts and real hits."),
-             ("📝 STR drafter", "str", "Draft the narrative from a true positive; sign-off in AEGIS, never filed.")]
+             ("📝 STR drafter", "str", "Draft the narrative from a true positive; sign-off in AEGIS, never filed."),
+             ("🗂 Tuning memos", "memo", "One page of evidence per threshold change, with AEGIS sign-offs; document only.")]
 
 
 def desk_installed() -> bool:
@@ -111,7 +112,7 @@ def render_desk(sb) -> None:
                 sb.warning("The Review desk did not start. Try argus\\scenario_lab\\ARGUS_Review_Desk.bat.")
             else:
                 st.rerun()
-        sb.caption("Alert review, below-the-line testing and STR drafter. Start it here, then open a tab.")
+        sb.caption("Alert review, below-the-line testing, STR drafter and tuning memos. Start it here, then open a tab.")
 
 
 def render(sb) -> None:
