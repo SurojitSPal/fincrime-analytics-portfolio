@@ -23,7 +23,7 @@ Each add-on extends ARGUS with one part of the work a bank's financial-crime tea
 | Add-on | What it adds to ARGUS | Status |
 |---|---|---|
 | [Scenario lab](./argus/scenario_lab) | Plants known mule typologies in synthetic data, tests detection scenarios against them, and keeps every threshold version with a fingerprint | Built |
-| [Review desk](./argus/scenario_lab) | Alert review with reason codes, below-the-line testing, STR narrative drafting, and a one-page tuning memo per threshold change | Built |
+| [Review desk](./argus/scenario_lab) | Alert review with reason codes, below-the-line testing, STR narrative drafting, a one-page tuning memo per threshold change, and a four-eyes QC sample of closed alerts | Built |
 | [THEMIS](./themis) | A full scenario tuning cycle: coverage gaps and overlaps, proposed changes tested on months the proposer never saw, a change register and a release gate | Built (phases 0 to 7) |
 | [ATLAS](./themis/atlas) (inside THEMIS) | Data-quality check that runs before any tuning, so changes are never made on broken data | Built |
 | [AEGIS](./aegis) | AI and model governance: inventory, EU AI Act and RBI FREE-AI classification, model card, monitoring tests and two-person sign-off for every change | Built |

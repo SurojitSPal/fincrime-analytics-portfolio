@@ -19,7 +19,7 @@ The sidebar has **🧪 Open Scenario lab**, on every screen. It opens the Scenar
 
 ## Review desk
 
-Under the lab button the sidebar has four direct links: **🔎 Alert review**, **📉 Below-the-line testing**, **📝 STR drafter** and **🗂 Tuning memos**. Each opens that tab of the Review desk (`argus/scenario_lab/review_desk_app.py`, synthetic data only) in a new tab at http://127.0.0.1:8767. `ARGUS_Dashboard.bat` starts it next to the dashboard; if it is not running, the sidebar shows **Start Review desk** instead. No dashboard data is sent to it, and it never files anything.
+Under the lab button the sidebar has five direct links: **🔎 Alert review**, **📉 Below-the-line testing**, **📝 STR drafter**, **🗂 Tuning memos** and **✅ QC sample**. Each opens that tab of the Review desk (`argus/scenario_lab/review_desk_app.py`, synthetic data only) in a new tab at http://127.0.0.1:8767. `ARGUS_Dashboard.bat` starts it next to the dashboard; if it is not running, the sidebar shows **Start Review desk** instead. No dashboard data is sent to it, and it never files anything.
 
 ## Files
 

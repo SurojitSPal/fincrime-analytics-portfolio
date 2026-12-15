@@ -8,10 +8,11 @@ measure caught / missed / wrongly flagged, tune, save a version, export the spec
 - Tests: `python -m pytest tests -q`
 - Synthetic data only. It never reads NCRP or any real file.
 - Review desk (separate app, http://127.0.0.1:8767): double-click `ARGUS_Review_Desk.bat`, or open a tab from the ARGUS
-  dashboard sidebar. Five tabs: Alert review (investigator decisions, precision per rule, THEMIS export), Below-the-line
+  dashboard sidebar. Six tabs: Alert review (investigator decisions, precision per rule, THEMIS export), Below-the-line
   (one threshold at a time, estimates from decisions, recommendation), STR drafter (narrative to AEGIS as pending, never
-  filed), Tuning memos (one page of evidence per threshold change with the AEGIS sign-off, document only), How it works.
-  Runbooks: `UPGRADES_RUNBOOK.md`, `MEMO_RUNBOOK.md`.
+  filed), Tuning memos (one page of evidence per threshold change with the AEGIS sign-off, document only), QC sample (four-eyes
+  check of a random sample of closed alerts, pass rates by investigator and scenario), How it works.
+  Runbooks: `UPGRADES_RUNBOOK.md`, `MEMO_RUNBOOK.md`, `QC_RUNBOOK.md`.
 
 | File | What it does |
 |---|---|
@@ -27,4 +28,5 @@ measure caught / missed / wrongly flagged, tune, save a version, export the spec
 | `btl.py` | Below-the-line testing one threshold at a time; estimates from decisions; recommendation; BTL sample |
 | `str_drafter.py` | STR narrative draft from a true-positive alert; optional guarded AI rephrase (off); sends to AEGIS |
 | `memo_pack.py` | Tuning memo per threshold change (lab before/after, decisions, below the line, AEGIS sign-off read only); pack with manifest. CLI: `python memo_pack.py` |
+| `qc_sample.py` | Four-eyes QC: stratified random sample of closed alerts, five-point scoring sheet, pass/fail by investigator and scenario, rework list; hash-chained |
 | `review_desk_app.py` | The Review desk Streamlit app (the tools above) |

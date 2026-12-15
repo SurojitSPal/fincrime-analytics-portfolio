@@ -1,9 +1,10 @@
 """ARGUS Review desk: the Dec 2026 upgrades in their own app, beside the Scenario lab.
 
-Five tabs on the left: Alert review (disposition loop), Below-the-line testing, STR drafter, Tuning memos, How it works.
+Six tabs on the left: Alert review (disposition loop), Below-the-line testing, STR drafter, Tuning memos, QC sample
+(four-eyes check of closed alerts), How it works.
 Synthetic data only, built by generator.py with the same settings as the Scenario lab, so the same seed gives the same
 alerts and the same decisions in both. Runs on http://127.0.0.1:8767. The ARGUS dashboard sidebar links straight to
-each tab with ?tab=review, ?tab=btl, ?tab=str, ?tab=memo or ?tab=how.
+each tab with ?tab=review, ?tab=btl, ?tab=str, ?tab=memo, ?tab=qc or ?tab=how.
 
 Run from this folder:  streamlit run review_desk_app.py --server.port 8767
 """
@@ -26,6 +27,7 @@ import generator as G  # noqa: E402
 import integrations as I  # noqa: E402
 import lab as L  # noqa: E402
 import memo_pack as MP  # noqa: E402
+import qc_sample as QC  # noqa: E402
 import rules as R  # noqa: E402
 import str_drafter as STR  # noqa: E402
 import versions as V_  # noqa: E402
@@ -89,11 +91,11 @@ if "cfg" not in st.session_state:
 cfg = st.session_state["cfg"]
 
 TABS = {"review": "🔎 Alert review", "btl": "📉 Below-the-line", "str": "📝 STR drafter", "memo": "🗂 Tuning memos",
-        "how": "ℹ️ How it works"}
+        "qc": "✅ QC sample", "how": "ℹ️ How it works"}
 want = st.query_params.get("tab", "review")
 sb = st.sidebar
 sb.markdown("## 🔎 ARGUS Review desk")
-sb.caption("Investigator decisions, below-the-line testing and STR drafts, on fictional data")
+sb.caption("Investigator decisions, below-the-line testing, STR drafts and four-eyes QC, on fictional data")
 tab = sb.radio("Tab", list(TABS.values()), index=list(TABS).index(want) if want in TABS else 0, key="tab",
                label_visibility="collapsed")
 sb.markdown("### Test data")
@@ -400,6 +402,158 @@ elif tab == TABS["memo"]:
         st.download_button("Download memo pack (zip)", mp[1], mp[0], "application/zip")
     st.link_button("🧪 Save a new version in the Scenario lab ↗", LAB_URL)
 
+# ================================================================== TAB · QC sample (four eyes)
+elif tab == TABS["qc"]:
+    st.caption("A second reviewer re-checks a random sample of closed alerts against a five-point scoring sheet. The QC reviewer "
+               "must be a different person from the investigator who closed the alert. Results show pass and fail rates by "
+               "investigator and by scenario, the criteria that fail most and a rework list.")
+    say(QC.DOC_ONLY)
+    qchk = QC.verify()
+    if not qchk["ok"]:
+        st.error(f"The QC file fails its check at line {qchk['first_bad']}: {qchk['problem']}. New QC entries are blocked until it is restored.")
+    cfg_all = st.session_state["cfg"]
+
+    st.markdown("#### 1 · Draw a sample of closed alerts")
+    d1, d2, d3 = st.columns(3)
+    qc_scope = d1.radio("Closed alerts from", [f"Only {sid}", "All scenarios"], horizontal=True, key="qc_scope")
+    qc_rate = d2.slider("Share of each investigator's closed alerts (%)", 5, 50, 10, 5, key="qc_rate")
+    qc_min = d3.number_input("At least this many per investigator", 1, 20, 3, key="qc_min")
+    e1, e2, e3 = st.columns(3)
+    qc_incl_sim = e1.checkbox("Include decisions by the simulated investigator (demo)", value=True, key="qc_incl_sim")
+    qc_incl_btl = e2.checkbox("Include below-the-line sample reviews", value=False, key="qc_incl_btl")
+    qc_lead = e3.text_input("QC lead drawing the sample", "", placeholder="Name", key="qc_lead")
+    scope_sid = None if qc_scope.startswith("All") else sid
+    pop = QC.closed_population(include_simulated=qc_incl_sim, include_btl=qc_incl_btl, scenario_id=scope_sid)
+    if pop.empty:
+        st.info("No closed alerts in scope. Record decisions on the Alert review tab first (or use its simulated investigator).")
+    else:
+        st.dataframe(QC.plan(pop, qc_rate / 100, int(qc_min)), hide_index=True)
+        st.caption(f"{len(pop)} closed alerts in scope. Random within each investigator, seed {seed} (left). "
+                   "Alerts whose current decision was sampled before are not drawn again.")
+        if st.button("Draw QC sample", type="primary", disabled=not qchk["ok"]):
+            try:
+                new = QC.draw_sample(drawn_by=qc_lead, rate=qc_rate / 100, min_per_reviewer=int(qc_min), seed=seed,
+                                     scenario_id=scope_sid, include_simulated=qc_incl_sim, include_btl=qc_incl_btl)
+                st.session_state["qc_pick"] = new["sample_id"]
+                st.success(f"Drew {new['sample_id']} with {len(new['items'])} alerts.")
+                st.rerun()
+            except QC.QCError as exc:
+                st.warning(str(exc))
+
+    st.markdown("#### 2 · Review the sample")
+    smps = QC.samples()
+    if not smps:
+        st.info("No QC sample yet. Draw one above.")
+    else:
+        ids = [x["sample_id"] for x in reversed(smps)]
+        meta = {x["sample_id"]: x for x in smps}
+        cur = st.session_state.get("qc_pick")
+        pick = st.selectbox("QC sample", ids, index=ids.index(cur) if cur in ids else 0, key="qc_sample_sel",
+                            format_func=lambda i: f"{i} · {len(meta[i]['items'])} alerts · drawn {meta[i]['ts'][:16]} by {meta[i]['drawn_by']}")
+        sh = QC.sheet(pick)
+        p1, p2, p3 = st.columns(3)
+        kpi(p1, "In sample", len(sh), f"{meta[pick]['method']['rate']:.0%} per investigator, min {meta[pick]['method']['min_per_reviewer']}", T.BLUE)
+        kpi(p2, "QC done", int((sh["qc_status"] == "done").sum()), "latest review counts", COL["caught"])
+        kpi(p3, "QC pending", int((sh["qc_status"] == "pending").sum()), "waiting for a second reviewer", T.ORANGE)
+        st.dataframe(sh, hide_index=True, height=240)
+        order = list(sh.sort_values("qc_status", key=lambda x: x != "pending")["alert_id"])
+        q_id = st.selectbox("Alert to check", order, key="qc_alert",
+                            format_func=lambda a: f"{a} · {sh.set_index('alert_id').loc[a, 'investigator']} · "
+                                                  f"{sh.set_index('alert_id').loc[a, 'decision']} · {sh.set_index('alert_id').loc[a, 'qc_status']}")
+        item = next(i for i in meta[pick]["items"] if i["alert_id"] == q_id)
+        line = QC.latest_line(q_id) or {}
+        if bool(sh.set_index("alert_id").loc[q_id, "decision_changed"]):
+            st.warning("The investigator changed this decision after the sample was drawn. QC checks the decision as sampled; "
+                       "the review will be marked 'changed since sample'.")
+        with st.container(border=True):
+            st.markdown(f"**Decision under check:** {D.DECISIONS[item['decision']]} · reason: "
+                        f"{D.ALL_REASONS.get(item['reason_code'], item['reason_code'])} · by **{item['investigator']}**"
+                        f"{' (simulated)' if item['simulated'] else ''}")
+            st.markdown(f"**Investigator's note:** {line.get('note') or '(none)'}")
+            ms = line.get("measures") or {}
+            st.caption("Measures stored with the decision: " + (", ".join(f"{k} = {v}" for k, v in ms.items()) if ms else "none"))
+        has_str = QC.str_on_file(q_id, aegis_items=STR.queue_items() if aeg_ok else None)
+        tips = QC.suggest(item, line, has_str)
+        with st.expander("Look at this account (decide on your own before reading the note)"):
+            if item["account_id"] in set(ds.accounts["account_id"]) and item["scenario_id"] in cfg_all:
+                account_view(item["account_id"], lab.run(item["scenario_id"], cfg_all[item["scenario_id"]]))
+            else:
+                st.caption("This alert was closed on other test data. Set the same test data on the left to look at the account.")
+        with st.form(f"qc_form_{pick}_{q_id}"):
+            got = {}
+            for c in QC.CRITERIA:
+                got[c["key"]] = st.radio(f"{c['label']} · weight {c['weight']}{' · critical' if c['critical'] else ''}",
+                                         list(QC.SCORES), format_func=QC.SCORE_WORDS.get, horizontal=True, help=c["question"],
+                                         key=f"qc_{c['key']}_{pick}_{q_id}")
+                st.caption(f"{c['question']}  \n_Check:_ {tips[c['key']]}")
+            q_comment = st.text_area("Comments (needed when anything is short of Met)",
+                                     placeholder="e.g. Note says 'mule' but does not say what the customer was asked; STR reason not written")
+            q_who = st.text_input("QC reviewer (not the investigator)", "", placeholder="Name")
+            q_ok = st.form_submit_button("Record QC review", type="primary")
+        if q_ok:
+            try:
+                r = QC.record_review(sample_id=pick, alert_id=q_id, scores=got, qc_reviewer=q_who, comments=q_comment)
+                (st.success if r["outcome"] == "Pass" else st.error)(
+                    f"{r['outcome']} · score {r['score_pct']}%" + (f" · {'; '.join(r['fail_reasons'])}" if r["fail_reasons"] else "")
+                    + (" · added to the rework list" if r["rework"] else ""))
+            except QC.QCError as exc:
+                st.warning(str(exc))
+        with st.expander("Simulated QC reviewer (synthetic demo)"):
+            st.caption("Fills the pending QC reviews in this sample from the answer key: a wrong decision fails Correct disposition "
+                       "and STR decision; the stock simulated note gets Partly met on rationale. Every such line is marked simulated.")
+            if st.button("Fill pending QC reviews", key="qc_sim"):
+                n_q = QC.simulate(lab, pick, seed=seed)
+                st.success(f"Filled {n_q} QC reviews.")
+                st.rerun()
+
+    st.markdown("#### 3 · QC results")
+    r1, r2 = st.columns(2)
+    res_scope = r1.radio("Results for", ["All samples", "The sample selected above"], horizontal=True, key="qc_res_scope",
+                         disabled=not smps)
+    res_sim = r2.checkbox("Count simulated decisions and reviews", value=True, key="qc_res_sim",
+                          help="Untick to count only alerts closed by a named investigator and checked by a named QC reviewer.")
+    res_sample = pick if smps and res_scope.startswith("The sample") else None
+    by_inv = QC.results("investigator", include_simulated=res_sim, sample_id=res_sample)
+    by_sc = QC.results("scenario_id", include_simulated=res_sim, sample_id=res_sample)
+    tot = by_inv[by_inv["investigator"] == "All"]
+    tot = tot.iloc[0] if len(tot) else None
+    k = st.columns(4)
+    kpi(k[0], "QC reviewed", int(tot["reviewed"]) if tot is not None else 0,
+        f"of {int(tot['sampled'])} sampled" if tot is not None else "nothing sampled", T.BLUE)
+    kpi(k[1], "Pass rate", f"{tot['pass_rate_pct']}%" if tot is not None and tot["pass_rate_pct"] is not None else "n/a",
+        f"pass mark {QC.PASS_MARK:.0f}%, no critical miss", COL["caught"])
+    kpi(k[2], "Average score", f"{tot['avg_score_pct']}%" if tot is not None and tot["avg_score_pct"] is not None else "n/a",
+        "weighted scoring sheet", COL["also"])
+    kpi(k[3], "Rework", int(tot["rework"]) if tot is not None else 0, "QC disagrees with the decision", COL["missed"])
+    shown = by_inv[(by_inv["investigator"] != "All") & by_inv["reviewed"].astype(int).gt(0)]
+    if len(shown):
+        fig = go.Figure()
+        fig.add_bar(x=shown["investigator"], y=shown["passed"], name="Pass", marker_color=COL["caught"])
+        fig.add_bar(x=shown["investigator"], y=shown["failed"], name="Fail", marker_color=COL["missed"])
+        st.plotly_chart(fig_base(fig.update_layout(barmode="stack", title="QC outcome by investigator"), 280), config=PLAIN, key="qc_inv")
+    st.markdown("**By investigator**")
+    st.dataframe(by_inv, hide_index=True)
+    st.markdown("**By scenario**")
+    st.dataframe(by_sc, hide_index=True)
+    st.markdown("**By criterion** (where reviews fall short)")
+    st.dataframe(QC.criterion_results(include_simulated=res_sim, sample_id=res_sample), hide_index=True)
+    rw = QC.rework_list(include_simulated=res_sim)
+    st.markdown(f"**Rework list** · {len(rw)} alert(s)")
+    if len(rw):
+        st.dataframe(rw, hide_index=True)
+        st.caption("Open each on the Alert review tab and record a new decision with a note. QC does not change decisions.")
+    else:
+        st.caption("Nothing to rework.")
+    x1, x2, x3 = st.columns(3)
+    x1.download_button("Download QC results (Markdown)", QC.report_markdown(include_simulated=res_sim, sample_id=res_sample),
+                       "ARGUS_QC_results.md", "text/markdown", width="stretch")
+    x2.download_button("Download QC reviews (CSV)", QC.reviews(include_simulated=res_sim, sample_id=res_sample)
+                       .drop(columns=["scores"], errors="ignore").to_csv(index=False), "ARGUS_QC_reviews.csv", "text/csv", width="stretch")
+    x3.download_button("Download blank scoring sheet", QC.scoring_sheet_markdown(), "ARGUS_QC_scoring_sheet.md", "text/markdown",
+                       width="stretch")
+    with st.expander(f"QC history (audit trail) · chain check {'OK' if qchk['ok'] else 'FAILED'} · {qchk['lines']} lines"):
+        st.dataframe(pd.DataFrame([{k_: v for k_, v in e.items() if k_ not in ("items", "scores")} for e in QC.load()]), hide_index=True)
+
 
 # ================================================================== TAB · How it works
 else:
@@ -422,12 +576,19 @@ else:
    both versions re-run on the same test data (and checked against the saved result), the investigators' decisions on
    the affected alerts, the below-the-line view and the AEGIS sign-off, read only. Download one memo, or the whole pack
    as a zip with a SHA-256 manifest. The memo is a document only: it never approves, files or changes anything.
+5. **QC sample (four eyes).** A random sample of closed alerts, stratified so every investigator is checked (default 10%
+   of each investigator's closed alerts, at least 3). A second reviewer, never the investigator who closed the alert,
+   scores each one on five points: rationale quality, evidence on file, correct disposition, STR decision and
+   timeliness. Pass needs 80% and no "Not met" on the two critical points (disposition, STR decision). Results show pass
+   and fail rates by investigator and by scenario, the criteria that fall short most, and a rework list. QC never
+   changes a decision; samples and reviews sit in their own hash-chained file.
 
 **Words**
 - **Precision from decisions**: what a bank can measure without an answer key. It cannot show missed mules, which is why
   below-the-line samples are reviewed on purpose.
 - **Simulated investigator**: fills decisions from the answer key for a demo, wrong on a share you choose. Every such line
-  is marked simulated and can be left out.
+  is marked simulated and can be left out. The QC tab has a simulated QC reviewer, marked the same way.
+- **Four eyes**: a second, different person checks the work of the first before it is relied on.
 
 Data here is fictional, built by the same generator as the Scenario lab. Keep the test data settings the same in both apps.
 """)
