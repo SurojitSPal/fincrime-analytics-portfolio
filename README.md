@@ -8,36 +8,34 @@ A portfolio of financial-crime analytics projects built on real-world AML/CFT an
 
 ---
 
-## Start here: ARGUS
+## Lead project: ARGUS
 
 [![ARGUS dashboard on synthetic demo data](argus/docs/images/01_dashboard.png)](./argus)
 
-**[ARGUS](./argus)** links cyber-fraud complaints on shared accounts to surface probable mule hubs and explain why each one was flagged. The records shown are fictional. ARGUS uses no generative AI; its one machine-learning model is an explainable risk score (Phase 8).
+**[ARGUS](./argus)** links cyber-fraud complaints on shared accounts to surface probable mule hubs and explain why each one was flagged. It covers the full transaction-monitoring cycle on synthetic data: ingest an NCRP-style complaint file, reconstruct the money trail, score accounts with one explainable risk model, and review the results on a dashboard. The records shown are fictional. ARGUS uses no generative AI; its one machine-learning model is an explainable risk score (Phase 8).
 
-## Why this portfolio exists
+**Status: built (Phases 1 to 11), on synthetic data.** [See the screenshots](./argus#screenshots)
 
-Built as the hands-on capstone work for the IIT Kanpur Professional Certificate in Data Analytics and Generative AI, and extended into a standing body of work aimed at European financial-crime roles (transaction monitoring, fraud analytics, financial-crime data science) at institutions such as banks, payment firms, and fintechs operating under EU AMLR, DORA, and the EU AI Act.
+## Add-ons to ARGUS
 
-Indian banking fraud-ops experience — NCRP/I4C complaint handling, mule-network detection on production transaction-monitoring platforms, cyber-fraud response — is treated here as a differentiating asset, not a gap: the typologies, investigative discipline, and regulatory literacy transfer directly to the European AML/CFT context.
+Each add-on extends ARGUS with one part of the work a bank's financial-crime team does around detection: testing, tuning, review and governance. The Scenario lab and the Review desk open in their own pane, with direct links from the ARGUS dashboard. THEMIS and AEGIS run as separate apps beside it.
 
-## Portfolio structure
-
-Each project follows a mythological naming convention and is built end-to-end — problem framing, data, method, EU regulatory alignment, and deliverables — using one locked toolset, so the portfolio reads as one coherent body of work rather than disconnected exercises.
-
-| Project | Focus | Status |
+| Add-on | What it adds to ARGUS | Status |
 |---|---|---|
-| [`argus/`](./argus) | Cyber-fraud network intelligence — mule-network reconstruction from complaint data, graph analytics, syndicate detection | **Built (Phases 1 to 11), on synthetic data.** [See the screenshots](./argus#screenshots) |
-| [`themis/`](./themis) | Transaction-monitoring threshold effectiveness and tuning — calibration evidence, coverage/gap analysis, interactive tuning console | Built: phases 0 to 7 (ATLAS data-quality check, rule engine, tuning agents, change register, release gate), runs in no-model mode; Blueprint v2.0 in repo |
-| [`typhon/`](./typhon) | Hybrid rules + ML + GenAI alert triage and SAR-drafting framework | Spec locked (5,000-row / 98-account synthetic dataset, PostgreSQL schema); generator code to be (re)built |
-| [`nemesis/`](./nemesis) | Adversarial robustness red-teaming of TYPHON's detection logic | Unit 1 spec locked (four-tab workbook); workbook to be (re)built |
+| [Scenario lab](./argus/scenario_lab) | Plants known mule typologies in synthetic data, tests detection scenarios against them, and keeps every threshold version with a fingerprint | Built |
+| [Review desk](./argus/scenario_lab) | Alert review with reason codes, below-the-line testing, STR narrative drafting, and a one-page tuning memo per threshold change | Built |
+| [THEMIS](./themis) | A full scenario tuning cycle: coverage gaps and overlaps, proposed changes tested on months the proposer never saw, a change register and a release gate | Built (phases 0 to 7) |
+| [ATLAS](./themis/atlas) (inside THEMIS) | Data-quality check that runs before any tuning, so changes are never made on broken data | Built |
+| [AEGIS](./aegis) | AI and model governance: inventory, EU AI Act and RBI FREE-AI classification, model card, monitoring tests and two-person sign-off for every change | Built |
 
-See [`docs/PORTFOLIO-OVERVIEW.md`](./docs/PORTFOLIO-OVERVIEW.md) for the full narrative, toolset rationale, and the division of labour behind how this portfolio is built.
+All add-ons share one approval queue and audit log ([`agentcore/`](./agentcore)). Nothing is approved, filed or changed without a named owner and reviewer signing it off.
 
-## Locked toolset
+## How it was built
 
-Excel · PostgreSQL / SQL (T-SQL where project-specific) · Python (Pandas, NumPy, scikit-learn, NetworkX) · Tableau · Power BI · Streamlit (declared interaction layer) · GenAI integration
-
-Deliberately **excluded**: Neo4j, FastAPI, React, Docker, XGBoost, LightGBM, SHAP, HDBSCAN, ARIMA/Prophet, R, Azure — kept out to stay honestly scoped to what is built and defensible, not to signal a production platform this isn't.
+- **My part:** problem framing, typologies, detection logic, thresholds, test design, review of every result, and sign-off. These are the calls I defend in interviews.
+- **Code:** written with Claude under my direction (see [Division of labour](./docs/PORTFOLIO-OVERVIEW.md#division-of-labour)).
+- **Built with:** PostgreSQL and SQL, Python (pandas, NumPy, scikit-learn, NetworkX) and Streamlit.
+- **Deliberately left out:** Neo4j, FastAPI, React, Docker, XGBoost, LightGBM, SHAP, R and cloud platforms, to stay honestly scoped to what is built and defensible, not to signal a production platform this isn't.
 
 Reference frameworks drawn on throughout: FATF, Europol, FinCEN, EBA, Chainalysis, Elliptic, TRM Labs typology taxonomies; EU AMLR, DORA, EU AI Act, AMLA supervisory architecture.
 
@@ -48,18 +46,6 @@ Reference frameworks drawn on throughout: FATF, Europol, FinCEN, EBA, Chainalysi
 ## Analytical language standards
 
 Throughout this portfolio: confirmed fact, observed pattern, statistical association, and model inference are kept strictly separate. Outputs are framed as probability-tiered investigative leads, not verdicts. Honesty about limitations — including false positives and incomplete coverage — is treated as a deliverable in its own right, not a weakness to hide.
-
-## THEMIS: agentic transaction-monitoring scenario tuning
-
-THEMIS answers one question a TM team faces every year: are our scenarios tuned to catch what they are meant to catch, and how would we change them safely? One tuning cycle finds coverage gaps and overlaps, scores every scenario, proposes changes on the tuning months, tests them on months the proposer never saw, writes the change memo and puts every change in front of named approvers. Only an approved change reaches the rulebook, and it can be rolled back in one step. Synthetic data only.
-
-Details, results and run steps: [`themis/README.md`](./themis/README.md).
-
-## AEGIS: agentic AI governance for financial-crime models
-
-Designed by Surojit S Pal; code written by Claude to his specification. Fictional data only.
-
-Five agents (inventory, classification, model card, monitoring, change), one fixed code supervisor and one human approval queue. Built on the shared [`agentcore/`](./agentcore) layer, which THEMIS and ATLAS also use. Details: [`aegis/README.md`](./aegis/README.md).
 
 ---
 

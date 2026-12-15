@@ -51,7 +51,7 @@ These notes come from the Solution Blueprint v1.1 README, written before the bui
 
 ### Scope
 
-THEMIS is an analytics toolkit for tuning the rule layer and evidencing that its thresholds work. It is not a triage engine (that is [TYPHON](../typhon)'s job) and not a deployed platform. It may refer to an ML score, but what it delivers is calibration evidence, written for regulators from the start.
+THEMIS is an analytics toolkit for tuning the rule layer and evidencing that its thresholds work. It is not an alert triage engine and not a deployed platform. It may refer to an ML score, but what it delivers is calibration evidence, written for regulators from the start.
 
 ### Core question
 
@@ -77,7 +77,7 @@ For a given rule threshold: what does it catch, what does it miss, and what woul
 
 ### Dataset strategy
 
-THEMIS does not reuse the TYPHON dataset file. It extends the same generator architecture TYPHON was built on, scaled to about 500–1,000 accounts across the segments above. It adds typology injection and deliberately dense values near each threshold, so that sensitivity curves and BTL estimates are statistically meaningful rather than decorative. The portfolio gets one coherent synthetic data lineage (TYPHON → THEMIS → NEMESIS) without three projects standing on one identical file.
+THEMIS has its own synthetic generator, built in the ARGUS style and scaled to about 500–1,000 accounts across the segments above. It adds typology injection and deliberately dense values near each threshold, so that sensitivity curves and BTL estimates are statistically meaningful rather than decorative.
 
 ### EU regulatory framing
 

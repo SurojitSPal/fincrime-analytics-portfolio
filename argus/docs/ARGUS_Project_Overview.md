@@ -20,7 +20,7 @@ Author: Surojit S Pal, CAMS
 
 ## 2. Why the name
 
-ARGUS is a backronym — **A**dvanced **R**isk & **G**raph **U**nified **S**ystem — naming what the system does on every axis: advanced analytics, financial-crime risk, graph-based network analysis, unifying multiple datasets into one end-to-end system. It's also the hundred-eyed watchman of Greek myth who never fully sleeps — the right metaphor, since the whole point is to see the network that individual complaints hide. It follows the mythological naming convention used across the portfolio (THEMIS, TYPHON, NEMESIS).
+ARGUS is a backronym — **A**dvanced **R**isk & **G**raph **U**nified **S**ystem — naming what the system does on every axis: advanced analytics, financial-crime risk, graph-based network analysis, unifying multiple datasets into one end-to-end system. It's also the hundred-eyed watchman of Greek myth who never fully sleeps — the right metaphor, since the whole point is to see the network that individual complaints hide. Its add-ons follow the same mythological naming (THEMIS, ATLAS, AEGIS).
 
 ## 3. Data — synthetic only
 
