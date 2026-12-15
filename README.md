@@ -1,6 +1,6 @@
 # FinCrime Analytics Portfolio
 
-A portfolio of financial-crime analytics projects built on real-world AML/CFT and fraud-investigation experience, aimed at transaction-monitoring and financial-crime analytics roles in Europe, aligned to the EU AMLR and AMLA framework.
+A portfolio of financial-crime analytics projects built on real-world AML/CFT and fraud-investigation experience, aimed at transaction-monitoring and financial-crime analytics roles in India, East Asia and Europe. It draws on India's RBI and PMLA framework and is aligned to the EU AMLR and AMLA framework.
 
 **Author:** Surojit S Pal — CAMS, NISM Series XXIV, CAIIB, ECBA (IIBA), IFSCA Certified Business Analyst. ~13 years in banking, including hands-on work in fraud risk management covering mule-account detection, cyber-enabled fraud response, and transaction-monitoring investigation under India's AML/CFT and PMLA framework.
 

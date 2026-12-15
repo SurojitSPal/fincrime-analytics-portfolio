@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This portfolio exists to demonstrate hands-on financial-crime analytics capability — not coursework completion — for European AML/CFT, transaction-monitoring, and financial-crime analytics roles, building on hands-on Indian banking fraud-risk operations experience.
+This portfolio exists to demonstrate hands-on financial-crime analytics capability — not coursework completion — for AML/CFT, transaction-monitoring, and financial-crime analytics roles in India, East Asia and Europe, building on hands-on Indian banking fraud-risk operations experience.
 
-Target institutions span traditional banks, payment/fintech firms, and the emerging EU supervisory architecture (e.g. AMLA, Frankfurt).
+Target institutions span banks and their global capability centres, payment and fintech firms, and supervisory bodies in India, East Asia and Europe.
 
 ## The person behind it
 
@@ -14,7 +14,7 @@ Built by an AML/CFT practitioner with hands-on experience in:
 - Cyber-enabled fraud investigation and response
 - Prior branch-banking and risk-based compliance audit experience (KYC, AML, PMLA)
 
-That production exposure is treated throughout this portfolio as a **differentiation asset**: the typology knowledge, investigative instincts, and regulatory literacy are real and transferable — this portfolio is where they're translated into an analytics engineering body of work built against European frameworks.
+That production exposure is treated throughout this portfolio as a **differentiation asset**: the typology knowledge, investigative instincts, and regulatory literacy are real and transferable — this portfolio is where they're translated into an analytics engineering body of work built against Indian and European frameworks.
 
 ## Naming convention
 
