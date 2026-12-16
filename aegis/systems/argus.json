@@ -6,7 +6,7 @@
   "attested_on": "PENDING: owner to confirm these facts",
   "purpose": "Find likely mule accounts in cyber-fraud complaints (NCRP-style data) and queue them for analyst review.",
   "decision_role": "advisory",
-  "users": ["fraud analysts", "FRMC reviewers"],
+  "users": ["fraud analysts", "fraud risk reviewers"],
   "affected_people": ["holders of accounts named in cyber-fraud complaints"],
   "possible_actions_downstream": ["analyst review", "debit freeze or lien after human decision", "report to authorities after human decision"],
   "facts": {
