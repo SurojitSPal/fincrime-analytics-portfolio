@@ -29,11 +29,6 @@ DEMO_DIRS = [HERE.parent / "data", HERE.parent / "data_seed"]
 
 
 # ------------------------------------------------------------------ helpers
-def kpi(col, label, value, sub, colour):
-    col.markdown(f'<div class="kpi" style="--c:{colour}"><div class="l">{label}</div><div class="v">{value}</div>'
-                 f'<div class="s">{sub}</div></div>', unsafe_allow_html=True)
-
-
 def title(text):
     st.markdown(f'<div class="card-title">{text}</div>', unsafe_allow_html=True)
 
@@ -181,16 +176,17 @@ except Exception as e:
     st.error(f"Could not prepare the data: {e}")
     st.stop()
 
-sb.markdown("### 3 · Tune the view")
+sb.markdown("### 2 · Adjust the view")
 unit = "lakh" if sb.radio("Money unit", ["₹ lakh", "₹ crore"], horizontal=True) == "₹ lakh" else "crore"
 show_ids = sb.toggle("Show real account IDs", value=False, help="Off: hubs appear as Hub01, Hub02... Keep it off for any screen-share or printout.")
-with sb.expander("Hub rule (same as the governed scorer)"):
-    s_cut = st.slider("Hub score at or above", 40, 100, E.DEFAULT_SCORE_CUTOFF)
-    c_cut = st.slider("or complaints touching account at or above", 2, 20, E.DEFAULT_COMPLAINT_CUTOFF)
+with sb.expander("Hub rule (same cut-offs as the governed scorer)"):
+    s_cut = st.slider("Flag as a hub if the hub score is at least", 40, 100, E.DEFAULT_SCORE_CUTOFF,
+                      help="Hub score runs from 0 to 100: fan-in 40 points, complaints 40, speed 20.")
+    c_cut = st.slider("or if the account is linked to at least this many complaints", 2, 20, E.DEFAULT_COMPLAINT_CUTOFF)
 scores, alias = E.apply_hub_rule(scores_all, s_cut, c_cut)
 CLOCK["known"] = bool(ds.health.get("clock_known", True))
 
-show_d = sb.toggle("District dots in state sketches", value=True)
+show_d = sb.toggle("Show district dots on the state outlines", value=True)
 fit = sb.radio("Screen fit", ["Compact (laptop)", "Standard", "Large display"], index=1, horizontal=False,
                help="Scales the charts and number tiles to your screen. Pick Compact for a small laptop, Large for a big monitor or projector.")
 _k = {"Compact (laptop)": 0.78, "Standard": 1.0, "Large display": 1.2}[fit]
@@ -439,7 +435,7 @@ if page == PAGES[0]:
             if sct is None or (hasattr(sct, "empty") and sct.empty):
                 st.info("No sub category, modus or state column in the file.")
             else:
-                sel = st.dataframe(P.style_subcat(sct, unit), width="stretch", height=P.PANEL_H - 34, on_select="rerun",
+                sel = st.dataframe(P.style_subcat(sct, unit, ds.ncrp), width="stretch", height=P.PANEL_H - 34, on_select="rerun",
                                    selection_mode="single-row", key=f"sct_{nk}", column_config=P.SUBCAT_COLUMNS)
                 if sel.selection.rows:
                     val = sct.index[sel.selection.rows[0]]
@@ -477,7 +473,7 @@ if page == PAGES[0]:
                                   help="Orders the 10 state sketches. Hub-linked = the victim's money reached a probable mule hub.")
             st.markdown(C.hotspot_list_html(v, unit, metric, 10, show_d), unsafe_allow_html=True)
             st.caption("Each state is scaled to fit its card, so sizes are not comparable. Dots are districts (bigger = more complaints). "
-                       "Victim-side geography: mule accounts carry no location in this data. Display-grade outlines.")
+                       "These are victims' states: mule accounts carry no location in this data. Outlines are approximate, for display only.")
 
 # ================================================================== TAB 2 · Ask ARGUS (question boxes)
 elif page == PAGES[1]:
@@ -540,13 +536,13 @@ elif page == PAGES[2]:
         hero(f"Hub profile · {p['display']}", f"Rank {p['rank']} of {p['n_hubs']} probable hubs &nbsp;·&nbsp; score {p['score']:.1f} &nbsp;·&nbsp; "
              f"flagged because {' and '.join(p['reasons']) or 'of the current cut-offs'}", "Investigative lead, not a verdict")
         st.caption("This page uses the whole file, not the state and date filters. Other accounts are masked (Acct001, Cmp0001) unless real IDs are switched on.")
-        cols = st.columns(6)
-        kpi(cols[0], "Complaints touched", f"{kk['complaints']:,}", f"victim loss {C.money(p['victim_loss'], unit, 1)}", T.KPI_COLOURS[0])
-        kpi(cols[1], "Money in", C.money(kk["received"], unit, 1), f"{kk['in_txns']:,} transfers · {kk['share_of_hub_money']:.0f}% of all hub money", T.KPI_COLOURS[1])
-        kpi(cols[2], "Money out", C.money(kk["sent_on"], unit, 1), f"{kk['out_txns']:,} transfers · {kk['pass_through_pct']:.0f}% passed on", T.KPI_COLOURS[2])
-        kpi(cols[3], "Left in account", C.money(kk["retained"], unit, 1), "in minus out, as per the file", T.KPI_COLOURS[3])
-        kpi(cols[4], "Unique senders", f"{kk['unique_senders']:,}", f"{kk['unique_receivers']:,} unique receivers", T.KPI_COLOURS[4])
-        kpi(cols[5], "Fastest pass-through", fmt_drain(kk["fastest_drain"]), f"typical {fmt_drain(p['median_gap'])}", T.KPI_COLOURS[5])
+        st.markdown(P.band_html([
+            ("Complaints touched", f"{kk['complaints']:,}", f"victim loss {C.money(p['victim_loss'], unit, 1)}"),
+            ("Money in", C.money(kk["received"], unit, 1), f"{kk['in_txns']:,} transfers · {kk['share_of_hub_money']:.0f}% of all hub money"),
+            ("Money out", C.money(kk["sent_on"], unit, 1), f"{kk['out_txns']:,} transfers · {kk['pass_through_pct']:.0f}% passed on"),
+            ("Retained in account", C.money(kk["retained"], unit, 1), "money in minus money out, as per the file"),
+            ("Unique senders", f"{kk['unique_senders']:,}", f"{kk['unique_receivers']:,} unique receivers"),
+            ("Fastest pass-through", fmt_drain(kk["fastest_drain"]), f"typical {fmt_drain(p['median_gap'])}")]), unsafe_allow_html=True)
         st.markdown("")
         st.plotly_chart(C.hub_signals(p, s_cut), width="stretch", config=PLAIN)
         r1 = st.columns(2)
@@ -587,7 +583,7 @@ elif page == PAGES[2]:
                          f"Complaints touched {kk['complaints']:,} · victim loss {C.money(p['victim_loss'], unit, 1)}",
                          f"Money in {C.money(kk['received'], unit, 1)} ({kk['in_txns']:,} transfers) · money out "
                          f"{C.money(kk['sent_on'], unit, 1)} ({kk['out_txns']:,} transfers, {kk['pass_through_pct']:.0f}% passed on) · "
-                         f"left in account {C.money(kk['retained'], unit, 1)}",
+                         f"retained in account {C.money(kk['retained'], unit, 1)}",
                          f"Unique senders {kk['unique_senders']:,} · unique receivers {kk['unique_receivers']:,} · fastest pass-through "
                          f"{fmt_drain(kk['fastest_drain'])} · typical {fmt_drain(p['median_gap'])}")
             hub_key = f"{source_label}|{p['hub_id']}|{show_ids}|{unit}|{s_cut}|{c_cut}"
@@ -644,6 +640,7 @@ elif page == PAGES[3]:
     r[0].plotly_chart(C.top_states(v, unit), width="stretch", config=PLAIN)
     r[1].plotly_chart(C.drain(v), width="stretch", config=PLAIN)
     r[2].plotly_chart(C.depth(v), width="stretch", config=PLAIN)
+    st.caption("Bar colours show each value as a share of the largest one in the chart.")
     r = st.columns(2)
     r[0].plotly_chart(C.pareto(v, show_ids, unit), width="stretch", config=PLAIN)
     r[1].plotly_chart(C.benford(v), width="stretch", config=PLAIN)
@@ -698,7 +695,7 @@ checked against that scorer on synthetic data by an automated test.
 
 **What it is not.**
 - Not an approved run. Nothing is stored, audit-chained or maker-checker approved. Official results come from the governed pipeline.
-- Scores are computed over the accounts in the uploaded file; a full production run includes more accounts, so scaling can differ slightly.
+- Scores are worked out only from the accounts in the uploaded file. A full governed run sees more accounts, so an account's score and rank there can be a little different.
 - Victim-side geography only. Mule accounts carry no location here, so the hotspot states are the victims' states, not where the mules sit.
 - The Ask ARGUS boxes are ready-made questions answered by fixed calculations on the file. No AI service is called.
   With an NCRP export, the 115 questions in 8 groups are used; if a question needs a column the file lacks, the answer says so.
@@ -706,7 +703,7 @@ checked against that scorer on synthetic data by an automated test.
   account (or UTR) matches it, so a "sender" exists only where the file records that onward transfer. Each victim counts as its own sender.
 - The disputed amount of a complaint is counted once (its first-layer rows), never added down the layers.
 - If the dates carry no time of day, pass-through speed is shown in days and the hour chart is not meaningful.
-- District dots use approximate centres. Boundaries are display-grade, not survey-grade.
+- District dots use approximate centres. State outlines are approximate and for display only, not survey-grade.
 - Money values are as reported in the file (no reconciliation to bank ledgers).
 - Output is a lead for an investigator, never a verdict on a person.
 

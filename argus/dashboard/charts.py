@@ -37,7 +37,7 @@ def _base(fig, title=None, h=330, legend=False):
         font=dict(family=T.FONT, color=T.TEXT, size=12), showlegend=legend,
         legend=dict(orientation="h", y=1.0, x=1, xanchor="right", yanchor="bottom", font=dict(color=T.MUTED)),
         hoverlabel=dict(bgcolor="#0B1530", font_color="#fff", bordercolor="#22C7FF"),
-        title=dict(text=title or "", x=0.01, font=dict(size=14, color=T.TEXT)))
+        title=dict(text=title or "", x=0.01, font=dict(size=14, color=T.GOLD_T)))
     fig.update_xaxes(gridcolor=T.GRID, zerolinecolor=T.GRID, linecolor=T.GRID, tickfont=dict(color=T.MUTED))
     fig.update_yaxes(gridcolor=T.GRID, zerolinecolor=T.GRID, linecolor=T.GRID, tickfont=dict(color=T.MUTED))
     return fig
@@ -135,7 +135,7 @@ def top_states(v, unit="lakh", n=10):
                            customdata=np.c_[s["complaints"], pct], hovertemplate="%{y}<br>Loss %{x:,.2f}<br>Complaints %{customdata[0]}"
                            "<br>Intensity %{customdata[1]:.0f}%<extra></extra>"))
     fig.update_xaxes(title=UNITS[unit][1], showgrid=True)
-    return _base(fig, "Top states by loss (colour = % of the top state)", 270)
+    return _base(fig, "Top states by victim loss", 320)
 
 
 
@@ -154,7 +154,7 @@ def top_hubs(v, unit="lakh", n=10, show_ids=False):
                            "<br>Intensity %{customdata[2]:.0f}%<br><i>Click to open hub profile</i><extra></extra>"))
     fig.update_xaxes(title=f"Funds received ({UNITS[unit][1]})")
     fig.update_layout(clickmode="event+select")
-    return _base(fig, "Top probable mule hubs (colour = % of the top hub) - click a bar", 270)
+    return _base(fig, "Top probable mule hubs by money received · click a bar", 270)
 
 
 
@@ -173,7 +173,7 @@ def hub_bubble(v, show_ids=False):
     fig.update_layout(clickmode="event+select")
     fig.update_xaxes(title="Complaints touching the account")
     fig.update_yaxes(title="Hub score")
-    return _base(fig, "Hub score vs complaints (size = money received) - click a bubble", 360)
+    return _base(fig, "Hub score against complaints · bubble size = money received · click a bubble to open the hub", 360)
 
 
 def pareto(v, show_ids=False, unit="lakh"):
@@ -187,7 +187,7 @@ def pareto(v, show_ids=False, unit="lakh"):
                              name="Cumulative %", yaxis="y2"))
     fig.update_layout(yaxis2=dict(overlaying="y", side="right", range=[0, 105], gridcolor="rgba(0,0,0,0)", ticksuffix="%", tickfont=dict(color=T.GOLD)))
     fig.update_xaxes(tickangle=-45)
-    return _base(fig, "How concentrated is the money? (Pareto of hubs)", 340, legend=True)
+    return _base(fig, "Share of hub money held by the top hubs (Pareto)", 320, legend=True)
 
 
 # ---------------------------------------------------------------- time and shape
@@ -223,7 +223,7 @@ def depth(v):
                            text=d["complaints"], textposition="outside", cliponaxis=False, textfont=dict(color=T.TEXT)))
     fig.update_xaxes(title="Layers (hops) per complaint")
     fig.update_yaxes(title="Complaints")
-    return _base(fig, "How deep do the trails go?", 320)
+    return _base(fig, "Complaints by number of layers", 320)
 
 
 def heatmap(v):
@@ -234,12 +234,12 @@ def heatmap(v):
     if not v["heat_has_hours"]:
         s = h.sum(axis=1)
         fig = go.Figure(go.Bar(x=days, y=s.values, marker=dict(color=s.values, colorscale=T.SCALE_HEAT)))
-        return _base(fig, "Transfers by weekday (the file has dates but no times)", 320)
+        return _base(fig, "Transfers by weekday (file has dates, no times)", 320)
     fig = go.Figure(go.Heatmap(z=h.values, x=[f"{i:02d}" for i in range(24)], y=days, colorscale=T.SCALE_HEAT, xgap=2, ygap=2,
                                colorbar=dict(thickness=8, tickfont=dict(color=T.MUTED)), hovertemplate="%{y} %{x}:00<br>%{z} transfers<extra></extra>"))
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(title="Hour of day")
-    return _base(fig, "When does the money move? (weekday × hour)", 320)
+    return _base(fig, "Transfers by weekday and hour", 320)
 
 
 def drain(v):
@@ -249,7 +249,7 @@ def drain(v):
     fig = go.Figure(go.Bar(x=d["speed"], y=d["hubs"], marker=dict(color=[T.CORAL, T.ORANGE, T.GOLD, T.MINT, T.CYAN, T.BLUE]),
                            text=d["hubs"], textposition="outside", cliponaxis=False, textfont=dict(color=T.TEXT)))
     fig.update_yaxes(title="Hubs")
-    return _base(fig, "How fast do hubs pass money on?", 320)
+    return _base(fig, "How fast hubs pass money on", 320)
 
 
 def benford(v):
@@ -264,7 +264,7 @@ def benford(v):
                              marker=dict(size=7)))
     fig.update_xaxes(title="First digit of amount", dtick=1)
     fig.update_yaxes(title="% of transfers", ticksuffix="%")
-    return _base(fig, f"Benford check: {b['level']} (MAD {b['mad']:.4f}, n={b['n']:,})", 320, legend=True)
+    return _base(fig, f"Benford first-digit test: {b['level']} (MAD {b['mad']:.4f}, n = {b['n']:,})", 320, legend=True)
 
 
 def sankey(v, unit="lakh"):
@@ -283,7 +283,7 @@ def sankey(v, unit="lakh"):
                               node=dict(label=nodes, color=[cols[n] for n in nodes], pad=14, thickness=16, line=dict(color="#fff", width=0.4)),
                               link=dict(source=src, target=tgt, value=val, color=rgba,
                                         hovertemplate="%{source.label} → %{target.label}<br>%{value:,.2f} " + UNITS[unit][1] + "<extra></extra>")))
-    return _base(fig, f"Where the money comes from and goes ({UNITS[unit][1]}): victim state → hub → {v.get('sankey_end', 'channel')}", 460)
+    return _base(fig, f"Money trail ({UNITS[unit][1]}): victim state → hub → {v.get('sankey_end', 'channel')}", 460)
 
 
 def layers_chart(v):
@@ -296,7 +296,7 @@ def layers_chart(v):
                            customdata=np.c_[d["complaints"], d["accounts"]],
                            hovertemplate="%{x}<br>%{customdata[0]} complaints reach this layer (%{y:.0f}%)<br>%{customdata[1]} accounts<extra></extra>"))
     fig.update_yaxes(title="% of complaints reaching the layer", range=[0, 118], ticksuffix="%")
-    return _base(fig, "How far do complaints travel? (green under 40%, yellow 40-80%, red over 80%)", 340)
+    return _base(fig, "Share of complaints reaching each layer (green under 40%, yellow 40 to 80%, red over 80%)", 340)
 
 
 # ---------------------------------------------------------------- hub profile page
@@ -335,7 +335,7 @@ def hub_layers(p, unit="lakh"):
     fig = go.Figure(go.Bar(x=d["layer"], y=d["money"] / UNITS[unit][0], marker_color=T.VIOLET,
                            text=d["transfers"].astype(str) + " txns", textposition="outside", cliponaxis=False, textfont=dict(color=T.TEXT)))
     fig.update_yaxes(title=UNITS[unit][1])
-    return _base(fig, "At which layer money reaches this hub", 300)
+    return _base(fig, "Layer where money arrives", 300)
 
 
 def hub_hours(p):
@@ -343,8 +343,8 @@ def hub_hours(p):
     if h is None or h.sum() == 0:
         return empty("No usable times for this hub")
     fig = go.Figure(go.Bar(x=[f"{i:02d}" for i in h.index], y=h.values, marker_color=[T.ORANGE if i < 6 or i >= 22 else T.TEAL for i in h.index]))
-    fig.update_xaxes(title="Hour of day (orange = night, 22:00-06:00)")
-    return _base(fig, "When money arrives", 300)
+    fig.update_xaxes(title="Hour of day (orange = night, 22:00 to 06:00)")
+    return _base(fig, "Credits by hour of day", 300)
 
 
 def hub_gaps(p):
@@ -358,7 +358,7 @@ def hub_gaps(p):
                            text=cnt.values, textposition="outside", cliponaxis=False, textfont=dict(color=T.TEXT)))
     fig.update_xaxes(title="Time from credit to next debit (red = fastest)")
     fig.update_yaxes(title="Credits")
-    return _base(fig, "How fast the money leaves", 300)
+    return _base(fig, "Time from credit to next debit", 300)
 
 
 def hub_states(p, unit="lakh"):
@@ -369,7 +369,7 @@ def hub_states(p, unit="lakh"):
     fig = go.Figure(go.Bar(y=s["state"], x=s["loss"] / UNITS[unit][0], orientation="h", marker_color=[T.band_colour(x) for x in pct],
                            text=s["complaints"].astype(str) + " cmp", textposition="outside", cliponaxis=False, textfont=dict(color=T.TEXT)))
     fig.update_xaxes(title=f"Victim loss ({UNITS[unit][1]})", range=[0, float(s["loss"].max() / UNITS[unit][0]) * 1.25])
-    return _base(fig, "Where the victims of this hub are (colour = % of top state)", 300)
+    return _base(fig, "Where this hub's victims are (colour = % of the top state)", 300)
 
 
 def hub_channels(p, unit="lakh"):
@@ -378,7 +378,7 @@ def hub_channels(p, unit="lakh"):
         return empty("No incoming transfers")
     fig = go.Figure(go.Pie(labels=d["channel"], values=d["money"], hole=0.55, marker=dict(colors=T.PALETTE), textinfo="label+percent",
                            textfont=dict(color="#fff")))
-    return _base(fig, "Channels money arrives by", 300)
+    return _base(fig, "Inbound channels", 300)
 
 
 # ---------------------------------------------------------------- top 10 hotspot state sketches (tab 1, right column)

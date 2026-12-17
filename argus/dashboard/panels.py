@@ -15,7 +15,7 @@ from plotly.subplots import make_subplots
 import charts as C
 import theme as T
 
-GOLD_T = "#F5C451"            # panel titles, as in the reference
+GOLD_T = T.GOLD_T              # panel titles, as in the reference
 PANEL_H = 300                 # every chart panel on the Dashboard tab is this tall, so rows line up
 LINKED, NOT_LINKED = "#FFB25B", "#8E6CEF"   # hub-linked vs not hub-linked, used in every panel the same way
 
@@ -173,6 +173,13 @@ def subcat_table(v):
 
 
 # ------------------------------------------------------------------ KPI band (HTML)
+def band_html(items):
+    """One row of headline cells from (label, value, small line) tuples. Values may hold HTML (for the unit tag)."""
+    cells = "".join(f'<div class="kb-i"><div class="kb-l" title="{l}">{l}</div><div class="kb-v">{val}</div><div class="kb-s">{s}</div></div>'
+                    for l, val, s in items)
+    return f'<div class="kb">{cells}</div>'
+
+
 def kpi_band_html(kp, unit, ncrp=False):
     def money_html(x):
         num, lab = C.UNITS[unit][0], C.UNITS[unit][1].split()[1]
@@ -180,12 +187,10 @@ def kpi_band_html(kp, unit, ncrp=False):
     items = [("Complaints", f"{kp['complaints'][0]:,}", kp["complaints"][1]),
              ("Disputed amount" if ncrp else "Reported loss", money_html(kp["loss"][0]), kp["loss"][1]),
              ("Hub-linked complaints", f"{kp['linked'][0]:,}", kp["linked"][1]),
-             ("Amount tied to hubs" if ncrp else "Loss tied to hubs", f"{kp['linked_loss'][0]:.1f}%", kp["linked_loss"][1]),
-             ("Hubs in play", f"{kp['hubs'][0]:,}", kp["hubs"][1]),
+             ("Amount reaching hubs" if ncrp else "Loss reaching hubs", f"{kp['linked_loss'][0]:.1f}%", kp["linked_loss"][1]),
+             ("Hubs in view", f"{kp['hubs'][0]:,}", kp["hubs"][1]),
              ("Receiving accounts", f"{kp['receivers'][0]:,}", kp["receivers"][1])]
-    cells = "".join(f'<div class="kb-i"><div class="kb-l" title="{l}">{l}</div><div class="kb-v">{val}</div><div class="kb-s">{s}</div></div>'
-                    for l, val, s in items)
-    return f'<div class="kb">{cells}</div>'
+    return band_html(items)
 
 
 # ------------------------------------------------------------------ charts
@@ -206,7 +211,7 @@ def channel_donut(v, unit):
     fig.add_annotation(x=0.28, y=0.5, xref="paper", yref="paper", xanchor="center", yanchor="middle", showarrow=False,
                        text=f"<b>{C.money(c['amount'].sum(), unit, 0)}</b><br><span style='font-size:11px;color:{T.MUTED}'>moved</span>",
                        font=dict(size=13, color=T.TEXT))
-    fig = _panel(fig, f"Channel-wise money moved ({C.UNITS[unit][1]})", PANEL_H, legend=True)
+    fig = _panel(fig, f"Money moved by channel ({C.UNITS[unit][1]})", PANEL_H, legend=True)
     fig.update_layout(legend=dict(orientation="v", x=0.6, y=0.5, xanchor="left", yanchor="middle", font=dict(color=T.TEXT, size=11)))
     return fig
 
@@ -242,7 +247,7 @@ def top_hub_bars(v, unit, show_ids, n=10):
                            "<br><i>Click to open the hub profile</i><extra></extra>"))
     fig.update_layout(clickmode="event+select")
     fig.update_xaxes(visible=False)
-    return _panel(fig, f"Top {n} probable mule hubs by money received ({C.UNITS[unit][1]})", PANEL_H)
+    return _panel(fig, f"Top {n} hubs by money received ({C.UNITS[unit][1]})", PANEL_H)
 
 
 def depth_donuts(dg, ncrp=False):
@@ -271,7 +276,7 @@ def depth_donuts(dg, ncrp=False):
         fig.add_annotation(x=cx, y=0.22, xref="paper", yref="paper", xanchor="center", yanchor="top", showarrow=False, align="center",
                            text=f"<b style='color:{GOLD_T}'>{r['group']}</b><br><span style='color:{LINKED}'>{rate:.0f}% linked</span>",
                            font=dict(size=11, color=T.TEXT))
-    title = "Hub-linked rate by deepest layer (centre = complaints)" if ncrp else "Hub-linked rate by trail length (centre = complaints)"
+    title = "Hub-linked share by deepest layer (centre = complaints)" if ncrp else "Hub-linked share by trail length (centre = complaints)"
     fig = _panel(fig, title, PANEL_H, legend=True)
     fig.update_layout(margin=dict(l=6, r=6, t=56, b=6),
                       legend=dict(orientation="h", x=1, y=1.0, xanchor="right", yanchor="bottom", font=dict(color=T.MUTED, size=11)))
@@ -295,7 +300,7 @@ def action_donut(v):
     fig.add_annotation(x=0.29, y=0.5, xref="paper", yref="paper", showarrow=False, xanchor="center", yanchor="middle",
                        text=f"<b>{int(g.sum()):,}</b><br><span style='font-size:11px;color:{T.MUTED}'>records</span>",
                        font=dict(size=15, color=T.TEXT))
-    fig = _panel(fig, "What happened to the money (Action, records)", PANEL_H, legend=True)
+    fig = _panel(fig, "What happened to the money (records)", PANEL_H, legend=True)
     fig.update_layout(legend=dict(orientation="v", x=0.62, y=0.5, xanchor="left", yanchor="middle", font=dict(color=T.TEXT, size=11)))
     return fig
 
@@ -322,7 +327,7 @@ def layer_bars(lc, measure, unit, selected=None):
     fig.update_layout(clickmode="event+select", bargap=0.28)
     fig.update_yaxes(visible=False, range=[0, max(float(np.max(y)) if len(y) else 1, 1) * 1.18])
     fig.update_xaxes(tickfont=dict(color=T.TEXT, size=12))
-    return _panel(fig, f"Layer-wise {ytitle.lower()}", PANEL_H - 44)
+    return _panel(fig, f"{ytitle} by layer", PANEL_H - 44)
 
 
 def month_trend(v, unit, selected=None):
@@ -337,17 +342,19 @@ def month_trend(v, unit, selected=None):
     fig.add_trace(go.Bar(x=lab, y=m["complaints"], name="Complaints", marker_color=cols, customdata=m["month"].dt.strftime("%Y-%m-01"),
                          text=m["complaints"], textposition="inside", textfont=dict(color="#fff", size=10),
                          hovertemplate="%{x}<br>%{y} complaints<br><i>Click to filter the dashboard</i><extra></extra>"))
-    fig.add_trace(go.Scatter(x=lab, y=m["loss"] / div, name=f"Loss ({C.UNITS[unit][1]})", yaxis="y2", mode="lines+markers",
+    fig.add_trace(go.Scatter(x=lab, y=m["loss"] / div, name=f"{'Disputed' if v.get('ncrp') else 'Loss'} ({C.UNITS[unit][1]})", yaxis="y2", mode="lines+markers",
                              line=dict(color=GOLD_T, width=3), marker=dict(size=7, color=GOLD_T), hoverinfo="skip"))
     fig.update_layout(clickmode="event+select", yaxis2=dict(overlaying="y", side="right", gridcolor="rgba(0,0,0,0)", tickfont=dict(color=GOLD_T)))
-    fig = _panel(fig, "Monthly trend: complaints (bars) and disputed / reported amount (line)", PANEL_H, legend=True)
+    title = ("Monthly complaints (bars) and disputed amount (line)" if v.get("ncrp")
+             else "Monthly complaints (bars) and reported loss (line)")
+    fig = _panel(fig, title, PANEL_H, legend=True)
     fig.update_layout(legend=dict(orientation="h", x=1, y=1.02, xanchor="right", yanchor="bottom"))
     return fig
 
 
 def hour_heat(v):
     fig = C.heatmap(v)
-    t = "When does the money move? (transfers, weekday × hour)" if v.get("heat_has_hours") else "Transfers by weekday (the file has dates, no times)"
+    t = "Transfers by weekday and hour" if v.get("heat_has_hours") else "Transfers by weekday (file has dates, no times)"
     fig.update_layout(height=PANEL_H, title=dict(text=t, x=0.01, font=dict(color=GOLD_T, size=14)),
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", margin=dict(l=10, r=10, t=40, b=10))
     return fig
@@ -380,17 +387,20 @@ def style_state_channel(t):
 SUBCAT_COLUMNS = {"_index": st.column_config.Column(width=86),
                   "Complaints": st.column_config.Column("Compl.", width=54), "Records": st.column_config.Column("Records", width=54),
                   "Disputed (₹ lakh)": st.column_config.Column(width=70), "Disputed (₹ crore)": st.column_config.Column(width=70),
+                  "Reported loss (₹ lakh)": st.column_config.Column("Loss (₹ lakh)", width=70),
+                  "Reported loss (₹ crore)": st.column_config.Column("Loss (₹ crore)", width=70),
                   "Hub-linked": st.column_config.Column("Hub-linked", width=60), "Hub-linked %": st.column_config.Column("Hub %", width=50),
                   "Avg deepest layer": st.column_config.Column("Avg layer", width=58)}
 
 
-def style_subcat(t, unit):
+def style_subcat(t, unit, ncrp=True):
     div, lab = C.UNITS[unit][0], C.UNITS[unit][1]
-    show = pd.DataFrame({"Complaints": t["Complaints"], "Records": t["Records"], f"Disputed ({lab})": t["Loss"] / div,
+    mcol = f"Disputed ({lab})" if ncrp else f"Reported loss ({lab})"
+    show = pd.DataFrame({"Complaints": t["Complaints"], "Records": t["Records"], mcol: t["Loss"] / div,
                          "Hub-linked": t["HubLinked"], "Hub-linked %": t["Hub-linked %"], "Avg deepest layer": t["Deepest"]}, index=t.index)
     body = show.drop(index="Grand total", errors="ignore")
     mx = body["Complaints"].max() if len(body) else 0
-    mxl = body[f"Disputed ({lab})"].max() if len(body) else 0
+    mxl = body[mcol].max() if len(body) else 0
 
     def f(row):
         if row.name == "Grand total":
@@ -399,12 +409,12 @@ def style_subcat(t, unit):
         for col, val in row.items():
             if col == "Complaints":
                 out.append(_blue(val, mx))
-            elif col.startswith("Disputed"):
+            elif col == mcol:
                 out.append(_blue(val, mxl))
             elif col == "Hub-linked %":
                 out.append(f"color: {T.band_colour(val)}; font-weight: 700")
             else:
                 out.append("")
         return out
-    return show.style.apply(f, axis=1).format({"Complaints": "{:,.0f}", "Records": "{:,.0f}", f"Disputed ({lab})": "{:,.2f}",
+    return show.style.apply(f, axis=1).format({"Complaints": "{:,.0f}", "Records": "{:,.0f}", mcol: "{:,.2f}",
                                                 "Hub-linked": "{:,.0f}", "Hub-linked %": "{:.0f}%", "Avg deepest layer": "{:.1f}"}, na_rep="")

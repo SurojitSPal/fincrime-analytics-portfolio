@@ -61,7 +61,8 @@ DESK_TABS = [("🔎 Alert review", "review", "Mark alerts true or false positive
              ("📝 STR drafter", "str", "Draft the narrative from a true positive; sign-off in AEGIS, never filed."),
              ("🗂 Tuning memos", "memo", "One page of evidence per threshold change, with AEGIS sign-offs; document only."),
              ("✅ QC sample", "qc", "Four-eyes check: a second reviewer scores a random sample of closed alerts; pass rates by "
-                                  "investigator and scenario.")]
+                                  "investigator and scenario."),
+             ("ℹ️ How it works", "how", "Plain guide to every Review desk tab: what it does and how its numbers are worked out.")]
 
 
 def desk_installed() -> bool:
@@ -114,7 +115,7 @@ def render_desk(sb) -> None:
                 sb.warning("The Review desk did not start. Try argus\\scenario_lab\\ARGUS_Review_Desk.bat.")
             else:
                 st.rerun()
-        sb.caption("Alert review, below-the-line testing, STR drafter, tuning memos and QC sample. Start it here, then open a tab.")
+        sb.caption("Alert review, below-the-line testing, STR drafter, tuning memos, QC sample and a how-it-works guide. Start it here, then open a tab.")
 
 
 def render(sb) -> None:

@@ -340,7 +340,7 @@ def test_dashboard_links_match_desk_tabs():
     keys_link = set(re.findall(r'"[^"]+", "(review|btl|str|memo|how)", "', link.read_text(encoding="utf-8")))
     desk = (LAB / "review_desk_app.py").read_text(encoding="utf-8")
     keys_desk = set(re.findall(r'"(\w+)": "[^"]+"', desk.split("TABS = {", 1)[1].split("}", 1)[0]))
-    assert keys_link == {"review", "btl", "str", "memo"} and keys_link <= keys_desk
+    assert keys_link == {"review", "btl", "str", "memo", "how"} and keys_link <= keys_desk
 
 
 def test_review_desk_tabs_load_and_run_end_to_end():

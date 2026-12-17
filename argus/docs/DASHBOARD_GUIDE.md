@@ -56,8 +56,8 @@ Account numbers are matched after removing spaces, dashes, apostrophes and leadi
 | Complaints | distinct acknowledgement numbers | 900 |
 | Disputed amount | sum of complaint loss | ₹ 845.2 lakh |
 | Hub-linked complaints | complaints touching a probable hub | 899 |
-| Amount tied to hubs | disputed amount of hub-linked complaints ÷ all disputed amount | 100.0% |
-| Hubs in play | probable hubs touched by the filtered complaints | 84 |
+| Amount reaching hubs | disputed amount of hub-linked complaints ÷ all disputed amount | 100.0% |
+| Hubs in view | probable hubs touched by the filtered complaints | 84 |
 | Receiving accounts | distinct accounts that received money (layer 1 and deeper) | 108 |
 
 The test file reuses a small pool of mule accounts on purpose, so nearly every complaint touches a hub. Expect lower, more useful figures on real data.
@@ -66,13 +66,13 @@ The test file reuses a small pool of mule accounts on purpose, so nearly every c
 
 | Panel | Chart | Columns |
 |---|---|---|
-| What happened to the money | donut | Action (grouped) |
-| Layer-wise records / complaints / amount | bars, Layer 0, 1, 2, 3, 4+ (switch above the chart) | Layers, Transaction Amount, Acknowledgement No. |
+| What happened to the money (records) | donut | Action (grouped) |
+| Records / Complaints / Transaction amount by layer | bars, Layer 0, 1, 2, 3, 4+ (switch above the chart) | Layers, Transaction Amount, Acknowledgement No. |
 | Sub category of complaint | table with grand total and blue shading | Sub Category (falls back to modus, then state) |
-| Top 10 probable mule hubs by money received | horizontal bars | Account Number, Transaction Amount, hub rule |
-| Hub-linked rate by deepest layer | 5 donuts, number in the centre, label and % under each | deepest layer, hub-linked |
-| Monthly trend | bars plus line | Complaint Date, complaint loss |
-| When does the money move? | heatmap | Transaction Date (weekday, hour) |
+| Top 10 hubs by money received | horizontal bars | Account Number, Transaction Amount, hub rule |
+| Hub-linked share by deepest layer | 5 donuts, number in the centre, label and % under each | deepest layer, hub-linked |
+| Monthly complaints (bars) and disputed amount (line) | bars plus line | Complaint Date, complaint loss |
+| Transfers by weekday and hour | heatmap | Transaction Date (weekday, hour) |
 | Top 10 mule hotspot states (right column) | state sketches, ranked by the selector under the title | State, District, hub-linked |
 
 ## 6. Interactions

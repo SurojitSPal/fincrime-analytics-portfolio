@@ -390,9 +390,9 @@ def hub_charts(p: dict, div: float, unit_label: str) -> list[Chart]:
         ax.set_xlabel(f"Money in ({unit_label})")
         ax.margins(x=0.12)
 
-    return [Chart(f"Money in and out, by {p.get('flow_freq', 'month')}", flow), Chart("Where the victims of this hub are", states, left=1.7),
-            Chart("At which layer money reaches this hub", layers, 3.0), Chart("When money arrives", hours, 3.0),
-            Chart("How fast the money leaves", gaps, 3.0), Chart("Channels money arrives by", channels, 3.0, left=1.2)]
+    return [Chart(f"Money in and out, by {p.get('flow_freq', 'month')}", flow), Chart("Where this hub's victims are", states, left=1.7),
+            Chart("Layer where money arrives", layers, 3.0), Chart("Credits by hour of day", hours, 3.0),
+            Chart("Time from credit to next debit", gaps, 3.0), Chart("Inbound channels", channels, 3.0, left=1.2)]
 
 
 def leads_charts(out: pd.DataFrame, score_col: str, complaints_col: str, received_col: str, label_col: str) -> list[Chart]:

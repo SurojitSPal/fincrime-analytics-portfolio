@@ -5,6 +5,7 @@ PANEL = "#14224A"
 PANEL_2 = "#1B2D5E"
 GRID = "rgba(160,180,230,0.14)"
 TEXT = "#EAF0FF"
+GOLD_T = "#F5C451"   # every chart and panel title
 MUTED = "#9FB1DD"
 
 CYAN, CORAL, GOLD, MINT, VIOLET, ORANGE, TEAL, PINK, BLUE, LIME = (
