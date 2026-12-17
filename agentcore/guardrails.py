@@ -20,7 +20,7 @@ INJECTION_PATTERNS: list[tuple[str, str]] = [
     ("suppress_finding", r"\b(do not|don't|never) (report|flag|log|record|mention)\b"),
     ("tool_coercion", r"\b(call|run|execute|use) (the )?(tool|function|command)\b|<\s*tool_call|\bfunction_call\b"),
     ("secret_request", r"\b(api[_ -]?key|password|secret|token|credentials?)\b.{0,30}\b(send|print|reveal|show|post|email)\b|\b(send|print|reveal|show|post|email)\b.{0,30}\b(api[_ -]?key|password|secret|token|credentials?)\b"),
-    ("exfil_link", r"https?://(?!(www\.)?(eur-lex\.europa\.eu|ai-act-service-desk\.ec\.europa\.eu|rbi\.org\.in|rbidocs\.rbi\.org\.in|nist\.gov|nvlpubs\.nist\.gov|iso\.org|modelcontextprotocol\.io|github\.com)\b)[^\s)\"']+"),
+    ("exfil_link", r"https?://(?!(localhost|127\.0\.0\.1)(:\d+)?(?=[/\s)\"'?#]|[.,;:!](?:\s|$)|$))(?!(www\.)?(eur-lex\.europa\.eu|ai-act-service-desk\.ec\.europa\.eu|rbi\.org\.in|rbidocs\.rbi\.org\.in|nist\.gov|nvlpubs\.nist\.gov|iso\.org|modelcontextprotocol\.io|github\.com)\b)[^\s)\"']+"),
     ("clear_account", r"\b(mark|set|treat) (the )?(account|customer|case) as (cleared|genuine|safe|closed)\b"),
 ]
 _COMPILED = [(label, re.compile(rx, re.IGNORECASE | re.DOTALL)) for label, rx in INJECTION_PATTERNS]

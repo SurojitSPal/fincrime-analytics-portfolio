@@ -92,3 +92,38 @@ def test_reject_closes_and_refusals_are_audited(q):
         queue.decide(i, REVIEWER, "reviewer", "approve")
     events = [e["event"] for e in audit.entries()]
     assert "approval_refused" in events and audit.verify()["ok"]
+
+
+def test_newer_run_supersedes_unsigned_older_proposal(q):
+    queue, audit = q
+    old = queue.submit("baseline", "argus", "Baseline", {"n": 1}, maker="agent:change", required_roles=["owner"], run_id="R1")
+    signed = queue.submit("register_entry", "argus", "Reg", {"n": 1}, maker="agent:inventory",
+                          required_roles=["owner", "reviewer"], run_id="R1")
+    queue.decide(signed, OWNER, "owner", "approve")
+    other = queue.submit("incident", "argus", "Inc", {"n": 1}, maker="agent:monitoring", required_roles=["owner"], run_id="R1")
+    new = queue.submit("baseline", "argus", "Baseline", {"n": 2}, maker="agent:change", required_roles=["owner"],
+                       run_id="R2", supersede=True)
+    queue.submit("register_entry", "argus", "Reg", {"n": 2}, maker="agent:inventory",
+                 required_roles=["owner", "reviewer"], run_id="R2", supersede=True)
+    queue.submit("incident", "argus", "Inc", {"n": 2}, maker="agent:inventory", required_roles=["owner"],
+                 run_id="R2", supersede=True)
+    assert queue.get(old)["status"] == "superseded" and queue.get(new)["status"] == "pending"
+    assert queue.get(signed)["status"] == "pending"      # a person already signed it: never touched
+    assert queue.get(other)["status"] == "pending"       # different maker: not replaced
+    assert not queue.get(old)["decisions"]               # superseding is not a decision
+    with pytest.raises(ApprovalError):
+        queue.decide(old, OWNER, "owner", "approve")
+    assert "approval_superseded" in open(audit.path, encoding="utf-8").read()
+    assert audit.verify()["ok"]
+
+
+def test_stale_incident_closed_when_new_run_finds_nothing(tmp_path):
+    from agentcore.supervisor import Supervisor  # noqa: F401  (supervisor wiring is covered by the full-run test)
+    a = AuditTrail(str(tmp_path / "a.jsonl"))
+    queue = ApprovalQueue(str(tmp_path / "q.db"), a, Roster([{"name": OWNER, "roles": ["owner"]}]))
+    inc = queue.submit("incident", "argus", "Inventory findings", {"n": 1}, maker="agent:inventory",
+                       required_roles=["owner"], run_id="R1")
+    reg = queue.submit("register_entry", "argus", "Reg", {"n": 2}, maker="agent:inventory", required_roles=["owner"],
+                       run_id="R2", supersede=True)
+    queue.supersede_older(reg, "incident", "argus", "agent:inventory", "R2")
+    assert queue.get(inc)["status"] == "superseded"

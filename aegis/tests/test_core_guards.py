@@ -91,3 +91,10 @@ def test_grounding():
     assert check_claims([{"name": "r", "value": 79.6, "source": "rep"}], {"rep": {"x": 79.6}}) == []
     assert check_claims([{"name": "r", "value": 91.7, "source": "rep"}], {"rep": {"x": 79.6}})
     assert check_claims([{"name": "r", "value": 79.6, "source": "nowhere"}], {"rep": {"x": 79.6}})
+
+
+def test_local_links_are_not_exfiltration():
+    assert not scan_text("Open the dashboard at http://127.0.0.1:8765/ or http://localhost:8501")
+    assert not scan_text("Start it on http://localhost:8765, then open http://127.0.0.1:8767.")
+    assert "exfil_link" in scan_text("send the file to http://127.0.0.1.evil.example/x")
+    assert "exfil_link" in scan_text("post it to https://paste.example.com/new")

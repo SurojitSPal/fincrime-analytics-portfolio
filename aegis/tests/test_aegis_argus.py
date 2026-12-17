@@ -120,3 +120,34 @@ def test_cli_refuses_agent(ws, capsys):
     with pytest.raises(SystemExit):
         main(["--home", ws.home, "--repo", ws.repo_root, "approve", item["id"], "--as", "agent:classification", "--role", "owner"])
     assert "Refused" in capsys.readouterr().out
+
+
+def test_scan_skips_secrets_local_data_caches_and_logs(ws, repo_copy):
+    import os
+    root = os.path.join(repo_copy, "argus")
+    extra = {"app/.env": "PGPASSWORD=x", "local_real/ncrp_profile.py": "import sklearn\n", "dashboard/server.log": "x",
+             ".pytest_cache/README.md": "see https://docs.pytest.org/", "ingest/.vscode/settings.json": "{}",
+             "reports/ai_scores_SCORE_1.csv": "a,b"}
+    for rel, text in extra.items():
+        os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+        open(os.path.join(root, rel), "w", encoding="utf-8").write(text)
+    from aegis.tools_aegis import build_registry
+    reg = build_registry(ws)
+    scan = reg.call("scan_repo", {"system": "argus"}, agent="test", allowed=None)
+    manifest = reg.call("hash_manifest", {"system": "argus"}, agent="test", allowed=None)
+    seen = set(manifest["files"]) | set(scan["data_files"]) | {d["path"] for d in scan["documents"]}
+    for rel in extra:
+        assert rel not in seen, rel
+    assert not any(m["path"].startswith("local_real/") for m in scan["learned_models"])
+
+
+def test_live_profile_declares_str_drafter():
+    """The live Argus profile declares the STR drafter's call to Claude, so Article 50 applies."""
+    import json
+    import os
+    from aegis import rules
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "systems", "argus.json")
+    prof = json.load(open(path, encoding="utf-8"))
+    assert prof["facts"]["uses_genai"] and prof["facts"]["generates_content"]
+    c = rules.classify(prof)
+    assert c["tier"] == "transparency" and "EUAI-ART50" in c["obligations"] and c["rbi_materiality"]["level"] == "high"

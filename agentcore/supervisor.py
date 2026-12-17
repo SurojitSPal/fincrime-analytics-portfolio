@@ -103,11 +103,15 @@ class Supervisor:
             res.status = "submitted"
             res.approval_id = self.queue.submit(agent.kind_for(output), ctx.subject, agent.title(output, ctx), output,
                                                 maker=f"agent:{agent.name}", required_roles=agent.roles_for(output),
-                                                run_id=ctx.run_id)
+                                                run_id=ctx.run_id, supersede=True)
             for fu in agent.followups(output, ctx):
                 fid = self.queue.submit(fu["kind"], ctx.subject, fu["title"], fu["payload"], maker=f"agent:{agent.name}",
-                                        required_roles=fu.get("required_roles", ["owner"]), run_id=ctx.run_id)
+                                        required_roles=fu.get("required_roles", ["owner"]), run_id=ctx.run_id,
+                                        supersede=True)
                 res.followup_ids.append(fid)
+            if not res.followup_ids:
+                # This run found nothing to raise, so an earlier run's unsigned incident from this agent is stale.
+                self.queue.supersede_older(res.approval_id, "incident", ctx.subject, f"agent:{agent.name}", ctx.run_id)
         ctx.audit.append("supervisor", "agent_end", {
             "agent": agent.name, "status": res.status, "fell_back": fell_back, "problems": problems,
             "approval_id": res.approval_id, "incident_id": res.incident_id, "followups": res.followup_ids,

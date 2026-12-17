@@ -98,7 +98,7 @@ class ApprovalQueue:
 
     # ------------------------------------------------------------- submit
     def submit(self, kind: str, subject: str, title: str, payload: dict, maker: str,
-               required_roles: list[str], run_id: str | None = None) -> str:
+               required_roles: list[str], run_id: str | None = None, supersede: bool = False) -> str:
         if not required_roles:
             raise ApprovalError("Every proposal needs at least one human role to approve it.")
         if len(set(required_roles)) != len(required_roles):
@@ -114,7 +114,27 @@ class ApprovalQueue:
         self.audit.append(maker, "approval_submitted",
                           {"id": item_id, "kind": kind, "subject": subject, "title": title,
                            "payload_sha256": digest, "required_roles": required_roles}, run_id)
+        if supersede:
+            self.supersede_older(item_id, kind, subject, maker, run_id)
         return item_id
+
+    def supersede_older(self, new_id: str, kind: str, subject: str, maker: str, run_id: str | None) -> None:
+        """Close an earlier run's unsigned proposal of the same kind, from the same maker, once a newer one
+        replaces it. This is not a decision: nobody approved or rejected it, and the audit trail says so.
+        A proposal that any person has already signed or rejected is never touched."""
+        now = utc_now()
+        with self._conn() as c:
+            rows = c.execute(
+                "SELECT a.id FROM approvals a WHERE a.kind=? AND a.subject=? AND a.maker=? AND a.status='pending' "
+                "AND a.id<>? AND COALESCE(a.run_id,'')<>COALESCE(?,'') "
+                "AND NOT EXISTS (SELECT 1 FROM decisions d WHERE d.approval_id=a.id)",
+                (kind, subject, maker, new_id, run_id)).fetchall()
+            old_ids = [r["id"] for r in rows]
+            for oid in old_ids:
+                c.execute("UPDATE approvals SET status='superseded', closed_at=? WHERE id=?", (now, oid))
+        for oid in old_ids:
+            self.audit.append(maker, "approval_superseded", {"id": oid, "replaced_by": new_id, "kind": kind,
+                                                             "subject": subject}, run_id)
 
     # ------------------------------------------------------------- decide
     def decide(self, item_id: str, person: str, role: str, decision: str, note: str = "") -> dict:

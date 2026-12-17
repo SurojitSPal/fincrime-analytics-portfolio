@@ -22,5 +22,5 @@ def test_serve_mcp_over_stdio(tmp_path):
             return names, res, denied
     names, res, denied = asyncio.run(go())
     assert names == ["classify_rules", "get_system_profile", "lookup_obligations"]
-    assert res.structured_content["tier"] == "minimal"
+    assert res.structured_content["tier"] == "transparency"  # live profile declares the STR drafter
     assert denied.is_error

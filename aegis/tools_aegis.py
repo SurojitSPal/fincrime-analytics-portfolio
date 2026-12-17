@@ -29,10 +29,24 @@ DOC_EXT = (".md", ".txt")
 _IMPORT = re.compile(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", re.MULTILINE)
 
 
+# Never read or fingerprint these, whatever a system's profile says: secrets (.env), local-only real
+# data (local_real), editor and test caches, logs and generated reports. They are not part of the system,
+# and reading them could pull real data or passwords into the governance record.
+SKIP_DIRS = frozenset({"__pycache__", ".git", "data", "local_real", ".pytest_cache", ".mypy_cache", ".ruff_cache",
+                       ".vscode", ".idea", ".venv", "venv", "env", "node_modules", "reports"})
+SKIP_FILES = (".env", ".env.*", "*.env", "*.log", "*.pyc", "*.pyo", ".DS_Store", "Thumbs.db")
+
+
+def _skipped_file(name: str) -> bool:
+    return any(fnmatch.fnmatch(name, p) for p in SKIP_FILES)
+
+
 def _files(root: str, ignore: list[str]):
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d not in ("__pycache__", ".git", "data"))  # data/ is never read
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         for fn in sorted(filenames):
+            if _skipped_file(fn):
+                continue
             rel = os.path.relpath(os.path.join(dirpath, fn), root).replace(os.sep, "/")
             if any(fnmatch.fnmatch(rel, p) for p in ignore):
                 continue
@@ -54,7 +68,8 @@ def build_registry(ws: Workspace, audit=None) -> ToolRegistry:
         prof = ws.profile(system)
         root = ws.code_root(system)
         out = {"system": system, "files": 0, "learned_models": [], "llm_calls": [], "rule_configs": [], "prompts": [],
-               "sql": [], "data_files": [], "documents": [], "injection_indicators": []}
+               "sql": [], "data_files": [], "model_files": [], "documents": [], "injection_indicators": []}
+        material = prof.get("material_patterns", [])
         for rel, full in _files(root, prof.get("ignore_patterns", [])):
             out["files"] += 1
             low = rel.lower()
@@ -78,6 +93,8 @@ def build_registry(ws: Workspace, audit=None) -> ToolRegistry:
                 w = wrap_untrusted(text, f"{system}:{rel}", max_chars=1500)
                 out["documents"].append({"path": rel, "indicators": w["indicators"], "excerpt": w})
                 out["injection_indicators"] += [f"{rel}: {i}" for i in w["indicators"]]
+            elif low.endswith(DATA_EXT) and any(fnmatch.fnmatch(rel, p) for p in material):
+                out["model_files"].append(rel)  # saved model or model settings: fingerprinted as material, not stray data
             elif low.endswith(DATA_EXT) and "/validation/" not in "/" + low:
                 out["data_files"].append(rel)
         return out
