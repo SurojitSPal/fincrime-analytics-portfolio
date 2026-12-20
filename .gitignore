@@ -4,16 +4,20 @@
 # committed. These patterns are a safety net, not a substitute
 # for manually verifying every data file before `git add`.
 # ============================================================
-data/raw/
-data/real/
-data/local/
-data/private/
+**/data/raw/
+**/data/real/
+**/data/local/
+**/data/private/
 **/raw_data/
 **/*real*.csv
 **/*real*.xlsx
 **/*ncrp*.csv
 **/*ncrp*.xlsx
 **/*cfcfrms*.csv
+**/*cfcfrms*.xlsx
+*.xls
+*IOB*
+*.parquet
 *.env
 *.env.*
 secrets.*
