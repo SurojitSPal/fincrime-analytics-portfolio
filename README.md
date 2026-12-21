@@ -8,6 +8,16 @@ A portfolio of financial-crime analytics projects built on real-world AML/CFT an
 
 ---
 
+## Start here
+
+- **Read the story:** [Thirty victims, one account](https://www.linkedin.com/pulse/thirty-victims-one-account-what-building-mule-network-surojit-s-pal-lk0pc/), my LinkedIn article on why I designed ARGUS and what building it taught me.
+- **See it:** [ARGUS screenshots](./argus#screenshots), all on synthetic data.
+- **Run it yourself:** [how to run ARGUS on synthetic data](./argus#how-to-run-it-on-synthetic-data).
+- **Who did what:** [division of labour](./docs/PORTFOLIO-OVERVIEW.md#division-of-labour) between my design and Claude's code.
+- **Data rules:** [data governance](./docs/DATA-GOVERNANCE.md). No real customer or complaint data is in this repository.
+
+---
+
 ## Lead project: ARGUS
 
 [![ARGUS dashboard on synthetic demo data](argus/docs/images/01_dashboard.png)](./argus)
