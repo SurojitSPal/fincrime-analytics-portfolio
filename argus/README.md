@@ -58,6 +58,8 @@ All features below run on synthetic data in this repository.
 - **Layers:** how far the money travels from the victim, layer by layer.
 - **About & limits:** what the dashboard is and is not.
 
+The sidebar also opens the **Power BI MI report** (`argus/powerbi`), a four-page management view of the same results on synthetic data: complaint trend, mule exposure, money frozen and response-time KRIs. See [POWERBI_GUIDE.md](./powerbi/POWERBI_GUIDE.md).
+
 
 ## Screenshots
 
@@ -90,6 +92,7 @@ All features below run on synthetic data in this repository.
 - **AI risk score (Phase 8):** scikit-learn logistic regression, with reasons from its weights. No generative AI or language model anywhere in ARGUS.
 - **Interface:** Streamlit, Plotly
 - **Reporting:** Jinja2 HTML lead pack; CSV and PDF downloads in the dashboard (PDFs built with matplotlib, in memory)
+- **Management information:** Power BI Desktop report (`argus/powerbi`): star-schema model with DAX measures and four MI pages, saved as text (PBIP, TMDL, PBIR) so every change shows in git
 - **Tests:** pytest and self-check scripts
 
 ## How to run it on synthetic data

@@ -1,0 +1,253 @@
+/// One row per NCRP complaint (synthetic). Date, place, fraud type, loss and what happened to the money.
+table Complaints
+	lineageTag: 45fc7639-9c19-5df0-8569-b7190cde4c3b
+
+	/// How many complaints are in the current selection.
+	measure 'Total complaints' = COUNTROWS ( Complaints )
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 81a37abe-69d5-5127-8dc8-aead186df035
+
+	/// Money the victims reported losing, in lakh rupees (disputed amount at the first layer).
+	measure 'Reported loss (Rs lakh)' = DIVIDE ( SUM ( Complaints[ReportedLoss] ), 100000 )
+		formatString: #,0.0
+		displayFolder: 1 Volume
+		lineageTag: 4052b6af-a09f-5080-95ee-9565f3c4dd4b
+
+	/// Reported loss divided by the number of complaints.
+	measure 'Average loss per complaint (Rs)' = DIVIDE ( SUM ( Complaints[ReportedLoss] ), [Total complaints] )
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 37329ebd-1d52-5811-a888-c7e3a346a067
+
+	/// Complaints in the month before the one on the row (time intelligence).
+	measure 'Complaints last month' = CALCULATE ( [Total complaints], DATEADD ( Dates[Date], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 2 Trend
+		lineageTag: 87ee81af-c322-59fe-ad19-b45ff015a81e
+
+	/// Change against the previous month. Use it with a month on the axis or rows.
+	measure 'Complaints MoM %' =
+			VAR CurrentMonth = [Total complaints]
+			VAR LastMonth = [Complaints last month]
+			RETURN
+			    IF ( NOT ISBLANK ( LastMonth ), DIVIDE ( CurrentMonth - LastMonth, LastMonth ) )
+		formatString: 0.0%
+		displayFolder: 2 Trend
+		lineageTag: c29ffe22-aac8-5f4f-89d6-5637620a5444
+
+	/// Complaints in the latest month of the current selection.
+	measure 'Latest month complaints' =
+			VAR LastDay = MAX ( Complaints[ReportedDate] )
+			RETURN
+			    CALCULATE ( [Total complaints], REMOVEFILTERS ( Dates ), DATESBETWEEN ( Dates[Date], EOMONTH ( LastDay, -1 ) + 1, EOMONTH ( LastDay, 0 ) ) )
+		formatString: #,0
+		displayFolder: 2 Trend
+		lineageTag: ffa75923-7b9c-5c1c-801c-9be32a343232
+
+	/// Complaints in the month before the latest month of the selection.
+	measure 'Previous month complaints' =
+			VAR LastDay = MAX ( Complaints[ReportedDate] )
+			RETURN
+			    CALCULATE ( [Total complaints], REMOVEFILTERS ( Dates ), DATESBETWEEN ( Dates[Date], EOMONTH ( LastDay, -2 ) + 1, EOMONTH ( LastDay, -1 ) ) )
+		formatString: #,0
+		displayFolder: 2 Trend
+		lineageTag: a9bfbaf3-6556-5e0c-9866-21884a0fc84f
+
+	/// Latest month against the month before it. Positive means more complaints.
+	measure 'Latest month MoM %' = DIVIDE ( [Latest month complaints] - [Previous month complaints], [Previous month complaints] )
+		formatString: 0.0%
+		displayFolder: 2 Trend
+		lineageTag: ac086c7d-dbce-504a-a6cb-cf2ebc16295c
+
+	/// Complaints whose money passed through at least one flagged hub account.
+	measure 'Complaints via hub accounts' = CALCULATE ( [Total complaints], Complaints[ReachedHub] = TRUE () )
+		formatString: #,0
+		displayFolder: 3 Mule exposure
+		lineageTag: 67339822-d045-57c6-b4f2-aab3139c3971
+
+	/// Share of complaints that touched a flagged hub account (KRI).
+	measure '% complaints via hub' = DIVIDE ( [Complaints via hub accounts], [Total complaints] )
+		formatString: 0.0%
+		displayFolder: 3 Mule exposure
+		lineageTag: e0514e0a-8bf3-5654-b109-a779d696b6c6
+
+	/// Money put on hold where the trail ended, in lakh rupees.
+	measure 'Money frozen (Rs lakh)' = DIVIDE ( SUM ( Complaints[AmountHeld] ), 100000 )
+		formatString: #,0.0
+		displayFolder: 4 Money trail
+		lineageTag: dada093a-9b82-5fe9-833c-e72e8419ebf0
+
+	/// Money frozen as a share of the reported loss (recovery KRI).
+	measure 'Money frozen % of loss' = DIVIDE ( SUM ( Complaints[AmountHeld] ), SUM ( Complaints[ReportedLoss] ) )
+		formatString: 0.0%
+		displayFolder: 4 Money trail
+		lineageTag: cbb39afb-cc43-50b2-af34-6bcca003e6ad
+
+	/// Money taken out as cash (ATM, AePS) as a share of the reported loss.
+	measure 'Cashed out % of loss' = DIVIDE ( SUM ( Complaints[AmountCashedOut] ), SUM ( Complaints[ReportedLoss] ) )
+		formatString: 0.0%
+		displayFolder: 4 Money trail
+		lineageTag: 92b6243b-5682-55d9-bfaf-7be9589ab224
+
+	/// Share of complaints where money left the first account for another one.
+	measure '% complaints where money moved on' = DIVIDE ( CALCULATE ( [Total complaints], Complaints[MoneyMovedOn] = TRUE () ), [Total complaints] )
+		formatString: 0.0%
+		displayFolder: 4 Money trail
+		lineageTag: cb178bc8-8949-544c-920a-20f0e8eced3c
+
+	/// How deep the money went, on average.
+	measure 'Average layers reached' = AVERAGE ( Complaints[LayersReached] )
+		formatString: 0.00
+		displayFolder: 4 Money trail
+		lineageTag: 1c904d35-acce-511e-bfe0-dc97e80ede5f
+
+	column ComplaintID
+		dataType: string
+		isKey
+		lineageTag: b7987876-1eca-5f81-83e3-3cbdff007af6
+		summarizeBy: none
+		sourceColumn: ComplaintID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 2dedde63-3d17-55ab-a4bb-38358717b305
+		summarizeBy: none
+		sourceColumn: ReportedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DistrictKey
+		dataType: string
+		isHidden
+		lineageTag: f48c5268-0da6-55a9-b23e-11065d5ae31c
+		summarizeBy: none
+		sourceColumn: DistrictKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FraudType
+		dataType: string
+		lineageTag: ab4272b8-5cca-5aaf-8c85-a669dc1b9d2b
+		summarizeBy: none
+		sourceColumn: FraudType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMode
+		dataType: string
+		lineageTag: ec6a1956-2f76-5cc7-9855-49d21091b247
+		summarizeBy: none
+		sourceColumn: PaymentMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModusOperandi
+		dataType: string
+		lineageTag: 61835222-55ed-54e3-ab98-2b6d6e65cede
+		summarizeBy: none
+		sourceColumn: ModusOperandi
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedLoss
+		dataType: double
+		formatString: #,0
+		lineageTag: c4606e0b-f6c8-5369-ae08-f0edb3a1471a
+		summarizeBy: sum
+		sourceColumn: ReportedLoss
+
+		annotation SummarizationSetBy = Automatic
+
+	column LayersReached
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e897a59-88ee-582f-a39c-aefac6e48120
+		summarizeBy: none
+		sourceColumn: LayersReached
+
+		annotation SummarizationSetBy = Automatic
+
+	column MoneyMovedOn
+		dataType: boolean
+		lineageTag: 5ce8e1ba-8b2f-5ca1-aebc-2366caf7a761
+		summarizeBy: none
+		sourceColumn: MoneyMovedOn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReachedHub
+		dataType: boolean
+		lineageTag: e4477710-fcc9-5746-b34b-3422655963f3
+		summarizeBy: none
+		sourceColumn: ReachedHub
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinalStage
+		dataType: string
+		lineageTag: 816808eb-a60c-5a37-89c2-8286482e264f
+		summarizeBy: none
+		sourceColumn: FinalStage
+
+		annotation SummarizationSetBy = Automatic
+
+	column AmountHeld
+		dataType: double
+		formatString: #,0
+		lineageTag: 93c64967-3f61-5cf7-9b6d-97a43d9e6c0c
+		summarizeBy: sum
+		sourceColumn: AmountHeld
+
+		annotation SummarizationSetBy = Automatic
+
+	column AmountCashedOut
+		dataType: double
+		formatString: #,0
+		lineageTag: 018b886d-ac5f-5576-aa07-592943275a9e
+		summarizeBy: sum
+		sourceColumn: AmountCashedOut
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstResponseMinutes
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6c97c573-9fa9-551c-b8b0-e14d8578f54f
+		summarizeBy: none
+		sourceColumn: FirstResponseMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstResponseRoute
+		dataType: string
+		lineageTag: 75881634-95c3-5326-bcc6-bac14f698f2a
+		summarizeBy: none
+		sourceColumn: FirstResponseRoute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Layer1BranchIFSC
+		dataType: string
+		lineageTag: a32c507d-ef7f-5fe3-8890-80ab027b0967
+		summarizeBy: none
+		sourceColumn: Layer1BranchIFSC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Complaints = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_complaints.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"ComplaintID", type text}, {"ReportedDate", type date}, {"DistrictKey", type text}, {"FraudType", type text}, {"PaymentMode", type text}, {"ModusOperandi", type text}, {"ReportedLoss", type number}, {"LayersReached", Int64.Type}, {"MoneyMovedOn", type logical}, {"ReachedHub", type logical}, {"FinalStage", type text}, {"AmountHeld", type number}, {"AmountCashedOut", type number}, {"FirstResponseMinutes", type number}, {"FirstResponseRoute", type text}, {"Layer1BranchIFSC", type text}}, "en-US")
+				in
+				    ChangedTypes
+
+	annotation PBI_ResultType = Table

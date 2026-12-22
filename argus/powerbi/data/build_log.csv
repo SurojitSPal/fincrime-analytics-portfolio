@@ -1,0 +1,2 @@
+BuiltAt,Source,Complaints,TrailSteps,Accounts,HubAccounts,FirstDate,LastDate,RealDataCheck,EngineNotes
+2026-12-22 00:56:56,generate_ncrp_dump.py seed=7 complaints=1500 periods=12x4 weeks,1477,2147,939,81,2026-01-03,2026-12-02,"passed: every acknowledgement starts SYN, every IFSC starts SYNB","NCRP file: 2,159 transfers built from 2,159 rows; 675 have a known sending account (matched through Money transfer TO account or UTR within the same complaint)."

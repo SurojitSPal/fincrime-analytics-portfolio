@@ -16,6 +16,7 @@ import charts as C
 import panels as P
 import engine as E
 import lab_link
+import powerbi_link
 import pdf_report as PR
 import qa
 import qa_ncrp as QN
@@ -78,6 +79,7 @@ sb = st.sidebar
 sb.markdown("## 🛰️ ARGUS")
 sb.caption("Mule-network intelligence | exploration mode")
 lab_link.render(sb)                                        # Scenario lab entry (argus/scenario_lab), on every screen
+powerbi_link.render(sb)                                    # Power BI MI report entry (argus/powerbi), on every screen
 sb.markdown("### 1 · Load your file")
 up = sb.file_uploader("Excel or CSV (.xlsx, .xls, .csv)", type=["xlsx", "xlsm", "xls", "csv"], label_visibility="collapsed")
 if up is None and os.environ.get("ARGUS_TEST_FILE"):      # automated tests only: AppTest cannot click an upload box

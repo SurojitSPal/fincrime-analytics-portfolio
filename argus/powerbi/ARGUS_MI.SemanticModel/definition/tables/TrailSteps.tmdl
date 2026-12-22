@@ -1,0 +1,204 @@
+/// One row per account per layer of a complaint: what the bank did and how fast.
+table TrailSteps
+	lineageTag: c88e89d6-16a5-5d54-8aa4-2f715f595bfc
+
+	/// Account-at-a-layer records in the selection.
+	measure 'Trail steps' = COUNTROWS ( TrailSteps )
+		formatString: #,0
+		displayFolder: Response
+		lineageTag: d59cca47-763d-590e-a3b7-0a73b9d8a690
+
+	/// Money at the last account of each trail, by what happened there (held, cashed out, sent back).
+	measure 'Money where trail ended (Rs lakh)' = DIVIDE ( CALCULATE ( SUM ( TrailSteps[Amount] ), TrailSteps[Stage] <> "Moved on" ), 100000 )
+		formatString: #,0.0
+		displayFolder: Response
+		lineageTag: 65d7fe9b-035a-59c5-a7e6-8eac3670f25f
+
+	/// Middle time from the complaint reaching the bank to the bank's action, in minutes.
+	measure 'Median response (min)' = MEDIAN ( TrailSteps[ResponseMinutes] )
+		formatString: #,0
+		displayFolder: Response
+		lineageTag: 97676cd6-9909-58d6-b226-96fc97ecc987
+
+	/// Median response when the action came through the API.
+	measure 'Median API response (min)' = CALCULATE ( [Median response (min)], TrailSteps[ResponseRoute] = "API (automatic)" )
+		formatString: #,0
+		displayFolder: Response
+		lineageTag: 12da51fa-fdf2-5c4d-93bc-d3abc0d1af78
+
+	/// Median response when an officer acted by hand.
+	measure 'Median manual response (min)' = CALCULATE ( [Median response (min)], TrailSteps[ResponseRoute] = "Manual" )
+		formatString: #,0
+		displayFolder: Response
+		lineageTag: 232ebe10-4fdb-51c6-b66f-386a4e509b23
+
+	/// Share of actions taken within an hour (golden-hour KRI).
+	measure 'Actions within 60 min %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( TrailSteps ), TrailSteps[Within60Min] = TRUE () ),
+			    CALCULATE ( COUNTROWS ( TrailSteps ), NOT ISBLANK ( TrailSteps[ResponseMinutes] ) )
+			)
+		formatString: 0.0%
+		displayFolder: Response
+		lineageTag: 8294a237-c37f-5cbd-b63c-52f2c841098d
+
+	/// Share of actions that came through the API rather than by hand.
+	measure 'API share of actions %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( TrailSteps ), TrailSteps[ResponseRoute] = "API (automatic)" ),
+			    CALCULATE ( COUNTROWS ( TrailSteps ), TrailSteps[ResponseRoute] <> "No action taken" )
+			)
+		formatString: 0.0%
+		displayFolder: Response
+		lineageTag: 9a91189e-c363-5d5d-884f-b340ceac8c79
+
+	/// Steps returned to the police or another bank with no money action.
+	measure 'Sent back without action' = CALCULATE ( COUNTROWS ( TrailSteps ), TrailSteps[Stage] = "Sent back (reassigned)" )
+		formatString: #,0
+		displayFolder: Response
+		lineageTag: 7e45bd6e-b5b7-5bb4-9c6d-b80101d5aec1
+
+	column StepID
+		dataType: int64
+		isKey
+		isHidden
+		lineageTag: 8a49a5b4-8439-5708-a0eb-b2adcf02e5d7
+		summarizeBy: none
+		sourceColumn: StepID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComplaintID
+		dataType: string
+		isHidden
+		lineageTag: cae28f3e-0dd6-5ab0-9d49-7918e9b16ff0
+		summarizeBy: none
+		sourceColumn: ComplaintID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Layer
+		dataType: int64
+		formatString: 0
+		lineageTag: f881a34f-d5cb-5082-b953-ecced10d9847
+		summarizeBy: none
+		sourceColumn: Layer
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountLabel
+		dataType: string
+		isHidden
+		lineageTag: 4339f517-48ef-562c-91b8-36a07177879b
+		summarizeBy: none
+		sourceColumn: AccountLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHubAccount
+		dataType: boolean
+		lineageTag: 2558072b-93ee-5fdc-82d5-6addbd60946b
+		summarizeBy: none
+		sourceColumn: IsHubAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		dataType: string
+		lineageTag: 4f77f892-a23d-574f-ad7c-8934bf3c8684
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		lineageTag: a935778f-b529-5903-b9db-fc0bc3fbdae6
+		summarizeBy: none
+		sourceColumn: Stage
+		sortByColumn: StageOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		formatString: #,0
+		lineageTag: 4138c371-3c83-5272-b32d-7c4e5308b6c9
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnwardAmount
+		dataType: double
+		formatString: #,0
+		lineageTag: 02ba2c2c-562d-5442-bed4-563c3d28c77f
+		summarizeBy: sum
+		sourceColumn: OnwardAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column StepDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 8786c55c-893b-53d7-90ec-63620527cc51
+		summarizeBy: none
+		sourceColumn: StepDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ResponseMinutes
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 9942b436-6601-565d-a3e4-6befc596558e
+		summarizeBy: none
+		sourceColumn: ResponseMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResponseRoute
+		dataType: string
+		lineageTag: 5aaa5a59-0154-5c54-beec-fcf9f3e2328f
+		summarizeBy: none
+		sourceColumn: ResponseRoute
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchIFSC
+		dataType: string
+		lineageTag: b614434e-bdd9-5306-91bb-ca9286d08807
+		summarizeBy: none
+		sourceColumn: BranchIFSC
+
+		annotation SummarizationSetBy = Automatic
+
+	column StageOrder
+		dataType: int64
+		isHidden
+		lineageTag: 40a52557-66bb-57ff-8c93-2c29436287b2
+		summarizeBy: none
+		sourceColumn: StageOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Within60Min
+		dataType: boolean
+		lineageTag: 25a07cf6-fdb7-55eb-b0e8-f4f81d1817c3
+		summarizeBy: none
+		sourceColumn: Within60Min
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TrailSteps = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_trail_steps.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"StepID", Int64.Type}, {"ComplaintID", type text}, {"Layer", Int64.Type}, {"AccountLabel", type text}, {"IsHubAccount", type logical}, {"Action", type text}, {"Stage", type text}, {"Amount", type number}, {"OnwardAmount", type number}, {"StepDate", type date}, {"ResponseMinutes", type number}, {"ResponseRoute", type text}, {"BranchIFSC", type text}, {"StageOrder", Int64.Type}, {"Within60Min", type logical}}, "en-US")
+				in
+				    ChangedTypes
+
+	annotation PBI_ResultType = Table

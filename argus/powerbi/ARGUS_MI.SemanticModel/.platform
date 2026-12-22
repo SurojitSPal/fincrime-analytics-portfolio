@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ARGUS_MI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "21a63869-eadb-5637-aaf5-99cdf343d5c3"
+  }
+}

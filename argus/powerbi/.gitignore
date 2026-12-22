@@ -1,0 +1,5 @@
+_work/
+__pycache__/
+*.pbix.bak
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

@@ -1,0 +1,6 @@
+/// Folder that holds the ARGUS Power BI CSV files. Open_ARGUS_PowerBI.bat sets it for you.
+expression DataFolder = "C:\ARGUS\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 86418192-e1f2-56b0-8329-d57b05b6e882
+
+	annotation PBI_ResultType = Text
+

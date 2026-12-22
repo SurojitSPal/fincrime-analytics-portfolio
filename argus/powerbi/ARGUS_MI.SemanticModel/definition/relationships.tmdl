@@ -1,0 +1,15 @@
+relationship 611c343e-94bd-5b23-b164-80709e4c38bc
+	fromColumn: Complaints.ReportedDate
+	toColumn: Dates.Date
+
+relationship d461186e-0001-5602-b051-9bdbe2e4a73b
+	fromColumn: Complaints.DistrictKey
+	toColumn: Districts.DistrictKey
+
+relationship d8b73ce8-265d-5a5c-bdfc-a0dfd0c0c26e
+	fromColumn: TrailSteps.ComplaintID
+	toColumn: Complaints.ComplaintID
+
+relationship 9a413992-296b-567a-8de2-91d559f55946
+	fromColumn: TrailSteps.AccountLabel
+	toColumn: Accounts.AccountLabel

@@ -1,0 +1,132 @@
+/// One row per account seen in the file, masked (Hub01, Acct0001), with the ARGUS Phase 3 score.
+table Accounts
+	lineageTag: 649cb10d-5f24-5507-9ed3-952e8c529a99
+
+	/// Accounts that ARGUS scored (masked).
+	measure 'Accounts scored' = COUNTROWS ( Accounts )
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: 41df9bf0-6547-58e3-92e5-2dee005f3dab
+
+	/// Accounts that meet the ARGUS hub rule (score 70+ or 5+ complaints).
+	measure 'Hub accounts flagged' = CALCULATE ( COUNTROWS ( Accounts ), Accounts[IsHub] = TRUE () )
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: 0b88a80c-d970-5865-ab39-ea932a306bb6
+
+	/// Accounts with a mule hub score of 70 or more.
+	measure 'High-risk accounts' = CALCULATE ( COUNTROWS ( Accounts ), Accounts[RiskBand] = "High" )
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: 34281a2a-c459-5f63-967e-6e316c87e9ef
+
+	/// Flagged hubs as a share of accounts scored.
+	measure 'Hub share %' = DIVIDE ( [Hub accounts flagged], [Accounts scored] )
+		formatString: 0.0%
+		displayFolder: Accounts
+		lineageTag: 6390980b-4c9c-58ab-8cf7-54e6197458d8
+
+	/// Average ARGUS score (0 to 100).
+	measure 'Average mule hub score' = AVERAGE ( Accounts[MuleHubScore] )
+		formatString: 0.0
+		displayFolder: Accounts
+		lineageTag: e4492910-d1dc-5d14-9461-dee071fcb736
+
+	column AccountLabel
+		dataType: string
+		isKey
+		lineageTag: 046d4286-3665-5270-9749-87f8c2f17cac
+		summarizeBy: none
+		sourceColumn: AccountLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHub
+		dataType: boolean
+		lineageTag: 3ba55ab3-9a5e-5f65-9b3b-349fe50dec3f
+		summarizeBy: none
+		sourceColumn: IsHub
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountRole
+		dataType: string
+		lineageTag: b8e57897-83c6-553e-b201-6d4b1940f424
+		summarizeBy: none
+		sourceColumn: AccountRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column MuleHubScore
+		dataType: double
+		formatString: 0.0
+		lineageTag: ae539fc7-daaf-5973-856e-98c5586a9198
+		summarizeBy: none
+		sourceColumn: MuleHubScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskBand
+		dataType: string
+		lineageTag: fb136e32-aa0d-58b9-8818-1a7300a93f9a
+		summarizeBy: none
+		sourceColumn: RiskBand
+		sortByColumn: RiskBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskBandOrder
+		dataType: int64
+		isHidden
+		lineageTag: d57aa828-5bf6-5cef-9cd5-a8729e5ff9d4
+		summarizeBy: none
+		sourceColumn: RiskBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistinctComplaints
+		dataType: int64
+		formatString: 0
+		lineageTag: a79bbfcb-b8af-57fc-9569-e3fbfd3a41ca
+		summarizeBy: none
+		sourceColumn: DistinctComplaints
+
+		annotation SummarizationSetBy = Automatic
+
+	column FanInUnique
+		dataType: int64
+		formatString: 0
+		lineageTag: ea3cf790-fd20-591d-a427-17f491459b0b
+		summarizeBy: none
+		sourceColumn: FanInUnique
+
+		annotation SummarizationSetBy = Automatic
+
+	column FastestDrainMinutes
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6e10c0fb-5057-5431-9fa2-6c05cad26ed0
+		summarizeBy: none
+		sourceColumn: FastestDrainMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchIFSC
+		dataType: string
+		lineageTag: bb39a5f4-5b26-5541-8897-e4a7390e8fdd
+		summarizeBy: none
+		sourceColumn: BranchIFSC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Accounts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_accounts.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {{"AccountLabel", type text}, {"IsHub", type logical}, {"AccountRole", type text}, {"MuleHubScore", type number}, {"RiskBand", type text}, {"RiskBandOrder", Int64.Type}, {"DistinctComplaints", Int64.Type}, {"FanInUnique", Int64.Type}, {"FastestDrainMinutes", type number}, {"BranchIFSC", type text}}, "en-US")
+				in
+				    ChangedTypes
+
+	annotation PBI_ResultType = Table

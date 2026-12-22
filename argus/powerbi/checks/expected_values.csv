@@ -1,0 +1,19 @@
+Page,Card,Expected (no filters)
+1 Overview,Total complaints,"1,477"
+1 Overview,Reported loss (Rs lakh),"1,406.2"
+1 Overview,Latest month MoM %,-5.0%
+1 Overview,% complaints via hub,33.9%
+1 Overview,Money frozen % of loss,46.1%
+1 Overview,Actions within 60 min %,50.8%
+2 Mule accounts,Accounts scored,939
+2 Mule accounts,Hub accounts flagged,81
+2 Mule accounts,High-risk accounts,40
+2 Mule accounts,Average mule hub score,24.8
+3 Money trail,Money frozen (Rs lakh),648.6
+3 Money trail,Cashed out % of loss,19.3%
+3 Money trail,% complaints where money moved on,32.0%
+3 Money trail,"Money where trail ended (Rs lakh), all stages","1,354.2"
+4 Response time,Median API response (min),20
+4 Response time,Median manual response (min),352
+4 Response time,API share of actions %,55.1%
+4 Response time,Sent back without action,160

@@ -21,9 +21,13 @@ The sidebar has **🧪 Open Scenario lab**, on every screen. It opens the Scenar
 
 Under the lab button the sidebar has five direct links: **🔎 Alert review**, **📉 Below-the-line testing**, **📝 STR drafter**, **🗂 Tuning memos** and **✅ QC sample**. Each opens that tab of the Review desk (`argus/scenario_lab/review_desk_app.py`, synthetic data only) in a new tab at http://127.0.0.1:8767. `ARGUS_Dashboard.bat` starts it next to the dashboard; if it is not running, the sidebar shows **Start Review desk** instead. No dashboard data is sent to it, and it never files anything.
 
+## Power BI MI report
+
+Under the Review desk links the sidebar has **📊 Open Power BI MI report**. On Windows it opens `argus/powerbi/ARGUS_MI.pbip` in Power BI Desktop (free), a four-page management report on synthetic data: overview KPIs, mule accounts, money trail and response time. The report reads only the synthetic CSV files in `argus/powerbi/data/`; no dashboard data is sent to it. See [POWERBI_GUIDE.md](../powerbi/POWERBI_GUIDE.md).
+
 ## Files
 
-`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `lab_link.py` (Scenario lab and Review desk sidebar entries), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
+`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `lab_link.py` (Scenario lab and Review desk sidebar entries), `powerbi_link.py` (Power BI MI report sidebar entry), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
 
 Install with `pip install -r requirements.txt`.
 
