@@ -8,7 +8,8 @@
 5. The screening results join up: every pair points at a real customer and a real list entry, scores 0 to 100,
    and every true-match customer has its true pair.
 6. The matcher still works: at the live threshold it catches at least 70% of the disguised true matches.
-7. Real-data check (inside the git repo): nothing about to be committed under argus/ looks like an NCRP or bank file.
+7. No download access key is recorded in sources.json.
+8. Real-data check (inside the git repo): nothing about to be committed under argus/ looks like an NCRP or bank file.
 """
 from __future__ import annotations
 
@@ -27,7 +28,9 @@ import customers as C  # noqa: E402
 import matcher as M  # noqa: E402
 
 DATA = HERE / "data"
-OFFICIAL = ("scsanctions.un.org", "treasury.gov", "ofac.treas.gov", "mha.gov.in")
+import fetch_lists as F  # noqa: E402
+
+OFFICIAL = F.OFFICIAL_HOSTS
 warnings: list[str] = []
 
 
@@ -56,14 +59,23 @@ def test_sources_official_and_recorded():
     ok = {s["list"] for s in src["sources"] if s.get("ok") and s.get("names")}
     for s in src["sources"]:
         if s.get("ok") and s.get("names"):
-            url = s.get("final_url") or s.get("url", "")
-            assert any(d in url for d in OFFICIAL), f"{s['source']} came from {url}, not an official site"
+            url = s.get("url", "")
+            host = __import__("urllib.parse").parse.urlsplit(url).hostname or ""
+            assert any(host == d or host.endswith("." + d) for d in OFFICIAL), f"{s['source']} was asked from {url}, not an official site"
+            final = s.get("final_host", host)
+            ok_final = any(final == d or final.endswith("." + d) for d in OFFICIAL) or final in F.REDIRECT_OK.get(host, ())
+            assert ok_final, f"{s['source']} was redirected to {final}, which is not on the official list"
             assert len(s.get("sha256", "")) == 64 and s.get("downloaded_utc"), f"{s['source']} has no fingerprint or date"
     for need in ("UN", "OFAC-SDN"):
         assert need in ok, f"{need} list not loaded: run fetch_lists.py again"
     for want in ("OFAC-CONS", "UAPA-IND", "UAPA-ORG"):
         if want not in ok:
             warnings.append(f"{want} not loaded this time (see data/sources.json for the reason)")
+
+
+def test_no_access_keys_recorded():
+    text = (DATA / "sources.json").read_text(encoding="utf-8")
+    assert not re.search(r"[?&](sig|se|sv|sp|token|key)=", text, re.I), "sources.json holds an access key from a download link"
 
 
 def test_snapshot_size_and_no_local_path():

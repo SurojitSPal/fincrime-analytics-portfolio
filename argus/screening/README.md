@@ -38,7 +38,7 @@ From Anaconda Prompt, in `argus\screening`:
 ```
 python fetch_lists.py        # downloads the public lists (needs internet)
 python build_screening.py    # makes the synthetic customers and screens them
-python check_screening.py    # 7 checks, including the real-data check
+python check_screening.py    # 8 checks, including the real-data check
 python -m pytest tests -q    # unit tests (no internet needed)
 ```
 
@@ -67,7 +67,7 @@ Raw downloads (`data/raw/`) and your review log (`data/review_log.csv`) stay on 
 - MHA, individuals in the Fourth Schedule of UAPA: https://www.mha.gov.in/individuals-terrorists-fourth-schedule-unlawful-activities-prevention-act
 - MHA, organisations in the First Schedule of UAPA: linked from https://www.mha.gov.in/counter-terrorism-counter-radicalization-division
 
-The exact download date and fingerprint of the snapshot in this repo are in `data/sources.json`.
+The exact download date and fingerprint of the snapshot in this repo are in `data/sources.json`. The UN site hands the XML to its own Azure file store; only that host name is recorded, never the time-limited link.
 
 ## What it does not do
 

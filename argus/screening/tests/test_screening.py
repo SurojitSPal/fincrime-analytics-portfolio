@@ -67,6 +67,19 @@ def test_parse_mha_organisations_text():
     assert next(r for r in rows if r["name"] == "TLA")["alias_quality"] == "weak"
 
 
+def test_download_records_host_only(monkeypatch, tmp_path):
+    class R:
+        def __init__(self): self.body = b"x"
+        def read(self): return self.body
+        def geturl(self): return "https://unsolprodfiles.blob.core.windows.net/f/consolidated.xml?sv=1&sig=SECRET"
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr(F.urllib.request, "urlopen", lambda *a, **k: R())
+    rec = F.download(F.UN_URL, tmp_path / "un.xml")
+    assert rec["final_host"] == "unsolprodfiles.blob.core.windows.net"
+    assert "SECRET" not in str({k: v for k, v in rec.items() if k != "_bytes"})
+
+
 # ------------------------------------------------------------------ matcher
 @pytest.mark.parametrize("a,b,lo", [
     ("Hafiz Testa Saeed", "Saeed Hafiz Testa", 100),           # swapped order

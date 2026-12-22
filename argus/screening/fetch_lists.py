@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -55,8 +56,11 @@ OFAC = {
                  "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ALT.CSV"],
 }
 MHA_IND_URL = "https://www.mha.gov.in/individuals-terrorists-fourth-schedule-unlawful-activities-prevention-act"
-MHA_ORG_URLS = ["https://www.mha.gov.in/files/documents/List46TerroristOrganisationsWebsite.pdf",
-                "https://www.mha.gov.in/sites/default/files/2024-10/AnnexureA_23102024.pdf"]
+MHA_ORG_URLS = ["https://www.mha.gov.in/files/documents/List46TerroristOrganisationsWebsite.pdf"]
+# Where an official site hands the file to its own file store. The UN site redirects the XML to Azure storage
+# with a time-limited access key; only the host name is recorded, never the key.
+OFFICIAL_HOSTS = ("scsanctions.un.org", "treasury.gov", "ofac.treas.gov", "mha.gov.in")
+REDIRECT_OK = {"scsanctions.un.org": ("unsolprodfiles.blob.core.windows.net",)}
 MAX_SNAPSHOT_MB = 8.0   # a public repo should stay light; the check fails above this
 
 
@@ -74,7 +78,7 @@ def download(urls, dest: Path, tries: int = 2) -> dict:
                     final = r.geturl()
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(body)
-                return {"url": url, "final_url": final, "downloaded_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                return {"url": url, "final_host": urllib.parse.urlsplit(final).hostname or "", "downloaded_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                         "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "ok": True, "_bytes": body}
             except Exception as e:  # network or HTTP error: try again, then the next address
                 last = f"{url}: {e}"

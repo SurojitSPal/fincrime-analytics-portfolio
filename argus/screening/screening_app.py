@@ -188,7 +188,7 @@ if tab == "lists":
         rows.append({"List": s.get("source", ""), "Read OK": "yes" if s.get("ok") and s.get("names") else "NO",
                      "Entries": s.get("entries", 0), "Names": s.get("names", 0),
                      "List's own date": s.get("list_date", ""), "Downloaded (UTC)": s.get("downloaded_utc", ""),
-                     "Address": s.get("final_url") or s.get("url", ""), "SHA-256 (first 16)": (s.get("sha256") or "")[:16],
+                     "Address": s.get("url", ""), "Served from": s.get("final_host", ""), "SHA-256 (first 16)": (s.get("sha256") or "")[:16],
                      "Problem": s.get("error", "")})
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
