@@ -13,6 +13,10 @@ Exploration mode: nothing is stored, audit-chained or approved. Leads, never ver
 - **Layers:** how far the money travels from the victim, layer by layer.
 - **About & limits:** what the dashboard is and is not.
 
+## Sanctions screening
+
+The first thing in the sidebar is a boxed **🛡️ Sanctions screening** section with five direct links: **🔎 Alert review**, **🎚️ Threshold tuning**, **📋 Lists loaded**, **📈 Results** and **ℹ️ How it works**. Each opens that tab of the screening app (`argus/screening/screening_app.py`: public UN, OFAC and UAPA lists against synthetic customers) in a new tab at http://127.0.0.1:8768. `ARGUS_Dashboard.bat` starts it next to the dashboard; if it is not running, the box shows **Start Sanctions screening** instead. No dashboard data is sent to it, and it never files, freezes or reports anything. See [the screening README](../screening/README.md).
+
 ## Scenario lab
 
 The sidebar has **🧪 Open Scenario lab**, on every screen. It opens the Scenario lab (`argus/scenario_lab`, synthetic data only) in a new tab at http://127.0.0.1:8766. `ARGUS_Dashboard.bat` starts the lab server next to the dashboard; if the lab is not running, the sidebar shows **Start Scenario lab** instead. No dashboard data is sent to the lab.
@@ -27,7 +31,7 @@ Under the Review desk links the sidebar has **📊 Open Power BI MI report**. On
 
 ## Files
 
-`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `lab_link.py` (Scenario lab and Review desk sidebar entries), `powerbi_link.py` (Power BI MI report sidebar entry), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
+`app.py` (screen), `engine.py` (cleaning and scoring), `panels.py` (Dashboard tab panels), `charts.py`, `theme.py`, `qa.py` (demo-layout questions), `qa_ncrp.py` (the 115 NCRP questions), `pdf_report.py` (PDF downloads), `lab_link.py` (Scenario lab and Review desk sidebar entries), `powerbi_link.py` (Power BI MI report sidebar entry), `screening_link.py` (Sanctions screening box at the top of the sidebar), `reference/` (India boundary, centroids and NCRP action wording), `tests/` (run `python -m pytest tests -q` from this folder).
 
 Install with `pip install -r requirements.txt`.
 

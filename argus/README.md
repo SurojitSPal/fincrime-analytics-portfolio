@@ -58,6 +58,8 @@ All features below run on synthetic data in this repository.
 - **Layers:** how far the money travels from the victim, layer by layer.
 - **About & limits:** what the dashboard is and is not.
 
+At the top of the sidebar, in its own box, is **🛡️ Sanctions screening** (`argus/screening`): synthetic customers screened against the public UN, OFAC and India UAPA lists, with tunable fuzzy matching, a threshold trade-off chart and an alert review screen. See [the screening README](./screening/README.md) and [SOP](./screening/docs/SCREENING_SOP.md).
+
 The sidebar also opens the **Power BI MI report** (`argus/powerbi`), a four-page management view of the same results on synthetic data: complaint trend, mule exposure, money frozen and response-time KRIs. See [POWERBI_GUIDE.md](./powerbi/POWERBI_GUIDE.md).
 
 
@@ -93,6 +95,7 @@ The sidebar also opens the **Power BI MI report** (`argus/powerbi`), a four-page
 - **Interface:** Streamlit, Plotly
 - **Reporting:** Jinja2 HTML lead pack; CSV and PDF downloads in the dashboard (PDFs built with matplotlib, in memory)
 - **Management information:** Power BI Desktop report (`argus/powerbi`): star-schema model with DAX measures and four MI pages, saved as text (PBIP, TMDL, PBIR) so every change shows in git
+- **Sanctions screening:** pure-Python fuzzy matching (Jaro-Winkler word match, edit-distance backstop, sound-key blocking) on the public UN, OFAC and UAPA lists, in its own Streamlit app (`argus/screening`)
 - **Tests:** pytest and self-check scripts
 
 ## How to run it on synthetic data

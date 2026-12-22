@@ -3,9 +3,9 @@ rem ============================================================
 rem  ARGUS Dashboard launcher - double-click, no Anaconda Prompt
 rem  Opens the dashboard in its own window at http://localhost:8765
 rem  Also starts the Scenario lab (http://127.0.0.1:8766) and the Review desk
-rem  (http://127.0.0.1:8767) for the sidebar links.
-rem  To stop: close the minimised "ARGUS server", "ARGUS lab server" and
-rem  "ARGUS review desk server" windows.
+rem  (http://127.0.0.1:8767) and Sanctions screening (http://127.0.0.1:8768) for the sidebar links.
+rem  To stop: close the minimised "ARGUS server", "ARGUS lab server",
+rem  "ARGUS review desk server" and "ARGUS screening server" windows.
 rem  If something goes wrong, read argus_server.log in this folder.
 rem ============================================================
 title ARGUS Dashboard launcher
@@ -77,6 +77,11 @@ rem Also start the Review desk (alert review, below-the-line testing, STR drafte
 netstat -ano | findstr ":8767 " | findstr LISTENING >nul
 if errorlevel 1 if exist "%CD%\..\scenario_lab\review_desk_app.py" (
   start "ARGUS review desk server" /min /d "%CD%\..\scenario_lab" cmd /c ""%ACT%" base && streamlit run review_desk_app.py --server.port 8767 --server.address 127.0.0.1 --server.headless true"
+)
+rem Also start Sanctions screening (public UN, OFAC and UAPA lists against synthetic customers) for the sidebar box
+netstat -ano | findstr ":8768 " | findstr LISTENING >nul
+if errorlevel 1 if exist "%CD%\..\screening\screening_app.py" (
+  start "ARGUS screening server" /min /d "%CD%\..\screening" cmd /c ""%ACT%" base && streamlit run screening_app.py --server.port 8768 --server.address 127.0.0.1 --server.headless true"
 )
 start "" msedge --app=http://localhost:8765
 if errorlevel 1 start "" http://localhost:8765

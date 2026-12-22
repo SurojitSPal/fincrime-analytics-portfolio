@@ -28,10 +28,11 @@ A portfolio of financial-crime analytics projects built on real-world AML/CFT an
 
 ## Add-ons to ARGUS
 
-Each add-on extends ARGUS with one part of the work a bank's financial-crime team does around detection: testing, tuning, review and governance. The Scenario lab, the Review desk and the Power BI MI report open in their own pane, with direct links from the ARGUS dashboard. THEMIS and AEGIS run as separate apps beside it.
+Each add-on extends ARGUS with one part of the work a bank's financial-crime team does around detection: testing, tuning, review and governance. The Sanctions screening module, the Scenario lab, the Review desk and the Power BI MI report open in their own pane, with direct links from the ARGUS dashboard. THEMIS and AEGIS run as separate apps beside it.
 
 | Add-on | What it adds to ARGUS | Status |
 |---|---|---|
+| [Sanctions screening](./argus/screening) | Screens synthetic customers against the public UN, OFAC (SDN and non-SDN) and India UAPA lists: tunable fuzzy name matching, a threshold chart of false positives against missed hits, an alert review screen with reason codes, and a step-by-step SOP | Built |
 | [Scenario lab](./argus/scenario_lab) | Plants known mule typologies in synthetic data, tests detection scenarios against them, and keeps every threshold version with a fingerprint | Built |
 | [Review desk](./argus/scenario_lab) | Alert review with reason codes, below-the-line testing, STR narrative drafting, a one-page tuning memo per threshold change, and a four-eyes QC sample of closed alerts | Built |
 | [Power BI MI report](./argus/powerbi) | Management reporting on ARGUS results for a Head of FCC: complaint trend, mule exposure, money frozen and response-time KRIs, on a star-schema model with DAX measures, built from the same engine as the dashboard | Built |

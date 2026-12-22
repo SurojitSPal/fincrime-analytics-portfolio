@@ -1,0 +1,4 @@
+# Raw downloads stay on the laptop (the dated snapshot data/watchlist.csv.gz and data/sources.json are committed)
+data/raw/
+# Your review decisions are local work, not part of the repo
+data/review_log.csv

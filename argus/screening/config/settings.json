@@ -1,0 +1,26 @@
+{
+  "_about": "Screening settings. You own these: every change here changes who gets an alert. Change the threshold in the app (Threshold tuning tab), which logs who changed it, when and why.",
+  "threshold": 85,
+  "floor": 70,
+  "use_dob_check": false,
+  "dob_mismatch_penalty": 15,
+  "skip_weak_aliases": true,
+  "honorifics": ["MR", "MRS", "MS", "MISS", "DR", "PROF", "SHRI", "SMT", "SRI", "KUMARI"],
+  "particles": ["AL", "EL", "UL", "UD", "DIN"],
+  "legal_suffixes": ["LTD", "LIMITED", "PVT", "PRIVATE", "LLC", "INC", "CO", "COMPANY", "CORP", "CORPORATION", "PLC",
+                     "GMBH", "SA", "FZE", "FZCO", "LLP", "TRADING", "ENTERPRISES", "GROUP", "THE", "OF", "AND"],
+  "name_variants": {
+    "MUHAMMAD": ["MOHAMMAD", "MOHAMMED", "MOHAMED", "MOHAMAD", "MUHAMMED", "MOHD", "MAHOMED", "MOHAMMEED", "MUHAMAD"],
+    "AHMAD": ["AHMED", "AHAMED", "AHMET"],
+    "YUSUF": ["YOUSUF", "YOUSEF", "YUSSUF", "YOUSSEF", "YOUSAF", "YUSOF"],
+    "ABDUL": ["ABDEL", "ABDOUL", "ABDUL", "ABD"],
+    "HUSAYN": ["HUSSAIN", "HUSSEIN", "HUSAIN", "HOSSEIN", "HUSEIN", "HOSSAIN"],
+    "HASAN": ["HASSAN", "HASSEN"],
+    "SAYEED": ["SAEED", "SAYED", "SAYYID", "SAID", "SAYEED", "SYED"],
+    "OSAMA": ["USAMA", "OUSSAMA"],
+    "QARI": ["KARI"],
+    "KHALID": ["KHALED"],
+    "OMAR": ["UMAR", "OMER"],
+    "SHAIKH": ["SHEIKH", "SHEIK", "SHAIK", "SHEKH"]
+  }
+}

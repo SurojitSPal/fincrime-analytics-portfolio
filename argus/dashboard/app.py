@@ -17,6 +17,7 @@ import panels as P
 import engine as E
 import lab_link
 import powerbi_link
+import screening_link
 import pdf_report as PR
 import qa
 import qa_ncrp as QN
@@ -78,6 +79,7 @@ def load_demo():
 sb = st.sidebar
 sb.markdown("## 🛰️ ARGUS")
 sb.caption("Mule-network intelligence | exploration mode")
+screening_link.render(sb)                                  # Sanctions screening (argus/screening), top of the sidebar on every screen
 lab_link.render(sb)                                        # Scenario lab entry (argus/scenario_lab), on every screen
 powerbi_link.render(sb)                                    # Power BI MI report entry (argus/powerbi), on every screen
 sb.markdown("### 1 · Load your file")
