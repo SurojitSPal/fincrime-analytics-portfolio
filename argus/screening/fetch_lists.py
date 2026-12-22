@@ -57,10 +57,14 @@ OFAC = {
 }
 MHA_IND_URL = "https://www.mha.gov.in/individuals-terrorists-fourth-schedule-unlawful-activities-prevention-act"
 MHA_ORG_URLS = ["https://www.mha.gov.in/files/documents/List46TerroristOrganisationsWebsite.pdf"]
-# Where an official site hands the file to its own file store. The UN site redirects the XML to Azure storage
-# with a time-limited access key; only the host name is recorded, never the key.
+# Where an official site hands the file to its own file store: the UN site redirects the XML to Azure storage, and
+# Treasury's OFAC downloads are served from the Sanctions List Service's Amazon store in the US-government region.
+# Only the host name is recorded, never the time-limited access key in the link.
 OFFICIAL_HOSTS = ("scsanctions.un.org", "treasury.gov", "ofac.treas.gov", "mha.gov.in")
-REDIRECT_OK = {"scsanctions.un.org": ("unsolprodfiles.blob.core.windows.net",)}
+_OFAC_STORE = ("wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com",)
+REDIRECT_OK = {"scsanctions.un.org": ("unsolprodfiles.blob.core.windows.net",),
+               "www.treasury.gov": _OFAC_STORE, "treasury.gov": _OFAC_STORE,
+               "sanctionslistservice.ofac.treas.gov": _OFAC_STORE}
 MAX_SNAPSHOT_MB = 8.0   # a public repo should stay light; the check fails above this
 
 

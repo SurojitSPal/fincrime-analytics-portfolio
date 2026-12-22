@@ -80,6 +80,11 @@ def test_download_records_host_only(monkeypatch, tmp_path):
     assert "SECRET" not in str({k: v for k, v in rec.items() if k != "_bytes"})
 
 
+def test_official_file_stores_accepted():
+    assert "unsolprodfiles.blob.core.windows.net" in F.REDIRECT_OK["scsanctions.un.org"]
+    assert "wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com" in F.REDIRECT_OK["www.treasury.gov"]
+
+
 # ------------------------------------------------------------------ matcher
 @pytest.mark.parametrize("a,b,lo", [
     ("Hafiz Testa Saeed", "Saeed Hafiz Testa", 100),           # swapped order

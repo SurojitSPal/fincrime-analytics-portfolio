@@ -67,7 +67,7 @@ Raw downloads (`data/raw/`) and your review log (`data/review_log.csv`) stay on 
 - MHA, individuals in the Fourth Schedule of UAPA: https://www.mha.gov.in/individuals-terrorists-fourth-schedule-unlawful-activities-prevention-act
 - MHA, organisations in the First Schedule of UAPA: linked from https://www.mha.gov.in/counter-terrorism-counter-radicalization-division
 
-The exact download date and fingerprint of the snapshot in this repo are in `data/sources.json`. The UN site hands the XML to its own Azure file store; only that host name is recorded, never the time-limited link.
+The exact download date and fingerprint of the snapshot in this repo are in `data/sources.json`. The UN site hands the XML to its own Azure file store, and Treasury serves the OFAC files from its Sanctions List Service store on Amazon (US-government region); only those host names are recorded, never the time-limited links.
 
 ## What it does not do
 
