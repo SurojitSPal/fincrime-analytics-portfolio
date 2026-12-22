@@ -1,0 +1,23 @@
+{
+  "built_utc": "2026-12-22T02:10:12+00:00",
+  "seed": 2026,
+  "customers": 561,
+  "true_matches": 71,
+  "pairs_at_or_above_floor": 2093,
+  "list_names": 43469,
+  "lists": {
+    "OFAC-CONS": 1600,
+    "OFAC-SDN": 37766,
+    "UAPA-IND": 249,
+    "UAPA-ORG": 91,
+    "UN": 3763
+  },
+  "seconds": 29.3,
+  "settings": {
+    "threshold": 85,
+    "floor": 70,
+    "use_dob_check": false,
+    "dob_mismatch_penalty": 15,
+    "skip_weak_aliases": true
+  }
+}

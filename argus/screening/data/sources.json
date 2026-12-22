@@ -1,0 +1,99 @@
+{
+  "snapshot_utc": "2026-12-22T02:09:42+00:00",
+  "names": 43469,
+  "snapshot_mb": 0.71,
+  "note": "Public lists from official sites. Names are real designations; customers screened against them are synthetic.",
+  "sources": [
+    {
+      "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+      "final_host": "unsolprodfiles.blob.core.windows.net",
+      "downloaded_utc": "2026-12-22T02:09:23+00:00",
+      "bytes": 2186460,
+      "sha256": "a6d3a883af4f3f912a5d48fc389e0cb04499e2168671d15d6726dd9907620d89",
+      "ok": true,
+      "source": "UN Security Council Consolidated List",
+      "list": "UN",
+      "entries": 1008,
+      "names": 3778,
+      "list_date": "2026-12-22T00:00:06.078Z"
+    },
+    {
+      "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+      "final_host": "wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com",
+      "downloaded_utc": "2026-12-22T02:09:30+00:00",
+      "bytes": 5873521,
+      "sha256": "067395a42033cca889fc746155a93f79a566d625c94673ae0e34c12714ceb0f8",
+      "ok": true,
+      "alias_file": {
+        "url": "https://www.treasury.gov/ofac/downloads/alt.csv",
+        "final_host": "wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com",
+        "downloaded_utc": "2026-12-22T02:09:34+00:00",
+        "bytes": 1066567,
+        "sha256": "311110463230496d876ea15dab1030d7aae84e05d73ae9a08938389cbfffc59d",
+        "ok": true
+      },
+      "source": "OFAC SDN list",
+      "list": "OFAC-SDN",
+      "entries": 17736,
+      "names": 37770
+    },
+    {
+      "url": "https://www.treasury.gov/ofac/downloads/consolidated/cons_prim.csv",
+      "final_host": "wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com",
+      "downloaded_utc": "2026-12-22T02:09:37+00:00",
+      "bytes": 268568,
+      "sha256": "4fe4f7faf8c5c329bb9f7cd5e145794aa267b21ec2ee5df82bacdd1d60a20545",
+      "ok": true,
+      "alias_file": {
+        "url": "https://www.treasury.gov/ofac/downloads/consolidated/cons_alt.csv",
+        "final_host": "wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com",
+        "downloaded_utc": "2026-12-22T02:09:40+00:00",
+        "bytes": 69622,
+        "sha256": "106ba0e33579c5d20693e414ad66a9145329f1db012a18c3bdc8f84491a32b81",
+        "ok": true
+      },
+      "source": "OFAC Consolidated (non-SDN) list",
+      "list": "OFAC-CONS",
+      "entries": 486,
+      "names": 1601
+    },
+    {
+      "url": "https://www.mha.gov.in/individuals-terrorists-fourth-schedule-unlawful-activities-prevention-act",
+      "final_host": "www.mha.gov.in",
+      "downloaded_utc": "2026-12-22T02:09:40+00:00",
+      "bytes": 80409,
+      "sha256": "ae53729629f43c6b4d67735139edf1391c40f314924cf8e6b927a08482c98af2",
+      "ok": true,
+      "source": "MHA UAPA Fourth Schedule (individuals)",
+      "list": "UAPA-IND",
+      "entries": 83,
+      "names": 249,
+      "list_date": "",
+      "pages": 10
+    },
+    {
+      "url": "https://www.mha.gov.in/files/documents/List46TerroristOrganisationsWebsite.pdf",
+      "final_host": "www.mha.gov.in",
+      "downloaded_utc": "2026-12-22T02:09:41+00:00",
+      "bytes": 102517,
+      "sha256": "8c33d4175680927cd1d27dbfe71eb66e73fd035663c419382c6b3aebb2da7b91",
+      "ok": true,
+      "entries_in_file": 46,
+      "files": [
+        {
+          "url": "https://www.mha.gov.in/files/documents/List46TerroristOrganisationsWebsite.pdf",
+          "final_host": "www.mha.gov.in",
+          "downloaded_utc": "2026-12-22T02:09:41+00:00",
+          "bytes": 102517,
+          "sha256": "8c33d4175680927cd1d27dbfe71eb66e73fd035663c419382c6b3aebb2da7b91",
+          "ok": true,
+          "entries_in_file": 46
+        }
+      ],
+      "source": "MHA UAPA First Schedule (organisations)",
+      "list": "UAPA-ORG",
+      "entries": 46,
+      "names": 91
+    }
+  ]
+}

@@ -1,0 +1,2095 @@
+customer_id,list,list_ref,matched_name,matched_kind,score,word_score,whole_score,dob_check,score_with_dob,found_by_blocking
+SYN-C00005,OFAC-CONS,9681,"AHMAD, Ahmad Ali",primary,100,100,100,mismatch,85,True
+SYN-C00005,UN,QDi.028,"Ali, Ahmed Khalfan",alias,100,100,53,mismatch,85,True
+SYN-C00005,UN,SOi.016,Ahmad Iman Ali,primary,100,100,77,mismatch,85,True
+SYN-C00005,OFAC-SDN,40217,"HAJI, Ali Ahmed",alias,100,100,62,mismatch,85,True
+SYN-C00005,OFAC-SDN,17928,"SALEH, Ahmed Ali",primary,100,100,62,mismatch,85,True
+SYN-C00005,OFAC-SDN,54588,"KRISHT, Ali Ahmad",primary,100,100,43,mismatch,85,True
+SYN-C00005,OFAC-SDN,6916,"ALI, Ahmed Mohammed",alias,100,100,0,mismatch,85,True
+SYN-C00005,OFAC-SDN,57738,"SAFAWI, Ali Ahmad",primary,100,100,64,mismatch,85,True
+SYN-C00005,OFAC-SDN,57813,"AHMAD HOSSEIN, Ali",alias,100,100,64,mismatch,85,True
+SYN-C00005,OFAC-SDN,45897,"FEYZOLLAHI, Ahmad Ali",alias,100,100,0,mismatch,85,True
+SYN-C00005,OFAC-SDN,23924,"ALI, Ahmed Iman",alias,100,100,54,mismatch,85,True
+SYN-C00005,OFAC-SDN,6925,"ALI, Ahmed Khalfan",alias,100,100,53,mismatch,85,True
+SYN-C00005,OFAC-SDN,42956,"HUSSEIN, Ali Ahmed",primary,100,100,50,mismatch,85,True
+SYN-C00005,OFAC-SDN,13417,"CHEHADE, Ali Ahmad",primary,100,100,47,mismatch,85,True
+SYN-C00005,OFAC-SDN,28163,"AHMAD, Nazem Ali",alias,100,100,62,mismatch,85,True
+SYN-C00005,OFAC-SDN,31195,"AL-HAMZI, Ahmad 'Ali",alias,100,100,69,mismatch,85,True
+SYN-C00005,OFAC-SDN,37959,"AGHA AHMADI, Ali",alias,98,98,69,unknown,98,True
+SYN-C00005,OFAC-SDN,44485,"RAUF, Ahmed Alif",primary,98,98,54,mismatch,83,True
+SYN-C00005,OFAC-SDN,58283,"AHMADY, Ali Fotowat",primary,98,98,0,mismatch,83,True
+SYN-C00005,UN,QDi.006,Ahmed Fuad Salim,alias,96,96,64,match,96,True
+SYN-C00005,OFAC-SDN,30122,"TALIB, Ahmed Luqman",primary,96,96,0,mismatch,81,True
+SYN-C00005,OFAC-SDN,16498,"AHMAD, Aliazra Ra'ad",alias,96,96,0,mismatch,81,True
+SYN-C00005,UN,QDi.339,Aliazra Ra’ad Ahmad,alias,96,96,0,mismatch,81,True
+SYN-C00005,OFAC-SDN,17189,"AL-'ALI, Hamid Hamad",alias,96,96,38,mismatch,81,True
+SYN-C00005,OFAC-SDN,54401,"SAID, Salim Ahmed",primary,96,96,0,mismatch,81,True
+SYN-C00005,OFAC-SDN,2676,"SALIM, Ahmad Fuad",alias,96,96,64,match,96,True
+SYN-C00005,UN,IRi.004,ALI AKBAR AHMADIAN,primary,95,95,0,mismatch,80,True
+SYN-C00005,OFAC-SDN,10480,"AHMADIAN, Ali Akbar",primary,95,95,0,mismatch,80,True
+SYN-C00005,OFAC-SDN,28444,"HIJAZI, Khalil Ahmad",primary,94,94,0,mismatch,79,True
+SYN-C00005,UN,QDi.268,Muhammad Ahmed Khaliq,alias,94,94,0,mismatch,79,True
+SYN-C00005,UN,TAi.150,KHALIL AHMED HAQQANI,primary,94,94,0,mismatch,79,True
+SYN-C00005,OFAC-SDN,47340,"AL-TALIBI, Muhammad Ahmad",primary,94,94,0,mismatch,79,True
+SYN-C00005,OFAC-SDN,11353,"KHALIQ, Muhammad Ahmed",alias,94,94,0,mismatch,79,True
+SYN-C00005,OFAC-SDN,12561,"HAQQANI, Khalil Ahmad",alias,94,94,0,mismatch,79,True
+SYN-C00005,UN,IQi.082,Umar Ahmad Ali Al-Alusi,alias,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,27327,"AHMAD, Muhammad Ali Sayid",primary,92,92,0,mismatch,77,True
+SYN-C00005,UN,QDi.236,HAMID ABDALLAH AHMAD AL-ALI,primary,92,92,0,mismatch,77,True
+SYN-C00005,UN,QDi.392,Faisal Ahmed Ali Alzahrani,alias,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,16991,"AL-BA'DANI, Shawqi Ali Ahmad",alias,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,54488,"TALEA, Ali Ahmed Daghsan",primary,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,19450,"ALZAHRANI, Faisal Ahmed Ali",alias,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,56699,"AL-SHARAFI, Zayd 'Ali Ahmed",primary,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,45290,"KARTI MOHAMED, Ali Ahmed",primary,92,92,0,match,92,True
+SYN-C00005,OFAC-SDN,9330,"AL-ALUSI, Umar Ahmad Ali",alias,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,10009,"AL-'ALI, Hamid 'Abdallah Ahmad",alias,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,47069,"AL-HADHA, Nabil Ali Ahmed",primary,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,21203,"AL-SAFRANI, Ali Ahmidah",primary,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,22268,"AL-ISAWI, Muhammad Ahmad 'Ali",primary,92,92,0,mismatch,77,True
+SYN-C00005,OFAC-SDN,53977,"BAZARA, Abdulkader Ali Ahmed",alias,92,92,0,match,92,True
+SYN-C00005,OFAC-SDN,24786,"AHMED, Qassim Abdullah Ali",primary,92,92,0,mismatch,77,True
+SYN-C00005,UN,QDi.019,ABDULLAH AHMED ABDULLAH EL ALFI,primary,90,90,0,mismatch,75,True
+SYN-C00005,OFAC-SDN,21908,"'ALI, Ahmad",primary,90,90,0,mismatch,75,True
+SYN-C00005,OFAC-SDN,46248,"'ALIYAN, Jamil Yusuf Ahmad",primary,89,89,0,mismatch,74,True
+SYN-C00005,UN,CDi.040,AHMED MAHAMUD HASSAN ALIYANI,alias,88,88,0,mismatch,73,True
+SYN-C00005,UN,QDi.003,SALIM AHMAD SALIM HAMDAN,primary,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,15692,"AL-ZAHRANI, Ahmad Abdullah Salih",alias,88,88,0,mismatch,73,True
+SYN-C00005,UN,QDi.280,Mohamed Ould Ahmed Ould Ali,alias,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,30886,"AL-SHAKHAN, Fuad Ahmad Nuri Ali",primary,88,88,0,mismatch,73,True
+SYN-C00005,UN,QDi.326,HAMID HAMAD HAMID AL-‘ALI,primary,88,88,0,mismatch,73,True
+SYN-C00005,UN,QDi.329,AHMAD ABDULLAH SALIH AL-ZAHRANI,alias,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,32177,"AL-RAWI, Talib 'Ali Husayn Al-Ahmad",primary,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,52302,"AL-MADANI, Hashem Ismail Ali Ahmed",primary,88,88,0,mismatch,73,True
+SYN-C00005,UAPA-IND,UAPA4-063,Ahmed Ali Mohd. Ali Shaikh,alias,88,88,0,unknown,88,True
+SYN-C00005,OFAC-SDN,39318,"SULAIMAN, Ahmad Matan Hassan Ali",alias,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,6941,"HAMDAN, Salim Ahmad Salim",primary,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,8401,"SALIH, Abd al-Munim Ahmad",primary,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,39645,"OMAR, Ahmed Haji Ali Haji",primary,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,46250,"TAMARZADEH, Farhad Ali",alias,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,44603,"HASSAN ALIYANI, Ahmed Mahamud",primary,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,27159,"CHENARI, Hamed Ahmad Ali Dehghan",alias,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,12023,"OULD ALI, Mohamed Ould Ahmed",alias,88,88,0,mismatch,73,True
+SYN-C00005,OFAC-SDN,50084,"AL-SHAHARE, Ahmed Khaled Yahya",primary,87,87,0,mismatch,72,True
+SYN-C00005,UN,CDi.042,MOHAMED ALI NKALUBO,primary,87,87,0,mismatch,72,True
+SYN-C00005,UN,CFi.010,Ali Mohammad Labolo,alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,12992,"SALEH, Ali Mohamed",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,36003,"HOSEINI, Mohammad Ali",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,28923,"ALI NOORINAJAD, Mohammad",primary,87,87,0,unknown,87,True
+SYN-C00005,OFAC-SDN,29070,"HAMSHO, Ali Muhammad",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,29823,"MIRZAEI, Mohammad Ali",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,32174,"MUHAMMAD, Jami' 'Ali",primary,87,87,47,mismatch,72,True
+SYN-C00005,UN,QDi.384,Muhammad 'Ali al-Shawakh,alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,32796,"RAGE, Ali Mohamed",primary,87,87,47,mismatch,72,True
+SYN-C00005,UN,QDi.429,MOHAMMAD ALI AL HABBO,primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,33253,"DAMIRCHILU, Mohammad Ali",primary,87,87,0,mismatch,72,True
+SYN-C00005,UN,SOi.001,"ALI, Yassin Mohamed",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,39316,"BADAS, Mohamed Ali",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,52914,"AL-HOUTHI, Mohamed Ali",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,39663,"AL-ZAYN, Muhammad 'Ali",alias,87,87,60,mismatch,72,True
+SYN-C00005,UN,SOi.021,ALI MOHAMED RAGE,primary,87,87,47,mismatch,72,True
+SYN-C00005,OFAC-SDN,34437,"DAOUN, Ali Mohamad",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,54586,"KARNIB, Ali Mohamad",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,18591,"AL-SHAWAKH, Muhammad 'Ali",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,42396,"KHAWAJAH, Muhammad Ali",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,19930,"LABOLO, Ali Mohammad",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,57214,"AL LAKIS, Hamdan Ali",primary,87,87,43,mismatch,72,True
+SYN-C00005,OFAC-SDN,57613,"TOLIBOV, Mohammed Ali",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,21387,"ABUTURAB, Ali Muhammad",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,45828,"ASAAD, Khaled Farid Ahmed",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,8597,"AL-SUDANI, Khalid Ahmad Jumah",primary,87,87,0,unknown,87,True
+SYN-C00005,OFAC-SDN,10051,"KAZAN, Ali Muhammad",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,23664,"KANSO, Ali Mohamed",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,23719,"ALI, Mohamed Mire",alias,87,87,40,mismatch,72,True
+SYN-C00005,OFAC-SDN,12066,"JAFARI, Mohammad Ali",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,12463,"KHARROUBI, Ali Mohamed",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,48785,"ALI MORADIPUR, Mohammad",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,44602,"NKALUBO, Mohamed Ali",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,27320,"KARAKI, Muhammad 'Ali",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,27321,"HAYDAR, Muhammad Ali",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,19769,"GHAWIL, Khalifa Mohamed Ahmed",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,47339,"AL-QADIRI, Muhammad Ali",primary,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,54205,"DAREHSHIRI, Mohammad Ali",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,11747,"ALI, Yassin Mohamed",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,24763,"AL-HEBO, Muhamad Ali",primary,87,87,53,mismatch,72,True
+SYN-C00005,OFAC-SDN,34476,"ADNAN, Ali Ayad",alias,87,87,38,mismatch,72,True
+SYN-C00005,OFAC-SDN,12450,"TAGEDDINE, Ali Mohamed",alias,87,87,0,mismatch,72,True
+SYN-C00005,OFAC-SDN,26698,"AL-RAWI, Abd-al-Rahman 'Ali Husayn al-Ahmad",primary,85,85,0,mismatch,70,True
+SYN-C00005,OFAC-SDN,45081,"ALSHOFA, Ali Abdulnabi Ahmed Ebrahim M",primary,85,85,0,mismatch,70,True
+SYN-C00005,OFAC-SDN,10594,"BEHZAD, Ahmad Abdulla Mohammad A",alias,85,85,0,mismatch,70,True
+SYN-C00005,OFAC-SDN,34276,"ELMAGHRABY, Haytham Ahmed S.A.",alias,85,85,0,mismatch,70,True
+SYN-C00005,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00005,UN,SOi.020,Mahad Mohamed Ali Karate,alias,84,84,0,mismatch,69,True
+SYN-C00005,OFAC-SDN,18007,"KARATE, Mahad Mohamed Ali",alias,84,84,0,mismatch,69,True
+SYN-C00005,OFAC-SDN,11884,"AL-DULAYMI, Ahmad Khalaf Shabib al'Issawi",alias,84,84,0,mismatch,69,True
+SYN-C00005,UN,TAi.105,AHMAD TAHA KHALID ABDUL QADIR,primary,83,83,0,mismatch,68,True
+SYN-C00005,OFAC-SDN,12919,"ISMA'IL, 'Ali 'Abd Al-Rahman",alias,82,82,0,mismatch,67,True
+SYN-C00005,OFAC-SDN,10895,"JAFFIR ALI, Abd al-Rahman",alias,82,82,0,mismatch,67,True
+SYN-C00005,OFAC-SDN,46468,"BARAKA, Ali Abed Al Rahman",primary,82,82,0,mismatch,67,True
+SYN-C00005,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,82,82,62,mismatch,67,True
+SYN-C00005,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,54,mismatch,67,True
+SYN-C00005,OFAC-SDN,26560,"ALE ALI, Mohammad Reza",primary,81,81,0,unknown,81,True
+SYN-C00005,OFAC-CONS,9642,"ALA AL DIN, Mohamad Nouman",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,28528,"BAZZI, Kassem Mohamad Ali",primary,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,50957,"HUSSEIN, Ali Mohammed Glam",alias,81,81,0,mismatch,66,True
+SYN-C00005,UN,QDi.076,ISAM ALI MOHAMED ALOUCHE,primary,81,81,0,mismatch,66,True
+SYN-C00005,UN,QDi.081,Mohamed Ali Abdullah Bawazir,alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,32151,"MUHAMMAD, 'Abd-al-Nasir 'Ali",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,52822,"KOLAHDOZMAHALEH, Mohammad Ali Riazi",primary,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,40017,"MORADI HAJIMRAD, Ali Reza",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,19669,"ALI, Muhammed Ijaz Safarash",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,45610,"ABID ALDAIM NASR ALLAH, Mohammad Ahmad",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,46231,"ALWARDIAN, Hasan Mohamed Ali",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,23056,"AL-WARAFI, 'Ali 'Abbad Muhammad",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,6927,"ALI, Fadel Abdallah Mohammed",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,25489,"YAZDAN JOO, Mohammad-Ali",alias,81,81,0,mismatch,66,True
+SYN-C00005,OFAC-SDN,47442,"AWALE, Mohamed Jumale Ali",primary,81,81,0,mismatch,66,True
+SYN-C00005,UN,QDi.150,AL-AZHAR BEN KHALIFA BEN AHMED ROUINE,primary,80,80,0,mismatch,65,True
+SYN-C00005,OFAC-SDN,31953,"AL-FAY, Ibrahim Ali 'Awad",primary,80,80,0,mismatch,65,True
+SYN-C00005,UN,TAi.031,MOHAMMAD AHMADI,primary,80,80,57,mismatch,65,True
+SYN-C00005,OFAC-SDN,8100,"ROUINE, Lazher Ben Khalifa Ben Ahmed",primary,80,80,0,mismatch,65,True
+SYN-C00005,OFAC-SDN,7835,"JARRAYA, Khalil Ben Ahmed Ben Mohamed",alias,80,80,0,mismatch,65,True
+SYN-C00005,OFAC-SDN,31952,"KHALIF, Idris Ali 'Awad",alias,80,80,0,mismatch,65,True
+SYN-C00005,OFAC-SDN,27000,"AL SANHAJI, Abu Abdul Rahman Ali",alias,78,78,0,mismatch,63,True
+SYN-C00005,UN,QDi.057,Ibrahim Ali Muhammad Abu Bakr,alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,30962,"AL-SAMAHI, Alaa Ali Ali Mohammed",primary,77,77,0,mismatch,62,True
+SYN-C00005,UN,QDi.296,MATI UR-REHMAN ALI MUHAMMAD,primary,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,52915,"AL-HADI, Ali Muhammad Muhsin Salih",primary,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,40741,"HEIDARI, Mohammad Ali Mohammad Sadegh",alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,18596,"AL KASAB, Muwafaq Mustafa Muhammad Ali",alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,57814,"AGHAMIR MOHAMMAD ALI, Seyed Mohammad",primary,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,57835,"AL-SHAIKHLI, Mohamed Ameen Fadhil Ali",primary,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,9486,"MUSTAFA BAKRI, Ali Sa'd Muhammad",primary,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,23049,"AL-YAFI'I, Khalid Abdallah Salah Ahmad Hussayn al-'Umari al-Marfadi",alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,58522,"MAHRAN, Ibrahim Ali Mohamed Mohamed",primary,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,46888,"KHANPUR, Mohammad Mehdi Ali Akbar",alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,24474,"HADDADNEZHAD, Sayyed Mohammad Ali Jalal",alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,6368,"'ABD ALLAH, 'Issam 'Ali Muhammad",alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,7150,"ABU BAKR, Ibrahim Ali Muhammad",alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,49691,"ALI, Seyed Razi Mir Mohammad",alias,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,16140,"TABATABAEI, Seyyed Mohammad Ali Khatibi",primary,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,23048,"QANAN, Radwan Muhammad Husayn Ali",primary,77,77,0,mismatch,62,True
+SYN-C00005,OFAC-SDN,11461,"AL-IBRAHIMI, Jamal Ja'afar Muhammad Ali",alias,77,77,0,match,77,True
+SYN-C00005,OFAC-SDN,49358,"AL-WAZIR, Ali Abd-Al-Wahhab Muhammad",primary,77,77,0,mismatch,62,True
+SYN-C00005,UN,QDi.143,HAMADI BEN ABDUL AZIZ BEN ALI BOUYEHIA,primary,76,76,0,mismatch,61,True
+SYN-C00005,OFAC-SDN,8091,"BOUYAHIA, Hamadi Ben Abdul Aziz Ben Ali",primary,76,76,0,mismatch,61,True
+SYN-C00005,UN,TAi.016,ALLAH DAD TAYEB WALI MUHAMMAD,primary,74,74,0,mismatch,59,True
+SYN-C00005,OFAC-SDN,50667,"ABDI, Mohammad Ali Effatpanah Deh Nuy",alias,74,74,0,mismatch,59,True
+SYN-C00005,OFAC-SDN,59360,"AL-'ATIQI AL-'AWLAQI, Sa'd Muhammad 'Ali 'Atif",alias,74,74,0,mismatch,59,True
+SYN-C00005,OFAC-SDN,7252,"BEN ATTIA, Nabil Ben Mohamed Ben Ali",primary,72,72,0,mismatch,57,True
+SYN-C00005,OFAC-SDN,43637,"AL-MAINUKI, Abu Bakr ibn Muhammad ibn 'Ali",primary,72,72,0,mismatch,57,True
+SYN-C00006,UAPA-IND,UAPA4-057,Roshan Khan,alias,82,82,0,unknown,82,True
+SYN-C00006,UN,QDi.219,"Rifqi, Tawfiq",alias,73,73,0,mismatch,58,True
+SYN-C00006,OFAC-SDN,9616,"RIFQI, Tawfiq",alias,73,73,0,mismatch,58,True
+SYN-C00011,OFAC-SDN,7320,"VALLEJO FRANCO, Inigo",primary,99,99,95,match,99,True
+SYN-C00015,OFAC-CONS,30344,"DENG, Zhonghua",primary,97,97,83,match,97,True
+SYN-C00018,OFAC-CONS,9702,"SALAMEH, Salem",primary,81,81,54,mismatch,66,True
+SYN-C00018,UN,CFi.011,Salim Saleh,alias,77,77,0,mismatch,62,True
+SYN-C00018,OFAC-SDN,19929,"SALEH, Salim",alias,77,77,0,mismatch,62,True
+SYN-C00021,UN,CFi.014,Sidiki,alias,74,74,38,mismatch,59,True
+SYN-C00028,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00028,UN,QDi.430,EMRAAN ALI,primary,82,82,0,mismatch,67,True
+SYN-C00028,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,0,mismatch,67,True
+SYN-C00028,OFAC-SDN,25060,"ALI, Emraan",primary,82,82,0,mismatch,67,True
+SYN-C00030,OFAC-SDN,20575,"JANG, Chang Ha",alias,73,73,0,mismatch,58,True
+SYN-C00030,UN,KPi.037,Jang Chang Ha,alias,73,73,0,mismatch,58,True
+SYN-C00032,UN,QDi.222,Dass,alias,75,75,15,mismatch,60,True
+SYN-C00033,OFAC-SDN,16935,"PONOMARYOV, Vyacheslav",primary,95,95,0,match,95,True
+SYN-C00033,OFAC-SDN,35696,"PETROV, Vyacheslav Anatolyevich",primary,85,85,0,mismatch,70,True
+SYN-C00033,OFAC-SDN,35404,"PROKOFYEV, Artyom Vyacheslavovich",primary,82,82,0,mismatch,67,True
+SYN-C00034,OFAC-SDN,47482,LIMITED LIABILITY COMPANY NAVIGATOR,primary,100,100,100,unknown,100,True
+SYN-C00034,OFAC-SDN,48689,LIMITED LIABILITY COMPANY NAVIMAKS GROUP,primary,92,92,78,unknown,92,True
+SYN-C00034,OFAC-SDN,19038,AVIA GROUP TERMINAL LIMITED LIABILITY COMPANY,primary,82,82,43,unknown,82,True
+SYN-C00034,OFAC-SDN,50330,LIMITED LIABILITY COMPANY SHAKHTA N 12,primary,81,81,58,unknown,81,True
+SYN-C00034,OFAC-SDN,45936,LIMITED LIABILITY COMPANY N CHIP MSK,primary,81,81,61,unknown,81,True
+SYN-C00034,OFAC-SDN,51246,LIMITED LIABILITY COMPANY AVIATION ENGINEERING AND SERVICES COMPANY,primary,77,77,0,unknown,77,True
+SYN-C00034,OFAC-SDN,46026,LIMITED LIABILITY COMPANY YACHT CLUB RIVER PARK NAGATINO,primary,73,73,0,unknown,73,True
+SYN-C00038,OFAC-CONS,18294,OJSC KUYBYSHEV REFINERY,primary,100,100,100,unknown,100,True
+SYN-C00038,OFAC-CONS,18282,OJSC NOVOKUYBYSHEV REFINERY,primary,97,97,0,unknown,97,True
+SYN-C00038,OFAC-SDN,18282,OJSC NOVOKUYBYSHEV REFINERY,primary,97,97,0,unknown,97,True
+SYN-C00038,OFAC-SDN,53688,JSC KUYBYSHEVSKY OIL REFINERY,alias,88,88,0,unknown,88,True
+SYN-C00039,UN,CFi.014,Sidiki,alias,70,70,29,mismatch,55,True
+SYN-C00040,UN,QDe.004,AL-QAIDA,primary,100,100,100,unknown,100,True
+SYN-C00040,OFAC-SDN,6366,AL QAIDA,alias,100,100,100,unknown,100,True
+SYN-C00040,UAPA-ORG,UAPA1-028,Al-Qaida,primary,100,100,100,unknown,100,True
+SYN-C00040,OFAC-SDN,16278,AL-QA'IDA IN EGYPT,alias,80,80,42,unknown,80,True
+SYN-C00040,OFAC-SDN,8759,AL-QAIDA IN IRAQ,alias,80,80,45,unknown,80,True
+SYN-C00040,OFAC-SDN,27318,AL-QAIDA IN SYRIA,alias,80,80,42,unknown,80,True
+SYN-C00040,UN,QDe.115,AL-QAIDA IN IRAQ,primary,80,80,45,unknown,80,True
+SYN-C00040,OFAC-SDN,11695,AL-QA'IDA IN YEMEN,alias,80,80,42,unknown,80,True
+SYN-C00040,OFAC-SDN,13041,AL-QA'IDA KURDISH BATTALIONS,primary,80,80,23,unknown,80,True
+SYN-C00040,OFAC-SDN,6897,AL-QA'IDA IN THE ISLAMIC MAGHREB,alias,77,77,24,unknown,77,True
+SYN-C00040,UN,QDe.129,Al-Qaida in Yemen (AQY),alias,77,77,33,unknown,77,True
+SYN-C00040,UN,QDe.136,Al-Qaida in Egypt (AQE),alias,77,77,33,unknown,77,True
+SYN-C00040,OFAC-SDN,20159,AL-QA'IDA IN THE INDIAN SUBCONTINENT,primary,77,77,20,unknown,77,True
+SYN-C00040,UN,QDe.014,THE ORGANIZATION OF AL-QAIDA IN THE ISLAMIC MAGHREB,primary,76,76,15,unknown,76,True
+SYN-C00045,UAPA-IND,UAPA4-050,Muhammad Bhai,alias,87,87,0,unknown,87,True
+SYN-C00045,OFAC-SDN,9595,"AL-BASHIR, Muhammad",alias,84,84,0,mismatch,69,True
+SYN-C00045,OFAC-SDN,54589,"BEDAIR, Muhammad",alias,83,83,0,mismatch,68,True
+SYN-C00045,OFAC-SDN,30290,"BANIHASHEMI CHAHAROM, Seyed Mohammad",alias,82,82,0,mismatch,67,True
+SYN-C00045,OFAC-SDN,8867,"MOHAMMAD, Baz",alias,82,82,0,mismatch,67,True
+SYN-C00045,UAPA-IND,UAPA4-017,Ahmad Bhai,alias,78,78,0,unknown,78,True
+SYN-C00045,UAPA-IND,UAPA4-057,Ahmed Bhai,alias,78,78,0,unknown,78,True
+SYN-C00045,UAPA-IND,UAPA4-068,Ahmad Bhai,alias,78,78,0,unknown,78,True
+SYN-C00046,OFAC-SDN,36465,OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU EVEREST GRUP,alias,76,76,0,unknown,76,True
+SYN-C00046,OFAC-SDN,15521,"DESARROLLOS EVEREST, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00053,OFAC-CONS,29259,"ZHANG, Xiaoming",primary,99,99,85,match,99,True
+SYN-C00054,OFAC-SDN,26956,"RAAD, Mohammad",alias,85,85,0,mismatch,70,True
+SYN-C00056,UAPA-IND,UAPA4-055,Shaikh Shakeel,primary,82,82,0,unknown,82,True
+SYN-C00056,UN,SOi.004,"""MUKHTAR, Shaykh""",alias,79,79,0,mismatch,64,True
+SYN-C00057,UN,TAi.170,Abid Khan,alias,81,81,0,mismatch,66,True
+SYN-C00057,OFAC-SDN,30165,"KHAN, Abid",alias,81,81,0,mismatch,66,True
+SYN-C00057,OFAC-SDN,16517,"KHAN, Abid",alias,81,81,0,mismatch,66,True
+SYN-C00057,OFAC-CONS,9702,"SALAMEH, Salem",primary,81,81,33,mismatch,66,True
+SYN-C00057,UN,CFi.011,Salim Saleh,alias,77,77,0,match,77,True
+SYN-C00057,OFAC-SDN,19929,"SALEH, Salim",alias,77,77,0,match,77,True
+SYN-C00060,UAPA-IND,UAPA4-055,Shaikh Shakeel,primary,82,82,0,unknown,82,True
+SYN-C00061,UN,QDi.072,MEHDI BEN MOHAMED BEN MOHAMED KAMMOUN,primary,100,100,100,mismatch,85,True
+SYN-C00061,OFAC-SDN,7255,"KAMMOUN, Mehdi Ben Mohamed Ben Mohamed",alias,100,100,100,mismatch,85,True
+SYN-C00061,OFAC-SDN,9599,"BENHAMMEDI, Mohammed",primary,73,73,0,mismatch,58,True
+SYN-C00061,OFAC-SDN,29843,"MEHRI, Mahdi",primary,71,71,0,mismatch,56,True
+SYN-C00062,UN,IQi.021,RUKAN RAZUKI ABD-AL-GHAFUR SULAIMAN AL-TIKRITI,primary,100,100,100,mismatch,85,True
+SYN-C00062,OFAC-SDN,7863,"AL-TIKRITI, Rukan Razuki abd-al-Ghafur Sulaiman",primary,100,100,100,mismatch,85,True
+SYN-C00062,UN,QDi.243,Abdul Abdillah,alias,73,73,0,mismatch,58,True
+SYN-C00062,OFAC-SDN,15530,"RAUF, Abdul",alias,72,72,0,mismatch,57,True
+SYN-C00062,UAPA-IND,UAPA4-014,Abdul Rauf,primary,72,72,0,unknown,72,True
+SYN-C00062,OFAC-SDN,27039,"SALMAN, Salman Rauf",alias,72,72,0,mismatch,57,True
+SYN-C00062,UN,SOi.009,Abu Salman,alias,71,71,0,mismatch,56,True
+SYN-C00064,OFAC-SDN,16280,"AL-KASHIF, Muhammad Jamal 'Abd-al Rahim Ahmad",primary,100,100,100,match,100,True
+SYN-C00064,UN,QDi.318,MUHAMMAD JAMAL ABD-AL RAHIM AHMAD AL-KASHIF,primary,100,100,100,match,100,True
+SYN-C00064,OFAC-SDN,10594,"BAHZAD, Ahmad Abdullah Mohamed Abdullah",alias,89,89,43,mismatch,74,True
+SYN-C00064,OFAC-SDN,34985,"AHMED, Abdu Abdullah",alias,82,82,0,mismatch,67,True
+SYN-C00064,OFAC-SDN,6915,"ABDULLAH, Abdullah Ahmed",primary,81,81,0,match,81,True
+SYN-C00064,OFAC-SDN,26698,"AL-RAWI, Abu Abd Al Rahman",alias,81,81,0,mismatch,66,True
+SYN-C00064,OFAC-CONS,9701,"AL-JAMAL, Abdul Rahman",primary,81,81,0,mismatch,66,True
+SYN-C00064,OFAC-SDN,6916,"ABDUREHMAN, Ahmed Mohammed",alias,80,80,0,match,80,True
+SYN-C00064,UN,TAi.031,MOHAMMAD AHMADI,primary,79,79,0,match,79,True
+SYN-C00064,OFAC-SDN,38318,"AGHA AHMADI, Mohammad",primary,79,79,0,mismatch,64,True
+SYN-C00064,OFAC-SDN,22265,"AHMADI, Rahim",primary,79,79,0,mismatch,64,True
+SYN-C00064,OFAC-SDN,32797,"ABDULKADIR, Abdulkadir Mohamed",alias,79,79,0,mismatch,64,True
+SYN-C00064,UN,QDi.237,Abu Muhammad Al-Jalahmah,alias,78,78,0,mismatch,63,True
+SYN-C00064,OFAC-SDN,27015,"ABED, Ahmed Abdullah",alias,78,78,0,mismatch,63,True
+SYN-C00064,OFAC-SDN,10010,"AL-JALAHMAH, Abu Muhammad",alias,78,78,0,mismatch,63,True
+SYN-C00064,OFAC-SDN,32171,"RAMI, Abu-Ahmad",alias,77,77,0,mismatch,62,True
+SYN-C00064,UN,QDi.407,Aman Abdul Rahman,alias,76,76,0,mismatch,61,True
+SYN-C00064,UAPA-IND,UAPA4-025,Abu Mohammad,alias,76,76,0,unknown,76,True
+SYN-C00064,UN,QDi.429,Mohamad Abdulkarim,alias,76,76,0,mismatch,61,True
+SYN-C00064,OFAC-SDN,52912,"ABDULSALAM, Mohammad",primary,76,76,0,mismatch,61,True
+SYN-C00064,OFAC-SDN,53913,"BRAHIMI, Ahmed",primary,76,76,0,mismatch,61,True
+SYN-C00064,UN,TAi.114,ABDUL RAHMAN AGHA,primary,76,76,0,mismatch,61,True
+SYN-C00064,OFAC-SDN,21388,"RAHMAN, Aman Abdul",alias,76,76,0,mismatch,61,True
+SYN-C00064,OFAC-SDN,24311,"KASHLAF, Mohamed",alias,76,76,0,mismatch,61,True
+SYN-C00064,OFAC-SDN,21165,"IBRAHIM, Muhammad",primary,76,76,0,match,76,True
+SYN-C00064,OFAC-SDN,13099,"SAMAD, Abdul",alias,75,75,0,mismatch,60,True
+SYN-C00064,UN,QDi.057,Abdul Rahman,alias,75,75,0,mismatch,60,True
+SYN-C00064,UN,QDi.252,ABOU ABDELLAH AHMED,alias,75,75,0,mismatch,60,True
+SYN-C00064,UN,QDi.296,Abdul Samad,alias,75,75,0,mismatch,60,True
+SYN-C00064,UN,TAi.160,Abdul Samad,alias,75,75,0,mismatch,60,True
+SYN-C00064,OFAC-SDN,26543,"EBRAHIMI, Mohammad",alias,75,75,0,mismatch,60,True
+SYN-C00064,OFAC-SDN,11461,"AL-MUHANDIS, Abu-Muhannad",alias,75,75,0,mismatch,60,True
+SYN-C00064,OFAC-SDN,12403,"SAMAD, Abdul",alias,75,75,0,mismatch,60,True
+SYN-C00064,OFAC-SDN,27150,"IBRAHIM, Mohamed Ahmed Elsayed Ahmed",primary,74,74,41,mismatch,59,True
+SYN-C00064,UN,LYi.012,Muhammed Muammar Muhammed Abdul Salam,alias,74,74,53,mismatch,59,True
+SYN-C00064,OFAC-SDN,52601,"ABDALLA, Ahmed",primary,74,74,0,mismatch,59,True
+SYN-C00064,OFAC-SDN,17765,"RASHID, Abdul",alias,74,74,0,mismatch,59,True
+SYN-C00064,OFAC-SDN,20720,"AMADAR, Mohammed",alias,74,74,0,mismatch,59,True
+SYN-C00064,OFAC-SDN,47108,"SHAMLAKH, Ahmed Abd al-Rahman Ahmed",alias,74,74,56,mismatch,59,True
+SYN-C00064,OFAC-SDN,10477,"AL-TALHI, Abdul Rahim Hammad Ahmad",alias,74,74,0,mismatch,59,True
+SYN-C00064,OFAC-SDN,11378,"ADBUD, Muhammad 'Awad",alias,74,74,0,mismatch,59,True
+SYN-C00064,UN,QDi.243,Abdul Abdillah,alias,73,73,0,match,73,True
+SYN-C00064,OFAC-SDN,20440,"ALHMIDAN, Mohamad",alias,73,73,0,mismatch,58,True
+SYN-C00064,OFAC-SDN,49073,"AL-JAMAL, 'Abdallah",alias,73,73,0,mismatch,58,True
+SYN-C00064,OFAC-SDN,28699,"JALALMAAB, Mohammad",alias,73,73,0,match,73,True
+SYN-C00064,OFAC-SDN,49847,"ABDOLLAHI, Mohammad",primary,73,73,0,mismatch,58,True
+SYN-C00064,OFAC-SDN,12798,"AMAN, Mohammed",alias,72,72,0,mismatch,57,True
+SYN-C00064,OFAC-SDN,29119,"AL-KANI, Mohamed",primary,72,72,0,mismatch,57,True
+SYN-C00064,UN,TAi.158,Mohammed Aman,alias,72,72,0,mismatch,57,True
+SYN-C00064,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,72,72,0,mismatch,57,True
+SYN-C00064,OFAC-SDN,9484,"ABD AL-RAHMAN, Abdullah Muhammad Rajab",primary,72,72,44,mismatch,57,True
+SYN-C00064,OFAC-SDN,52510,"HAMDAN, Mohamed",alias,72,72,0,mismatch,57,True
+SYN-C00064,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,72,72,0,mismatch,57,True
+SYN-C00064,OFAC-SDN,28028,"MUHAMADI, Kahira",alias,71,71,0,match,71,True
+SYN-C00064,OFAC-SDN,51951,"QATIRJI, Muhammad Agha Ahmed Rashdi",primary,70,70,38,mismatch,55,True
+SYN-C00064,UN,QDi.339,‘Abd al-Rahman Muhammad Mustafa Al-Qaduli,alias,70,70,38,mismatch,55,True
+SYN-C00064,OFAC-SDN,20226,"JAMIN, Abu Bakr Muhammad Muhammad",alias,70,70,0,mismatch,55,True
+SYN-C00064,OFAC-SDN,7885,"'ABD AL-RAHMAN, Humam 'abd al-Khaliq",alias,70,70,0,mismatch,55,True
+SYN-C00064,OFAC-SDN,16498,"AL-QADULI, Abd Al-Rahman Muhammad Mustafa",primary,70,70,38,mismatch,55,True
+SYN-C00064,OFAC-SDN,10375,"AL-BADANI, Ahmad Muhammad Mahmud 'Abdallah",alias,70,70,47,mismatch,55,True
+SYN-C00065,OFAC-SDN,54024,"ASGARI, Mohammad",primary,85,85,0,mismatch,70,True
+SYN-C00065,OFAC-SDN,42696,"ANSARI, Mohammadreza",alias,83,83,43,mismatch,68,True
+SYN-C00065,OFAC-SDN,18529,"AL-MASRI, Mohammed",alias,82,82,0,mismatch,67,True
+SYN-C00065,OFAC-SDN,30368,"ESKANDARI, Mohammad",primary,81,81,0,unknown,81,True
+SYN-C00065,OFAC-SDN,27287,"ASHTARI, Mahmud",primary,77,77,0,unknown,77,True
+SYN-C00067,UAPA-IND,UAPA4-031,Dr. Asif Maqbool Dar,primary,99,99,86,unknown,99,True
+SYN-C00070,OFAC-SDN,23133,"QUINTERO CUEVAS, Carlos Enrique",primary,100,100,100,mismatch,85,True
+SYN-C00071,UAPA-IND,UAPA4-047,Ashiq Ahmed Nengroo,primary,99,99,94,unknown,99,True
+SYN-C00071,OFAC-SDN,6916,"AHMED, Ahmed",alias,90,90,0,unknown,90,True
+SYN-C00071,UAPA-IND,UAPA4-013,Ashfaq Ahmad,primary,84,84,0,unknown,84,True
+SYN-C00071,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,82,82,0,unknown,82,True
+SYN-C00071,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,81,81,0,unknown,81,True
+SYN-C00071,UN,TAi.031,MOHAMMAD AHMADI,primary,80,80,0,unknown,80,True
+SYN-C00075,OFAC-SDN,17291,"'ABD AL-SALAM, 'Abd al-Malik Muhammad Yusuf 'Uthman",primary,100,100,100,mismatch,85,True
+SYN-C00075,UN,LYi.012,Muhammed Muammar Muhammed Abdul Salam,alias,90,90,0,mismatch,75,True
+SYN-C00075,OFAC-SDN,52912,"ABD AL-SALAM, Muhammad",alias,83,83,0,mismatch,68,True
+SYN-C00075,UN,QDi.343,ASHRAF MUHAMMAD YUSUF 'UTHMAN 'ABD AL-SALAM,primary,80,80,79,mismatch,65,True
+SYN-C00075,OFAC-SDN,17292,"'ABD AL-SALAM, Ashraf Muhammad Yusuf 'Uthman",primary,80,80,79,mismatch,65,True
+SYN-C00075,OFAC-SDN,46816,"SALAH, Salah Abdallah Mohamed",primary,80,80,0,mismatch,65,True
+SYN-C00075,UAPA-IND,UAPA4-008,Mohammad Yousaf,alias,79,79,0,unknown,79,True
+SYN-C00075,UN,TAi.107,Muhammad Yusuf,alias,79,79,0,mismatch,64,True
+SYN-C00075,UN,TAi.165,Abdul Salam,alias,79,79,0,mismatch,64,True
+SYN-C00075,OFAC-SDN,43756,"YUSUF, Abdiweli Mohamed",primary,78,78,0,mismatch,63,True
+SYN-C00075,OFAC-SDN,12992,"SALAH, Ali Mohammad",alias,77,77,0,mismatch,62,True
+SYN-C00075,OFAC-SDN,20841,"ALAMQE, Mohammed Saleh A",alias,77,77,0,mismatch,62,True
+SYN-C00075,OFAC-SDN,32797,"ABDULKADIR, Abdulkadir Mohamed",alias,77,77,0,mismatch,62,True
+SYN-C00075,OFAC-SDN,57229,"SALAMI, Mohamad",alias,77,77,0,mismatch,62,True
+SYN-C00075,UN,QDi.251,Abou Mohamed Salah,alias,76,76,0,mismatch,61,True
+SYN-C00075,OFAC-SDN,10047,"ABDALLAH, Muhammad Yusif",primary,76,76,0,mismatch,61,True
+SYN-C00075,OFAC-SDN,12889,"SALEM, Mohamed",alias,75,75,0,mismatch,60,True
+SYN-C00075,UAPA-IND,UAPA4-010,Mohd. Salim,alias,75,75,0,unknown,75,True
+SYN-C00075,UN,QDi.429,Mohamad Abdulkarim,alias,75,75,0,mismatch,60,True
+SYN-C00075,UAPA-IND,UAPA4-062,Mohd. Salim,alias,75,75,0,unknown,75,True
+SYN-C00075,OFAC-SDN,44439,"MANIK, Abdulla Ali",primary,75,75,0,mismatch,60,True
+SYN-C00075,OFAC-SDN,34985,"AHMED, Abdu Abdullah",alias,74,74,0,mismatch,59,True
+SYN-C00075,UAPA-IND,UAPA4-025,Abu Mohammad,alias,74,74,0,unknown,74,True
+SYN-C00075,OFAC-SDN,17928,"SALEH, Ahmad Ali Abdullah",alias,74,74,0,mismatch,59,True
+SYN-C00075,OFAC-SDN,6916,"ALI, Ahmed Mohammed",alias,74,74,0,mismatch,59,True
+SYN-C00075,UN,CFi.010,Ali Mohammed,alias,73,73,0,mismatch,58,True
+SYN-C00075,OFAC-SDN,12868,"ABDULKARIM ALI, Ali",alias,73,73,0,mismatch,58,True
+SYN-C00075,OFAC-SDN,6915,"ABDULLAH, Abdullah Ahmed",primary,73,73,0,mismatch,58,True
+SYN-C00075,OFAC-SDN,7826,"ABDAOUI, Youssef",primary,73,73,0,mismatch,58,True
+SYN-C00075,OFAC-SDN,11461,"AL-MUHANDIS, Abu-Muhannad",alias,73,73,0,mismatch,58,True
+SYN-C00075,OFAC-CONS,9702,"SALAMEH, Salem",primary,73,73,0,mismatch,58,True
+SYN-C00075,OFAC-SDN,15011,"USMAN, Mohammed",alias,72,72,0,mismatch,57,True
+SYN-C00075,UN,QDi.243,Abdul Abdillah,alias,72,72,0,mismatch,57,True
+SYN-C00075,OFAC-SDN,17387,"SALEH, Ali Abdullah",primary,72,72,0,mismatch,57,True
+SYN-C00075,OFAC-SDN,25140,"ALAMIN, Mohamed",alias,72,72,0,mismatch,57,True
+SYN-C00075,OFAC-SDN,49847,"ABDOLLAHI, Mohammad",primary,72,72,0,mismatch,57,True
+SYN-C00075,UAPA-IND,UAPA4-068,Yusuf Muzammil,primary,71,71,0,unknown,71,True
+SYN-C00075,UN,TAi.149,Saleh Mohammad,alias,71,71,0,mismatch,56,True
+SYN-C00075,OFAC-SDN,27015,"ABED, Ahmed Abdullah",alias,71,71,0,mismatch,56,True
+SYN-C00075,UN,QDi.196,Ali Salim,alias,70,70,0,mismatch,55,True
+SYN-C00076,OFAC-SDN,58281,"LA'LI, Parisa",alias,80,80,0,mismatch,65,True
+SYN-C00078,OFAC-CONS,9673,"ABU JHEISHEH, Mohammed",primary,100,100,100,match,100,True
+SYN-C00078,UAPA-IND,UAPA4-025,Abu Mohammad,alias,90,90,0,unknown,90,True
+SYN-C00078,OFAC-SDN,24763,"AL-HABU, Muhammad",alias,86,86,0,mismatch,71,True
+SYN-C00078,UN,QDi.429,Mohamad Abdulkarim,alias,82,82,53,mismatch,67,True
+SYN-C00078,OFAC-SDN,52912,"ABDULSALAM, Mohammad",primary,82,82,53,mismatch,67,True
+SYN-C00080,OFAC-SDN,16688,"IVANOV, Sergei Borisovich",primary,100,100,100,mismatch,85,True
+SYN-C00080,OFAC-SDN,36799,"IVANOV, Sergey Borisovich",primary,98,98,95,mismatch,83,True
+SYN-C00086,OFAC-CONS,30516,"WU, Weihua",primary,98,98,75,match,98,True
+SYN-C00088,OFAC-SDN,29365,"GUTIERREZ PARRA, Jose Luis",primary,85,85,0,match,85,True
+SYN-C00088,OFAC-SDN,29665,"GUTIERREZ PARRA, Jose Bernabe",primary,85,85,0,mismatch,70,True
+SYN-C00088,OFAC-SDN,56633,"GUTIERREZ LOPEZ, Leonel Jose",primary,85,85,0,match,85,True
+SYN-C00088,OFAC-SDN,56825,"GUTIERREZ OCHOA, Jose Luis",primary,85,85,0,mismatch,70,True
+SYN-C00088,OFAC-SDN,58070,"GUTIERREZ VALDEZ, Jose Jesus",primary,85,85,0,mismatch,70,True
+SYN-C00088,OFAC-SDN,6861,"GUIERREZ LOERA, Jose Luis",alias,84,84,0,mismatch,69,True
+SYN-C00088,OFAC-SDN,46498,"ESTRADA GUTIERREZ, Josue de Jesus",primary,80,80,0,mismatch,65,True
+SYN-C00089,OFAC-SDN,10415,"AL-SHAMI, Ahmad",primary,94,94,73,mismatch,79,True
+SYN-C00089,OFAC-SDN,47108,"SHAMLAKH, Ahmed",primary,94,94,0,mismatch,79,True
+SYN-C00089,OFAC-SDN,12890,"SHAHJI, Ahmad",alias,94,94,73,mismatch,79,True
+SYN-C00089,OFAC-SDN,39617,"SHAFA'I, Ahmad",alias,92,92,73,mismatch,77,True
+SYN-C00089,OFAC-SDN,30525,"AHMED, Shahzad",primary,91,91,67,mismatch,76,True
+SYN-C00089,OFAC-SDN,18008,"UMAR, Sheikh Ahmed",alias,90,90,0,mismatch,75,True
+SYN-C00089,OFAC-SDN,13103,"AHMED, Sheikh Shakeel",alias,90,90,0,match,90,True
+SYN-C00089,OFAC-SDN,13369,"AHMED, Sheikh Abubakar",alias,90,90,0,mismatch,75,True
+SYN-C00089,UAPA-IND,UAPA4-043,Showkat Ahmad Sheikh,primary,90,90,0,unknown,90,True
+SYN-C00089,UN,SOi.012,Sheikh Abubakar Ahmed,alias,90,90,0,mismatch,75,True
+SYN-C00089,UN,SOi.014,Sheikh Ahmed Umar,alias,90,90,0,mismatch,75,True
+SYN-C00089,UN,TAi.166,Haji Ahmad Shah,alias,86,86,0,mismatch,71,True
+SYN-C00089,OFAC-SDN,15788,"SHAH, Haji Ahmad",alias,86,86,0,mismatch,71,True
+SYN-C00089,UAPA-IND,UAPA4-057,Shah Riyaz Ahmed,alias,86,86,0,unknown,86,True
+SYN-C00089,OFAC-SDN,12060,"CHERAGHI, Ahmad Shah",alias,86,86,0,mismatch,71,True
+SYN-C00089,OFAC-SDN,23924,"ALI, Sheikh Ahmed Iman",alias,85,85,0,mismatch,70,True
+SYN-C00089,OFAC-SDN,2691,"YASSIN, Sheik Ahmed Ismail",primary,85,85,0,mismatch,70,True
+SYN-C00089,UAPA-IND,UAPA4-063,A.A. Shaikh,alias,85,85,0,unknown,85,True
+SYN-C00089,UN,SOi.016,Sheikh Ahmed Iman Ali,alias,85,85,0,mismatch,70,True
+SYN-C00089,OFAC-SDN,6948,"AL-SHAHID, Abu-Ahmad",alias,84,84,0,mismatch,69,True
+SYN-C00089,OFAC-SDN,11884,"SHABIB, Ahmad Khalaf",alias,83,83,0,mismatch,68,True
+SYN-C00089,UAPA-IND,UAPA4-046,Sajjad Ah Sheikh”,alias,83,83,0,unknown,83,True
+SYN-C00089,UN,TAi.028,SAID AHMED SHAHIDKHEL,primary,83,83,0,mismatch,68,True
+SYN-C00089,OFAC-SDN,10853,"SHARIEF, Ahmad Omar",alias,82,82,0,mismatch,67,True
+SYN-C00089,UN,TAi.106,Mohammad Shafiq Ahmadi,alias,81,81,0,mismatch,66,True
+SYN-C00089,UN,IQi.073,ADNAN S. HASAN AHMED,primary,81,81,0,unknown,81,True
+SYN-C00089,OFAC-SDN,15692,"AL-ZAHRANI, Ahmed Abdullah S",alias,81,81,0,mismatch,66,True
+SYN-C00089,OFAC-SDN,6928,"MOHAMMED, Khalid Shaikh",primary,81,81,0,mismatch,66,True
+SYN-C00089,UN,QDi.329,AHMED ABDULLAH S AL-ZAHRANI,alias,81,81,0,mismatch,66,True
+SYN-C00089,OFAC-SDN,8215,"ADNAN, Ahmed S. Hasan",alias,81,81,0,unknown,81,True
+SYN-C00089,UAPA-IND,UAPA4-054,Mohammad Anis Shaikh,primary,81,81,0,unknown,81,True
+SYN-C00089,OFAC-SDN,17270,"SHEIKH, Muhammad Naeem",primary,81,81,0,mismatch,66,True
+SYN-C00089,OFAC-SDN,30626,"AL SHAMI, Abdelkader Kassim Ahmed",alias,80,80,0,mismatch,65,True
+SYN-C00089,OFAC-SDN,21284,"AHMED, Shahid Mehmood Manzoor",alias,80,80,0,mismatch,65,True
+SYN-C00089,OFAC-SDN,16991,"AL-BADANI, Shawki Ali Ahmed",primary,80,80,0,mismatch,65,True
+SYN-C00089,OFAC-SDN,37476,"ODEH, Ahmed Sharif Abdullah",alias,78,78,0,mismatch,63,True
+SYN-C00089,OFAC-SDN,30886,"AL-SHAKHAN, Fuad Ahmad Nuri Ali",primary,78,78,0,mismatch,63,True
+SYN-C00089,OFAC-SDN,34276,"ELMAGHRABY, Haytham Ahmed S.A.",alias,78,78,0,mismatch,63,True
+SYN-C00089,OFAC-SDN,8401,"SALIH, Abd al-Munim Ahmad",primary,78,78,0,mismatch,63,True
+SYN-C00089,OFAC-SDN,9485,"AL-ISLAMBULI, Muhammad Ahmad Shawqi",primary,78,78,0,mismatch,63,True
+SYN-C00089,OFAC-SDN,9758,"ANIS, Ibrahim Shaikh Mohd",alias,77,77,0,mismatch,62,True
+SYN-C00089,OFAC-SDN,50084,"AL-SHAHARE, Ahmed Khaled Yahya",primary,77,77,0,mismatch,62,True
+SYN-C00089,OFAC-SDN,18591,"AL-SHAWAKH, Muhammad 'Ali",alias,77,77,0,mismatch,62,True
+SYN-C00089,OFAC-SDN,55446,"SHAIKH, Khizar Mohammad Iqbal",primary,77,77,0,mismatch,62,True
+SYN-C00089,OFAC-SDN,10595,"SHEIKH MOHAMMED, Amir Azam",alias,77,77,0,mismatch,62,True
+SYN-C00089,OFAC-SDN,15417,"SHEIKH, Qari Muhammad Yaqub",alias,77,77,0,mismatch,62,True
+SYN-C00089,UN,QDi.384,Muhammad 'Ali al-Shawakh,alias,77,77,0,mismatch,62,True
+SYN-C00089,UAPA-IND,UAPA4-006,Qari Mohammed Yaqub Sheikh,alias,77,77,0,unknown,77,True
+SYN-C00089,OFAC-SDN,28693,"MOUSAVI, Seyed Ahmad Shid",alias,76,76,0,mismatch,61,True
+SYN-C00089,OFAC-SDN,17928,"SALIH AL-AHMAR, Ahmad Ali Abdallah",alias,75,75,0,mismatch,60,True
+SYN-C00089,OFAC-SDN,6368,"ABD-AL-WAHAB, Abd-al-Hai Ahmad",alias,75,75,0,mismatch,60,True
+SYN-C00089,OFAC-SDN,45128,"HANAFI, Shaikh al-Hadith Mohammad Khalid",alias,74,74,0,mismatch,59,True
+SYN-C00089,UN,QDi.135,Shaikh Mohd Ismail Abdul Rehman,alias,74,74,0,mismatch,59,True
+SYN-C00089,OFAC-SDN,2675,"AL RAHMAN, Shaykh Umar Abd",primary,74,74,0,mismatch,59,True
+SYN-C00089,OFAC-SDN,2679,"FADLALLAH, Shaykh Muhammad Husayn",primary,74,74,0,mismatch,59,True
+SYN-C00089,OFAC-SDN,2682,"ISLAMBOULI, Mohammad Shawqi",primary,74,74,0,mismatch,59,True
+SYN-C00089,OFAC-SDN,21390,"AL-RAHMAN, 'Inayat al-Rahman bin Sheikh Jamil",alias,73,73,0,mismatch,58,True
+SYN-C00089,OFAC-SDN,11355,"AMEEN AL-PESHAWARI, Fazeel-A-Tul Shaykh Abu Mohammed",primary,71,71,0,match,71,True
+SYN-C00089,UN,QDi.273,FAZEEL-A-TUL SHAYKH ABU MOHAMMED AMEEN AL-PESHAWARI,primary,71,71,0,match,71,True
+SYN-C00089,OFAC-SDN,21325,"AL-BANNA, Shaykh Ibrahim Muhammad Salih",alias,71,71,0,mismatch,56,True
+SYN-C00089,OFAC-SDN,27787,"NUR AL-DIN, Shawqi Muhammad Shafiq",alias,70,70,0,mismatch,55,True
+SYN-C00093,OFAC-SDN,49770,"RAPICOMBUSTIBLES DE VERACRUZ, S.A. DE C.V.",primary,97,95,97,unknown,97,True
+SYN-C00093,OFAC-SDN,49771,"MAGNOCOMBUSTIBLES DE VERACRUZ, S.A. DE C.V.",primary,93,93,88,unknown,93,True
+SYN-C00093,OFAC-SDN,49772,"AHORROCOMBUSTIBLES DE VERACRUZ, S.A. DE C.V.",primary,93,93,85,unknown,93,True
+SYN-C00093,OFAC-SDN,49773,"ECONOCOMBUSTIBLES DE VERACRUZ, S.A. DE C.V.",primary,93,93,85,unknown,93,True
+SYN-C00093,OFAC-SDN,15182,APH S. DE R.L. DE C.V.,alias,92,92,0,unknown,92,True
+SYN-C00093,OFAC-SDN,56366,GRUPO RVG COMBUSTIBLES S.A. DE C.V.,primary,92,92,0,unknown,92,True
+SYN-C00093,OFAC-SDN,57233,ADUAEASY S. DE R.L. DE C.V.,primary,92,92,0,unknown,92,True
+SYN-C00093,OFAC-SDN,49794,"SUMINISTROS COMBUSTIBLES OCEANOS, S.A. DE C.V.",primary,92,92,50,unknown,92,True
+SYN-C00093,OFAC-SDN,10649,"COCINA ANTIGUA, S. DE R.L. DE C.V.",alias,89,89,0,unknown,89,True
+SYN-C00093,OFAC-SDN,18828,STATUS ADMINISTRATIVO S. DE R.L. DE C.V.,alias,89,89,23,unknown,89,True
+SYN-C00093,OFAC-SDN,54386,"COMERCIALIZADORA COPADO, S.A. DE C.V.",primary,88,88,39,unknown,88,True
+SYN-C00093,OFAC-SDN,10647,"AGBAS CONSULTORES, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,59003,"VACACIONES VG, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,21086,"CORPORATIVO SOSVAL, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,15014,"SERVICIOS CHULAVISTA, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,12297,"AUDIO ALARMAS, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,21573,"CONSTRUCTORA VANIA, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,56054,"VNV STORE, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,15190,COMERCIALIZADORA CACHO S.A. DE C.V.,primary,88,88,42,unknown,88,True
+SYN-C00093,OFAC-SDN,54722,"COMERCIALIZADORA VESPA, S.A. DE C.V.",primary,88,88,39,unknown,88,True
+SYN-C00093,OFAC-SDN,9387,"COMERCIALIZADORA AMIA, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,49816,"COMBUSTIBLES Y LUBRICANTES MAYE, S.A. DE C.V.",primary,88,88,50,unknown,88,True
+SYN-C00093,OFAC-SDN,18087,"AG & CARLON, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00093,OFAC-SDN,54361,"FISHING ARE US, S. DE R.L. DE C.V.",primary,87,87,0,unknown,87,True
+SYN-C00093,OFAC-SDN,54920,"AGROLAREN, S.P.R. DE R.L. DE C.V.",primary,87,87,0,unknown,87,True
+SYN-C00093,OFAC-SDN,55028,GOTOCO ALIMENTOS PROCESADOS S. DE R.L. DE C.V.,primary,87,87,24,unknown,87,True
+SYN-C00093,OFAC-SDN,11730,"ILC CONSULTORES ADMINISTRATIVOS, S. DE R.L. DE C.V.",alias,87,87,0,unknown,87,True
+SYN-C00093,OFAC-SDN,42439,"AKA INTEGRAL SERVICES, S. DE R.L. DE C.V.",primary,87,87,32,unknown,87,True
+SYN-C00093,OFAC-SDN,56367,GRUPO ARES IMPERIAL S. DE R.L. DE C.V.,primary,87,87,0,unknown,87,True
+SYN-C00093,OFAC-SDN,56817,"REEF ADMINISTRACION AVANZADA, S. DE R.L. DE C.V.",primary,87,87,29,unknown,87,True
+SYN-C00093,OFAC-SDN,40387,"OPERADORA PARQUE ALAMEDAS, S. DE R.L. DE C.V.",primary,87,87,25,unknown,87,True
+SYN-C00093,OFAC-SDN,49792,"DOS OCEANOS COMBUSTIBLES Y CARBURANTES, S.A. DE C.V.",primary,86,86,0,unknown,86,True
+SYN-C00093,OFAC-SDN,10641,"SEPRIV, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,54604,"STORELAB, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,59193,SIDERCO S.A. DE C.V.,primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,54938,"JR ALIMENTOS DEL MAR, S. DE R.L. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,55032,"ALIMENTOS Y DIVERSION INSURGENTES, S. DE R.L. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,41896,"SUMILAB, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,7162,"VALPARK, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,16178,"GANADEROS AGRICULTORES DEL NORTE, S. DE R.L. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,54723,"COMERCIALICUN, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,32533,"ACUAINDUSTRIA NARCISO MENDOZA, S.C. DE R.L. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,58020,GREEN AGROPACIFIC S.P.R. DE R.L. DE C.V.,primary,85,85,23,unknown,85,True
+SYN-C00093,OFAC-SDN,58421,CEGESA S.A. DE C.V.,alias,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,25977,"G Y R ARQUITECTOS, S. DE R.L. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,26062,"A&A ESTUDIO ARQUITECTONICO, S. DE R.L. DE C.V.",primary,85,85,19,unknown,85,True
+SYN-C00093,OFAC-SDN,46223,"CROWLANDS, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,46224,"SKAIRU, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00093,OFAC-SDN,49793,"COMBUSTIBLES EVOLUTIVOS Y ALTERNATIVOS DOS OCEANOS, S.A. DE C.V.",primary,84,84,0,unknown,84,True
+SYN-C00093,OFAC-SDN,13021,UNION ABARROTERO DE JALISCO S.C. DE R.L. DE C.V.,primary,83,83,26,unknown,83,True
+SYN-C00093,OFAC-SDN,37270,"EXPORTADORA DEL CAMPO RAMOS ACOSTA, S. DE R.L. DE C.V.",primary,83,83,0,unknown,83,True
+SYN-C00093,OFAC-SDN,55031,"OPERADORA DE ESPECTACULOS, ALIMENTOS Y BEBIDAS J AND R S.A. DE C.V.",primary,82,82,0,unknown,82,True
+SYN-C00093,OFAC-SDN,12196,GENETICA GANADERA RANCHO ALEJANDRA S.P.R. DE R. L. DE C.V.,primary,82,82,0,unknown,82,True
+SYN-C00093,OFAC-SDN,56830,"CORPORATIVO DE TRANSFERENCIAS INTERNACIONALES DE BIENES RAICES, S.A. DE C.V.",primary,82,82,0,unknown,82,True
+SYN-C00093,OFAC-SDN,10366,INDUSTRIAS DE GANADEROS S.A. DE C.V.,alias,81,81,45,unknown,81,True
+SYN-C00093,OFAC-SDN,18367,"J & P ADVERTISING, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54358,"CONSULTORIAS PROFESIONALES ALMIDA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54359,"CORPORATIVO COSTA NORTE, S.A. DE C.V.",primary,81,81,32,unknown,81,True
+SYN-C00093,OFAC-SDN,54377,"BEACH Y MARINA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54378,"CLUB PLAYA REAL, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54381,"IMB 24 SIETE, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54382,"MKT 24 SIETE, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54398,"SERVICIOS INMOBILIARIOS IBADI, S.A. DE C.V.",primary,81,81,33,unknown,81,True
+SYN-C00093,OFAC-SDN,58712,"SERVICIOS HOTELEROS GASTELUM, S.A. DE C.V.",primary,81,81,38,unknown,81,True
+SYN-C00093,OFAC-SDN,58713,"GALERIAS CENTRO CAMBIARIO, S.A. DE C.V.",primary,81,81,32,unknown,81,True
+SYN-C00093,OFAC-SDN,58732,"CODESUAM, S. DE R.L. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,58733,"GRUPO BAJA FIRME, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,10650,"SIN-MEX IMPORTADORA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,40797,HOTELERA LOPEZ MATEOS S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54663,"VIOSMA DEL NOROESTE, S.A. DE C.V.",alias,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54710,"V AND V ASTILLERO, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,54711,"OPERADORA TURISTICA PRINCIPESSA, S.A. DE C.V.",primary,81,81,31,unknown,81,True
+SYN-C00093,OFAC-SDN,10998,INMUEBLES SIERRA VISTA S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,11000,MINERA RIO PRESIDIO S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,11002,MOLDURAS DEL NOROESTE S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,11003,INMOBILIARIA GAXIOLA HERMANOS S.A. DE C.V.,primary,81,81,27,unknown,81,True
+SYN-C00093,OFAC-SDN,11004,DISTRIBUIDORA GRAN AUTO S.A. DE C.V.,primary,81,81,39,unknown,81,True
+SYN-C00093,OFAC-SDN,11005,TEMPLE DEL PITIC S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,11006,COPA DE PLATA S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,59001,"KVY LA CRUZ, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,11246,"AMERICAN TUNE UP, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,55029,"GRUPO HOTELERO JJJ, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,55030,"COMPLEJO TURISTICO JJJ, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,55035,"OPERADORA DE ALIMENTOS CON ORIGENES DE MEXICO, S. DE R.L. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,56328,LH PRO-GAMING S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,41180,"SERVICIOS ADMINISTRATIVOS DANTWOO, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,11701,ESTETICA CAR WASH S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,46501,"EDITORIAL MERCADO ECUESTRE, S.A. DE C.V.",primary,81,81,32,unknown,81,True
+SYN-C00093,OFAC-SDN,41663,"NT INSURANCE CORPORATIVO, S.A. DE C.V.",primary,81,81,35,unknown,81,True
+SYN-C00093,OFAC-SDN,41665,"T SERVICE BUSSINES INC, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,21072,"BOUNGALOWS VILLA AZUL, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,21075,"COMERCIALIZADORA CHAPALA AJIJIC, S.A. DE C.V.",primary,81,81,26,unknown,81,True
+SYN-C00093,OFAC-SDN,21085,"CORPORATIVO INMOBILIARIO UNIVERSAL, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,21090,"EVENTOS LA MORA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,21091,"FC GRUPO EMPRESARIAL, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,21096,"GRUPO GASOLINERO COJIM, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,21104,"MARIMBA ENTERTAINMENT, S.R.L. DE C.V.",primary,81,81,29,unknown,81,True
+SYN-C00093,OFAC-SDN,21119,"SERVICIOS EMPRESARIALES SODA, S.A. DE C.V.",primary,81,81,34,unknown,81,True
+SYN-C00093,OFAC-SDN,21122,"SERVICIOS EMPRESARIALES FICIE, S.A. DE C.V.",primary,81,81,36,unknown,81,True
+SYN-C00093,OFAC-SDN,28227,"GBJ DE COLIMA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,28228,INTERNATIONAL INVESTMENTS HOLDING S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,13465,"GASOLINERA LA CANADA, S.A. DE C.V.",alias,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,13466,"GASOLINERA RECURSOS HIDRAULICOS, S.A. DE C.V.",alias,81,81,29,unknown,81,True
+SYN-C00093,OFAC-SDN,12186,GRUPO HORTA ZAVALA S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,12190,GRUPO CRISTAL CORONA S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,12191,AERO EXPRESS INTERCONTINENTAL S.A. DE C.V.,primary,81,81,30,unknown,81,True
+SYN-C00093,OFAC-SDN,12274,"LORENA DEL MAR, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,21571,"COMERCIALIZADORA GAEL 4, S.A. DE C.V.",primary,81,81,39,unknown,81,True
+SYN-C00093,OFAC-SDN,21664,"OPERADORA LOS FAMOSOS, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,21666,"COMERCIALIZADORA TRADE CLEAR, S.A. DE C.V.",primary,81,81,34,unknown,81,True
+SYN-C00093,OFAC-SDN,42440,"ENVIGH, S. DE R.L. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,56319,CUCINA DEL PORTO S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,56320,DIVERSIONES LOS MOCHIS S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,56325,GRUPO INTERNACIONAL CANHYSAMEX S.A. DE C.V.,primary,81,81,26,unknown,81,True
+SYN-C00093,OFAC-SDN,51107,GRUPO UNTER EMPRESARIAL S.A. DE C.V.,primary,81,81,39,unknown,81,True
+SYN-C00093,OFAC-SDN,13006,"DESARROLLO ARQUITECTONICO FORTIA, S.A. DE C.V.",primary,81,81,28,unknown,81,True
+SYN-C00093,OFAC-SDN,13007,"DESARROLLOS INMOBILIARIOS CITADEL, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,13008,"DESARROLLOS TURISTICOS FORTIA, S.A. DE C.V.",primary,81,81,33,unknown,81,True
+SYN-C00093,OFAC-SDN,13009,"DISPOSITIVOS INDUSTRIALES DINAMICOS, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,13011,"DISTRIBUIDORA MEDICA HOSPITALARIA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,13012,"EL PALOMAR CAR WASH, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,13013,"FORTIA BAJA SUR, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,56811,"CORPORATIVO CONTROLADOR EXPLORA, S.A. DE C.V.",primary,81,81,34,unknown,81,True
+SYN-C00093,OFAC-SDN,56813,"DEEP BLUE SERVICIOS, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,13405,"GASOLINERAS LA VILLA, S.A. DE C.V.",alias,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,43842,"REI COMPANIA INTERNACIONAL, S.A. DE C.V.",primary,81,81,42,unknown,81,True
+SYN-C00093,OFAC-SDN,56818,"HIGH LAND PARK, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,56828,"CONSTRUCTORA PALACIOS PV, S.A. DE C.V.",primary,81,81,32,unknown,81,True
+SYN-C00093,OFAC-SDN,13446,"BUENOS AIRES SERVICIOS, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,15114,AUTO SERVICIO JATZIRY S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,56975,"RK REAL KING, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,37268,"COMERCIALIZADORA VILLBA STONE, S.A DE C.V.",primary,81,81,30,unknown,81,True
+SYN-C00093,OFAC-SDN,37271,"MORGAN GOLDEN MINING, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,15337,"URBANIZADORA NUEVA ITALIA, S.A. DE C.V.",primary,81,81,26,unknown,81,True
+SYN-C00093,OFAC-SDN,15673,"GRUPO COMERCIAL ROOL, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,7154,"COMPLEJO TURISTICO OASIS, S.A. DE C.V.",primary,81,81,32,unknown,81,True
+SYN-C00093,OFAC-SDN,7157,"FARMACIA VIDA SUPREMA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,57360,COMERCIALIZADORA GRUPO CARHERN S.A. DE C.V.,primary,81,81,32,unknown,81,True
+SYN-C00093,OFAC-SDN,18130,"W AND G ARQUITECTOS, S.A. DE C.V.",alias,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,57460,"JOMADI LOGISTICS AND CARGO, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,57461,"AHAVAT LOGISTICS SOLUTION, S.A. DE C.V.",primary,81,81,29,unknown,81,True
+SYN-C00093,OFAC-SDN,16181,"INMOBILIARIA RIVERA MARADIAGA, S.A. DE C.V.",primary,81,81,33,unknown,81,True
+SYN-C00093,OFAC-SDN,49029,"REALTY & MAINTENANCE BJ, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,58004,MUNDO FIT SUPLEMENTOS S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,58016,BUBUX BABY SHOES S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,39477,"SERVICIOS ADMINISTRATIVOS FORDTWOO, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,39479,"CORPORATIVO TITLE I, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,39480,"CORPORATIVO TS BUSINESS INC, S.A. DE C.V.",primary,81,81,32,unknown,81,True
+SYN-C00093,OFAC-SDN,39482,"JM PROVIDERS OFFICE, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,39484,"PROMOTORA VALLARTA ONE, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,39488,"TS BUSINESS CORPORATIVO, S.A. DE C.V.",primary,81,81,39,unknown,81,True
+SYN-C00093,OFAC-SDN,58263,"SOLUCIONES INTEGRALES TOLUCA, S.A. DE C.V.",primary,81,81,34,unknown,81,True
+SYN-C00093,OFAC-SDN,46212,"INTERNATIONAL REALTY AND MAINTENANCE, S.A. DE C.V.",alias,81,81,36,unknown,81,True
+SYN-C00093,OFAC-SDN,9404,GASOLINERAS SAN FERNANDO S.A. DE C.V.,primary,81,81,35,unknown,81,True
+SYN-C00093,OFAC-SDN,9408,AUTO EXPRESS DORADOS S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,53947,"GRUPO JALA LOGISTICA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,58425,"CONSTRUACEROS DEL FUERTE, S.A. DE C.V.",primary,81,81,39,unknown,81,True
+SYN-C00093,OFAC-SDN,58426,"GAS ENERGIA CONFIABLE, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,46216,"GRUPO EMPRESARIAL EPTA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,46217,"MEGA COMERCIAL FERRELECTRICA, S.A. DE C.V.",primary,81,81,41,unknown,81,True
+SYN-C00093,OFAC-SDN,49774,"CARBURANTES DOS OCEANOS, S.A. DE C.V.",primary,81,81,39,unknown,81,True
+SYN-C00093,OFAC-SDN,9973,INMOBILIARIA LA PROVINCIA S.A. DE C.V.,primary,81,81,32,unknown,81,True
+SYN-C00093,OFAC-SDN,9974,INMOBILIARIA ESTADO 29 S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,9975,INMOBILIARIA TIJUANA COSTA S.A. DE C.V.,primary,81,81,29,unknown,81,True
+SYN-C00093,OFAC-SDN,49817,"COMERCIALIZADORA BAGUETTE KLIC, S.A. DE C.V.",primary,81,81,26,unknown,81,True
+SYN-C00093,OFAC-SDN,49818,"COMERCIALIZADORA COFFE KLIC, S.A. DE C.V.",primary,81,81,29,unknown,81,True
+SYN-C00093,OFAC-SDN,18070,NUEVA ATUNERA TRITON S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,49821,"MAXI-GASOIL SERVICIOS, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,18093,"AHOME REAL ESTATE, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,18095,"LA FIRMA MIRANDA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,49824,"SUPER TIENDAS KLIC, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,40386,"OPERADORA DEL HUMAYA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,58624,"MIA CENTRO CAMBIARIO, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,10364,ESTABLO PUERTO RICO S.A. DE C.V.,primary,81,81,0,unknown,81,True
+SYN-C00093,OFAC-SDN,18413,VALGO GRUPO DE INVERSION S.A. DE C.V.,primary,79,79,42,unknown,79,True
+SYN-C00093,OFAC-SDN,54385,"SEA WA BEACH CLUB, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,54394,"INMOBILIARIA INTEGRAL DEL PUERTO, S.A. DE C.V.",primary,79,79,31,unknown,79,True
+SYN-C00093,OFAC-SDN,54396,"LAMINADO PROFESIONAL AUTOMOTRIZ ELTE, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,54397,"SANTAMARIA CRUISE, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,54399,"SUNMEX TRAVEL, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,58720,"INTELIPROOF EFFICIENT, S. DE R.L. DE C.V.",primary,79,79,32,unknown,79,True
+SYN-C00093,OFAC-SDN,58721,PRIVATE EQUITY BAJA S.A.P.I. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,58722,"FESTIVALES ARTISTAS MOBILIARIO ASESORIA, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,58726,HOLISTIC WELLWAVES S. DE R.L. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,58729,"VIDEOVIGILANCIA COLABORATIVA, S.A.P.I. DE C.V.",primary,79,79,26,unknown,79,True
+SYN-C00093,OFAC-SDN,58730,"LTHINGS MEXICO, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,58737,"THE WOODS BAR, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,58738,RAES RESTAURANTE S. DE R.L. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,51104,"SCATMAN & HATMAN CORP, S.A.P.I. DE C.V.",alias,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,10642,"OPERADORA INTEGRAL DE COMERCIO, S.A. DE C.V.",primary,79,79,36,unknown,79,True
+SYN-C00093,OFAC-SDN,10643,"TECNOLOGIA DIGITAL Y SERVICIOS, S.A. DE C.V.",primary,79,79,33,unknown,79,True
+SYN-C00093,OFAC-SDN,54664,"PROLIMPH QUIMICOS EN GENERAL, S.A. DE C.V.",primary,79,79,39,unknown,79,True
+SYN-C00093,OFAC-SDN,54666,"ROCO DEL PACIFICO INMOBILIARIA, S.A. DE C.V.",primary,79,79,30,unknown,79,True
+SYN-C00093,OFAC-SDN,35277,"ARFEL TRANSPORTADORA COOL LOGISTIC, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,10997,FLETES Y TRANSPORTES GAXGAR S.A. DE C.V.,primary,79,79,26,unknown,79,True
+SYN-C00093,OFAC-SDN,11008,GRUPO INDUSTRIAL GAXIOLA HERMANOS S.A. DE C.V.,primary,79,79,39,unknown,79,True
+SYN-C00093,OFAC-SDN,54728,"CARGAS Y REGULACIONES ELECTRICAS, S.A. DE C.V.",primary,79,79,40,unknown,79,True
+SYN-C00093,OFAC-SDN,59192,CENTRO CAMBIARIO TIO SAM S.A. DE C.V.,primary,79,79,26,unknown,79,True
+SYN-C00093,OFAC-SDN,54924,"IMPORTACIONES Y NACIONAL MARCERLAB, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,59194,GRUPO EMPRESARIAL GORILLA CROWN S.A. DE C.V.,primary,79,79,38,unknown,79,True
+SYN-C00093,OFAC-SDN,55027,"SABOR TAPATIO, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,55034,JJ GONVER S. DE R.L. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,55036,"VEINTIUNO MEXICALI, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,56331,OPERADORA DE EMPRESAS LH S.A. DE C.V.,primary,79,79,32,unknown,79,True
+SYN-C00093,OFAC-SDN,56332,PROCESADORA DE ALIMENTOS HS S.A. DE C.V.,primary,79,79,29,unknown,79,True
+SYN-C00093,OFAC-SDN,41178,"PRODUZIONI PECA, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,41179,"RH LITMAN, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,11702,"ESTETIC CARR DE OCCIDENTE, S.A. DE C.V.",primary,79,79,26,unknown,79,True
+SYN-C00093,OFAC-SDN,41658,"ASESORES Y PROMOTORES ACG, S.A. DE C.V.",primary,79,79,35,unknown,79,True
+SYN-C00093,OFAC-SDN,41659,"BUSSINES CORPORATIVO T SERVICE INC, S.A. DE C.V.",primary,79,79,30,unknown,79,True
+SYN-C00093,OFAC-SDN,41661,"CORPORATIVO BUSSINES MX INSIDER, S.A. DE C.V.",primary,79,79,38,unknown,79,True
+SYN-C00093,OFAC-SDN,41662,"CORPORATIVO SOPORTE LEGAL RECOVERY, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,21071,"A & S CARRIER INTERNACIONAL, S.A. DE C.V.",primary,79,79,35,unknown,79,True
+SYN-C00093,OFAC-SDN,21076,"COMERCIALIZADORA E IMPORTADORA YESSI, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,13365,"COMBUSERVICIOS LOS TRES RIOS, S.A. DE C.V.",alias,79,79,42,unknown,79,True
+SYN-C00093,OFAC-SDN,21103,"LOLALOLITA 1110, S. DE R.L. DE C.V.",alias,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,12026,MEGA EMPACADORA DE FRUTAS S.A. DE C.V.,primary,79,79,32,unknown,79,True
+SYN-C00093,OFAC-SDN,12027,IMPORTACIONES Y EXPORTACIONES NOBARO S.A. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,21114,"RESTAURANT FOLKLOR Y CANTINA, S.A. DE C.V.",primary,79,79,29,unknown,79,True
+SYN-C00093,OFAC-SDN,28243,"MASTER REPOSTERIAS Y RESTAURANTES, S.A. DE C.V.",primary,79,79,36,unknown,79,True
+SYN-C00093,OFAC-SDN,13421,"SERVICIOS Y GASOLINERAS BARRANCOS, S.A. DE C.V.",alias,79,79,39,unknown,79,True
+SYN-C00093,OFAC-SDN,12277,"FLORBEL OPERADORA DE RESTAURANTES, S.A. DE C.V.",primary,79,79,31,unknown,79,True
+SYN-C00093,OFAC-SDN,12279,"JR CONTROLADORA DE RESTAURANTES, S.A. DE C.V.",primary,79,79,35,unknown,79,True
+SYN-C00093,OFAC-SDN,21576,"FELIXTAPIA, S.C. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,42441,"SUNCAN MEXICO, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,42442,"TRADOS COMERCIO, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,28932,SCHLAGER BUSINESS GROUP S. DE R.L. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,51106,GRUPO ZIPFEL DE MEXICO S.A. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,51108,PRODUCTIONS PIPO S. DE R.L. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,13015,"GRUPO COMERCIAL SAN BLAS, S.A. DE C.V.",primary,79,79,39,unknown,79,True
+SYN-C00093,OFAC-SDN,56782,"ASESORIA Y SERVICIOS IMPORTADORES, S.A. DE C.V.",primary,79,79,36,unknown,79,True
+SYN-C00093,OFAC-SDN,56783,"COLINAS PROYECTOS Y CONSTRUCCIONES, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,56814,"ESTRATEGIA PVR, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,56820,"SOLUGAS SOLUCIONES EN GASOLINERAS, S.A. DE C.V.",primary,79,79,31,unknown,79,True
+SYN-C00093,OFAC-SDN,13453,COMERCIALIZADORA GERMAY DE SONORA S.A. DE C.V.,primary,79,79,31,unknown,79,True
+SYN-C00093,OFAC-SDN,15115,CONSTRUCTORA JATZIRY DE GUASAVE S.A. DE C.V.,primary,79,79,29,unknown,79,True
+SYN-C00093,OFAC-SDN,56973,"CENTRO CAMBIARIO LA PESETA, S.A. DE C.V.",primary,79,79,35,unknown,79,True
+SYN-C00093,OFAC-SDN,56976,"SOMA TRANSPORTE Y SERVICIOS, S.A. DE C.V.",primary,79,79,32,unknown,79,True
+SYN-C00093,OFAC-SDN,15187,J & E S. DE R.L. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,15342,"SOCIALIKA RENTAS Y CATERING, S.A. DE C.V.",primary,79,79,26,unknown,79,True
+SYN-C00093,OFAC-SDN,15664,"CASA EL VIEJO LUIS DISTRIBUIDORA, S.A. DE C.V.",primary,79,79,28,unknown,79,True
+SYN-C00093,OFAC-SDN,57234,CORPORATIVO Y ENLACE RAM S.A. DE C.V.,primary,79,79,39,unknown,79,True
+SYN-C00093,OFAC-SDN,7152,"ADMINISTRADORA DE INMUEBLES VIDA, S.A. DE C.V.",primary,79,79,29,unknown,79,True
+SYN-C00093,OFAC-SDN,15691,"PARQUE ACUATICO LOS CASCABELES, S.A. DE C.V.",primary,79,79,36,unknown,79,True
+SYN-C00093,OFAC-SDN,7160,GEX EXPLORE S. DE R.L. DE C.V.,primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,48984,"R.Y H. EL REMATE, SOCIEDAD ANONIMA DE CAPITAL VARIABLE",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,49027,"CONSTRUCTORA SANDGRIS, S. DE R.L. DE C.V.",primary,79,79,26,unknown,79,True
+SYN-C00093,OFAC-SDN,49028,"PACIFIC AXIS REAL ESTATE, S.A. DE C.V.",primary,79,79,39,unknown,79,True
+SYN-C00093,OFAC-SDN,58076,AGROPECUARIA AMATEQ DEL VALLE S.A. DE C.V.,primary,79,79,34,unknown,79,True
+SYN-C00093,OFAC-SDN,58264,"ENIGMA COMMUNITY, S. DE R.L. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,46209,"AXIS SALE AND MAINTENANCE BUILDINGS, S.A. DE C.V.",alias,79,79,29,unknown,79,True
+SYN-C00093,OFAC-SDN,46213,"REAL ESTATES AND HOLIDAY CITIES, S.A. DE C.V.",alias,79,79,32,unknown,79,True
+SYN-C00093,OFAC-SDN,9406,INMOBILIARIA EL ESCORPION DEL NORTE S.A. DE C.V.,primary,79,79,34,unknown,79,True
+SYN-C00093,OFAC-SDN,53946,"SLA. SERVICIOS LOGISTICOS AMBIENTALES, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,58418,"DISTRIBUIDORA DE GAS ECONOMICO, S.A. DE C.V.",primary,79,79,30,unknown,79,True
+SYN-C00093,OFAC-SDN,58427,"INOVA NLD DESARROLLOS INMOBILARIOS, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00093,OFAC-SDN,49749,INMOBILIARIA UNIVERSAL DEJA VU S.A. DE C.V.,primary,79,79,42,unknown,79,True
+SYN-C00093,OFAC-SDN,46214,"ASSIS REALTY AND VACATION CLUB, S.A. DE C.V.",primary,79,79,29,unknown,79,True
+SYN-C00093,OFAC-SDN,49814,"ACEITES Y LUBRICANTES MAYE, S.A. DE C.V.",primary,79,79,32,unknown,79,True
+SYN-C00093,OFAC-SDN,49815,"ADITIVOS Y SUMINISTROS ETANOFUEL, S.A. DE C.V.",primary,79,79,34,unknown,79,True
+SYN-C00093,OFAC-SDN,40385,"INMOBILIARIA DEL RIO HUMAYA, S.A. DE C.V.",primary,79,79,32,unknown,79,True
+SYN-C00093,OFAC-SDN,18368,"JJGON, S.P.R. DE R.L. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,54357,"CENTRO MEDIADOR DE LA COSTA, S.A. DE C.V.",primary,76,76,35,unknown,76,True
+SYN-C00093,OFAC-SDN,54360,"CORPORATIVO INTEGRAL DE LA COSTA, S.A. DE C.V.",primary,76,76,35,unknown,76,True
+SYN-C00093,OFAC-SDN,54380,"ECO CAMPESTRES ULTRA, S.A.P.I. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,58711,"RIVOS SERVICIOS, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,58727,"PROYECTO ALERTA VERDE, S.A.P.I. DE C.V.",primary,76,76,35,unknown,76,True
+SYN-C00093,OFAC-SDN,58734,"VIDA ORGANICA TIJUANA, S. DE R.L. DE C.V.",primary,76,76,35,unknown,76,True
+SYN-C00093,OFAC-SDN,58736,"EDIFIKA DESARROLLOS BAJA, S. DE R.L. DE C.V.",primary,76,76,23,unknown,76,True
+SYN-C00093,OFAC-SDN,10637,"SISTEMA DE RADIO DE SINALOA, S.A. DE C.V.",primary,76,76,35,unknown,76,True
+SYN-C00093,OFAC-SDN,10645,"MULTISERVICIOS AGSA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,10648,"COCINA DE TIJUANA, S. DE R.L. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,10651,"COMERCIAL JOANA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,10652,"COMERCIALIZADORA BRIMAR'S, S.A. DE C.V.",primary,76,76,35,unknown,76,True
+SYN-C00093,OFAC-SDN,10653,"COMERCIALIZADORA TOQUIN, S.A. DE C.V.",primary,76,76,39,unknown,76,True
+SYN-C00093,OFAC-SDN,10654,"COMERCIALIZADORA JALSIN, S.A. DE C.V.",primary,76,76,39,unknown,76,True
+SYN-C00093,OFAC-SDN,10655,"COMERCIAL DOMELY, S.A. DE C.V",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,18823,ASESORES TURISTICOS S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,18826,STEP LATINAMEDICA S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,10999,DISTRIBUIDORA DE HERMOSILLO GAXIOLA HERMANOS S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,11001,MINERA LA CASTELLANA Y ANEXAS S.A. DE C.V.,primary,76,76,26,unknown,76,True
+SYN-C00093,OFAC-SDN,11007,COMPANIA MINERA DEL RIO CIANURY S.A. DE C.V.,primary,76,76,33,unknown,76,True
+SYN-C00093,OFAC-SDN,11009,AGRICOLA GAXIOLA S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,59002,"SERVICIOS DLMAR, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,55033,SUNSET SERVICIOS GASTRONOMICOS S. DE R.L. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,55037,"COCO BEACH BAR, S. DE R.L. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,56330,OPERADORA ALEJIL S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,41181,"SOCIEDAD SPA PENINSULA, S. DE R.L. DE C.V.",primary,76,76,26,unknown,76,True
+SYN-C00093,OFAC-SDN,41618,"ATLANTIC DIAMOND GROUP, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,41660,"CONSTRUCTORES B2, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21073,"CAMELIAS BAR, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21077,"CONSORCIO LUNALO, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21081,"CONSORCIO RIRFUS, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21084,"CORPORATIVO FEARFI, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21089,"CIRCULO REPRESENTACIONES INTERNACIONALES, S. DE R.L. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21101,"INMOBILIARIA FLORES CASTRO, S. DE R.L. DE C.V.",primary,76,76,24,unknown,76,True
+SYN-C00093,OFAC-SDN,28229,CORPORATIVO SUSHI PROVI S. DE R.L. DE C.V.,primary,76,76,23,unknown,76,True
+SYN-C00093,OFAC-SDN,12085,AUTOTRANSPORTES JYM S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,12086,ARTE Y DISENO DE CULIACAN S.A. DE C.V.,primary,76,76,35,unknown,76,True
+SYN-C00093,OFAC-SDN,12187,COPY RED S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,12188,CIRCUITO ELECTRONICO S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,12193,M.A.T.S.A. S.A. DE C.V.,alias,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21524,"GRUPO SEGTAC, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21572,"CONSTRUCTORA JOEL, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,56053,"VNV FASHIONS, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,21883,"OPERADORA DE REPOSTERIAS Y RESTAURANTES, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,57236,"CARGO GLOBAL 3PS, S. DE R.L. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,28931,"LIBRE ABORDO, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,56321,EL ARTE DE COCINAS Y BEBER S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,56323,ENTRETENIMIENTO VILLAHERMOSA S.A. DE C.V.,primary,76,76,27,unknown,76,True
+SYN-C00093,OFAC-SDN,56324,ENTRETENIMIENTO Y ESPECTACULOS B.C. S.A. DE C.V.,primary,76,76,33,unknown,76,True
+SYN-C00093,OFAC-SDN,51105,"PERSONAS UNIDAS HOAS, S.A.P.I. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,56365,VRG ENERGETICOS S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,31005,"CITY PLAZA, S.A. DE C.V.",alias,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,13017,"PROMOCIONES CITADEL, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,13019,"SCUADRA FORTIA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,13020,TECNOLOGIA OPTIMA CORPORATIVA S. DE R.L. DE C.V.,primary,76,76,25,unknown,76,True
+SYN-C00093,OFAC-SDN,56812,"DEEP BLUE DESARROLLOS, S. DE R.L. DE C.V.",primary,76,76,19,unknown,76,True
+SYN-C00093,OFAC-SDN,56815,"VG DESARROLLOS DE LA BAHIA, S.A. DE C.V.",primary,76,76,35,unknown,76,True
+SYN-C00093,OFAC-SDN,13419,"GRUPO CINJAB, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,56823,"ADMINISTRADORA Y COMERCIALIZADORA DEL MAR, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,475,CASA DE CUBA,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,15116,AUTOTRANSPORTES TERRESTRES S.A. DE C.V.,primary,76,76,39,unknown,76,True
+SYN-C00093,OFAC-SDN,56974,"OJ LIVING TRUST, S.A.P.I. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,11440,CARTEL DE SINALOA,alias,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,57224,"COMERCIALIZADORA Y ARRENDADORA DE MEXICO, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,15674,"RANCHO EL NUEVO PACHON, S. DE R.L. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,57235,"ENLACE FORWARDING MEXICO, S. DE R.L. DE C.V.",primary,76,76,23,unknown,76,True
+SYN-C00093,OFAC-SDN,7151,ACCESOS ELECTRONICOS S.A.DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,7156,"DISTRIBUIDORA IMPERIAL DE BAJA CALIFORNIA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,7161,"OPERADORA VALPARK, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,15699,"RANCHO AGRICOLA GANADERO LOS MEZQUITES, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,57359,DESARROLLOS CARTOK S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,15806,"CENTRO COMERCIAL Y HABITACIONAL LOMAS, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,15846,"SISTEMAS ELITE DE SEGURIDAD PRIVADA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,26590,"BANCO DE VENEZUELA, S.A.C.A.",alias,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,52281,GRUPO VINDENDE S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,54715,"CONSTRUCTORA GERLIFE, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,32532,"CLUB INDIOS ROJOS DE JUAREZ, S.A. DE C.V.",primary,76,76,39,unknown,76,True
+SYN-C00093,OFAC-SDN,57951,ANTILLANA DE ACERO,alias,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,58036,STRONG ENERGY S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,58063,STELLA SERVICIOS COMERCIALES Y EMPRESARIALES S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,58073,PRODUCTORES VAGU S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,58074,CASA TEQUILERA EL ORIGEN DEL TEQUILA S.A. DE C.V.,primary,76,76,31,unknown,76,True
+SYN-C00093,OFAC-SDN,58075,HURRARI KASH S.A. PROMOTORA DE INVERSION DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,25768,"ARQUITECTURA Y DISENO EN BALANCE, S.A. DE C.V.",primary,76,76,32,unknown,76,True
+SYN-C00093,OFAC-SDN,46211,"CONDOS AND VACATIONS BUILDINGS SALE AND MAINTENANCE, S.A. DE C.V.",alias,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,9386,"KONTROLES ELECTRONICOS DE BAJA CALIFORNIA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,9401,CHIHUAHUA FOODS S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,9403,CAMBIOS PALMILLA S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,46219,"BANLU COMERCIALIZADORA, S.A. DE C.V.",primary,76,76,39,unknown,76,True
+SYN-C00093,OFAC-SDN,49769,"DOS OCEANOS PASO DEL TORO, S.A. DE C.V.",primary,76,76,32,unknown,76,True
+SYN-C00093,OFAC-SDN,17873,"COMBUSTIBLES BRIONES, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,49819,CONSTRUCTORA JJESA S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,49823,"MULTISERVICIOS EN COMBUSTIBLE MAYE DE VERACRUZ, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,18129,"HD COLLECTION, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,18131,"CIRCULO COMERCIAL TOTAL DE PRODUCTOS, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,40382,"ACEROS Y REFACCIONES DEL HUMAYA, S.A. DE C.V.",primary,76,76,33,unknown,76,True
+SYN-C00093,OFAC-SDN,10365,JAMARO CONSTRUCTORES S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00093,OFAC-SDN,58714,"GRUPO GASOLINERO NUEVA ESPERANZA, S. DE R.L. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,58724,CONCIERTOS Y ESPECTACULOS INHOUSE S.A.P.I. DE C.V.,primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,40767,"URBANIZACION, INMOBILIARIA Y CONSTRUCCION DE OBRAS, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,10639,"CONSORCIO INMOBILIARIO DEL VALLE DE CULIACAN, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,54923,"DISTRIBUIDORA DE PRODUCTOS Y SERVICIOS VIAND, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,21098,"GRUPO PRODUCSIL, S.P.R. DE R.L. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,56829,"AGENCIA DE SERVICIOS TURISTICOS INTERNACIONALES G8, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,37269,"CONCEPTOS GASTRONOMICOS DE SONORA, S. DE R.L. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,57122,"GRUPO ESPECIAL MAMBA NEGRA, S. DE R.L. DE C.V.",primary,75,75,28,unknown,75,True
+SYN-C00093,OFAC-SDN,57361,"QUIMICA SOLUCIONES Y LOGISTICA INTEGRAL BAJIO, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,45690,"GRUPO MINERO BARRA PACIFICO, S.A.P.I. DE C.V.",primary,75,75,25,unknown,75,True
+SYN-C00093,OFAC-SDN,9407,DEL NORTES CARNES FINAS SAN IGNACIO S.A. DE C.V.,primary,75,75,33,unknown,75,True
+SYN-C00093,OFAC-SDN,25978,"GRANATURA, S. DE P.R. DE R.L. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,58429,"TRANSPORTADORA DE GAS DE NUEVO LAREDO, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,58430,"CONCRETOS Y PRODUCTOS ASFALTICOS DEL NORTE, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,46215,"COMERCIALIZADORA DE SERVICIOS TURISTICOS DE VALLARTA, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00093,OFAC-SDN,58731,"XOLO GAS DE BAJA CALIFORNIA, S. DE R.L. DE C.V.",primary,73,73,19,unknown,73,True
+SYN-C00093,OFAC-SDN,55044,TRANSPORTE URBANO Y SUBURBANO DEL V MUNICIPIO S.A. DE C.V.,primary,73,73,0,unknown,73,True
+SYN-C00093,OFAC-SDN,41664,"RESGUARDO DE VALORES Y SERVICIOS INTEGRALES RSVI, S.A. DE C.V.",primary,73,73,0,unknown,73,True
+SYN-C00093,OFAC-SDN,12195,GENETICA IMPORT-EXPORT S.P.R. DE R.L. DE C.V.,primary,73,73,23,unknown,73,True
+SYN-C00093,OFAC-SDN,58018,CORPORATIVO DE SEGURIDAD PRIVADA ALFA Y GAMA S.A. DE C.V.,primary,73,73,0,unknown,73,True
+SYN-C00093,OFAC-SDN,9400,INDIO VITORIO S. DE P.R. DE R.L. DE C.V.,primary,73,73,0,unknown,73,True
+SYN-C00093,OFAC-SDN,9402,CORRALES SAN IGNACIO S.P.R. DE R.L. DE C.V.,primary,73,73,23,unknown,73,True
+SYN-C00093,OFAC-SDN,25979,"OPERADORA RESTAURANTERA DEL SOL NACIENTE, S. DE R.L. DE C.V.",primary,73,73,0,unknown,73,True
+SYN-C00093,OFAC-SDN,58740,"PUBLICIDAD E IMAGEN INTEGRAL ENLA-C, S. DE R.L. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,40839,"NACER AGENCIA PANAMERICANA DE DIVISAS Y CENTRO CAMBIARIO, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,54665,"PROVEEDORA DE SERVICIOS DE SALUD MENTAL DEL PACIFICO, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,56831,"CLUB DEPORTIVO DE FORMACION AL FUTBOL GMX, S.DE R.L. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,15676,"OPERADORA Y ADMINISTRADORA DE RESTAURANTES Y BARES RUDU, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,15768,"ASESORIA Y SERVICIOS ADMINISTRATIVOS, TECNICOS Y OPERATIVOS DUREL, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,16211,"DISTRIBUIDORA E IMPORTADORA DE PRODUCTOS MEDICOS DEL NORTE, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,46218,"TERRA MINAS E INVERSIONES DEL PACIFICO, S.A.P.I. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,49825,"VERACRUZANA DE SERVICIOS HOTELEROS Y GASTRONOMICOS LOS ANGELES, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00093,OFAC-SDN,10646,"MEXGLOBO, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,54708,"THERCUMEX, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,54709,"BHARDWAJ, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,10996,BIOESPORT S.A. DE C.V.,primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,26988,"GROUP GRAND LIMITED, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,54921,"FAVELAB, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,41177,"BESTHINGS, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,11728,"MOREXPRESS, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,46502,"DIFACULSA, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,11865,ESTACION DE SERVICIO SERVIAGRICOLA DEL ARIARI,primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,42437,"MAGNISERVIA, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,56263,BLIRI S.A. DE C.V.,primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,13014,GEOFARMA S.A. DE C.V.,primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,25141,"BODECARNE, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,58062,PETROCODA S.A. DE C.V.,primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,39489,"RECSERVI, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,58452,CORPORACION DE ABASTECIMIENTO AL TURISMO S.A.,alias,71,71,17,unknown,71,True
+SYN-C00093,OFAC-SDN,58428,"PROPANE TRADING GROUP, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,49797,"ETANOFUEL, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,49820,"ETANOPLUS, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,49822,"MAYEGAS, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00093,OFAC-SDN,58019,RANCHO SAN MIGUEL LOS TRES HERMANOS S.P.R. DE R.L. DE C.V.,primary,70,70,0,unknown,70,True
+SYN-C00095,UN,QDi.243,Abdul Abdillah,alias,83,83,46,mismatch,68,True
+SYN-C00095,OFAC-SDN,26783,"GUPTA, Atul",primary,81,81,0,mismatch,66,True
+SYN-C00095,OFAC-SDN,15414,"ABDALLAH, Abu",alias,78,78,0,mismatch,63,True
+SYN-C00095,OFAC-SDN,55292,"ABDELMAJEED, Abu",alias,76,76,36,mismatch,61,True
+SYN-C00095,UN,QDi.250,Abou Abdellah,alias,75,75,38,mismatch,60,True
+SYN-C00095,UN,QDi.167,Abou Abdeljalil,alias,74,74,36,mismatch,59,True
+SYN-C00095,OFAC-SDN,45002,"ABED, Abdolreza",alias,74,74,38,mismatch,59,True
+SYN-C00095,UN,LYi.022,Abdulrazak,alias,72,72,0,unknown,72,True
+SYN-C00095,OFAC-SDN,15007,ABDULASATTAR,alias,71,71,54,mismatch,56,True
+SYN-C00095,UN,TAi.162,Abdulasattar,alias,71,71,54,mismatch,56,True
+SYN-C00097,OFAC-SDN,19991,"KHANANI, Javed",alias,96,96,0,mismatch,81,True
+SYN-C00097,OFAC-SDN,19970,"KHANANI, Hozaifa Javed",primary,86,86,0,mismatch,71,True
+SYN-C00097,OFAC-SDN,19689,"KHAN, Naveed Qamar",alias,82,82,0,mismatch,67,True
+SYN-C00097,OFAC-SDN,26950,"ZARIF KHONSARI, Mohammad Javad",alias,73,73,0,mismatch,58,True
+SYN-C00101,OFAC-CONS,9702,"SALAMEH, Salem",primary,81,81,0,mismatch,66,True
+SYN-C00101,UN,CFi.011,Salim Saleh,alias,77,77,0,mismatch,62,True
+SYN-C00101,OFAC-SDN,19929,"SALEH, Salim",alias,77,77,0,mismatch,62,True
+SYN-C00101,OFAC-SDN,44583,"SALAMEH, Nady",primary,76,76,0,mismatch,61,True
+SYN-C00103,OFAC-SDN,13150,"LIMON SANCHEZ, Ovidio",primary,96,96,89,match,96,True
+SYN-C00104,OFAC-SDN,35300,AGOR LTD,alias,79,79,18,unknown,79,True
+SYN-C00104,OFAC-SDN,35060,MALBERG LIMITED,primary,74,74,0,unknown,74,True
+SYN-C00104,OFAC-SDN,10391,AGIR,alias,74,74,18,unknown,74,True
+SYN-C00105,OFAC-CONS,9708,"AL-HABAL, Mushir",primary,94,94,91,match,94,True
+SYN-C00106,OFAC-SDN,58037,TRANSIC LOGISTIC S.A. DE C.V.,primary,74,74,43,unknown,74,True
+SYN-C00106,OFAC-SDN,42317,BUSHRA BACHIR SHIPPING AND LOGISTICS SERVICES L.L.C.,primary,74,74,0,unknown,74,True
+SYN-C00106,OFAC-SDN,57460,"JOMADI LOGISTICS AND CARGO, S.A. DE C.V.",primary,74,74,0,unknown,74,True
+SYN-C00106,OFAC-SDN,57461,"AHAVAT LOGISTICS SOLUTION, S.A. DE C.V.",primary,74,74,0,unknown,74,True
+SYN-C00106,OFAC-SDN,35277,"ARFEL TRANSPORTADORA COOL LOGISTIC, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00106,OFAC-SDN,53946,"SLA. SERVICIOS LOGISTICOS AMBIENTALES, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00106,OFAC-SDN,53947,"GRUPO JALA LOGISTICA, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00106,OFAC-SDN,57233,"LOGISTICALL, S. DE R.L. DE C.V.",alias,71,71,45,unknown,71,True
+SYN-C00106,OFAC-SDN,57361,"QUIMICA SOLUCIONES Y LOGISTICA INTEGRAL BAJIO, S.A. DE C.V.",primary,70,70,0,unknown,70,True
+SYN-C00117,OFAC-SDN,18963,"ABDURAKHMANOV, Maghomed Maghomedzakirovich",primary,100,100,100,mismatch,85,True
+SYN-C00117,UN,QDi.363,MAGHOMED MAGHOMEDZAKIROVICH ABDURAKHMANOV,primary,100,100,100,mismatch,85,True
+SYN-C00117,OFAC-SDN,35535,"ABAKAROV, Khizri Magomedovich",primary,85,85,0,mismatch,70,True
+SYN-C00117,UN,QDi.423,Abderahmane al Maghrebi,alias,78,78,0,mismatch,63,True
+SYN-C00117,UN,QDi.323,Abderahmane,alias,71,71,0,mismatch,56,True
+SYN-C00121,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00121,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,23,mismatch,67,True
+SYN-C00123,OFAC-SDN,41678,"AL-ASAD, Samer",alias,84,84,0,mismatch,69,True
+SYN-C00128,UAPA-IND,UAPA4-055,Shaikh Shakeel,primary,82,82,0,unknown,82,True
+SYN-C00130,UN,QDi.196,Ali Salim,alias,84,84,0,match,84,True
+SYN-C00130,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,38,mismatch,67,True
+SYN-C00132,UAPA-IND,UAPA4-067,Abdur Rehman Makki,primary,99,99,94,unknown,99,True
+SYN-C00132,OFAC-SDN,12295,"MAKKI, HAFIZ ABDUL REHMAN",alias,89,89,0,unknown,89,True
+SYN-C00132,OFAC-SDN,12922,"REHMAN, Abdur",primary,88,88,0,unknown,88,True
+SYN-C00132,UN,QDi.309,ABDUR REHMAN,primary,88,88,0,unknown,88,True
+SYN-C00132,UN,QDi.057,Abdul Rahman,alias,80,80,0,unknown,80,True
+SYN-C00132,UN,LYi.022,Abdurezak,alias,73,73,0,unknown,73,True
+SYN-C00132,OFAC-SDN,29387,"RAHIMIAN, Pezhman",primary,73,73,35,unknown,73,True
+SYN-C00136,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00136,UN,QDi.247,Ali Omar,alias,82,82,0,mismatch,67,True
+SYN-C00136,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,33,mismatch,67,True
+SYN-C00140,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00140,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,0,mismatch,67,True
+SYN-C00144,OFAC-SDN,26087,"MUTREB, Maher Abdulaziz M.",primary,76,76,0,mismatch,61,True
+SYN-C00145,UAPA-IND,UAPA4-045,Arjumand Gulzar Dar,primary,99,99,94,unknown,99,True
+SYN-C00148,UN,TAi.153,FAIZULLAH KHAN NOORZAI na,primary,77,77,0,mismatch,62,True
+SYN-C00150,UN,CFi.014,Sidiki,alias,70,70,24,mismatch,55,True
+SYN-C00151,UAPA-IND,UAPA4-060,Syed Mohammad Yusuf Shah,primary,100,100,100,unknown,100,True
+SYN-C00151,OFAC-SDN,22563,"SHAH, Syed Mohammed Yusuf",alias,100,100,100,mismatch,85,True
+SYN-C00151,UN,QDi.263,Mohammad Sayed,alias,85,85,0,mismatch,70,True
+SYN-C00151,UAPA-IND,UAPA4-008,Mohammad Yousaf,alias,85,85,0,unknown,85,True
+SYN-C00151,UAPA-IND,UAPA4-081,Mohammad Sayed,alias,85,85,0,unknown,85,True
+SYN-C00151,UN,TAi.107,Muhammad Yusuf,alias,85,85,0,mismatch,70,True
+SYN-C00151,OFAC-SDN,10689,"SAEED, Muhammad",primary,85,85,0,mismatch,70,True
+SYN-C00151,OFAC-SDN,11740,"SA'ID, Mohamed",primary,85,85,0,mismatch,70,True
+SYN-C00151,OFAC-SDN,54401,"SAEED, Mohammed",alias,85,85,0,match,85,True
+SYN-C00151,UN,TAi.099,MOHAMMAD SHAFIQ MOHAMMADI,primary,84,84,39,mismatch,69,True
+SYN-C00151,UN,TAi.028,SAID AHMED SHAHIDKHEL,primary,83,83,57,mismatch,68,True
+SYN-C00151,OFAC-SDN,25492,"SAEEDI, Mohammed",primary,81,81,0,mismatch,66,True
+SYN-C00151,OFAC-CONS,9712,"SHIHAB, Mohammed",primary,78,78,0,mismatch,63,True
+SYN-C00151,OFAC-SDN,15515,"AHMAD, Sayyid",alias,77,77,0,mismatch,62,True
+SYN-C00151,UN,QDi.120,Saeed Ahmed,alias,77,77,0,mismatch,62,True
+SYN-C00151,OFAC-SDN,38456,"SHAKERI, Mohammad",alias,77,77,0,mismatch,62,True
+SYN-C00151,UN,TAi.149,Saleh Mohammad,alias,77,77,0,mismatch,62,True
+SYN-C00151,OFAC-SDN,18619,"AHMAD, Sayed",alias,77,77,0,match,77,True
+SYN-C00151,OFAC-SDN,7925,"AHMED, Saeed",alias,77,77,0,mismatch,62,True
+SYN-C00151,OFAC-SDN,57860,"SHAKOOR, Muhammad",alias,77,77,0,mismatch,62,True
+SYN-C00151,OFAC-CONS,9710,"AL-SHARAFI, Yousef",primary,77,77,0,mismatch,62,True
+SYN-C00151,UAPA-IND,UAPA4-068,Yusuf Muzammil,primary,76,76,0,unknown,76,True
+SYN-C00151,OFAC-SDN,44491,"SHAHEED, Yoosuf",primary,75,75,0,mismatch,60,True
+SYN-C00151,OFAC-SDN,8335,"AL-SAHHAF, Muhammad Said Kazim",primary,71,71,44,mismatch,56,True
+SYN-C00151,OFAC-SDN,23147,"AL-SAYF, Mahmud",alias,71,71,0,mismatch,56,True
+SYN-C00151,OFAC-SDN,27311,"AL-HINDI, Muhammad Sa'id Muhammad Yusuf",alias,70,70,0,mismatch,55,True
+SYN-C00151,OFAC-SDN,46915,"AL-SAYYID, Sarah Jamal Muhammad",primary,70,70,42,mismatch,55,True
+SYN-C00152,UN,SDi.008,ABDUL RAHIM HAMDAN DAGALO,primary,100,100,100,match,100,True
+SYN-C00152,OFAC-SDN,44807,"DAGLO MOUSA, Abdul Rahim Hamdan",alias,93,93,0,match,93,True
+SYN-C00152,UN,QDi.407,Aman Abdul Rahman,alias,85,85,0,match,85,True
+SYN-C00152,OFAC-SDN,21388,"RAHMAN, Aman Abdul",alias,85,85,0,match,85,True
+SYN-C00152,OFAC-SDN,34985,"AHMED, Abdu Abdullah",alias,83,83,0,mismatch,68,True
+SYN-C00152,OFAC-SDN,26698,"AL-RAWI, Abd-al-Rahman",alias,83,83,0,mismatch,68,True
+SYN-C00152,OFAC-SDN,6915,"ABDULLAH, Abdullah Ahmed",primary,82,82,41,mismatch,67,True
+SYN-C00152,UN,QDi.057,Abdul Rahman,alias,80,80,0,mismatch,65,True
+SYN-C00152,OFAC-SDN,17765,"RASHID, Abdul",alias,79,79,0,match,79,True
+SYN-C00152,OFAC-SDN,27015,"ABED, Ahmed Abdullah",alias,79,79,0,mismatch,64,True
+SYN-C00152,OFAC-SDN,12146,"AL-MADANI, Abu Abdallah",alias,79,79,0,mismatch,64,True
+SYN-C00152,UN,QDi.243,Abdul Abdillah,alias,78,78,0,mismatch,63,True
+SYN-C00152,OFAC-SDN,32171,"RAMI, Abu-Ahmad",alias,78,78,0,mismatch,63,True
+SYN-C00152,UN,QDi.218,Abd Al-Hadi,alias,76,76,0,mismatch,61,True
+SYN-C00152,UN,QDi.252,ABOU ABDELLAH AHMED,alias,76,76,0,mismatch,61,True
+SYN-C00152,OFAC-SDN,13126,"HADI, Abdul",primary,76,76,0,mismatch,61,True
+SYN-C00152,OFAC-SDN,15414,"ABDALLAH, Abu",alias,74,74,0,mismatch,59,True
+SYN-C00152,OFAC-SDN,10477,"AL-TALHI, Abd' Al-Rahim Hamad",alias,73,73,50,mismatch,58,True
+SYN-C00152,OFAC-SDN,12930,"ABDOLLAHI, Hamed",primary,72,72,0,mismatch,57,True
+SYN-C00152,OFAC-SDN,55292,"ABDELMAJEED, Abu",alias,72,72,0,mismatch,57,True
+SYN-C00152,OFAC-SDN,12945,"ERAGHI, Abdollah",alias,71,71,0,mismatch,56,True
+SYN-C00152,UN,QDi.250,Abou Abdellah,alias,71,71,0,mismatch,56,True
+SYN-C00152,OFAC-SDN,52601,"ABDALLA, Ahmed",primary,71,71,0,mismatch,56,True
+SYN-C00152,OFAC-SDN,58552,"HAMIYAH, Abdallah",alias,71,71,0,mismatch,56,True
+SYN-C00152,UN,LYi.022,Abdulrazak,alias,70,70,0,unknown,70,True
+SYN-C00152,UN,QDi.167,Abou Abdeljalil,alias,70,70,0,mismatch,55,True
+SYN-C00152,OFAC-SDN,51294,"HAMIDEH, Abdellatif",primary,70,70,0,mismatch,55,True
+SYN-C00152,OFAC-SDN,45002,"ABED, Abdolreza",alias,70,70,0,mismatch,55,True
+SYN-C00154,OFAC-SDN,27066,SILVER BAY PARTNERS FZE,primary,78,78,59,unknown,78,True
+SYN-C00157,UN,CDi.027,DIEUDONNÉ OZIA MAZIO,primary,97,97,0,match,97,True
+SYN-C00157,OFAC-SDN,10148,"OZIA MAZIO, Dieudonne",primary,97,97,0,match,97,True
+SYN-C00164,OFAC-SDN,29115,"POTEPKIN, Mikhail Sergeyevich",primary,90,90,0,match,90,True
+SYN-C00169,OFAC-SDN,10584,"SALAMI, Hossein",alias,96,96,83,mismatch,81,True
+SYN-C00169,OFAC-SDN,9966,"SHAMAI, Husayn",alias,92,92,75,mismatch,77,True
+SYN-C00169,OFAC-SDN,39261,"SALAD, Mohamed Hussein",primary,86,86,0,mismatch,71,True
+SYN-C00169,OFAC-SDN,11380,"HUSAIN, Ali Saleh",primary,82,82,0,mismatch,67,True
+SYN-C00169,OFAC-SDN,26957,"SAFA, Wafiq 'Abd-al-Husayn",alias,78,78,0,mismatch,63,True
+SYN-C00169,OFAC-SDN,26862,"SALIH AL HASANI, Mohammed Hussein",primary,77,77,0,mismatch,62,True
+SYN-C00169,OFAC-SDN,52917,"GABER, Khaled Hussein Saleh",primary,77,77,0,mismatch,62,True
+SYN-C00169,OFAC-SDN,8329,"SAMARRAI, Ahmad Husayn Khudayir",alias,77,77,0,mismatch,62,True
+SYN-C00169,OFAC-SDN,18600,"AL-SHA'IRI, Husayn Al-Salihin Salih",primary,77,77,0,match,77,True
+SYN-C00169,OFAC-SDN,54500,"ALHAMMADI, Nasr Hussein Shamsan",alias,77,77,0,mismatch,62,True
+SYN-C00169,UN,QDi.298,ABD AL-RAHMAN OULD MUHAMMAD AL-HUSAYN OULD MUHAMMAD SALIM,primary,74,74,0,mismatch,59,True
+SYN-C00169,UN,QDi.385,Husayn al-Salihin Salih al-Sha‘iri,alias,74,74,0,match,74,True
+SYN-C00169,OFAC-SDN,12889,"SALIM, 'Abd al-Rahman Ould Muhammad al-Husayn Ould Muhammad",primary,74,74,0,mismatch,59,True
+SYN-C00169,OFAC-SDN,55282,"DABIESH JA'AML, Saleh Muhammaed Hussein",alias,74,74,0,mismatch,59,True
+SYN-C00169,OFAC-SDN,23049,"AL-YAFI'I, Khalid Abdallah Salah Ahmad Hussayn al-'Umari al-Marfadi",alias,73,73,0,mismatch,58,True
+SYN-C00169,OFAC-SDN,30652,"JARFAN, Abdul Rab Saleh Ahmed Hussain",alias,73,73,0,mismatch,58,True
+SYN-C00169,OFAC-SDN,9451,"SALEH ABU HUSSEIN, Abdul Latif A.A.",alias,71,71,0,mismatch,56,True
+SYN-C00174,OFAC-CONS,9712,"SHIHAB, Mohammed",primary,100,100,100,match,100,True
+SYN-C00174,UN,QDi.431,Shihab al Muhajir,alias,91,91,71,mismatch,76,True
+SYN-C00174,OFAC-SDN,6916,"SHIEB, Ahmed",alias,84,84,0,mismatch,69,True
+SYN-C00174,OFAC-SDN,33941,"AL-MUHAJIR, Shahab",alias,84,84,64,mismatch,69,True
+SYN-C00174,OFAC-SDN,15788,"SHAH, Mullah Mohammed",alias,83,83,0,mismatch,68,True
+SYN-C00174,UN,QDi.263,Hafiz Mohammad Sahib,alias,83,83,0,mismatch,68,True
+SYN-C00174,UAPA-IND,UAPA4-081,Hafiz Mohammad Sahib,alias,83,83,0,unknown,83,True
+SYN-C00174,UN,TAi.166,Mullah Mohammed Shah,alias,83,83,0,mismatch,68,True
+SYN-C00174,OFAC-SDN,22563,"SHAH, Mohd Yusuf",alias,83,83,0,mismatch,68,True
+SYN-C00174,OFAC-SDN,13124,"BARAKZAI, Shah Mohammad",primary,83,83,0,mismatch,68,True
+SYN-C00174,UAPA-IND,UAPA4-054,Mohammad Anis Shaikh,primary,82,82,0,unknown,82,True
+SYN-C00174,OFAC-SDN,17270,"SHEIKH, Mohammad Nayeem",alias,82,82,0,mismatch,67,True
+SYN-C00174,OFAC-SDN,6928,"MOHAMMED, Khalid Shaikh",primary,82,82,0,mismatch,67,True
+SYN-C00174,OFAC-SDN,57594,"SHEIBANI, Mohammad Reza",alias,81,81,0,mismatch,66,True
+SYN-C00174,OFAC-SDN,15417,"SHEIKH, Qari Muhammad Yaqub",alias,78,78,0,mismatch,63,True
+SYN-C00174,UAPA-IND,UAPA4-006,Qari Mohammed Yaqub Sheikh,alias,78,78,0,unknown,78,True
+SYN-C00174,UAPA-IND,UAPA4-060,Syed Mohammad Yusuf Shah,primary,78,78,0,unknown,78,True
+SYN-C00174,OFAC-SDN,55446,"SHAIKH, Khizar Mohammad Iqbal",primary,78,78,0,mismatch,63,True
+SYN-C00174,OFAC-SDN,9758,"ANIS, Ibrahim Shaikh Mohd",alias,78,78,0,match,78,True
+SYN-C00174,OFAC-SDN,10595,"SHEIKH MOHAMMED, Amir Azam",alias,78,78,0,mismatch,63,True
+SYN-C00174,OFAC-SDN,55937,"SHIMAWI, Qahtan Hasan Muhammed",alias,77,77,0,mismatch,62,True
+SYN-C00174,UN,TAi.011,AKHTAR MOHAMMAD MANSOUR SHAH MOHAMMED,primary,76,76,0,mismatch,61,True
+SYN-C00174,OFAC-SDN,44929,"MOHAMMAD MIRZA, Jamal Shah Karami",alias,76,76,0,mismatch,61,True
+SYN-C00174,UN,QDi.135,Shaikh Mohd Ismail Abdul Rehman,alias,75,75,0,match,75,True
+SYN-C00174,UN,QDi.382,Sa'd Sa'd Muhammad Shiryan al-Ka'bi,alias,75,75,0,mismatch,60,True
+SYN-C00174,UAPA-IND,UAPA4-063,Ahmed Ali Mohd. Ali Shaikh,alias,75,75,0,unknown,75,True
+SYN-C00174,OFAC-SDN,18047,"AL-KA'BI, Sa'd Sa'd Muhammad Shiryan",alias,75,75,0,mismatch,60,True
+SYN-C00174,OFAC-SDN,45128,"HANAFI, Shaikh al-Hadith Mohammad Khalid",alias,75,75,0,mismatch,60,True
+SYN-C00174,OFAC-SDN,55930,"QAHTAN HASAN MUHAMMAD AL-SHIMAWI, Muhammad",alias,75,75,0,mismatch,60,True
+SYN-C00174,OFAC-SDN,29883,"SHIVA'I, Ahmad Asghari",primary,74,74,0,mismatch,59,True
+SYN-C00174,OFAC-SDN,22823,"SHUAB, Ayad Hammed Muhal",alias,73,73,0,mismatch,58,True
+SYN-C00174,OFAC-SDN,21667,"AL-'ANIZI, Muhammad Hadi 'Abd al-Rahman Fayhan Shiryan",alias,72,72,0,mismatch,57,True
+SYN-C00174,OFAC-SDN,21284,"AHMED, Shahid Mehmood Manzoor",alias,71,71,0,mismatch,56,True
+SYN-C00174,OFAC-SDN,48240,"ABU SHANAB, William Mahmud",alias,71,71,0,mismatch,56,True
+SYN-C00174,OFAC-SDN,15208,"SIHAB, Ahmed Abdulrahman Sihab Ahmed",primary,70,70,0,mismatch,55,True
+SYN-C00175,UN,TAi.157,Faisal Rabbi,alias,82,82,0,mismatch,67,True
+SYN-C00175,OFAC-SDN,12797,"RABBI, Faisal",alias,82,82,0,mismatch,67,True
+SYN-C00175,UAPA-IND,UAPA4-055,Shaikh Shakeel,primary,82,82,0,unknown,82,True
+SYN-C00175,OFAC-SDN,12923,"RAHIM, Fazil",alias,76,76,0,mismatch,61,True
+SYN-C00175,UN,QDi.303,FAZAL RAHIM,primary,76,76,0,mismatch,61,True
+SYN-C00177,UN,CFi.014,Sidiki,alias,70,70,26,mismatch,55,True
+SYN-C00180,OFAC-CONS,29263,"LUO, Huining",primary,100,100,100,mismatch,85,True
+SYN-C00180,OFAC-SDN,52173,"LU, Huaying",primary,88,88,70,mismatch,73,True
+SYN-C00181,UN,TAi.013,Mohammad Naim,alias,85,85,0,mismatch,70,True
+SYN-C00181,OFAC-SDN,29119,"AL-KANI, Mohamed",primary,82,82,0,mismatch,67,True
+SYN-C00181,UN,TAi.100,Nazar Mohammad,alias,82,82,0,mismatch,67,True
+SYN-C00181,OFAC-SDN,2685,"NAJI, Talal Muhammad Rashid",primary,82,82,0,mismatch,67,True
+SYN-C00181,OFAC-SDN,49148,"MOHAMED, Nazar",primary,82,82,0,mismatch,67,True
+SYN-C00181,OFAC-SDN,7875,"AL-UBAIDI, Amir Rashid Muhammad",primary,81,81,0,mismatch,66,True
+SYN-C00181,UN,IRi.030,AMIR RAHIMI,primary,73,73,0,unknown,73,True
+SYN-C00182,UN,TAi.060,MOHAMMAD EISA SANI,alias,74,74,0,mismatch,59,True
+SYN-C00186,OFAC-CONS,32055,"AVIC JONHON OPTRONIC TECHNOLOGY CO., LTD.",primary,100,100,93,unknown,100,True
+SYN-C00186,OFAC-CONS,32090,AVIC AVIONICS,alias,80,80,0,unknown,80,True
+SYN-C00189,OFAC-SDN,18555,"KO, Tae Hun",primary,98,98,89,match,98,True
+SYN-C00189,UN,KPi.025,KO TAE HUN,primary,98,98,89,match,98,True
+SYN-C00190,UN,QDi.222,Dass,alias,75,75,18,mismatch,60,True
+SYN-C00193,OFAC-CONS,9671,"RJOUB, Nayef",primary,95,95,60,match,95,True
+SYN-C00195,OFAC-SDN,35300,AGOR LTD,alias,79,79,13,unknown,79,True
+SYN-C00195,OFAC-SDN,10391,AGIR,alias,74,74,13,unknown,74,True
+SYN-C00198,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00198,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,42,mismatch,67,True
+SYN-C00198,OFAC-SDN,27587,"ESSA, Salim",primary,78,78,0,mismatch,63,True
+SYN-C00200,UAPA-IND,UAPA4-057,Roshan Khan,alias,82,82,0,unknown,82,True
+SYN-C00201,OFAC-SDN,6916,"AHMED, Ahmed",alias,90,90,0,mismatch,75,True
+SYN-C00201,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,82,82,46,mismatch,67,True
+SYN-C00201,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,81,81,0,match,81,True
+SYN-C00201,UN,TAi.031,MOHAMMAD AHMADI,primary,80,80,57,mismatch,65,True
+SYN-C00202,UN,QDi.222,Dass,alias,75,75,19,mismatch,60,True
+SYN-C00207,OFAC-SDN,48677,"NAHAR DANI, Reza",primary,73,73,0,mismatch,58,True
+SYN-C00211,OFAC-SDN,17298,"HASAR, Fatih",primary,90,90,73,mismatch,75,True
+SYN-C00211,OFAC-CONS,9648,"HASAN DOUKHAN, Abdul Fattah",alias,85,85,0,match,85,True
+SYN-C00211,UN,QDi.319,Hassan,alias,85,85,45,mismatch,70,True
+SYN-C00211,OFAC-SDN,48242,"FARHAT, Bara'a Hasan",primary,84,84,0,mismatch,69,True
+SYN-C00211,OFAC-SDN,27319,"AL-'ATA, Baha' Salim Hasan Abu",alias,75,75,0,mismatch,60,True
+SYN-C00215,OFAC-SDN,46232,"BARHUM, Isma'il Musa Ahmad",alias,78,78,0,mismatch,63,True
+SYN-C00217,OFAC-CONS,29261,"ZHENG, Yanxiong",primary,98,98,85,match,98,True
+SYN-C00217,OFAC-SDN,43437,"ZHENG, Yanni",primary,92,92,0,mismatch,77,True
+SYN-C00217,OFAC-SDN,54355,"ZHANG, Yanbing",primary,89,89,69,mismatch,74,True
+SYN-C00217,OFAC-SDN,39661,"YAN, Zhiyong",primary,83,83,0,mismatch,68,True
+SYN-C00218,OFAC-SDN,48645,"SALMANI, Komeil Baradaran",primary,98,98,82,match,98,True
+SYN-C00218,OFAC-SDN,26541,"SAKAN, Suleyman",primary,74,74,0,mismatch,59,True
+SYN-C00221,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00221,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,23,mismatch,67,True
+SYN-C00222,OFAC-SDN,55285,"NILI AHMADABADI, Mehdi",primary,73,73,0,mismatch,58,True
+SYN-C00226,OFAC-SDN,44257,NAI LOGISTICS B.V.,primary,81,81,56,unknown,81,True
+SYN-C00226,OFAC-SDN,58037,TRANSIC LOGISTIC S.A. DE C.V.,primary,74,74,0,unknown,74,True
+SYN-C00226,OFAC-SDN,57460,"JOMADI LOGISTICS AND CARGO, S.A. DE C.V.",primary,74,74,0,unknown,74,True
+SYN-C00226,OFAC-SDN,57461,"AHAVAT LOGISTICS SOLUTION, S.A. DE C.V.",primary,74,74,0,unknown,74,True
+SYN-C00226,OFAC-SDN,35277,"ARFEL TRANSPORTADORA COOL LOGISTIC, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00226,OFAC-SDN,53946,"SLA. SERVICIOS LOGISTICOS AMBIENTALES, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00226,OFAC-SDN,53947,"GRUPO JALA LOGISTICA, S.A. DE C.V.",primary,72,72,0,unknown,72,True
+SYN-C00226,OFAC-SDN,54923,VIAND,alias,71,71,19,unknown,71,True
+SYN-C00226,OFAC-SDN,57233,"LOGISTICALL, S. DE R.L. DE C.V.",alias,71,71,0,unknown,71,True
+SYN-C00226,OFAC-SDN,57361,"QUIMICA SOLUCIONES Y LOGISTICA INTEGRAL BAJIO, S.A. DE C.V.",primary,70,70,0,unknown,70,True
+SYN-C00229,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00229,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,46,mismatch,67,True
+SYN-C00232,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00232,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,29,mismatch,67,True
+SYN-C00234,UN,QDi.303,Fazel Rahim; Fazil Rahim,alias,100,100,100,match,100,True
+SYN-C00234,OFAC-SDN,17268,"KHALIL, Fazl ur-Rahman",alias,91,91,55,mismatch,76,True
+SYN-C00234,OFAC-SDN,28925,"RAHMANI FAZLI, Abdol-Reza",alias,89,89,38,mismatch,74,True
+SYN-C00234,OFAC-SDN,12923,"RAHIM, Fazel",alias,85,85,0,match,85,True
+SYN-C00234,UN,TAi.157,FAZL RABI,primary,76,76,0,match,76,True
+SYN-C00234,OFAC-SDN,12797,"RABI, Fazl",primary,76,76,0,match,76,True
+SYN-C00241,OFAC-SDN,41511,"VINER, Nathan Anton",alias,82,82,0,mismatch,67,True
+SYN-C00242,OFAC-SDN,28123,ARANEKS DOO,primary,98,98,90,unknown,98,True
+SYN-C00243,UAPA-IND,UAPA4-044,Imtiyaz Ahmad Kandoo,primary,100,100,100,unknown,100,True
+SYN-C00243,OFAC-SDN,6916,"AHMED, Ahmed",alias,90,90,0,unknown,90,True
+SYN-C00243,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,82,82,0,unknown,82,True
+SYN-C00243,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,81,81,0,unknown,81,True
+SYN-C00243,OFAC-SDN,10409,"AL-KARD, Ahmad",alias,81,81,0,unknown,81,True
+SYN-C00243,UN,TAi.031,MOHAMMAD AHMADI,primary,80,80,0,unknown,80,True
+SYN-C00245,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00245,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,0,mismatch,67,True
+SYN-C00245,OFAC-SDN,40787,"MALINOV, Nikolai",alias,75,75,27,mismatch,60,True
+SYN-C00247,UN,TAi.138,MOHAMMAD ALEEM NOORANI,primary,100,100,100,mismatch,85,True
+SYN-C00247,OFAC-SDN,12889,"SALEM, Mohamed",alias,84,84,0,mismatch,69,True
+SYN-C00247,OFAC-SDN,17270,"NAEEM, Muhammad",alias,84,84,0,mismatch,69,True
+SYN-C00247,OFAC-SDN,44484,"THASLEEM, Mohamed",primary,84,84,0,mismatch,69,True
+SYN-C00247,UAPA-IND,UAPA4-069,Muhammad Waseem,alias,82,82,0,unknown,82,True
+SYN-C00250,OFAC-SDN,20209,C.M.V. CARNES S.A.S.,primary,71,71,0,unknown,71,True
+SYN-C00254,OFAC-CONS,9702,"SALAMEH, Salem",primary,81,81,29,mismatch,66,True
+SYN-C00254,UN,CFi.011,Salim Saleh,alias,77,77,0,mismatch,62,True
+SYN-C00254,OFAC-SDN,19929,"SALEH, Salim",alias,77,77,0,mismatch,62,True
+SYN-C00255,UAPA-IND,UAPA4-078,Wadhawa Singh Babbar,primary,97,97,0,unknown,97,True
+SYN-C00256,UN,TAi.170,Abid Khan,alias,81,81,0,mismatch,66,True
+SYN-C00256,OFAC-SDN,30165,"KHAN, Abid",alias,81,81,0,mismatch,66,True
+SYN-C00256,OFAC-SDN,16517,"KHAN, Abid",alias,81,81,0,mismatch,66,True
+SYN-C00268,UN,QDi.219,"Rifqi, Tawfiq",alias,73,73,0,mismatch,58,True
+SYN-C00268,OFAC-SDN,9616,"RIFQI, Tawfiq",alias,73,73,0,mismatch,58,True
+SYN-C00269,OFAC-SDN,27250,GLOBAL DE TEXTILES ANDINO S.A.S.,primary,72,72,0,unknown,72,True
+SYN-C00277,OFAC-SDN,26665,"SMIRNOV, Dmitriy Konstantinovich",primary,78,78,0,mismatch,63,True
+SYN-C00281,UN,CFi.014,Sidiki,alias,70,70,26,mismatch,55,True
+SYN-C00283,UN,KPi.062,Pak Il Kyu,primary,97,97,75,unknown,97,True
+SYN-C00283,OFAC-SDN,21734,"PAK, Il-Kyu",primary,97,97,75,unknown,97,True
+SYN-C00284,UN,QDi.152,EL PARA (COMBAT NAME),alias,72,72,0,mismatch,57,True
+SYN-C00285,OFAC-SDN,35300,AGOR LTD,alias,79,79,18,unknown,79,True
+SYN-C00285,OFAC-SDN,10391,AGIR,alias,74,74,27,unknown,74,True
+SYN-C00292,OFAC-SDN,13115,SADRA,alias,70,70,33,unknown,70,True
+SYN-C00294,OFAC-SDN,29703,"ANDREYEV, Anton Nikolaeyvich",primary,100,100,100,mismatch,85,True
+SYN-C00294,OFAC-SDN,22555,"NIKULOV, Gennady A.",alias,87,87,0,mismatch,72,True
+SYN-C00295,OFAC-CONS,9702,"SALAMEH, Salem",primary,81,81,0,mismatch,66,True
+SYN-C00295,UN,CFi.011,Salim Saleh,alias,77,77,0,mismatch,62,True
+SYN-C00295,OFAC-SDN,19929,"SALEH, Salim",alias,77,77,0,mismatch,62,True
+SYN-C00296,OFAC-SDN,46827,"ABDULLAH, Sayed",alias,96,96,0,mismatch,81,True
+SYN-C00296,OFAC-SDN,58411,"SEYE, Abdoulaye",primary,86,86,0,mismatch,71,True
+SYN-C00296,UN,QDi.037,"Yasin, Abdul Rahman Said",alias,85,85,0,mismatch,70,True
+SYN-C00296,UN,QDi.289,SAID JAN ‘ABD AL-SALAM,primary,85,85,0,mismatch,70,True
+SYN-C00296,UAPA-IND,UAPA4-023,Abu Saad,alias,85,85,0,unknown,85,True
+SYN-C00296,OFAC-SDN,3754,"ABU-MARZUQ, Sa'id",alias,85,85,0,mismatch,70,True
+SYN-C00296,OFAC-SDN,12562,"'ABD AL-SALAM, Said Jan",primary,85,85,0,mismatch,70,True
+SYN-C00296,OFAC-SDN,6931,"YASIN, Abdul Rahman Said",alias,85,85,0,mismatch,70,True
+SYN-C00296,OFAC-SDN,28717,"AL-MAWLA, Muhammad Sa'id 'Abd-al-Rahman",alias,82,82,0,mismatch,67,True
+SYN-C00296,UN,QDi.065,ABD EL KADER MAHMOUD MOHAMED EL SAYED,primary,82,82,0,mismatch,67,True
+SYN-C00296,UN,QDi.229,ALY SOLIMAN MASSOUD ABDUL SAYED,primary,82,82,0,mismatch,67,True
+SYN-C00296,OFAC-SDN,52297,"ABD-AL-WADUD, Wail Muhammad Said",primary,82,82,0,mismatch,67,True
+SYN-C00296,UN,QDi.426,`Abdul Amir Muhammad Sa'id Salbi,alias,82,82,0,mismatch,67,True
+SYN-C00296,UN,TAi.080,SAYED ESMATULLAH ASEM ABDUL QUDDUS,primary,82,82,0,mismatch,67,True
+SYN-C00296,OFAC-SDN,20840,"AL-OMQI, Saeed Salih Abd-Rabboh",alias,82,82,0,mismatch,67,True
+SYN-C00296,OFAC-SDN,10330,"AL-SAYYID, 'Ali Sulayman Mas'ud 'Abd",primary,82,82,0,mismatch,67,True
+SYN-C00296,OFAC-SDN,6938,"SAIYID, Abd Al-Man'am",alias,82,82,0,unknown,82,True
+SYN-C00296,OFAC-SDN,23674,"SAAD, Abdul Latif",primary,81,81,0,mismatch,66,True
+SYN-C00296,OFAC-CONS,9661,"ABU MUSAMEH, Sayed Salem",alias,80,80,0,mismatch,65,True
+SYN-C00296,OFAC-SDN,10329,"AZIZ, Sa'id Yusif Abu",alias,80,80,0,mismatch,65,True
+SYN-C00296,OFAC-SDN,15692,"AL-ZAHRANI, Ahmed Abdullah S",alias,78,78,0,mismatch,63,True
+SYN-C00296,UN,QDi.329,AHMED ABDULLAH S AL-ZAHRANI,alias,78,78,0,mismatch,63,True
+SYN-C00296,OFAC-SDN,7326,"SAYADI, Nabil Abdul Salam",primary,78,78,0,mismatch,63,True
+SYN-C00296,OFAC-SDN,46251,"ALAVI, Sayyed Abdoljavad",alias,78,78,0,mismatch,63,True
+SYN-C00296,OFAC-SDN,47130,"HERZALLAH, Sameer Abdulmooti",alias,78,78,0,mismatch,63,True
+SYN-C00296,OFAC-SDN,41238,"MOUSAVI, Sayyed Abdolrahim",primary,78,78,0,mismatch,63,True
+SYN-C00296,OFAC-SDN,26093,"ALQAHTANI, Saud Abdullah S",alias,78,78,0,mismatch,63,True
+SYN-C00296,OFAC-SDN,7207,"ES SAYED, Abdelkader Mahmoud",primary,77,77,0,mismatch,62,True
+SYN-C00296,OFAC-SDN,8090,"BEN ABDELHAKIM, Cherif Said",primary,77,77,0,mismatch,62,True
+SYN-C00296,UN,LYi.022,Abdulrazak,alias,76,76,55,unknown,76,True
+SYN-C00296,OFAC-SDN,43078,"HAJI, Sayid Abdullahi Adan",alias,76,76,0,mismatch,61,True
+SYN-C00296,OFAC-SDN,46210,"JAMOOS, Abdal Nasser Sharif Mohammed Said",alias,76,76,0,mismatch,61,True
+SYN-C00296,OFAC-SDN,58631,"HEIDARI, Seyed Adel",primary,76,76,0,mismatch,61,True
+SYN-C00296,OFAC-SDN,12327,"SHABIR, Abu Sa'ad",alias,76,76,0,mismatch,61,True
+SYN-C00296,OFAC-CONS,9693,"ABOU SALEM, Ibrahim Said Hasan",alias,75,75,0,mismatch,60,True
+SYN-C00296,OFAC-SDN,15007,ABDULASATTAR,alias,75,75,58,mismatch,60,True
+SYN-C00296,UN,TAi.162,Abdulasattar,alias,75,75,58,mismatch,60,True
+SYN-C00296,OFAC-SDN,23050,"AL-BAYDANI, Sayf Husayn 'Abd-al-Rabb",alias,75,75,0,mismatch,60,True
+SYN-C00296,UN,QDi.252,Abdellillah dit Abdellah Ahmed dit Said,alias,73,73,0,mismatch,58,True
+SYN-C00296,UN,QDi.415,Lahbib Idrissi ould Sidi Abdi ould Said ould El Bachir,alias,71,71,0,mismatch,56,True
+SYN-C00296,OFAC-SDN,57717,"AL-ZAQ, Saleem Abdallah Saleem",primary,71,71,0,mismatch,56,True
+SYN-C00296,OFAC-SDN,11378,"ABUD, Sa'ad Muhammad Awad",alias,71,71,0,mismatch,56,True
+SYN-C00296,UN,QDi.152,ABDALARAK,alias,70,70,0,mismatch,55,True
+SYN-C00297,OFAC-CONS,9661,"ABU MUSAMEH, Sayed Salem",alias,100,100,100,match,100,True
+SYN-C00297,OFAC-SDN,28693,"MUSAVI, Sayyed Sa'id",alias,85,85,52,mismatch,70,True
+SYN-C00297,OFAC-SDN,10612,"ABDELOUDOUD, Abu Musab",alias,83,83,24,mismatch,68,True
+SYN-C00297,OFAC-SDN,15558,"AL-MUSAWI, Sayyid Salah",alias,82,82,0,mismatch,67,True
+SYN-C00297,UN,SOi.009,Abu Salman,alias,80,80,0,mismatch,65,True
+SYN-C00297,OFAC-CONS,9702,"SALAMEH, Salem",primary,80,80,0,mismatch,65,True
+SYN-C00297,UN,CFi.011,Salim Saleh,alias,78,78,0,mismatch,63,True
+SYN-C00297,OFAC-SDN,19929,"SALEH, Salim",alias,78,78,0,mismatch,63,True
+SYN-C00297,OFAC-SDN,46827,"ABDULLAH, Sayed",alias,78,78,0,mismatch,63,True
+SYN-C00297,UAPA-IND,UAPA4-060,Syed Salahudeen,alias,77,77,0,unknown,77,True
+SYN-C00297,UN,SOi.006,"""Abu Muscab""",alias,77,77,0,mismatch,62,True
+SYN-C00297,OFAC-SDN,8090,ABOU SALMAN,alias,77,77,0,mismatch,62,True
+SYN-C00297,OFAC-CONS,9703,"SIAM, Saeed",primary,77,77,0,mismatch,62,True
+SYN-C00297,OFAC-SDN,15515,"MUSTAFA, Abu",alias,76,76,0,mismatch,61,True
+SYN-C00297,UAPA-IND,UAPA4-023,Abu Saad,alias,76,76,0,unknown,76,True
+SYN-C00297,UN,TAi.165,Abdul Salam,alias,76,76,0,mismatch,61,True
+SYN-C00297,OFAC-SDN,28859,"MUSHTAQ, Abu",alias,76,76,0,mismatch,61,True
+SYN-C00297,UN,QDi.289,SAID JAN ‘ABD AL-SALAM,primary,70,70,62,mismatch,55,True
+SYN-C00297,OFAC-SDN,12562,"'ABD AL-SALAM, Said Jan",primary,70,70,62,mismatch,55,True
+SYN-C00297,OFAC-SDN,10657,"AL-JABURI, Mushan",alias,70,70,0,mismatch,55,True
+SYN-C00303,OFAC-CONS,30968,"YOU, Quan",primary,96,96,71,match,96,True
+SYN-C00304,UAPA-IND,UAPA4-018,Haroon Rashid Ganai,primary,100,100,100,unknown,100,True
+SYN-C00305,UN,QDi.222,Dass,alias,75,75,17,mismatch,60,True
+SYN-C00308,OFAC-SDN,27250,GLOBAL DE TEXTILES ANDINO S.A.S.,primary,75,75,0,unknown,75,True
+SYN-C00310,UN,QDi.222,Dass,alias,80,80,30,mismatch,65,True
+SYN-C00312,OFAC-SDN,28315,"SHAMKHANI, Ali",primary,84,84,46,match,84,True
+SYN-C00312,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00312,OFAC-SDN,33292,"AL-SHA'IR, Ali",primary,83,83,0,mismatch,68,True
+SYN-C00312,OFAC-SDN,13417,"SHIHADI, Ali",alias,82,82,0,mismatch,67,True
+SYN-C00312,OFAC-SDN,44445,"SHAFIU, Ali",primary,82,82,0,mismatch,67,True
+SYN-C00312,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,38,mismatch,67,True
+SYN-C00312,OFAC-SDN,44438,"SHIYAM, Ali",primary,81,81,0,mismatch,66,True
+SYN-C00312,OFAC-SDN,21568,"SHARIFI, Ali",primary,81,81,0,mismatch,66,True
+SYN-C00312,OFAC-SDN,20440,"AYSSA, Walid",alias,78,78,0,mismatch,63,True
+SYN-C00316,OFAC-SDN,12922,"REHMAN, Abdur",primary,100,100,100,mismatch,85,True
+SYN-C00316,UN,QDi.309,ABDUR REHMAN,primary,100,100,100,mismatch,85,True
+SYN-C00316,UN,QDi.057,Abdul Rahman,alias,91,91,82,mismatch,76,True
+SYN-C00316,UAPA-IND,UAPA4-067,Abdur Rehman Makki,primary,90,90,0,unknown,90,True
+SYN-C00316,OFAC-SDN,12295,"REHMAN, Hafiz Abdul",alias,86,86,0,mismatch,71,True
+SYN-C00316,OFAC-SDN,24761,"AL-DAKHIL, Abdul Rehman",primary,86,86,0,mismatch,71,True
+SYN-C00316,UN,TAi.033,Abdul Rehman Zahid,alias,86,86,0,mismatch,71,True
+SYN-C00316,UN,TAi.114,ABDUL RAHMAN AGHA,primary,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-SDN,9758,"REHMAN, Shaikh Ismail Abdul",alias,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-SDN,26698,"AL-RAWI, Abd-al-Rahman",alias,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-CONS,9701,"AL-JAMAL, Abdul Rahman",primary,82,82,0,mismatch,67,True
+SYN-C00316,UN,QDi.037,ABDUL RAHMAN YASIN,primary,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-SDN,6931,"YASIN, Abdul Rahman",primary,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-SDN,30883,"AL-MAGHREBI, Abd al-Rahman",alias,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-SDN,16449,"AL-NU'AIMI, 'Abd al-Rahman",alias,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-SDN,24312,"MILAD, Abd al-Rahman",primary,82,82,0,mismatch,67,True
+SYN-C00316,UN,QDi.334,'Abd al-Rahman al-Nu'aimi,alias,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-SDN,21388,"RAHMAN, Aman Abdul",alias,82,82,0,mismatch,67,True
+SYN-C00316,UN,QDi.407,Aman Abdul Rahman,alias,82,82,0,mismatch,67,True
+SYN-C00316,OFAC-SDN,9595,"AL-FAQIH, Abd al-Rahman",primary,82,82,0,mismatch,67,True
+SYN-C00316,UN,QDi.135,Shaikh Mohd Ismail Abdul Rehman,alias,79,79,0,mismatch,64,True
+SYN-C00316,OFAC-SDN,10895,"JAFFIR, 'Abd al-Rahman Muhammad",alias,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,12919,"ISMA'IL, 'Ali 'Abd Al-Rahman",alias,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,50561,"BARAKALLAH, Abdel Rahman Joma'a",primary,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-CONS,9690,"ZEIDAN, Abdul Rahman Fahmi",primary,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-CONS,9695,"ABDUL RAHMAN, Wael Muhammed",alias,77,77,0,mismatch,62,True
+SYN-C00316,UN,LYi.022,Abdurezak,alias,77,77,0,unknown,77,True
+SYN-C00316,OFAC-SDN,12598,"ABDUL RAHMAN, Muhammad Jibril",primary,77,77,0,mismatch,62,True
+SYN-C00316,UN,QDi.086,"Abdul Rahman, Mohamad Iqbal",alias,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,7329,"ABDUL RAHMAN, Mohamad Iqbal",alias,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,2675,"AL RAHMAN, Shaykh Umar Abd",primary,77,77,0,mismatch,62,True
+SYN-C00316,UN,QDi.295,MUHAMMAD JIBRIL ABDUL RAHMAN,primary,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,16498,"AL-BAYATI, Abdul Rahman Muhammad",alias,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,16499,"AL-JUHANI, Abd al-Rahman Muhammad",alias,77,77,0,mismatch,62,True
+SYN-C00316,UN,QDi.327,Abd al-Rahman Muhammad al-Juhani,alias,77,77,0,mismatch,62,True
+SYN-C00316,UN,QDi.335,‘Abd al-Rahman Khalaf al-Anizi,alias,77,77,0,mismatch,62,True
+SYN-C00316,UN,QDi.339,Abdul Rahman Muhammad al-Bayati,alias,77,77,0,mismatch,62,True
+SYN-C00316,UN,SDi.005,ABDEL RAHMAN JUMA BARKALLA,primary,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,39643,"'ISA, Abd-al-Rahman Fahiye",alias,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,17166,"AL-'ANZI, 'Abd al-Rahman Khalaf",alias,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,23048,"AL-ADANI, Abu 'Abd al-Rahman",alias,77,77,0,mismatch,62,True
+SYN-C00316,UN,TAi.049,ABDUL RAHMAN AHMAD HOTTAK,primary,77,77,0,mismatch,62,True
+SYN-C00316,OFAC-SDN,28925,"RAHMANI FAZLI, Abd al-Reza",alias,76,76,0,mismatch,61,True
+SYN-C00316,OFAC-SDN,28717,"AL-MAWLA, Muhammad Sa'id 'Abd-al-Rahman",alias,75,75,0,mismatch,60,True
+SYN-C00316,OFAC-SDN,47108,"SHAMLAKH, Ahmed Abd al-Rahman Ahmed",alias,75,75,0,mismatch,60,True
+SYN-C00316,UN,LYi.026,Abd Al-Rahman SALIM IBRAHIM AL-MILAD,primary,75,75,0,mismatch,60,True
+SYN-C00316,UN,QDi.059,KHALID ABD AL-RAHMAN HAMD AL-FAWAZ,primary,75,75,0,mismatch,60,True
+SYN-C00316,OFAC-SDN,7209,"AL-FAWAZ, Khalid Abd al-Rahman Hamd",primary,75,75,0,mismatch,60,True
+SYN-C00316,OFAC-SDN,7885,"'ABD AL-RAHMAN, Humam 'abd al-Khaliq",alias,75,75,0,mismatch,60,True
+SYN-C00316,OFAC-SDN,49610,"RAHMAN, Muhammad Essam Rizk Abdul",alias,75,75,0,mismatch,60,True
+SYN-C00316,OFAC-SDN,27000,"AL SANHAJI, Abu Abdul Rahman Ali",alias,75,75,0,mismatch,60,True
+SYN-C00316,UN,QDi.426,Muhammad Sa'id `Abd-al-Rahman al-Mawla,alias,75,75,0,mismatch,60,True
+SYN-C00316,OFAC-SDN,33234,"SHAMS, 'Abd Al-Rahman 'Abd Al-Nabi",primary,75,75,0,mismatch,60,True
+SYN-C00316,OFAC-SDN,9484,"ABD AL-RAHMAN, Abdullah Muhammad Rajab",primary,75,75,0,mismatch,60,True
+SYN-C00316,UN,TAi.008,SHAMS UR-RAHMAN ABDUL ZAHIR,primary,75,75,0,mismatch,60,True
+SYN-C00316,OFAC-CONS,9669,"SALHAB TAMIMI, Azzam No'man Abdel Rahman",alias,73,73,0,mismatch,58,True
+SYN-C00316,UN,QDi.192,ABD ALLAH MOHAMED RAGAB ABDEL RAHMAN,primary,73,73,0,mismatch,58,True
+SYN-C00316,OFAC-SDN,16448,"AL-HUMAYQANI, 'Abd al-Wahab Muhammad 'Abd al-Rahman",alias,73,73,0,mismatch,58,True
+SYN-C00316,OFAC-SDN,49609,"GHANIMAT, Abd Al-Rahman Ismail Abd Al-Rahman",primary,73,73,0,mismatch,58,True
+SYN-C00316,OFAC-SDN,46468,"BARAKA, Ali Abed Al Rahman",primary,73,73,0,mismatch,58,True
+SYN-C00316,OFAC-SDN,19811,"AL-'ANIZI, 'Abdallah Hadi 'Abd al-Rahman Fayhan Sharban",primary,72,72,0,mismatch,57,True
+SYN-C00316,OFAC-SDN,21667,"AL-'ANZI, Muhammad Hadi 'Abd-al-Rahman Fayhan Sharban",primary,72,72,0,mismatch,57,True
+SYN-C00316,OFAC-CONS,9712,"SHEHAB, Mohamed Abed Hadi Rahman",alias,71,71,0,mismatch,56,True
+SYN-C00316,OFAC-SDN,12889,"SALIM, 'Abd al-Rahman Ould Muhammad al-Husayn Ould Muhammad",primary,71,71,0,mismatch,56,True
+SYN-C00316,UN,QDi.298,ABD AL-RAHMAN OULD MUHAMMAD AL-HUSAYN OULD MUHAMMAD SALIM,primary,71,71,0,mismatch,56,True
+SYN-C00318,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00318,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,36,mismatch,67,True
+SYN-C00320,OFAC-SDN,58435,"FARAHI, Mohsen",primary,83,83,0,mismatch,68,True
+SYN-C00321,UAPA-IND,UAPA4-067,Abdur Rehman Makki,primary,100,100,100,unknown,100,True
+SYN-C00321,OFAC-SDN,12922,"REHMAN, Abdur",primary,90,90,0,mismatch,75,True
+SYN-C00321,OFAC-SDN,12295,"MAKKI, HAFIZ ABDUL REHMAN",alias,90,90,0,mismatch,75,True
+SYN-C00321,UN,QDi.309,ABDUR REHMAN,primary,90,90,0,mismatch,75,True
+SYN-C00321,UN,QDi.057,Abdul Rahman,alias,82,82,0,mismatch,67,True
+SYN-C00321,OFAC-SDN,44598,"RAHMANE, Merahman",alias,75,75,38,mismatch,60,True
+SYN-C00321,UN,LYi.022,Abdurezak,alias,73,73,0,unknown,73,True
+SYN-C00324,UN,CFi.014,Sidiki,alias,74,74,38,mismatch,59,True
+SYN-C00326,UN,QDi.222,Dass,alias,75,75,23,mismatch,60,True
+SYN-C00328,OFAC-SDN,35300,AGOR LTD,alias,79,79,17,unknown,79,True
+SYN-C00328,OFAC-SDN,27234,AGRO XPO S.A.S.,primary,78,78,0,unknown,78,True
+SYN-C00328,OFAC-SDN,36658,OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU AGRO-REGION,alias,76,76,0,unknown,76,True
+SYN-C00328,OFAC-SDN,10391,AGIR,alias,74,74,17,unknown,74,True
+SYN-C00333,UN,CFi.009,Joseph Rao Kony,alias,83,83,69,mismatch,68,True
+SYN-C00336,OFAC-SDN,10383,"KHAN, Shahbaz",primary,93,93,73,mismatch,78,True
+SYN-C00336,OFAC-SDN,7928,"KHAN, Mohd Shahwal",alias,81,81,0,mismatch,66,True
+SYN-C00336,OFAC-SDN,12330,"KHAN, Rahat Hasan",alias,81,81,0,mismatch,66,True
+SYN-C00338,UAPA-IND,UAPA4-046,Sheikh Sajad,primary,100,100,100,unknown,100,True
+SYN-C00338,OFAC-SDN,30525,"AMIN, Shahzad",alias,82,82,27,mismatch,67,True
+SYN-C00339,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00339,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,25,match,82,True
+SYN-C00339,OFAC-SDN,44483,"NIHAD, Ali",alias,81,81,0,mismatch,66,True
+SYN-C00340,UN,QDe.011,LIBYAN ISLAMIC FIGHTING GROUP,primary,99,99,95,unknown,99,True
+SYN-C00340,OFAC-SDN,6898,LIBYAN ISLAMIC FIGHTING GROUP,primary,99,99,95,unknown,99,True
+SYN-C00340,OFAC-SDN,4694,ISLAMIC GROUP,alias,80,80,0,unknown,80,True
+SYN-C00340,OFAC-SDN,23722,LIBAN TRADING,alias,77,77,23,unknown,77,True
+SYN-C00342,OFAC-CONS,9640,"ABU TEIR, Mohammed",primary,100,100,100,mismatch,85,True
+SYN-C00342,UAPA-IND,UAPA4-025,Abu Mohammad,alias,90,90,0,unknown,90,True
+SYN-C00342,OFAC-SDN,24763,"HABU, Muhammad",alias,86,86,0,mismatch,71,True
+SYN-C00342,UN,QDi.429,Mohamad Abdulkarim,alias,82,82,0,mismatch,67,True
+SYN-C00342,OFAC-SDN,52912,"ABDULSALAM, Mohammad",primary,82,82,0,mismatch,67,True
+SYN-C00342,OFAC-SDN,57424,"TAHIR, Abu",alias,81,81,0,mismatch,66,True
+SYN-C00343,OFAC-SDN,9532,"CHANTHRAPRAPHAPHON, Arin",alias,75,75,41,mismatch,60,True
+SYN-C00344,OFAC-SDN,6916,"AHMED, Ahmed",alias,90,90,0,mismatch,75,True
+SYN-C00344,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,82,82,46,mismatch,67,True
+SYN-C00344,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,81,81,0,match,81,True
+SYN-C00344,UN,TAi.031,MOHAMMAD AHMADI,primary,80,80,57,mismatch,65,True
+SYN-C00345,UAPA-IND,UAPA4-055,Shaikh Shakeel,primary,82,82,0,unknown,82,True
+SYN-C00345,UN,SOi.004,"""MUKHTAR, Shaykh""",alias,79,79,0,mismatch,64,True
+SYN-C00346,OFAC-SDN,19680,"MCLINTOCK, James Alexander",primary,76,76,0,mismatch,61,True
+SYN-C00346,OFAC-SDN,54686,"JAMES WILSON, Alejandro Antonio",primary,74,74,0,mismatch,59,True
+SYN-C00347,UAPA-IND,UAPA4-046,Sheikh Sajad,primary,93,93,73,unknown,93,True
+SYN-C00348,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00348,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,36,mismatch,67,True
+SYN-C00348,OFAC-SDN,28683,"SABURINEJAD, Ali",alias,81,81,29,mismatch,66,True
+SYN-C00349,OFAC-CONS,9702,"SALAMEH, Salem",primary,81,81,38,mismatch,66,True
+SYN-C00349,UN,CFi.011,Salim Saleh,alias,77,77,0,mismatch,62,True
+SYN-C00349,OFAC-SDN,19929,"SALEH, Salim",alias,77,77,0,mismatch,62,True
+SYN-C00350,OFAC-SDN,57051,"ZAND, Mehdi",primary,81,81,0,mismatch,66,True
+SYN-C00350,OFAC-SDN,26385,"MEHANNA, Zeinab Naiem",alias,79,79,0,mismatch,64,True
+SYN-C00350,OFAC-SDN,47616,"MEHTI, Gafar Zada",alias,77,77,0,mismatch,62,True
+SYN-C00351,OFAC-SDN,35060,MALBERG LIMITED,primary,74,74,0,unknown,74,True
+SYN-C00352,OFAC-SDN,30603,"KHUTAEV, Khusein Merlovich",primary,99,99,96,match,99,True
+SYN-C00355,OFAC-SDN,6916,"AHMED, Ahmed",alias,90,90,0,mismatch,75,True
+SYN-C00355,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,82,82,50,mismatch,67,True
+SYN-C00355,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,81,81,0,match,81,True
+SYN-C00355,UN,TAi.031,MOHAMMAD AHMADI,primary,80,80,50,mismatch,65,True
+SYN-C00357,OFAC-SDN,16221,"AZMARAI, Umar Siddique Kathio",primary,75,75,0,mismatch,60,True
+SYN-C00357,UN,CFi.014,Sidiki,alias,74,74,38,mismatch,59,True
+SYN-C00359,OFAC-SDN,15530,"RAUF, Abdul",alias,96,96,0,unknown,96,True
+SYN-C00359,UAPA-IND,UAPA4-014,Abdul Rauf,primary,96,96,0,unknown,96,True
+SYN-C00359,OFAC-SDN,16101,"ABUZAID, Abdul Rauf",alias,87,87,0,unknown,87,True
+SYN-C00359,UAPA-IND,UAPA4-064,Abdul Rauf Asghar,primary,87,87,0,unknown,87,True
+SYN-C00359,UN,TAi.025,ABDUL RAUF KHADEM,primary,87,87,0,unknown,87,True
+SYN-C00359,UN,TAi.164,ABDUL RAUF ZAKIR,primary,87,87,0,unknown,87,True
+SYN-C00359,OFAC-SDN,12329,"RAUF, Hafiz Abdul",alias,87,87,0,unknown,87,True
+SYN-C00359,OFAC-SDN,12404,"AZHAR, Abdul Rauf",primary,87,87,0,unknown,87,True
+SYN-C00359,UN,IQi.011,Barzan Razuki Abd al-Ghafur,alias,73,73,0,unknown,73,True
+SYN-C00359,UN,IQi.015,RAFI ABD-AL-LATIF TILFAH AL-TIKRITI,primary,73,73,0,unknown,73,True
+SYN-C00359,OFAC-SDN,7857,"AL-TIKRITI, Rafi abd-al-Latif Tilfah",primary,73,73,0,unknown,73,True
+SYN-C00359,OFAC-SDN,7853,"AL-GHAFUR, Barzan Razuki abd",alias,73,73,0,unknown,73,True
+SYN-C00359,OFAC-SDN,45921,"ABD AL RASUL MURSHID SHIRAZI, Ali",alias,72,72,0,unknown,72,True
+SYN-C00359,UN,IQi.021,Rukan Razuqi Abd al-Ghafur Al-Majid,alias,71,71,0,unknown,71,True
+SYN-C00359,OFAC-SDN,20840,"AL-UMQI, Said Salah Abd-Rabbuh",alias,71,71,0,unknown,71,True
+SYN-C00359,OFAC-SDN,20841,"AL-UMQI, Muhammad Saleh Abd-Rabbuh",alias,71,71,0,unknown,71,True
+SYN-C00359,OFAC-SDN,7863,"AL-MAJID, Rukan Razuqi abd al-Gahfur",alias,71,71,0,unknown,71,True
+SYN-C00360,OFAC-SDN,59053,"SHARMA, Suniel",alias,88,88,0,mismatch,73,True
+SYN-C00360,OFAC-SDN,15692,"AL-ZAHRANI, Ahmed Abdullah S",alias,83,83,0,mismatch,68,True
+SYN-C00360,UN,QDi.329,AHMED ABDULLAH S AL-ZAHRANI,alias,83,83,0,mismatch,68,True
+SYN-C00361,UAPA-ORG,UAPA1-010,Jammu and Kashmir Islamic Front,primary,100,100,100,unknown,100,True
+SYN-C00361,OFAC-SDN,4694,ISLAMIC GROUP,alias,77,77,0,unknown,77,True
+SYN-C00361,OFAC-SDN,56730,JAMAA ISLAMIYA,alias,74,74,0,unknown,74,True
+SYN-C00363,OFAC-SDN,27250,GLOBAL DE TEXTILES ANDINO S.A.S.,primary,72,72,0,unknown,72,True
+SYN-C00364,OFAC-SDN,12209,OFFICE 39,primary,100,100,100,unknown,100,True
+SYN-C00364,UN,KPe.030,OFFICE 39,primary,100,100,100,unknown,100,True
+SYN-C00365,OFAC-SDN,27005,"GAVIDIA FLORES, Yoswal Alexander",primary,100,100,100,mismatch,85,True
+SYN-C00365,OFAC-SDN,32745,"ALEXANDROV, Alexey Alexandrovich",primary,84,84,34,match,84,True
+SYN-C00366,OFAC-SDN,12594,"MOHAMMAD AFZAL, Rahmatullah",primary,100,100,100,mismatch,85,True
+SYN-C00366,UN,QDi.086,"A Rahman, Mohamad Iqbal",alias,85,85,0,mismatch,70,True
+SYN-C00366,OFAC-SDN,7329,"A RAHMAN, Mohamad Iqbal",alias,85,85,0,mismatch,70,True
+SYN-C00366,OFAC-SDN,47132,"HARZALLAH, Mohamed",alias,82,82,0,mismatch,67,True
+SYN-C00366,OFAC-SDN,26122,"BAZZAL, Mohamad",alias,82,82,0,mismatch,67,True
+SYN-C00366,OFAC-SDN,49610,"NAZZAL, Muhammad",alias,82,82,0,mismatch,67,True
+SYN-C00366,UN,TAi.137,Rehmatullah,alias,72,72,0,match,72,True
+SYN-C00369,OFAC-SDN,29119,"AL-KANI, Mohamed",primary,82,82,0,mismatch,67,True
+SYN-C00370,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00370,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,15,mismatch,67,True
+SYN-C00371,UN,TAi.145,AMIR ABDULLAH,primary,88,88,69,mismatch,73,True
+SYN-C00371,OFAC-SDN,12128,"ABDULLAH, Amir",primary,88,88,69,mismatch,73,True
+SYN-C00371,OFAC-SDN,11737,"ABDULLAHI, Abshir",alias,87,87,53,mismatch,72,True
+SYN-C00371,OFAC-SDN,7934,"KASMURI, Abdul Manaf",primary,84,84,0,match,84,True
+SYN-C00371,UN,QDi.293,Abdul Rahim Bashir,alias,82,82,0,mismatch,67,True
+SYN-C00371,OFAC-SDN,12597,"BASHIR, Abdul Rahim",alias,82,82,0,mismatch,67,True
+SYN-C00371,OFAC-SDN,16280,"AL-KASHIF, Muhammad Jamal 'Abd-Al Rahim",alias,78,78,0,mismatch,63,True
+SYN-C00371,UN,QDi.318,Muhammad Jamal Abd-Al Rahim Al-Kashif,alias,78,78,0,mismatch,63,True
+SYN-C00371,OFAC-SDN,21563,"FARHAT, Mohammad Abdul Amir",alias,78,78,0,mismatch,63,True
+SYN-C00371,OFAC-SDN,28859,"JAFAR, Amir Abdulaziz",alias,78,78,0,mismatch,63,True
+SYN-C00371,UN,IQi.050,Saqr al-Kabisi Abd Aqala,alias,77,77,0,mismatch,62,True
+SYN-C00371,OFAC-SDN,13097,"BASHIR, Abdul Rosyid Ridho",alias,77,77,0,mismatch,62,True
+SYN-C00371,UN,QDi.305,Abdul Rosyid Ridho Bashir,alias,77,77,0,mismatch,62,True
+SYN-C00371,UN,TAi.003,ABDUL KABIR MOHAMMAD JAN,primary,77,77,0,mismatch,62,True
+SYN-C00371,OFAC-SDN,7884,"AL-NAJIM, Samir abd al-Aziz",primary,77,77,0,mismatch,62,True
+SYN-C00371,OFAC-SDN,47445,"OMAR, Abdullahi Abdul Kadir",alias,77,77,0,mismatch,62,True
+SYN-C00371,OFAC-SDN,7892,SAQR AL-KABISI ABD AQALA,alias,77,77,0,mismatch,62,True
+SYN-C00371,OFAC-SDN,26715,"MUTNI, Mohammad Abdul Kadir",alias,77,77,0,mismatch,62,True
+SYN-C00371,OFAC-SDN,27323,"HIJAZI, Samir 'Abd al-Latif",alias,77,77,0,mismatch,62,True
+SYN-C00371,OFAC-SDN,46849,"ASAN, Nihat Abdul Kadir",primary,77,77,0,mismatch,62,True
+SYN-C00371,UN,LYi.022,Abdulrazak,alias,76,76,0,unknown,76,True
+SYN-C00371,OFAC-SDN,12992,"SALIH, Ali Abd-Al-Amir Muhammad",alias,75,75,0,mismatch,60,True
+SYN-C00371,OFAC-SDN,15007,ABDULASATTAR,alias,75,75,54,mismatch,60,True
+SYN-C00371,OFAC-SDN,28717,"SALBI, 'Abdul Amir Muhammad Sa'id",alias,75,75,0,mismatch,60,True
+SYN-C00371,OFAC-SDN,16449,"AL-NU'AYMI, 'Abd al-Rahman bin 'Amir",alias,75,75,0,mismatch,60,True
+SYN-C00371,UN,QDi.334,Abd al-Rahman bin 'Amir al-Na'imi,alias,75,75,0,mismatch,60,True
+SYN-C00371,UN,QDi.426,`Abdul Amir Muhammad Sa'id Salbi,alias,75,75,0,mismatch,60,True
+SYN-C00371,UN,TAi.162,Abdulasattar,alias,75,75,54,mismatch,60,True
+SYN-C00371,OFAC-SDN,47168,"AL-SHABANI, Bashir Abd al Kazim Alwan",alias,75,75,0,mismatch,60,True
+SYN-C00371,OFAC-SDN,48239,"AL-KAHLOUT, Hudayfa Samir Abdullah",alias,74,74,0,mismatch,59,True
+SYN-C00371,OFAC-SDN,26860,"ABDUL HAMEED AL ASADI, Makki Kadhim",alias,74,74,0,match,74,True
+SYN-C00371,OFAC-SDN,47130,"HIRZALLAH, Samir 'Abd Al-Mu'in 'Abd",primary,74,74,0,mismatch,59,True
+SYN-C00371,OFAC-SDN,12146,"ABUL-KHAIR, Mohammed Abdullah Hassan",alias,73,73,0,mismatch,58,True
+SYN-C00371,OFAC-SDN,58559,"AL AMIRI, Abdallah Nazim Luaybi",alias,73,73,0,mismatch,58,True
+SYN-C00371,UN,LYi.026,ABDULRAHMAN SALIM MILAD KASHLAF,alias,72,72,0,mismatch,57,True
+SYN-C00371,UN,QDi.152,ABDALARAK,alias,70,70,0,mismatch,55,True
+SYN-C00371,OFAC-SDN,30626,"AL SHAMI, Abdelkader Kassim Ahmed",alias,70,70,0,mismatch,55,True
+SYN-C00372,OFAC-SDN,36465,OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU EVEREST GRUP,alias,76,76,0,unknown,76,True
+SYN-C00372,OFAC-SDN,15521,"DESARROLLOS EVEREST, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00381,UN,QDi.196,Ali Salim,alias,84,84,0,match,84,True
+SYN-C00381,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,29,mismatch,67,True
+SYN-C00382,OFAC-SDN,33997,FARMA IZVORI B.I.,primary,73,73,21,unknown,73,True
+SYN-C00383,OFAC-SDN,28705,"GARIEV, Denis",alias,74,74,0,mismatch,59,True
+SYN-C00386,UAPA-IND,UAPA4-065,Farhatullah Ghori,primary,100,100,100,unknown,100,True
+SYN-C00387,OFAC-SDN,44257,NAI LOGISTICS B.V.,primary,81,81,0,unknown,81,True
+SYN-C00388,OFAC-SDN,41678,"AL-ASAD, Samer",alias,84,84,0,mismatch,69,True
+SYN-C00391,UN,CFi.011,Salim Saleh,alias,95,95,80,match,95,True
+SYN-C00391,OFAC-SDN,19929,"SALEH, Salim",alias,95,95,80,match,95,True
+SYN-C00391,OFAC-CONS,9702,"SALAMEH, Salem",primary,92,92,0,mismatch,77,True
+SYN-C00391,OFAC-SDN,18530,"AL-ARURI, Saleh",alias,91,91,50,mismatch,76,True
+SYN-C00391,OFAC-SDN,54401,"SALEM, Omed",alias,91,91,40,mismatch,76,True
+SYN-C00391,OFAC-SDN,12688,"SALEH, Bashir",alias,91,91,36,mismatch,76,True
+SYN-C00391,UN,TAi.149,Saleh Mohammad,alias,91,91,0,mismatch,76,True
+SYN-C00391,OFAC-SDN,10934,"GASMI, Salah",primary,91,91,60,mismatch,76,True
+SYN-C00391,OFAC-SDN,12839,"AL-KUWARI, Salem",alias,91,91,36,mismatch,76,True
+SYN-C00391,OFAC-SDN,12889,"SALEM, Mohamed",alias,91,91,0,mismatch,76,True
+SYN-C00391,OFAC-SDN,12892,"SALEH, Qasim",alias,91,91,40,mismatch,76,True
+SYN-C00391,OFAC-SDN,19729,"ABDESLAM, Salah",primary,91,91,0,mismatch,76,True
+SYN-C00391,OFAC-SDN,19849,"SALEH, Aqilah",alias,91,91,55,mismatch,76,True
+SYN-C00391,OFAC-SDN,13029,"AL QARAWI, Saleh",primary,91,91,55,mismatch,76,True
+SYN-C00391,OFAC-SDN,20222,"HABIB, Salah",primary,91,91,50,mismatch,76,True
+SYN-C00391,OFAC-CONS,9699,"AL-BARDAWIL, Salah",primary,91,91,0,mismatch,76,True
+SYN-C00391,OFAC-CONS,9705,"SALEH, Jamal",primary,91,91,40,mismatch,76,True
+SYN-C00391,OFAC-SDN,28175,"ASSI, Saleh",primary,91,91,60,mismatch,76,True
+SYN-C00391,UN,LYi.028,Salah Badi,primary,91,91,40,unknown,91,True
+SYN-C00391,OFAC-SDN,30084,"SALAMEH, Ghassan",alias,91,91,0,mismatch,76,True
+SYN-C00391,OFAC-SDN,31192,"AL-SHAER, Saleh",alias,91,91,60,mismatch,76,True
+SYN-C00391,OFAC-SDN,26078,"AL-TUBAIQI, Salah",alias,91,91,0,mismatch,76,True
+SYN-C00391,OFAC-SDN,26094,"BADI, Salah",primary,91,91,50,mismatch,76,True
+SYN-C00391,OFAC-SDN,44581,"SALAMEH, Raja",primary,91,91,36,mismatch,76,True
+SYN-C00391,OFAC-SDN,44583,"SALAMEH, Nady",primary,91,91,36,mismatch,76,True
+SYN-C00391,OFAC-SDN,44584,"SALAMEH, Riad",primary,91,91,36,mismatch,76,True
+SYN-C00391,OFAC-SDN,7841,"SALEH, Nedal",primary,91,91,30,mismatch,76,True
+SYN-C00391,UN,SDi.010,AL ZEIR SALEM,alias,91,91,40,unknown,91,True
+SYN-C00391,OFAC-SDN,34105,"SALAMEH, Adib",alias,91,91,45,mismatch,76,True
+SYN-C00391,UN,TAi.165,Abdul Salam,alias,88,88,30,mismatch,73,True
+SYN-C00391,UN,QDi.411,Saleem Al-Ifri,alias,88,88,30,mismatch,73,True
+SYN-C00391,OFAC-SDN,27027,"BORJI, Salim",primary,86,86,30,mismatch,71,True
+SYN-C00391,OFAC-SDN,55282,"DUBAYSH, Salih",primary,86,86,0,mismatch,71,True
+SYN-C00391,OFAC-SDN,27587,"ESSA, Salim",primary,86,86,40,mismatch,71,True
+SYN-C00391,UN,QDi.114,Julkipli Salim,alias,86,86,0,mismatch,71,True
+SYN-C00391,UN,QDi.123,Salim Yasin,alias,86,86,40,mismatch,71,True
+SYN-C00391,OFAC-SDN,22863,"MANSUR, Salim",alias,86,86,36,mismatch,71,True
+SYN-C00391,UN,QDi.193,Rif'at Salim,alias,86,86,30,mismatch,71,True
+SYN-C00391,UN,QDi.196,Ali Salim,alias,86,86,0,mismatch,71,True
+SYN-C00391,OFAC-SDN,7923,"JULKIPLI, Salim",alias,86,86,0,mismatch,71,True
+SYN-C00391,OFAC-SDN,7928,"YASIN, Salim",alias,86,86,40,mismatch,71,True
+SYN-C00391,OFAC-SDN,57717,"ZAK, Salim",alias,86,86,0,mismatch,71,True
+SYN-C00391,UN,QDi.388,SALIM BENGHALEM,primary,86,86,0,mismatch,71,True
+SYN-C00391,OFAC-SDN,33288,"SALIM, Majdi",alias,86,86,40,mismatch,71,True
+SYN-C00391,UAPA-IND,UAPA4-010,Mohd. Salim,alias,86,86,0,unknown,86,True
+SYN-C00391,UN,QDi.424,Ammi Salim,alias,86,86,50,mismatch,71,True
+SYN-C00391,UAPA-IND,UAPA4-062,Mohd. Salim,alias,86,86,0,unknown,86,True
+SYN-C00391,OFAC-SDN,17294,"BENGHALEM, Salim",primary,86,86,0,mismatch,71,True
+SYN-C00391,UN,QDi.296,Samad Sial,alias,85,85,50,mismatch,70,True
+SYN-C00391,OFAC-SDN,12403,"SIAL, Samad",alias,85,85,40,mismatch,70,True
+SYN-C00391,OFAC-SDN,21643,"SAAL, Fared",primary,83,83,40,mismatch,68,True
+SYN-C00391,UN,QDi.403,FARED SAAL,primary,83,83,40,mismatch,68,True
+SYN-C00391,OFAC-SDN,18531,"SALAH, Mahir Yunus",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,17928,"SALEH, Ahmed Ali",primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,40743,"SALEH-NEJAD, Abulfazl",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,47134,"HIRZALLAH, Salah Kamil",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,10045,"FAYYAD, Saleh Mahmud",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,11380,"HUSAIN, Ali Saleh",primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,12992,"SALEH, Ali Mohamed",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-CONS,9655,"MANSOUR, Muna Salem",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-CONS,9672,"AL-QADI, Sameer Saleh",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-CONS,9693,"ABU SALEM, Ibrahim",primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-CONS,9694,"TUTAH, Mohammed Saleh",primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,20841,"ABDORABOH, Mohammed Saleh",alias,82,82,0,mismatch,67,True
+SYN-C00391,UN,LYi.004,Akrin Saleh Akrin (أقرين صالح أقرين),alias,82,82,0,unknown,82,True
+SYN-C00391,OFAC-SDN,6368,"AL-KAMEL, Salah 'Ali",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,12293,"KAKAR, Saleh Mohammad",primary,82,82,0,mismatch,67,True
+SYN-C00391,UN,QDi.017,THARWAT SALAH SHIHATA,primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,6907,"ABDALLAH, Tarwat Salah",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,30624,"ZABIN, Sultan Saleh",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,15558,"AL-MUSAWI, Sayyid Salah",alias,82,82,0,mismatch,67,True
+SYN-C00391,UN,QDi.122,"Siregar, Saleh Parlindungan",alias,82,82,0,mismatch,67,True
+SYN-C00391,UN,QDi.251,SALAH EDDINE GASMI,primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,7927,"SIREGAR, Saleh Parlindungan",alias,82,82,0,mismatch,67,True
+SYN-C00391,UN,QDi.387,Muhammad Hameida Saleh,alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,32795,"BREIHMATT, Salem ould",primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,34438,"ALAME, Jihad Salem",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,9451,"SALEH, Dr. Abdul Latif",primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,17387,"SALEH, Ali Abdullah",primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-CONS,9650,"SALEH, Mariam Mahmoud",primary,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,9587,"SALAH MUHAMAD, Issa",alias,82,82,0,mismatch,67,True
+SYN-C00391,OFAC-SDN,46816,"SALEH, Salah Abdallah Mohamed",alias,81,81,0,mismatch,66,True
+SYN-C00391,OFAC-SDN,19891,"AL QAISI, Naif Saleh Salem",alias,81,81,0,mismatch,66,True
+SYN-C00391,OFAC-SDN,18630,"JONES, Sally",alias,81,81,40,mismatch,66,True
+SYN-C00391,OFAC-SDN,56701,"SALM, Walid Fathi",alias,81,81,0,mismatch,66,True
+SYN-C00391,OFAC-SDN,45083,"SALMAN, Isa Saleh Isa Mohamed",primary,81,81,0,mismatch,66,True
+SYN-C00391,OFAC-SDN,12917,"BHATTWI, Abdul Salam",alias,80,80,0,mismatch,65,True
+SYN-C00391,OFAC-SDN,52912,"ABD AL-SALAM, Muhammad",alias,80,80,0,mismatch,65,True
+SYN-C00391,OFAC-SDN,48663,"DICKO, Abdoul Salam",alias,80,80,0,mismatch,65,True
+SYN-C00391,UN,TAi.027,ABDUL SALAM HANAFI,alias,80,80,0,mismatch,65,True
+SYN-C00391,OFAC-SDN,15003,"FLORES APODACA, Salome",primary,79,79,0,mismatch,64,True
+SYN-C00391,OFAC-CONS,9661,"ABU MUSAMEH, Sayed Salem",alias,78,78,0,mismatch,63,True
+SYN-C00391,OFAC-CONS,9668,"DWAIK, Aziz Salem Mustada",alias,78,78,0,mismatch,63,True
+SYN-C00391,UN,LYi.026,Abdurahman Salem Ibrahim Milad,alias,78,78,0,mismatch,63,True
+SYN-C00391,OFAC-SDN,23050,"AL-HAYASHI, Sayf Abdulrab Salem",primary,78,78,0,mismatch,63,True
+SYN-C00391,OFAC-SDN,48700,"MOHAMED SALEM, Abderrahmane Ould",alias,78,78,0,mismatch,63,True
+SYN-C00391,OFAC-SDN,10327,"AL-DABASKI, Salim Nur al-Din",alias,77,77,0,mismatch,62,True
+SYN-C00391,UN,YEi.007,SALEH MESFER SALEH AL SHAER,primary,77,77,0,unknown,77,True
+SYN-C00391,OFAC-SDN,23627,"HANIYAH, Ismail Abdul Salah",primary,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,27124,"AL-RAWI, Marwan Mahdi Salah",primary,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,35840,"ADAMU, Salih Yusuf",alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,55292,"AL-SHAER, Abdullah Mesfer Saleh",primary,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-CONS,9683,"HAMDAN, Fadel Mohammad Saleh",alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,2676,"SALIM, Ahmad Fuad",alias,77,77,0,mismatch,62,True
+SYN-C00391,UN,QDi.006,Ahmed Fuad Salim,alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,52917,"GABER, Khaled Hussein Saleh",primary,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-CONS,23627,"HANIYAH, Ismail Abdul Salah",primary,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,6921,"SALIM, Hassan Rostom",alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,30652,"JARFAN, Abdulrabb Saleh Ahmed",alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,10891,"NASSERDINE GHASAN, Atef Salameh",alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,26057,"MAHDI, Ja'far Salih",alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,7850,"AL-NUMAN, Aziz Salih",primary,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,8401,"SALEH, Abdel Moneim Ahmad",alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,45852,"MANGOUSH, Arwa Saleh M",primary,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,23052,"MUTHANNA, Muhsin Ahmad Salah",alias,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-CONS,9665,"ROUMANIN, Ali Salim",primary,77,77,0,mismatch,62,True
+SYN-C00391,UN,TAi.079,MOHAMMAD SALIM HAQQANI,primary,77,77,0,mismatch,62,True
+SYN-C00391,OFAC-SDN,49607,"MARA'I, Salame Aziz Muhammad",alias,76,76,0,mismatch,61,True
+SYN-C00391,UN,LYi.009,Aisha Muhammed Abdul Salam,alias,75,75,0,mismatch,60,True
+SYN-C00391,OFAC-SDN,12562,"'ABD AL-SALAM, Said Jan",primary,75,75,0,mismatch,60,True
+SYN-C00391,UN,QDi.231,SALEM NOR ELDIN AMOHAMED AL-DABSKI,primary,75,75,0,mismatch,60,True
+SYN-C00391,UN,QDi.289,SAID JAN ‘ABD AL-SALAM,primary,75,75,0,mismatch,60,True
+SYN-C00391,OFAC-SDN,7326,"SAYADI, Nabil Abdul Salam",primary,75,75,0,mismatch,60,True
+SYN-C00391,OFAC-SDN,23194,"AL IDRISI, Fehmi Abu Zaid Salem",alias,75,75,0,mismatch,60,True
+SYN-C00391,OFAC-SDN,18600,"AL-SHA'ARI, Hasan al-Salahayn Salih",alias,74,74,0,mismatch,59,True
+SYN-C00391,UN,YEi.006,SULTAN SALEH AIDA AIDA ZABIN,primary,74,74,0,mismatch,59,True
+SYN-C00391,OFAC-CONS,9685,"MUBARAK, Ahmad Abdel Aziz Saleh",alias,74,74,0,mismatch,59,True
+SYN-C00391,OFAC-SDN,20840,"AL-UMQI, Said Salah Abd-Rabbuh",alias,74,74,0,mismatch,59,True
+SYN-C00391,OFAC-SDN,41899,"PAEZ LOPEZ, Saul",primary,74,74,0,match,74,True
+SYN-C00391,OFAC-SDN,21027,"FLORES TINAJERO, Saul",primary,74,74,0,mismatch,59,True
+SYN-C00391,OFAC-SDN,15692,"AL-KHOZMRI, Ahmed Abdullah Saleh al-Zahrani",alias,74,74,0,mismatch,59,True
+SYN-C00391,OFAC-SDN,55343,"ALDAWLA, Mohammed Yahya Ahmed Saleh",alias,74,74,0,mismatch,59,True
+SYN-C00391,UN,QDi.277,Mushari Abd Aziz Saleh Shlash,alias,74,74,0,mismatch,59,True
+SYN-C00391,UN,QDi.329,AHMED ABDULLAH SALEH AL-KHAZMARI AL-ZAHRANI,primary,74,74,0,mismatch,59,True
+SYN-C00391,UN,QDi.385,HASAN AL-SALAHAYN SALIH AL-SHA’ARI,primary,74,74,0,mismatch,59,True
+SYN-C00391,OFAC-SDN,27231,"ALAY, Muhammad Kamal Salamah",alias,74,74,0,mismatch,59,True
+SYN-C00391,OFAC-SDN,17280,"SALEH, Mohammed Abdel-Halim Hemaida",primary,74,74,0,mismatch,59,True
+SYN-C00391,OFAC-SDN,10476,"SUGHAYR, Muhammad 'Abdallah Salih",primary,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,6941,"HAMDAN, Salim Ahmad Salim",primary,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,46912,"SALIM, Mu'min al-Mawgy Mahmud",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,26862,"SALIH AL HASANI, Mohammed Hussein",primary,73,73,0,mismatch,58,True
+SYN-C00391,UN,IQi.039,HUDA SALIH MAHDI AMMASH,primary,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,4257,"SHALLAH, Dr. Ramadan Abdullah",alias,73,73,0,mismatch,58,True
+SYN-C00391,UN,LYi.027,Ibrahim Saeed Salim Jadhran,primary,73,73,0,mismatch,58,True
+SYN-C00391,UN,QDi.003,SALIM AHMAD SALIM HAMDAN,primary,73,73,0,mismatch,58,True
+SYN-C00391,UN,QDi.064,SAMI BEN KHAMIS BEN SALEH ELSSEID,primary,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,24957,"JADHRAN, Ibrahim Saeed Salim",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,7208,"ELSSEID, Sami Ben Khamis Ben Saleh",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,49073,"SALIH, Qasim Nasir Muhammad",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,6920,"AL-YACOUB, Ibrahim Salih Mohammed",primary,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,7839,"AL-WAZ, Najib Ben Mohamed Ben Salem",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,21325,"AL-BANNA, Ibrahim Muhamad Salih",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,27012,"DODI, Rian Salim Sadeq",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,7881,"AMMASH, Huda Salih Mahdi",primary,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,45668,"DUDIN, Musa Muhammad Salim",primary,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,8207,"HADDAD, Fethi Ben Assen Ben Salem",primary,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,46188,"AL-AJURI, Akram Muhammad Salih",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,40396,"ALISMAEEL, Abdulhameed Salim Ibrahim",alias,73,73,0,mismatch,58,True
+SYN-C00391,OFAC-SDN,40400,"AL-ISMAEEL, Mohammed Abdulhameed Salim",alias,73,73,0,mismatch,58,True
+SYN-C00391,UN,LYi.012,Muhammed Muammar Muhammed Abdul Salam,alias,72,72,0,mismatch,57,True
+SYN-C00391,UN,QDi.298,Abdarrahmane ould Mohamed el Houcein ould Mohamed Salem,alias,72,72,0,mismatch,57,True
+SYN-C00391,UN,QDi.343,Ashraf Muhammad Yusuf 'Abd-al-Salam,alias,72,72,0,mismatch,57,True
+SYN-C00391,OFAC-SDN,17292,"'ABD-AL-SALAM, Ashraf Muhammad Yusuf",alias,72,72,0,mismatch,57,True
+SYN-C00391,OFAC-SDN,18048,"AL-KAWARI, 'Abd-al-Latif 'Abdallah Salih",alias,71,71,0,mismatch,56,True
+SYN-C00391,UN,IQi.017,HAMID RAJA SHALAH AL-TIKRITI,primary,71,71,0,mismatch,56,True
+SYN-C00391,OFAC-SDN,19829,"'AMMAR, Salmi Salama Salim Sulayman",primary,71,71,0,mismatch,56,True
+SYN-C00391,UN,QDi.380,Abd-al-Latif Abdallah Salih al-Kawari,alias,71,71,0,mismatch,56,True
+SYN-C00391,OFAC-SDN,7859,"AL-TIKRITI, Hamid Raja Shalah",primary,71,71,0,mismatch,56,True
+SYN-C00391,OFAC-SDN,52915,"AL-HADI, Ali Muhammad Muhsin Salih",primary,71,71,0,mismatch,56,True
+SYN-C00391,OFAC-SDN,27319,"AL-'ATA, Baha' Salim Hasan Abu",alias,71,71,0,mismatch,56,True
+SYN-C00391,OFAC-SDN,17291,"'ABD-AL-SALAM, 'Abd al-Malik Muhammad Yusif",alias,71,71,0,mismatch,56,True
+SYN-C00391,OFAC-SDN,15974,"TURCIOS ANGEL, Saul Antonio",primary,70,70,0,mismatch,55,True
+SYN-C00391,OFAC-SDN,8101,"SALEH AL-SAADI, Nassim Ben Mohamed Al-Cherif ben Mohamed",primary,70,70,0,mismatch,55,True
+SYN-C00391,OFAC-SDN,23049,"AL-YAFI'I, Khalid Abdallah Salah Ahmad Hussayn al-'Umari al-Marfadi",alias,70,70,0,mismatch,55,True
+SYN-C00391,OFAC-SDN,49765,"RODRIGUEZ HERNANDEZ, Jose Saul",primary,70,70,0,mismatch,55,True
+SYN-C00392,OFAC-CONS,30516,"WU, Weihua",primary,100,100,100,mismatch,85,True
+SYN-C00393,OFAC-SDN,11973,"TANGANDA, Bosco",alias,83,83,0,mismatch,68,True
+SYN-C00396,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00396,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,0,mismatch,67,True
+SYN-C00396,OFAC-SDN,45081,"ALSHOFA, Ali Abdulnabi Ahmed Ebrahim M",primary,79,79,0,mismatch,64,True
+SYN-C00397,OFAC-SDN,13013,"FORTIA BAJA SUR, S.A. DE C.V.",primary,100,95,100,unknown,100,True
+SYN-C00397,OFAC-SDN,13019,"SCUADRA FORTIA, S.A. DE C.V.",primary,89,89,58,unknown,89,True
+SYN-C00397,OFAC-SDN,54386,"COMERCIALIZADORA COPADO, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,54722,"COMERCIALIZADORA VESPA, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,56054,"VNV STORE, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,9387,"COMERCIALIZADORA AMIA, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,10647,"AGBAS CONSULTORES, S.A. DE C.V.",primary,88,88,36,unknown,88,True
+SYN-C00397,OFAC-SDN,59003,"VACACIONES VG, S.A. DE C.V.",primary,88,88,37,unknown,88,True
+SYN-C00397,OFAC-SDN,12297,"AUDIO ALARMAS, S.A. DE C.V.",primary,88,88,47,unknown,88,True
+SYN-C00397,OFAC-SDN,15014,"SERVICIOS CHULAVISTA, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,15190,COMERCIALIZADORA CACHO S.A. DE C.V.,primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,18087,"AG & CARLON, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,21086,"CORPORATIVO SOSVAL, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,21573,"CONSTRUCTORA VANIA, S.A. DE C.V.",primary,88,88,0,unknown,88,True
+SYN-C00397,OFAC-SDN,54604,"STORELAB, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00397,OFAC-SDN,54723,"COMERCIALICUN, S.A. DE C.V.",primary,85,85,47,unknown,85,True
+SYN-C00397,OFAC-SDN,7162,"VALPARK, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00397,OFAC-SDN,10641,"SEPRIV, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00397,OFAC-SDN,59193,SIDERCO S.A. DE C.V.,primary,85,85,0,unknown,85,True
+SYN-C00397,OFAC-SDN,41896,"SUMILAB, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00397,OFAC-SDN,46223,"CROWLANDS, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00397,OFAC-SDN,46224,"SKAIRU, S.A. DE C.V.",primary,85,85,0,unknown,85,True
+SYN-C00397,OFAC-SDN,58421,CEGESA S.A. DE C.V.,alias,85,85,0,unknown,85,True
+SYN-C00397,OFAC-SDN,58733,"GRUPO BAJA FIRME, S.A. DE C.V.",primary,81,81,55,unknown,81,True
+SYN-C00397,OFAC-SDN,13006,"DESARROLLO ARQUITECTONICO FORTIA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00397,OFAC-SDN,13008,"DESARROLLOS TURISTICOS FORTIA, S.A. DE C.V.",primary,81,81,0,unknown,81,True
+SYN-C00397,OFAC-SDN,39477,"SERVICIOS ADMINISTRATIVOS FORDTWOO, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00397,OFAC-SDN,58721,PRIVATE EQUITY BAJA S.A.P.I. DE C.V.,primary,79,79,53,unknown,79,True
+SYN-C00397,OFAC-SDN,12186,GRUPO HORTA ZAVALA S.A. DE C.V.,primary,79,79,45,unknown,79,True
+SYN-C00397,OFAC-SDN,49029,"REALTY & MAINTENANCE BJ, S.A. DE C.V.",primary,79,79,0,unknown,79,True
+SYN-C00397,OFAC-SDN,58719,"BAJA FIXER GROUP, S.A. DE C.V.",primary,77,77,0,unknown,77,True
+SYN-C00397,OFAC-SDN,28931,"LIBRE ABORDO, S.A. DE C.V.",primary,76,76,42,unknown,76,True
+SYN-C00397,OFAC-SDN,31005,"CITY PLAZA, SOCIEDAD ANOMINA DE CAPITAL VARIABLE",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,52281,GRUPO VINDENDE S.A. DE C.V.,primary,76,76,32,unknown,76,True
+SYN-C00397,OFAC-SDN,54715,"CONSTRUCTORA GERLIFE, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,56053,"VNV FASHIONS, S.A. DE C.V.",primary,76,76,37,unknown,76,True
+SYN-C00397,OFAC-SDN,56323,ENTRETENIMIENTO VILLAHERMOSA S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,56330,OPERADORA ALEJIL S.A. DE C.V.,primary,76,76,38,unknown,76,True
+SYN-C00397,OFAC-SDN,56365,VRG ENERGETICOS S.A. DE C.V.,primary,76,76,30,unknown,76,True
+SYN-C00397,OFAC-SDN,475,CASA DE CUBA,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,7151,ACCESOS ELECTRONICOS S.A.DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,7156,"DISTRIBUIDORA IMPERIAL DE BAJA CALIFORNIA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,7161,"OPERADORA VALPARK, S.A. DE C.V.",primary,76,76,45,unknown,76,True
+SYN-C00397,OFAC-SDN,57359,DESARROLLOS CARTOK S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,21096,"GRUPO COJIM, S.A. DE C.V.",alias,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,58036,STRONG ENERGY S.A. DE C.V.,primary,76,76,37,unknown,76,True
+SYN-C00397,OFAC-SDN,58073,PRODUCTORES VAGU S.A. DE C.V.,primary,76,76,43,unknown,76,True
+SYN-C00397,OFAC-SDN,9386,"KONTROLES ELECTRONICOS DE BAJA CALIFORNIA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,9401,CHIHUAHUA FOODS S.A. DE C.V.,primary,76,76,40,unknown,76,True
+SYN-C00397,OFAC-SDN,9403,CAMBIOS PALMILLA S.A. DE C.V.,primary,76,76,38,unknown,76,True
+SYN-C00397,OFAC-SDN,10365,JAMARO CONSTRUCTORES S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,58711,"RIVOS SERVICIOS, S.A. DE C.V.",primary,76,76,30,unknown,76,True
+SYN-C00397,OFAC-SDN,10645,"MULTISERVICIOS AGSA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,10651,"COMERCIAL JOANA, S.A. DE C.V.",primary,76,76,50,unknown,76,True
+SYN-C00397,OFAC-SDN,10652,"COMERCIALIZADORA BRIMAR'S, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,10653,"COMERCIALIZADORA TOQUIN, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,10654,"COMERCIALIZADORA JALSIN, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,10655,"COMERCIAL DOMELY, S.A. DE C.V",primary,76,76,48,unknown,76,True
+SYN-C00397,OFAC-SDN,11009,AGRICOLA GAXIOLA S.A. DE C.V.,primary,76,76,43,unknown,76,True
+SYN-C00397,OFAC-SDN,59002,"SERVICIOS DLMAR, S.A. DE C.V.",primary,76,76,45,unknown,76,True
+SYN-C00397,OFAC-SDN,41618,"ATLANTIC DIAMOND GROUP, S.A. DE C.V.",primary,76,76,38,unknown,76,True
+SYN-C00397,OFAC-SDN,41660,"CONSTRUCTORES B2, S.A. DE C.V.",primary,76,76,43,unknown,76,True
+SYN-C00397,OFAC-SDN,12085,AUTOTRANSPORTES JYM S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,12187,COPY RED S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,12188,CIRCUITO ELECTRONICO S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,13017,"PROMOCIONES CITADEL, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,13419,"GRUPO CINJAB, S.A. DE C.V.",primary,76,76,42,unknown,76,True
+SYN-C00397,OFAC-SDN,15116,AUTOTRANSPORTES TERRESTRES S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,26590,"BANCO DE VENEZUELA, S.A.C.A.",alias,76,76,25,unknown,76,True
+SYN-C00397,OFAC-SDN,46219,"BANLU COMERCIALIZADORA, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,17873,"COMBUSTIBLES BRIONES, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,18129,"HD COLLECTION, S.A. DE C.V.",primary,76,76,32,unknown,76,True
+SYN-C00397,OFAC-SDN,18823,ASESORES TURISTICOS S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,18826,STEP LATINAMEDICA S.A. DE C.V.,primary,76,76,36,unknown,76,True
+SYN-C00397,OFAC-SDN,21073,"CAMELIAS BAR, S.A. DE C.V.",primary,76,76,47,unknown,76,True
+SYN-C00397,OFAC-SDN,21077,"CONSORCIO LUNALO, S.A. DE C.V.",primary,76,76,43,unknown,76,True
+SYN-C00397,OFAC-SDN,21081,"CONSORCIO RIRFUS, S.A. DE C.V.",primary,76,76,43,unknown,76,True
+SYN-C00397,OFAC-SDN,21084,"CORPORATIVO FEARFI, S.A. DE C.V.",primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,21524,"GRUPO SEGTAC, S.A. DE C.V.",primary,76,76,37,unknown,76,True
+SYN-C00397,OFAC-SDN,21572,"CONSTRUCTORA JOEL, S.A. DE C.V.",primary,76,76,41,unknown,76,True
+SYN-C00397,OFAC-SDN,11440,CARTEL DE SINALOA,alias,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,57951,ANTILLANA DE ACERO,alias,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,58722,"PROMOCIONES CHF DE BAJA CALIFORNIA, S.A. DE C.V.",alias,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,49819,CONSTRUCTORA JJESA S.A. DE C.V.,primary,76,76,0,unknown,76,True
+SYN-C00397,OFAC-SDN,56324,ENTRETENIMIENTO Y ESPECTACULOS B.C. S.A. DE C.V.,primary,75,75,0,unknown,75,True
+SYN-C00397,OFAC-SDN,56815,"VG DESARROLLOS DE LA BAHIA, S.A. DE C.V.",primary,74,74,0,unknown,74,True
+SYN-C00397,OFAC-SDN,39481,"INTEGRACION BADEVA, S.A. DE C.V.",primary,74,74,0,unknown,74,True
+SYN-C00397,OFAC-SDN,16451,ALI SHER SHINWARY LTD.,alias,73,73,0,unknown,73,True
+SYN-C00397,UN,QDe.129,Ansar al-Shari'a (AAS),alias,73,73,0,unknown,73,True
+SYN-C00397,OFAC-SDN,57361,"QUIMICA SOLUCIONES Y LOGISTICA INTEGRAL BAJIO, S.A. DE C.V.",primary,73,73,0,unknown,73,True
+SYN-C00397,OFAC-SDN,40825,AVRORA CAPITAL SRO,primary,73,73,0,unknown,73,True
+SYN-C00397,OFAC-SDN,45690,"GRUPO MINERO BARRA PACIFICO, S.A.P.I. DE C.V.",primary,73,73,0,unknown,73,True
+SYN-C00397,UN,QDe.145,Ansar al-Sharia Derna,alias,72,72,0,unknown,72,True
+SYN-C00397,OFAC-SDN,26988,"GROUP GRAND LIMITED, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,54708,"THERCUMEX, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,54709,"BHARDWAJ, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,54921,"FAVELAB, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,56263,BLIRI S.A. DE C.V.,primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,58062,PETROCODA S.A. DE C.V.,primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,39489,"RECSERVI, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,58428,"PROPANE TRADING GROUP, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,10646,"MEXGLOBO, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,10996,BIOESPORT S.A. DE C.V.,primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,41177,"BESTHINGS, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,11728,"MOREXPRESS, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,11865,ESTACION DE SERVICIO SERVIAGRICOLA DEL ARIARI,primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,42437,"MAGNISERVIA, S.A. DE C.V.",primary,71,71,37,unknown,71,True
+SYN-C00397,OFAC-SDN,43139,LLC FORTA,primary,71,71,26,unknown,71,True
+SYN-C00397,OFAC-SDN,13014,GEOFARMA S.A. DE C.V.,primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,13421,"PETROBARRANCOS, S.A. DE C.V.",primary,71,71,45,unknown,71,True
+SYN-C00397,OFAC-SDN,46502,"DIFACULSA, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,54924,"MACERLAB, S.A. DE C.V.",alias,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,25141,"BODECARNE, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,58452,CORPORACION DE ABASTECIMIENTO AL TURISMO S.A.,alias,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,49797,"ETANOFUEL, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,49820,"ETANOPLUS, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-SDN,49822,"MAYEGAS, S.A. DE C.V.",primary,71,71,0,unknown,71,True
+SYN-C00397,OFAC-CONS,17015,VNESHEKONOMBANK SSSR,alias,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,16475,ANSAR AL-SHARIA,alias,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,16476,ANSAR AL-SHARIA,alias,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,16477,ANSAR AL-SHARI'AH,alias,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,32491,SARAYA AL-AREEN,primary,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,17015,VNESHEKONOMBANK SSSR,alias,70,70,0,unknown,70,True
+SYN-C00397,UN,QDe.143,Ansar al-Shari’ah,alias,70,70,0,unknown,70,True
+SYN-C00397,UN,QDe.146,Ansar al-Sharia,alias,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,39281,SIERRA VISTA TRADING LIMITED,primary,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,9542,SCORE COMMERCIAL COMPANY LTD.,primary,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,24723,SARAYA AL-ASHTAR,alias,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,43321,VERSVET SRO,primary,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,48626,CAROVILLI TRADING SRO,primary,70,70,0,unknown,70,True
+SYN-C00397,OFAC-SDN,11695,ANSAR AL-SHARI'A,alias,70,70,0,unknown,70,True
+SYN-C00403,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00403,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,38,mismatch,67,True
+SYN-C00408,OFAC-SDN,28705,"GARIEV, Denis",alias,74,74,0,mismatch,59,True
+SYN-C00410,UN,LYi.022,Abdulrazak,alias,76,76,50,unknown,76,True
+SYN-C00410,OFAC-SDN,15007,ABDULASATTAR,alias,75,75,0,mismatch,60,True
+SYN-C00410,UN,TAi.162,Abdulasattar,alias,75,75,0,mismatch,60,True
+SYN-C00410,UN,SDi.004,General Gibril Abdul Kareem Barey,alias,74,74,0,match,74,True
+SYN-C00410,UN,QDi.152,ABDALARAK,alias,70,70,44,mismatch,55,True
+SYN-C00411,OFAC-SDN,57717,"ALZAQ, Saleem A.S.",alias,76,76,0,mismatch,61,True
+SYN-C00411,OFAC-SDN,50232,"DZIMENSHTEIN, Arkadzi Samuilavich",alias,76,76,0,match,76,True
+SYN-C00412,UN,QDi.222,Dass,alias,75,75,17,mismatch,60,True
+SYN-C00414,UAPA-IND,UAPA4-055,Shaikh Shakeel,primary,82,82,0,unknown,82,True
+SYN-C00415,UN,QDi.219,"Rifqi, Tawfiq",alias,73,73,0,mismatch,58,True
+SYN-C00415,OFAC-SDN,9616,"RIFQI, Tawfiq",alias,73,73,0,mismatch,58,True
+SYN-C00419,OFAC-SDN,32178,"MALLAH, Abdul Jalil",primary,100,100,100,match,100,True
+SYN-C00419,UN,IQi.085,Ali Zafir ‘Abdullah’,alias,87,87,44,mismatch,72,True
+SYN-C00419,OFAC-SDN,28653,"AYOUB, Ali Abdullah",primary,87,87,50,mismatch,72,True
+SYN-C00419,UN,QDi.236,Dr. Hamed Abdullah Al-Ali,alias,87,87,44,mismatch,72,True
+SYN-C00419,OFAC-SDN,24786,"ABDULLAH ALI, Qassim",alias,87,87,47,mismatch,72,True
+SYN-C00419,OFAC-SDN,9353,"'ABDULLAH, 'Ali Zafir",alias,87,87,44,mismatch,72,True
+SYN-C00419,OFAC-SDN,17387,"SALEH, Ali Abdullah",primary,87,87,56,mismatch,72,True
+SYN-C00419,OFAC-SDN,10009,"AL-ALI, Dr. Hamed Abdullah",alias,87,87,50,mismatch,72,True
+SYN-C00419,UN,QDi.243,Abdul Abdillah,alias,83,83,0,mismatch,68,True
+SYN-C00419,OFAC-SDN,6368,"'ABD ALLAH, 'Issam 'Ali Muhammad",alias,82,82,0,mismatch,67,True
+SYN-C00419,UN,QDi.081,Mohamed Ali Abdullah Bawazir,alias,81,81,0,mismatch,66,True
+SYN-C00419,OFAC-SDN,17928,"SALEH, Ahmad Ali Abdullah",alias,81,81,0,mismatch,66,True
+SYN-C00419,OFAC-SDN,12868,"ABDULKARIM, Ali",alias,80,80,0,mismatch,65,True
+SYN-C00419,OFAC-SDN,15414,"ABDALLAH, Abu",alias,78,78,0,mismatch,63,True
+SYN-C00419,UN,TAi.013,Mullah Naimullah,alias,78,78,50,match,78,True
+SYN-C00419,OFAC-SDN,27856,"ABDOLLAHI, Ali",primary,76,76,0,mismatch,61,True
+SYN-C00419,OFAC-SDN,45081,"ALSHOFA, Ali Abdulnabi Ahmed Ebrahim M",primary,76,76,0,mismatch,61,True
+SYN-C00419,OFAC-SDN,55292,"ABDELMAJEED, Abu",alias,76,76,38,mismatch,61,True
+SYN-C00419,UN,QDi.250,Abou Abdellah,alias,75,75,0,mismatch,60,True
+SYN-C00419,UN,QDi.167,Abou Abdeljalil,alias,74,74,62,mismatch,59,True
+SYN-C00419,OFAC-SDN,45002,"ABED, Abdolreza",alias,74,74,0,mismatch,59,True
+SYN-C00419,UN,LYi.022,Abdulrazak,alias,72,72,0,unknown,72,True
+SYN-C00419,OFAC-SDN,15007,ABDULASATTAR,alias,71,71,0,mismatch,56,True
+SYN-C00419,UN,TAi.162,Abdulasattar,alias,71,71,0,mismatch,56,True
+SYN-C00421,OFAC-SDN,44257,NAI LOGISTICS B.V.,primary,81,81,0,unknown,81,True
+SYN-C00429,OFAC-SDN,10937,"HAMADU, Abid",alias,93,93,40,mismatch,78,True
+SYN-C00429,OFAC-SDN,28571,"AL-HAMIDAWI, Ahmad",primary,92,92,38,mismatch,77,True
+SYN-C00429,OFAC-SDN,42159,"AHMAD, Hind",alias,92,92,44,mismatch,77,True
+SYN-C00429,OFAC-SDN,6916,"HEMED, Ahmed",alias,92,92,40,mismatch,77,True
+SYN-C00429,UN,QDi.250,Abid Hammadou,alias,91,91,50,mismatch,76,True
+SYN-C00429,OFAC-SDN,10009,"AL-'ALI, Hamed",alias,90,90,62,mismatch,75,True
+SYN-C00429,OFAC-SDN,47185,"AL-AHMAR, Hamid",alias,90,90,50,mismatch,75,True
+SYN-C00429,OFAC-SDN,12930,"ABDOLLAHI, Hamed",primary,90,90,36,mismatch,75,True
+SYN-C00429,UN,QDi.236,Hamed Al-'Ali,alias,90,90,38,mismatch,75,True
+SYN-C00429,OFAC-SDN,44490,"AFRAAH, Hamed",alias,90,90,45,mismatch,75,True
+SYN-C00429,OFAC-SDN,15986,"ARABNEJAD, Hamid",primary,90,90,36,mismatch,75,True
+SYN-C00429,OFAC-SDN,51294,"HAMIDEH, Abdellatif",primary,88,88,24,mismatch,73,True
+SYN-C00429,OFAC-CONS,9659,"HAMAD, Fathy Ahmed",alias,85,85,40,mismatch,70,True
+SYN-C00429,OFAC-SDN,49606,"HAMAD, Ghazi Ahmad",alias,85,85,40,mismatch,70,True
+SYN-C00429,OFAC-SDN,17189,"AL-'ALI, Hamid Hamad",alias,85,85,46,mismatch,70,True
+SYN-C00429,OFAC-SDN,9659,"HAMAD, Fathy Ahmed",alias,85,85,40,mismatch,70,True
+SYN-C00429,OFAC-SDN,48698,"HAMADA, Alhoussein Ould",alias,84,84,20,mismatch,69,True
+SYN-C00429,OFAC-SDN,57737,"HAMADI, Samir 'Adnan",primary,84,84,31,mismatch,69,True
+SYN-C00429,UN,TAi.141,al-Hammad,alias,82,82,67,mismatch,67,True
+SYN-C00429,UN,QDi.014,Hamdi Ahmad Farag,alias,82,82,33,mismatch,67,True
+SYN-C00429,OFAC-SDN,6908,"FARAG, Hamdi Ahmad",alias,82,82,40,mismatch,67,True
+SYN-C00429,OFAC-SDN,9932,"AL MUJAL, Dr. Abd al-Hamid",alias,81,81,33,mismatch,66,True
+SYN-C00429,OFAC-SDN,10477,"AL-TALHI, Abd' Al-Rahim Hamad",alias,81,81,30,mismatch,66,True
+SYN-C00429,OFAC-SDN,24589,"MOHTASHAM, Abdul-Hamid",alias,81,81,32,mismatch,66,True
+SYN-C00429,OFAC-SDN,29822,"ABOUTORABI, Seyed Hamid",primary,81,81,25,mismatch,66,True
+SYN-C00429,OFAC-SDN,48784,"EYDI ASHJERDI, Hamid",alias,81,81,29,mismatch,66,True
+SYN-C00429,OFAC-SDN,16000,"MUSALLI, 'Abd-al-Hamid",alias,81,81,29,mismatch,66,True
+SYN-C00429,UN,QDi.320,ABD-AL-HAMID AL-MASLI,primary,81,81,33,mismatch,66,True
+SYN-C00429,UN,QDi.326,HAMID HAMAD HAMID AL-‘ALI,primary,81,81,33,mismatch,66,True
+SYN-C00429,OFAC-SDN,22823,"AL-JUMAILI, Ayad Hamid",alias,81,81,31,mismatch,66,True
+SYN-C00429,UN,IQi.004,Abed Mahmoud Hammud,alias,80,80,29,mismatch,65,True
+SYN-C00429,OFAC-SDN,18591,"AL-SHAWAKH, Ali al-Hamoud",alias,80,80,31,mismatch,65,True
+SYN-C00429,OFAC-SDN,7846,"HAMMUD, Abed Mahmoud",alias,80,80,29,mismatch,65,True
+SYN-C00429,UN,QDi.384,Ali al-Hamoud al-Shawakh,alias,80,80,31,mismatch,65,True
+SYN-C00429,OFAC-SDN,28690,"AL-HAMIDAWI, Shaykh 'Adnan",primary,79,79,26,mismatch,64,True
+SYN-C00429,OFAC-SDN,11492,ABU HAMMUDI AL-SHAMMARI,alias,79,79,28,mismatch,64,True
+SYN-C00429,OFAC-SDN,47177,"AL-HAMADAWI, Aogad Mohsin Faraj",alias,78,78,17,mismatch,63,True
+SYN-C00429,OFAC-CONS,9697,"ABU QOUS, Khalid Hamad Hamid",alias,78,78,26,mismatch,63,True
+SYN-C00429,OFAC-SDN,15649,"HAMAD, Abdelbasit Alhaj Alhassan Haj",primary,78,78,13,mismatch,63,True
+SYN-C00429,OFAC-SDN,17285,"AL-SHAMMARI, Hamad Awad Dahi Sarhan",primary,78,78,22,mismatch,63,True
+SYN-C00429,OFAC-SDN,9758,"AZIZ, Abdul Hamid Abdul",alias,77,77,32,mismatch,62,True
+SYN-C00429,OFAC-SDN,47109,"SHAMALLAKH, Ala' Yunis Hamid",alias,77,77,22,mismatch,62,True
+SYN-C00429,UN,IRi.023,Hamid Reza Mohajerani Araghi,alias,77,77,16,mismatch,62,True
+SYN-C00429,OFAC-SDN,22267,"AL-HAMID, Hashim Muhsin Aydarus",primary,77,77,25,mismatch,62,True
+SYN-C00429,OFAC-SDN,15584,"'ABD AL-YUNIS, Hamid Majid",alias,77,77,30,match,77,True
+SYN-C00429,UN,QDi.135,Abdul Hamid Abdul Aziz,alias,77,77,32,mismatch,62,True
+SYN-C00429,OFAC-SDN,56695,"DAHAN, Ameen Hamid Mohammed",primary,77,77,26,mismatch,62,True
+SYN-C00429,OFAC-SDN,11377,"HAMID, Mustafa Muhammad 'Atiya",alias,77,77,24,mismatch,62,True
+SYN-C00429,OFAC-SDN,54028,"ZARGAR BAB ALDASHTI, Hamed",primary,77,77,23,mismatch,62,True
+SYN-C00429,UN,QDi.059,KHALID ABD AL-RAHMAN HAMD AL-FAWAZ,primary,76,76,19,mismatch,61,True
+SYN-C00429,OFAC-SDN,7209,"AL-FAWAZ, Khalid Abd al-Rahman Hamd",primary,76,76,23,mismatch,61,True
+SYN-C00429,OFAC-SDN,10485,"AL-ATTABI, Hameid Thajeil Wareij",alias,75,75,20,mismatch,60,True
+SYN-C00429,OFAC-SDN,57424,"ALMOHAMMED, Radhwan Yousif Hameed",primary,75,75,21,match,75,True
+SYN-C00429,OFAC-SDN,7874,"AL-SA'DI, Amir Hamudi Hassan",primary,75,75,26,mismatch,60,True
+SYN-C00429,OFAC-SDN,27159,"CHENARI, Hamed Ahmad Ali Dehghan",alias,75,75,22,mismatch,60,True
+SYN-C00429,OFAC-SDN,26860,"'ABD AL-HAMID AL-ASADI, Makki Kazim",primary,74,74,24,mismatch,59,True
+SYN-C00429,UN,QDi.020,MOHAMMAD HAMDI MOHAMMAD SADIQ AL-AHDAL,primary,74,74,19,match,74,True
+SYN-C00429,OFAC-SDN,6939,"AL-AHDAL, Mohammad Hamdi Mohammad Sadiq",primary,74,74,19,match,74,True
+SYN-C00429,UN,QDi.143,HAMADI BEN ABDUL AZIZ BEN ALI BOUYEHIA,primary,73,73,12,mismatch,58,True
+SYN-C00429,OFAC-SDN,8091,"BOUYAHIA, Hamadi Ben Abdul Aziz Ben Ali",primary,73,73,19,mismatch,58,True
+SYN-C00429,OFAC-SDN,12146,"ABU-AL-KHAYR, Muhammad Bin-'Abdullah Bin-Hamd",alias,73,73,18,mismatch,58,True
+SYN-C00429,UN,QDi.068,ADEL BEN AL-AZHAR BEN YOUSSEF HAMDI,primary,72,72,20,match,72,True
+SYN-C00429,OFAC-SDN,16480,"QUMU, Abu Sufian Ibrahim Ahmed Hamuda Bin",primary,72,72,18,mismatch,57,True
+SYN-C00429,UN,QDi.438,ABD EL HAMID SALIM IBRAHIM BRUKAN AL-KHATOUNI,primary,72,72,14,match,72,True
+SYN-C00429,OFAC-SDN,40396,"AL-KHATUNI, 'Abd-al-Hamid Salim Ibrahim Isma'il",alias,72,72,14,match,72,True
+SYN-C00429,OFAC-SDN,40399,"AL-KHATUNI, Umar Abdul Hamid Salim Brukan",primary,72,72,16,mismatch,57,True
+SYN-C00429,OFAC-SDN,40400,"AL-KHATUNI, Muhammad Abdul Hamid Salim Brukan",primary,72,72,17,mismatch,57,True
+SYN-C00429,OFAC-SDN,8099,"RIHANI, Lotfi Ben Abdul Hamid Ben Ali",primary,71,71,17,mismatch,56,True
+SYN-C00429,UN,LYi.027,Ibrahim Saeed Salem Awad Aissa Hamed Dawoud Al Jadhran,alias,70,70,13,mismatch,55,True
+SYN-C00429,OFAC-SDN,24957,"AL JADHRAN, Ibrahim Saeed Salem Awad Aissa Hamed Dawoud",alias,70,70,13,mismatch,55,True
+SYN-C00429,OFAC-SDN,47348,"AL-MOUSSAWI, Hamad",primary,50,50,46,match,50,True
+SYN-C00433,UAPA-IND,UAPA4-018,Haroon Rashid Ganai,primary,97,97,0,unknown,97,True
+SYN-C00433,OFAC-SDN,15415,"GHANI, Hamad",alias,80,80,0,unknown,80,True
+SYN-C00434,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00434,OFAC-SDN,21404,"DAMUSH, Ali",primary,84,84,0,match,84,True
+SYN-C00434,UN,CFi.015,ALI DARASSA,primary,83,83,55,mismatch,68,True
+SYN-C00434,OFAC-SDN,29782,"DARASSA, Ali",primary,83,83,55,mismatch,68,True
+SYN-C00434,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,25,mismatch,67,True
+SYN-C00434,UN,QDi.222,Dass,alias,75,75,18,mismatch,60,True
+SYN-C00438,OFAC-SDN,47715,"ABDRAKHMANOV, Farid Khabibullovich",primary,100,100,100,match,100,True
+SYN-C00438,UN,QDi.323,Abderahmane,alias,72,72,0,mismatch,57,True
+SYN-C00442,OFAC-CONS,9659,"HAMMAD, Fathi Ahmad",alias,100,100,100,match,100,True
+SYN-C00442,OFAC-SDN,9659,"HAMMAD, Fathi Ahmad",alias,100,100,100,match,100,True
+SYN-C00442,OFAC-SDN,57569,"SALAMI, Samad Fathi",primary,90,90,38,mismatch,75,True
+SYN-C00442,OFAC-SDN,6916,"AHMED, Ahmed",alias,90,90,0,mismatch,75,True
+SYN-C00442,OFAC-SDN,22951,"FATHI, Ahmad",primary,90,90,0,mismatch,75,True
+SYN-C00442,OFAC-CONS,9651,"QARAWI, Mohammed Fathi",alias,88,88,0,mismatch,73,True
+SYN-C00442,OFAC-SDN,48672,"FATEHI, Mohammad Sadegh",primary,87,87,0,mismatch,72,True
+SYN-C00442,OFAC-SDN,55190,"AL FAQIH, Saddam Ahmad Mohammad",primary,83,83,0,mismatch,68,True
+SYN-C00442,OFAC-SDN,28571,"AL-HAMIDAWI, Ahmad",primary,82,82,0,mismatch,67,True
+SYN-C00442,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,82,82,0,mismatch,67,True
+SYN-C00442,UN,TAi.031,MOHAMMAD AHMADI,primary,81,81,69,mismatch,66,True
+SYN-C00442,UN,TAi.106,MOHAMMAD SHAFIQULLAH AHMADI FATIH KHAN,primary,81,81,0,mismatch,66,True
+SYN-C00442,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,81,81,0,mismatch,66,True
+SYN-C00442,OFAC-SDN,47185,"AL-AHMAR, Hamid",alias,81,81,0,mismatch,66,True
+SYN-C00442,UN,TAi.141,al-Hammad,alias,80,80,38,mismatch,65,True
+SYN-C00442,OFAC-SDN,10930,ABU YAHYA MUHAMMAD FATIH,alias,80,80,0,mismatch,65,True
+SYN-C00442,UN,QDi.020,"Al-Hamati, Muhammad",alias,75,75,56,mismatch,60,True
+SYN-C00442,OFAC-SDN,6939,"AL-HAMATI, Muhammad",alias,75,75,56,mismatch,60,True
+SYN-C00442,OFAC-SDN,10475,"AL-KHASHIBAN, Fahd Muhammad 'Abd Al-'Aziz",primary,72,72,0,mismatch,57,True
+SYN-C00443,UN,QDi.243,Abdul Abdillah,alias,83,83,0,mismatch,68,True
+SYN-C00443,OFAC-SDN,11737,"ABDULAHI, Asad",alias,82,82,0,mismatch,67,True
+SYN-C00443,OFAC-SDN,15414,"ABDALLAH, Abu",alias,78,78,0,mismatch,63,True
+SYN-C00443,OFAC-SDN,55292,"ABDELMAJEED, Abu",alias,76,76,38,mismatch,61,True
+SYN-C00443,UN,QDi.250,Abou Abdellah,alias,75,75,0,mismatch,60,True
+SYN-C00443,UN,QDi.167,Abou Abdeljalil,alias,74,74,31,mismatch,59,True
+SYN-C00443,OFAC-SDN,45002,"ABED, Abdolreza",alias,74,74,0,mismatch,59,True
+SYN-C00443,UN,LYi.022,Abdulrazak,alias,72,72,0,unknown,72,True
+SYN-C00443,OFAC-SDN,15007,ABDULASATTAR,alias,71,71,0,mismatch,56,True
+SYN-C00443,UN,TAi.162,Abdulasattar,alias,71,71,0,mismatch,56,True
+SYN-C00444,OFAC-CONS,9670,"RAMADAN, Nizar",primary,100,100,100,mismatch,85,True
+SYN-C00446,UAPA-IND,UAPA4-003,Mohammed Shaheed Faisal,primary,100,100,100,unknown,100,True
+SYN-C00446,UN,QDi.263,Mohammad Sayed,alias,84,84,0,mismatch,69,True
+SYN-C00446,UAPA-IND,UAPA4-081,Mohammad Sayed,alias,84,84,0,unknown,84,True
+SYN-C00446,OFAC-SDN,10689,"SAEED, Muhammad",primary,84,84,0,mismatch,69,True
+SYN-C00446,OFAC-SDN,11740,"SA'ID, Mohamed",primary,84,84,0,mismatch,69,True
+SYN-C00446,OFAC-SDN,54401,"SAEED, Mohammed",alias,84,84,0,match,84,True
+SYN-C00446,OFAC-SDN,25492,"SAEEDI, Mohammed",primary,84,84,0,mismatch,69,True
+SYN-C00446,OFAC-SDN,38456,"SHAKERI, Mohammad",alias,81,81,0,mismatch,66,True
+SYN-C00446,OFAC-SDN,15515,"AHMAD, Sayyid",alias,75,75,0,mismatch,60,True
+SYN-C00446,UN,QDi.120,Saeed Ahmed,alias,75,75,0,mismatch,60,True
+SYN-C00446,OFAC-SDN,18619,"AHMAD, Sayed",alias,75,75,0,match,75,True
+SYN-C00446,OFAC-SDN,7925,"AHMED, Saeed",alias,75,75,0,mismatch,60,True
+SYN-C00447,OFAC-SDN,19609,"RI, Won Ho",primary,97,97,88,match,97,True
+SYN-C00447,UN,KPi.033,RI WON HO,primary,97,97,88,match,97,True
+SYN-C00451,OFAC-SDN,26956,"RAAD, Mohammad",alias,85,85,0,mismatch,70,True
+SYN-C00453,UN,QDi.028,AHMED KHALFAN GHAILANI,primary,99,99,90,match,99,True
+SYN-C00453,OFAC-SDN,6925,"GHAILANI, Ahmed Khalfan",primary,99,99,90,match,99,True
+SYN-C00453,OFAC-SDN,6916,"AHMED, Ahmed",alias,90,90,0,mismatch,75,True
+SYN-C00453,OFAC-SDN,19769,"GHAWIL, Khalifa Mohamed Ahmed",primary,85,85,0,mismatch,70,True
+SYN-C00453,OFAC-SDN,22824,"ALKHALD, Ahmad",primary,82,82,0,mismatch,67,True
+SYN-C00453,OFAC-SDN,12994,"EL KHANSA, Ahmad",primary,82,82,0,mismatch,67,True
+SYN-C00453,OFAC-SDN,30649,"KHAZAI, Ahmad",primary,82,82,0,mismatch,67,True
+SYN-C00453,OFAC-SDN,56410,"GHAEDI, Ahmad",primary,81,81,0,mismatch,66,True
+SYN-C00453,OFAC-SDN,45680,"AL-AQAD, Ahmed",alias,81,81,0,mismatch,66,True
+SYN-C00453,UN,TAi.031,MOHAMMAD AHMADI,primary,80,80,0,mismatch,65,True
+SYN-C00454,OFAC-SDN,54923,VIAND,alias,71,71,23,unknown,71,True
+SYN-C00455,UAPA-ORG,UAPA1-039,National Socialist Council of Nagaland,primary,100,100,100,unknown,100,True
+SYN-C00460,OFAC-SDN,45917,"ALI, Nasser Al Sheikh",primary,83,83,60,mismatch,68,True
+SYN-C00460,OFAC-SDN,17270,"SHEIKH, Muhammad Naeem",primary,82,82,0,mismatch,67,True
+SYN-C00460,OFAC-SDN,17272,"SHEIKH, Umair Naeem",primary,82,82,0,mismatch,67,True
+SYN-C00461,OFAC-SDN,35300,AGOR LTD,alias,79,79,18,unknown,79,True
+SYN-C00461,OFAC-SDN,10391,AGIR,alias,74,74,18,unknown,74,True
+SYN-C00463,UAPA-IND,UAPA4-012,Hafiz Khalid Naik,alias,100,100,100,unknown,100,True
+SYN-C00463,OFAC-SDN,15416,"NAIK, Khalid",alias,90,90,0,unknown,90,True
+SYN-C00463,OFAC-SDN,55303,"KHALIL, Khaled",alias,87,87,0,unknown,87,True
+SYN-C00463,OFAC-SDN,45128,"HANAFI, Khalid",primary,84,84,0,unknown,84,True
+SYN-C00464,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00464,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,0,mismatch,67,True
+SYN-C00470,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00470,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,0,mismatch,67,True
+SYN-C00471,OFAC-SDN,56653,"MEDINA MARMOLEJO, Ricardo",primary,100,100,100,match,100,True
+SYN-C00473,UN,IRi.025,EHSAN MONAJEMI,primary,100,100,100,unknown,100,True
+SYN-C00479,OFAC-SDN,29816,"SHAHI, Omid Abded Abed",alias,100,100,100,match,100,True
+SYN-C00479,OFAC-SDN,45002,"ABED, Abdolreza",alias,78,78,0,mismatch,63,True
+SYN-C00480,OFAC-CONS,30343,"LI, Kwai-wah",primary,100,100,100,match,100,True
+SYN-C00480,OFAC-SDN,53954,"LIU, Lizhi",primary,79,79,22,mismatch,64,True
+SYN-C00483,OFAC-SDN,12627,"QADHAFI, Hannibal Muammar",alias,100,100,100,mismatch,85,True
+SYN-C00483,UN,LYi.010,HANNIBAL MUAMMAR QADHAFI,primary,100,100,100,mismatch,85,True
+SYN-C00483,OFAC-SDN,12606,"QADHAFI, Muammar",primary,90,90,0,mismatch,75,True
+SYN-C00483,OFAC-SDN,12628,"AL-QADHAFI, Mohammed",alias,85,85,0,mismatch,70,True
+SYN-C00483,OFAC-SDN,12607,AL-QADHAFI,alias,80,80,0,mismatch,65,True
+SYN-C00484,UN,TAi.051,ABDULHAI MOTMAEN,primary,98,98,93,match,98,True
+SYN-C00489,OFAC-CONS,30514,"HAO, Mingjin",primary,100,100,100,match,100,True
+SYN-C00491,OFAC-SDN,29119,"AL-KANI, Mohamed",primary,82,82,0,mismatch,67,True
+SYN-C00491,OFAC-SDN,45935,"AL-ATILI, Ma'ad Ibrahim Muhammad Rashid",primary,78,78,0,mismatch,63,True
+SYN-C00492,UN,IRi.030,AMIR RAHIMI,primary,73,73,0,unknown,73,True
+SYN-C00493,OFAC-SDN,57715,"ABU-RAS, Marwan Mohammed Ayesh",alias,73,73,0,mismatch,58,True
+SYN-C00495,OFAC-CONS,9702,"SALAMEH, Salem",primary,81,81,0,mismatch,66,True
+SYN-C00495,OFAC-SDN,12839,"AL-KUWARI, Salem",alias,79,79,0,mismatch,64,True
+SYN-C00495,UN,CFi.011,Salim Saleh,alias,77,77,0,mismatch,62,True
+SYN-C00495,OFAC-SDN,19929,"SALEH, Salim",alias,77,77,0,mismatch,62,True
+SYN-C00498,OFAC-SDN,54923,VIAND,alias,71,71,23,unknown,71,True
+SYN-C00500,OFAC-SDN,59332,"SAMSON, Alina",primary,100,100,100,mismatch,85,True
+SYN-C00501,UAPA-ORG,UAPA1-046,Shahzad Bhatti Network *****,primary,98,98,95,unknown,98,True
+SYN-C00502,UAPA-IND,UAPA4-017,Ahmad Bhai,alias,100,100,100,unknown,100,True
+SYN-C00502,UAPA-IND,UAPA4-057,Ahmed Bhai,alias,100,100,100,unknown,100,True
+SYN-C00502,UAPA-IND,UAPA4-068,Ahmad Bhai,alias,100,100,100,unknown,100,True
+SYN-C00502,UN,TAi.128,Ahmad Haji,alias,92,92,78,unknown,92,True
+SYN-C00502,OFAC-SDN,52308,"AL HADI, Ahmad",alias,92,92,78,unknown,92,True
+SYN-C00502,UAPA-IND,UAPA4-050,Muhammad Bhai,alias,90,90,0,unknown,90,True
+SYN-C00502,UAPA-IND,UAPA4-020,Firdous Ahmad Bhat,primary,85,85,0,unknown,85,True
+SYN-C00502,UN,TAi.166,Haji Ahmad Shah,alias,82,82,0,unknown,82,True
+SYN-C00502,OFAC-SDN,15788,"SHAH, Haji Ahmad",alias,82,82,0,unknown,82,True
+SYN-C00502,OFAC-SDN,40217,"HAJI, Ali Ahmed",alias,82,82,0,unknown,82,True
+SYN-C00502,UN,TAi.085,Haji Ahmad Jan,alias,82,82,0,unknown,82,True
+SYN-C00502,OFAC-CONS,9675,"ZAAREER, Basim Ahmad",alias,81,81,0,unknown,81,True
+SYN-C00502,UAPA-IND,UAPA4-042,Basit Ahmed Reshi,primary,81,81,0,unknown,81,True
+SYN-C00502,OFAC-SDN,6368,"ABD-AL-WAHAB, Abd-al-Hai Ahmad",alias,79,79,0,unknown,79,True
+SYN-C00502,OFAC-SDN,23048,"AL-NAQAZ, Basil Muhsin Ahmad",alias,77,77,0,unknown,77,True
+SYN-C00502,OFAC-CONS,9702,"SALAMEH, Salem Ahmad Abdel Hadi",alias,75,75,0,unknown,75,True
+SYN-C00502,OFAC-SDN,39645,"OMAR, Ahmed Haji Ali Haji",primary,75,75,0,unknown,75,True
+SYN-C00502,OFAC-SDN,39316,"BA DAS, Muhammad Ali",alias,70,70,0,unknown,70,True
+SYN-C00510,UAPA-IND,UAPA4-022,Hafiz Abdul Shakoor,primary,100,100,100,unknown,100,True
+SYN-C00510,OFAC-SDN,19599,"SABOOR, Abdul",primary,84,84,0,unknown,84,True
+SYN-C00510,UN,QDi.243,Abdul Abdillah,alias,83,83,0,unknown,83,True
+SYN-C00510,UN,QDi.218,Abd Al-Hadi,alias,82,82,0,unknown,82,True
+SYN-C00510,OFAC-SDN,13126,"HADI, Abdul",primary,82,82,0,unknown,82,True
+SYN-C00510,OFAC-SDN,19428,"SHAKUR, Abdallah",alias,79,79,0,unknown,79,True
+SYN-C00510,OFAC-SDN,15414,"ABDALLAH, Abu",alias,78,78,0,unknown,78,True
+SYN-C00510,OFAC-SDN,55292,"ABDELMAJEED, Abu",alias,76,76,0,unknown,76,True
+SYN-C00510,UN,QDi.250,Abou Abdellah,alias,75,75,0,unknown,75,True
+SYN-C00510,UN,QDi.167,Abou Abdeljalil,alias,74,74,0,unknown,74,True
+SYN-C00510,OFAC-SDN,45002,"ABED, Abdolreza",alias,74,74,0,unknown,74,True
+SYN-C00510,OFAC-SDN,7788,"SHAQIRI, Shaqir",primary,73,73,0,unknown,73,True
+SYN-C00510,UN,LYi.022,Abdulrazak,alias,72,72,0,unknown,72,True
+SYN-C00510,OFAC-SDN,15007,ABDULASATTAR,alias,71,71,0,unknown,71,True
+SYN-C00510,UN,TAi.162,Abdulasattar,alias,71,71,0,unknown,71,True
+SYN-C00511,OFAC-SDN,52194,GANZHOU GUANGWEI INTERNATIONAL TRADE CO LTD,primary,100,100,100,unknown,100,True
+SYN-C00511,OFAC-SDN,58776,TRACO INTERNATIONAL FZE,primary,77,77,0,unknown,77,True
+SYN-C00511,OFAC-SDN,50188,INTERASIA TRADING GROUP LIMITED,primary,70,70,0,unknown,70,True
+SYN-C00512,UN,IQi.055,SA'D ABD-AL-MAJID AL-FAISAL AL-TIKRITI,primary,96,92,96,match,96,True
+SYN-C00512,OFAC-SDN,7897,"AL-TIKRITI, Sa'd abd-al-Majid al-Faysal",primary,92,90,92,match,92,True
+SYN-C00512,OFAC-SDN,15413,"MAJID, Sajid",alias,75,75,0,mismatch,60,True
+SYN-C00512,OFAC-SDN,30782,"SAJDEH, Majid",primary,75,75,0,mismatch,60,True
+SYN-C00512,UAPA-IND,UAPA4-023,Abu Saad,alias,74,74,0,unknown,74,True
+SYN-C00512,OFAC-SDN,33279,"AL-USTADZ, Majdi Fa'iz",primary,74,74,0,mismatch,59,True
+SYN-C00512,OFAC-SDN,7135,"MAJID, Abdul",alias,74,74,0,mismatch,59,True
+SYN-C00512,OFAC-SDN,42216,"SAAD, Fadi Abbas",primary,73,73,0,mismatch,58,True
+SYN-C00512,OFAC-SDN,23209,"FAISAL, Abdullah",alias,72,72,0,mismatch,57,True
+SYN-C00512,OFAC-SDN,8808,"AL-FAQI, Sa'd",alias,72,72,0,mismatch,57,True
+SYN-C00512,OFAC-SDN,34985,"DA'IL, 'Abduh",alias,71,71,0,mismatch,56,True
+SYN-C00512,UAPA-IND,UAPA4-069,Sajid Majeed,alias,70,70,0,unknown,70,True
+SYN-C00512,OFAC-SDN,2674,"ABBAS, Abu",primary,70,70,0,mismatch,55,True
+SYN-C00513,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00513,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,0,mismatch,67,True
+SYN-C00515,OFAC-SDN,18529,"DEIF, Muhammed",primary,84,84,0,mismatch,69,True
+SYN-C00516,OFAC-SDN,30745,"OTRI, Sahar",alias,86,86,0,mismatch,71,True
+SYN-C00516,OFAC-SDN,23052,"AL-SAY'ARI, Nashwan",alias,83,83,46,mismatch,68,True
+SYN-C00516,OFAC-SDN,24427,"SARRIA-DIAZ, Rafael A",alias,72,72,0,mismatch,57,True
+SYN-C00516,OFAC-SDN,21203,"AS-SAFRANI, Ali Samida",alias,72,72,0,mismatch,57,True
+SYN-C00517,OFAC-SDN,35300,AGOR LTD,alias,79,79,20,unknown,79,True
+SYN-C00517,OFAC-SDN,27234,AGRO XPO S.A.S.,primary,78,78,40,unknown,78,True
+SYN-C00517,OFAC-SDN,36658,OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU AGRO-REGION,alias,76,76,0,unknown,76,True
+SYN-C00517,OFAC-SDN,10391,AGIR,alias,74,74,30,unknown,74,True
+SYN-C00520,OFAC-SDN,17849,"FERNANDEZ VALENCIA, Maria Guadalupe",alias,83,83,0,mismatch,68,True
+SYN-C00520,OFAC-SDN,7220,"BEIRA-MAR, Fernandinho",alias,81,81,0,mismatch,66,True
+SYN-C00520,OFAC-SDN,21070,"FERNANDEZ SANTANA, Mario Alberto",primary,80,80,0,match,80,True
+SYN-C00520,OFAC-SDN,13121,"SALAZAR HERNANDEZ, Maria A",alias,79,79,0,mismatch,64,True
+SYN-C00520,OFAC-SDN,7170,"HERNANDEZ PULIDO, Maria Elda",primary,79,79,0,mismatch,64,True
+SYN-C00520,OFAC-SDN,32952,"MARTINEZ FERNANDEZ, Pedro Orlando",primary,76,76,0,mismatch,61,True
+SYN-C00520,OFAC-SDN,57369,"GARCIA BATTE, Omar Fernando",primary,74,74,0,mismatch,59,True
+SYN-C00522,OFAC-SDN,23892,"MATSUNICHI OIL TRADER, C.A.",primary,77,77,0,unknown,77,True
+SYN-C00524,UAPA-IND,UAPA4-055,Shaikh Shakeel,primary,82,82,0,unknown,82,True
+SYN-C00524,UN,SOi.004,"""MUKHTAR, Shaykh""",alias,79,79,0,mismatch,64,True
+SYN-C00526,UAPA-IND,UAPA4-063,Ibrahim Athar,primary,100,100,100,unknown,100,True
+SYN-C00526,OFAC-SDN,24957,"JATHRAN, Ibrahim",alias,92,92,29,mismatch,77,True
+SYN-C00526,UN,QDi.420,TAHA IBRAHIM ABDALLAH BAKR AL KHUWAYT,primary,76,76,0,mismatch,61,True
+SYN-C00526,OFAC-SDN,22483,"AL-'ISAWI, Murtada Ibrahim Taha Muhammad",alias,76,76,0,mismatch,61,True
+SYN-C00526,UN,IQi.085,BASHAR SABAWI IBRAHIM HASAN AL-TIKRITI,primary,75,75,0,mismatch,60,True
+SYN-C00526,OFAC-SDN,9353,"AL-TIKRITI, Bashar Sabawi Ibrahim Hasan",primary,75,75,0,mismatch,60,True
+SYN-C00526,UN,IQi.013,IBRAHIM AHMAD ABD AL-SATTAR MUHAMMED AL-TIKRITI,primary,73,73,0,mismatch,58,True
+SYN-C00526,OFAC-SDN,56713,"AL-MATARI, Ebrahim Ahmed Abdullah",primary,73,73,0,mismatch,58,True
+SYN-C00526,OFAC-SDN,7855,"AL-TIKRITI, Ibrahim Ahmad abd al-Sattar Muhammed",primary,73,73,0,mismatch,58,True
+SYN-C00527,UN,IQi.006,IZZAT IBRAHIM AL-DURI,primary,100,100,100,match,100,True
+SYN-C00527,OFAC-SDN,7848,"AL-DURI, Izzat Ibrahim",primary,100,100,100,match,100,True
+SYN-C00530,OFAC-SDN,36465,OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU EVEREST GRUP,alias,76,76,0,unknown,76,True
+SYN-C00530,OFAC-SDN,15521,"DESARROLLOS EVEREST, S.A. DE C.V.",primary,75,75,0,unknown,75,True
+SYN-C00532,OFAC-SDN,28838,"AL-SHABAN, Hasan",primary,80,80,0,mismatch,65,True
+SYN-C00533,UN,QDi.196,Ali Salim,alias,84,84,0,mismatch,69,True
+SYN-C00533,OFAC-SDN,28315,"SHAMKHANI, Ali",primary,82,82,0,mismatch,67,True
+SYN-C00533,OFAC-SDN,48384,"ALI, Alhaitham Al",primary,82,82,0,mismatch,67,True
+SYN-C00533,OFAC-SDN,6924,"ALI, Hassan",alias,81,81,0,mismatch,66,True
+SYN-C00533,OFAC-SDN,28838,"AL-SHABAN, Hasan",primary,80,80,0,mismatch,65,True
+SYN-C00535,UN,QDi.361,AMRU AL-ABSI,primary,100,100,100,match,100,True
+SYN-C00535,OFAC-SDN,17282,"AL-ABSI, Amru",primary,100,100,100,match,100,True
+SYN-C00535,OFAC-SDN,32891,"AL HABSI, Mahmood Rashid Amur",primary,79,79,0,mismatch,64,True
+SYN-C00535,OFAC-SDN,47185,"AL AHMAR, Hamid A. H.",alias,76,76,0,mismatch,61,True
+SYN-C00536,OFAC-CONS,9662,"ABU RAS, Marwan Mohammed",primary,100,100,100,mismatch,85,True
+SYN-C00536,OFAC-SDN,57715,"ABU RAS, Marwan Muhammad Ayish",primary,94,94,0,mismatch,79,True
+SYN-C00536,UAPA-IND,UAPA4-025,Abu Mohammad,alias,85,85,0,unknown,85,True
+SYN-C00536,OFAC-SDN,11461,"AL-MUHANDIS, Abu-Muhannad",alias,85,85,45,mismatch,70,True
+SYN-C00536,OFAC-SDN,32797,"ABDUKADIR, Abdukadir Mohamed",alias,82,82,0,mismatch,67,True
+SYN-C00536,OFAC-SDN,6916,"ABDUREHMAN, Ahmed Mohammed",alias,81,81,65,mismatch,66,True
+SYN-C00536,OFAC-SDN,24763,"AL-HABU, Muhammad",alias,81,81,0,mismatch,66,True
+SYN-C00536,OFAC-SDN,12798,"AMAN, Mohammed",alias,77,77,0,mismatch,62,True
+SYN-C00536,UN,QDi.429,Mohamad Abdulkarim,alias,77,77,55,mismatch,62,True
+SYN-C00536,OFAC-SDN,52912,"ABDULSALAM, Mohammad",primary,77,77,65,mismatch,62,True
+SYN-C00536,UN,TAi.158,Mohammed Aman,alias,77,77,0,mismatch,62,True
+SYN-C00536,OFAC-SDN,26956,"RA'D, Muhammad",alias,77,77,0,mismatch,62,True
+SYN-C00543,OFAC-CONS,30506,"SHEN, Yueyue",primary,86,86,40,mismatch,71,True
+SYN-C00543,OFAC-SDN,27473,"SHEN, Luqian",primary,86,86,30,mismatch,71,True
+SYN-C00543,OFAC-SDN,42898,"SHEN, Weisheng",primary,86,86,0,mismatch,71,True
+SYN-C00543,OFAC-SDN,45312,"SHEN, Xingbiao",primary,86,86,0,mismatch,71,True
+SYN-C00543,OFAC-SDN,9340,"CHEN, Bing Shen",alias,78,78,0,mismatch,63,True
+SYN-C00544,UN,QDi.222,Dass,alias,75,75,18,mismatch,60,True
+SYN-C00544,UN,QDi.219,"Rifqi, Tawfiq",alias,73,73,36,mismatch,58,True
+SYN-C00544,OFAC-SDN,9616,"RIFQI, Tawfiq",alias,73,73,36,mismatch,58,True
+SYN-C00545,OFAC-SDN,54923,VIAND,alias,71,71,27,unknown,71,True
+SYN-C00549,OFAC-SDN,15550,"TAGHIPOUR, Reza",primary,98,98,85,match,98,True
+SYN-C00550,OFAC-SDN,23170,"SUN, Sidong",primary,98,98,90,match,98,True
+SYN-C00551,OFAC-SDN,10727,"AL MAZIDIH, Ghazy Fezza Hishan",primary,85,85,0,match,85,True
+SYN-C00551,UN,QDi.277,GHAZY FEZZA HISHAN AL-MAZIDIH,primary,85,85,0,match,85,True
+SYN-C00552,UAPA-IND,UAPA4-024,Mohammad Mussadiq,primary,91,91,82,unknown,91,True
+SYN-C00552,OFAC-SDN,26695,"TALIB, Mohanad M.",alias,81,81,0,unknown,81,True
+SYN-C00552,OFAC-SDN,15582,"KALIM, Mohammed Musa",alias,77,77,29,unknown,77,True
+SYN-C00552,OFAC-SDN,48650,"ABUTALEBI, Mohammad Sadiq",alias,76,76,0,unknown,76,True
+SYN-C00552,OFAC-SDN,28297,"WADI, Faisal Mohamed M",alias,76,76,32,unknown,76,True
+SYN-C00552,OFAC-SDN,26083,"ALHAWSAWI, Abdulaziz Mohammed M.",primary,76,76,0,unknown,76,True
+SYN-C00552,OFAC-SDN,26090,"ALMADANI, Mustafa Mohammed M.",primary,76,76,0,unknown,76,True
+SYN-C00552,OFAC-SDN,40741,"MUSA, Mohammad Sadegh Heidari",alias,73,73,0,unknown,73,True
+SYN-C00552,OFAC-SDN,45668,"DUDIN, Musa Muhammad Salim",primary,73,73,0,unknown,73,True
+SYN-C00552,OFAC-SDN,49608,"AKARI, Musa Daud Muhammad",primary,73,73,0,unknown,73,True
+SYN-C00552,OFAC-SDN,15584,"AL-MUSAWI, Hamid Muhammad Daqduq",alias,72,72,0,unknown,72,True
+SYN-C00552,UN,TAi.136,MOHAMMAD SADIQ AMIR MOHAMMAD,primary,72,72,0,unknown,72,True
+SYN-C00552,UN,SDi.010,TIJANI IBRAHIM MOUSSA MOHAMED,primary,71,71,0,unknown,71,True
+SYN-C00552,OFAC-SDN,57020,"MOHAMED, Tijani Ibrahim Moussa",primary,71,71,0,unknown,71,True
+SYN-C00552,UN,QDi.020,MOHAMMAD HAMDI MOHAMMAD SADIQ AL-AHDAL,primary,70,70,0,unknown,70,True
+SYN-C00552,OFAC-SDN,33495,"KAZEMI, Seyyed Mohammad Hosein Musa",primary,70,70,0,unknown,70,True
+SYN-C00552,OFAC-SDN,6939,"AL-AHDAL, Mohammad Hamdi Mohammad Sadiq",primary,70,70,0,unknown,70,True
+SYN-C00552,OFAC-SDN,49361,"AL-HAYFI, Mu'adh Ahmad Muhammad",alias,70,70,0,unknown,70,True
+SYN-C00553,OFAC-SDN,7207,"ES SAYED, Abdelkader Mahmoud",primary,79,79,0,mismatch,64,True
+SYN-C00553,OFAC-SDN,20069,"MAHROUS, Iyad Mohammad Esam",primary,74,74,0,mismatch,59,True
+SYN-C00556,OFAC-SDN,38277,"KERIMOVA, Firuza Nazimovna",primary,100,100,100,match,100,True
+SYN-C00558,OFAC-CONS,20672,"STEPNYANSKI ELEVATOR, OAO",primary,100,100,100,unknown,100,True
+SYN-C00561,UN,CFi.014,Sidiki,alias,70,70,23,mismatch,55,True

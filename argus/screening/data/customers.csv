@@ -1,0 +1,562 @@
+customer_id,full_name,party_type,dob,nationality,city,segment
+SYN-C00001,Ananya Rao,individual,1979-10-19,India,Hyderabad,Small business
+SYN-C00002,Vinod Singh D'Souza,individual,1975-11-11,India,Guwahati,Retail
+SYN-C00003,Nasreen Aleksandrovich,individual,1960-12-08,India,Patna,Retail
+SYN-C00004,Akash Bai Pal,individual,1961-06-09,India,Pune,Retail
+SYN-C00005,Ahmad Ahmad Ali,individual,1952-08-20,India,Coimbatore,Small business
+SYN-C00006,Rafiq Mohan Khan,individual,1998-01-16,India,Kochi,NRI
+SYN-C00007,Gaurav Sharma,individual,1966-01-08,India,Srinagar,Retail
+SYN-C00008,Zubair Rani Agarwal,individual,1970-07-08,India,Srinagar,Retail
+SYN-C00009,Sarita Singh Kaur,individual,1956-03-17,India,Pune,Retail
+SYN-C00010,Sameer Desai,individual,1961-11-02,India,Guwahati,Retail
+SYN-C00011,Inigo Franco Valllejo,individual,1976-08-24,Not known,Patna,Retail
+SYN-C00012,Rahul Al-rimi,individual,1973-04-18,India,Delhi,NRI
+SYN-C00013,Anjali Prasad D'Souza,individual,1970-10-06,India,Coimbatore,Retail
+SYN-C00014,Aarav Rao,individual,1968-04-03,India,Guwahati,NRI
+SYN-C00015,Zonhghua Deng,individual,1961-03-21,China,Mumbai,NRI
+SYN-C00016,Vijay Kumar Khan,individual,1959-06-04,India,Guwahati,NRI
+SYN-C00017,Biju D'Souza,individual,1985-02-08,India,Hyderabad,NRI
+SYN-C00018,Salma Lal Mehta,individual,1962-11-12,India,Srinagar,Retail
+SYN-C00019,Meena Mohan Dutta,individual,1980-12-12,India,Ahmedabad,Small business
+SYN-C00020,Joseph Patel,individual,1965-11-28,India,Hyderabad,NRI
+SYN-C00021,Rafiq Siddiqui,individual,1957-09-23,India,Delhi,Retail
+SYN-C00022,Nikhil Mohan Gill,individual,1990-11-19,India,Amritsar,Retail
+SYN-C00023,Vikram Kulkarni,individual,1956-11-27,India,Kochi,Retail
+SYN-C00024,Arjun Prasad Kaur,individual,1982-05-23,India,Ahmedabad,Retail
+SYN-C00025,Kavita Mohan Mukherjee,individual,1968-04-11,India,Delhi,Small business
+SYN-C00026,Kavita Desai,individual,1972-04-08,India,Guwahati,Retail
+SYN-C00027,Gaurav Mohan Yadav,individual,1996-01-14,India,Coimbatore,Retail
+SYN-C00028,Imran Ali Chauhan,individual,1991-08-19,India,Kochi,Retail
+SYN-C00029,Mary Rani Sharma,individual,1956-06-24,India,Hyderabad,NRI
+SYN-C00030,Harpreet Jiangzhou,individual,1967-02-14,India,Jaipur,Small business
+SYN-C00031,Isha Bose,individual,1967-10-22,India,Guwahati,Retail
+SYN-C00032,Nikhil Devi Das,individual,1971-02-01,India,Indore,Retail
+SYN-C00033,P. Vyacheslav,individual,1965-07-12,Not known,Bengaluru,Retail
+SYN-C00034,Limited Liability Company Navigator Pvt Ltd,entity,,Not known,Ahmedabad,Trade finance
+SYN-C00035,Zubair Exiang,individual,1968-07-15,India,Indore,NRI
+SYN-C00036,Divya Mishra,individual,2002-12-13,India,Mumbai,Retail
+SYN-C00037,Vikram Mohan Pillai,individual,1957-02-07,India,Guwahati,Retail
+SYN-C00038,Ojsc Kuybyshev Refinery,entity,,Not known,Bhubaneswar,Trade finance
+SYN-C00039,Harish Lal Siddiqui,individual,1999-12-26,India,Srinagar,Retail
+SYN-C00040,Al-qaida,entity,,Not known,Patna,Trade finance
+SYN-C00041,Anjali Singh Nair,individual,1988-08-19,India,Kolkata,NRI
+SYN-C00042,Neha Prasad Joshi,individual,1957-10-21,India,Amritsar,NRI
+SYN-C00043,Manpreet Kumar Varghese,individual,1981-11-11,India,Amritsar,Small business
+SYN-C00044,Lalit Mehta,individual,1975-06-21,India,Bhubaneswar,Small business
+SYN-C00045,Mohammed Bai Chauhan,individual,1991-02-18,India,Chennai,Retail
+SYN-C00046,Everest Spices Enterprises,entity,,India,Hyderabad,Corporate
+SYN-C00047,Arjun Ansari,individual,1967-12-16,India,Delhi,NRI
+SYN-C00048,Ravi Chandra Desai,individual,1975-07-17,India,Amritsar,Retail
+SYN-C00049,Maria Chandra Bose,individual,1961-04-08,India,Chennai,Retail
+SYN-C00050,Sameer Mohan Sen,individual,1998-08-19,India,Kochi,Small business
+SYN-C00051,Rahul Lal Patel,individual,1969-02-06,India,Jaipur,Retail
+SYN-C00052,Farah Kumar Menon,individual,1971-03-02,India,Pune,Small business
+SYN-C00053,Zhang Xiaoimng,individual,1963-02-09,China,Indore,Retail
+SYN-C00054,Mohammed Prasad Fernandes,individual,1999-05-16,India,Delhi,Retail
+SYN-C00055,Pradeep Lal Ansari,individual,2001-08-03,India,Jaipur,NRI
+SYN-C00056,Sunil Kumar Shaikh,individual,1955-03-13,India,Delhi,Small business
+SYN-C00057,Salma Bai Khan,individual,1994-06-28,India,Ahmedabad,Small business
+SYN-C00058,Esha Rao,individual,1962-01-05,India,Srinagar,Retail
+SYN-C00059,Biju Saxena,individual,1976-11-14,India,Kochi,Retail
+SYN-C00060,Manpreet Devi Shaikh,individual,1975-03-07,India,Coimbatore,Retail
+SYN-C00061,Mehdi Ben Mohamed Ben Mohamed Kammoun,individual,1988-08-12,India,Delhi,Retail
+SYN-C00062,Rukan Razuki Abd-al-ghafur Sulaiman Al-tikriti,individual,1974-03-12,India,Guwahati,Retail
+SYN-C00063,Aarav Devi Desai,individual,1961-06-27,India,Hyderabad,Retail
+SYN-C00064,Muhammad Jamal Abd-al Rahim Ahmad Al-kashif,individual,1964-02-01,Egypt,Kolkata,NRI
+SYN-C00065,Mohammed Chandra Ansari,individual,1967-05-27,India,Jaipur,Retail
+SYN-C00066,Isha Mohan Banerjee,individual,1969-12-21,India,Bengaluru,Retail
+SYN-C00067,Dr. Asif Mqabool Dar,individual,,Not known,Bhubaneswar,Small business
+SYN-C00068,Priya Bai Sandhu,individual,1956-09-03,India,Kolkata,Retail
+SYN-C00069,Farah Bahaziq,individual,1983-05-17,India,Amritsar,NRI
+SYN-C00070,Quintero Cuevas Carlos Enrique,individual,1954-04-15,India,Lucknow,Retail
+SYN-C00071,Ashiq Ahmed Neengroo,individual,,Not known,Indore,NRI
+SYN-C00072,Manpreet Devi Naidu,individual,1987-04-16,India,Kolkata,NRI
+SYN-C00073,Swati Kumar Nair,individual,1975-09-13,India,Bhubaneswar,Retail
+SYN-C00074,Priya Bai Pal,individual,1962-03-19,India,Jaipur,NRI
+SYN-C00075,'abd Al-salam 'Abd al-Malik Muhammad Yusuf 'Uthman,individual,1999-04-13,India,Kochi,Small business
+SYN-C00076,Priya Lal Fernandes,individual,2000-11-01,India,Bengaluru,Small business
+SYN-C00077,Ayesha Mohan D'Souza,individual,1963-02-26,India,Bengaluru,Small business
+SYN-C00078,Mohammed Jheisheh Abu,individual,1955-03-27,Not known,Amritsar,NRI
+SYN-C00079,Ayesha Prasad Sharma,individual,1977-07-24,India,Guwahati,Retail
+SYN-C00080,Ivanov Sergei Borisovich,individual,1971-07-22,India,Pune,Retail
+SYN-C00081,Harpreet Al-tikriti,individual,1987-08-12,India,Pune,Retail
+SYN-C00082,Neha Hegde,individual,1967-09-25,India,Kochi,NRI
+SYN-C00083,Coromandel Motors Private Limited,entity,,India,Indore,MSME
+SYN-C00084,Swati Lal Qureshi,individual,2002-05-07,India,Coimbatore,Retail
+SYN-C00085,Neha Kumar Pathan,individual,1960-01-12,India,Delhi,Retail
+SYN-C00086,Wu Weihau,individual,1956-03-08,Not known,Patna,NRI
+SYN-C00087,Nilgiri Textiles LLP,entity,,India,Kolkata,Corporate
+SYN-C00088,Gutierrez Jose,individual,1963-10-28,Nicaragua,Kochi,Retail
+SYN-C00089,Ahmed Shaikh,individual,1960-04-12,India,Patna,Retail
+SYN-C00090,Thomas Nair,individual,1999-04-15,India,Amritsar,Retail
+SYN-C00091,Anthony Mohan Nair,individual,2002-04-07,India,Patna,Retail
+SYN-C00092,Imran Singh Gill,individual,2002-01-04,India,Ahmedabad,Retail
+SYN-C00093,Raicombustibles De Veracruz S.a. De C.v.,entity,,Not known,Delhi,MSME
+SYN-C00094,Usha Chandra Joshi,individual,1969-08-21,India,Ahmedabad,Retail
+SYN-C00095,Abdul Lal Gupta,individual,1975-09-02,India,Patna,NRI
+SYN-C00096,Ravi Mukherjee,individual,1994-07-15,India,Coimbatore,Retail
+SYN-C00097,Javed Khan,individual,1989-09-26,India,Hyderabad,Small business
+SYN-C00098,Shreya Prasad Pillai,individual,1963-11-19,India,Delhi,Retail
+SYN-C00099,Thomas Singh Kulkarni,individual,1964-10-18,India,Bengaluru,Retail
+SYN-C00100,Divya Prasad Iyer,individual,1977-11-12,India,Chennai,Retail
+SYN-C00101,Salma Prasad Pandey,individual,1984-10-13,India,Kolkata,Retail
+SYN-C00102,Ananya Bai Rathore,individual,2000-09-22,India,Amritsar,NRI
+SYN-C00103,Ovidio Sanhaz Limon,individual,1968-06-08,Mexico,Ahmedabad,NRI
+SYN-C00104,Malabar Agro Enterprises,entity,,India,Pune,Trade finance
+SYN-C00105,Al-hibal Mushir,individual,1978-01-21,Not known,Kochi,Retail
+SYN-C00106,Coromandel Logistics Enterprises,entity,,India,Srinagar,MSME
+SYN-C00107,Anil Bai Chauhan,individual,1987-05-11,India,Srinagar,Retail
+SYN-C00108,Aditi Mohan Sandhu,individual,1991-11-03,India,Jaipur,Small business
+SYN-C00109,Swati Kumar Agarwal,individual,1960-11-02,India,Jaipur,NRI
+SYN-C00110,Pooja Umarov,individual,1959-01-09,India,Srinagar,Retail
+SYN-C00111,Nilgiri Foods LLP,entity,,India,Jaipur,Corporate
+SYN-C00112,Jaspreet Pandey,individual,1980-08-27,India,Hyderabad,NRI
+SYN-C00113,Aditi Lal Mehta,individual,1986-11-11,India,Pune,NRI
+SYN-C00114,Anjali Hafs,individual,1973-08-02,India,Srinagar,NRI
+SYN-C00115,Priya Devi Nair,individual,1980-03-09,India,Lucknow,Small business
+SYN-C00116,Usha Singh Chauhan,individual,1962-06-16,India,Patna,Retail
+SYN-C00117,Maghomed Maghomedzakirovich Abdurakhmanov,individual,1955-07-27,India,Mumbai,Retail
+SYN-C00118,Anil Kumar Tiwari,individual,1987-06-18,India,Lucknow,NRI
+SYN-C00119,Lalit Naidu,individual,1977-06-25,India,Coimbatore,Small business
+SYN-C00120,Nilgiri Foods LLP,entity,,India,Delhi,MSME
+SYN-C00121,Bindu Ali Gupta,individual,1985-03-28,India,Patna,NRI
+SYN-C00122,Gurpreet Bai Pillai,individual,1998-05-15,India,Kochi,Retail
+SYN-C00123,Sameer Prasad Kulkarni,individual,1965-04-08,India,Patna,Retail
+SYN-C00124,Ayesha Pathan,individual,1979-10-21,India,Mumbai,Small business
+SYN-C00125,Sanjay Devi Pandey,individual,1995-11-05,India,Delhi,Retail
+SYN-C00126,Farah Kumar Pandey,individual,1973-07-02,India,Indore,Retail
+SYN-C00127,Sameer Kumar Menon,individual,1967-11-07,India,Amritsar,Retail
+SYN-C00128,Rekha Singh Shaikh,individual,2001-01-22,India,Guwahati,Retail
+SYN-C00129,Anthony Kumar Sharma,individual,1976-10-09,India,Srinagar,Retail
+SYN-C00130,Akash Ali Verma,individual,1966-09-26,India,Bengaluru,Retail
+SYN-C00131,Neha Chandra Chauhan,individual,1959-09-21,India,Srinagar,Small business
+SYN-C00132,Abdur Rehhman Makki,individual,,Not known,Chennai,Small business
+SYN-C00133,Nasreen Joshi,individual,1982-11-03,India,Jaipur,Small business
+SYN-C00134,Pema Iyer,individual,1981-02-24,India,Srinagar,Small business
+SYN-C00135,Dinesh Joshi,individual,1955-09-24,India,Bengaluru,Retail
+SYN-C00136,Mary Ali Desai,individual,1993-07-23,India,Mumbai,Retail
+SYN-C00137,Deepak Lal Khan,individual,1972-08-25,India,Coimbatore,Retail
+SYN-C00138,Divya Prasad Gupta,individual,1967-11-01,India,Bengaluru,Retail
+SYN-C00139,Aditi Rani Tiwari,individual,1996-08-14,India,Guwahati,Small business
+SYN-C00140,Jaspreet Ali Patel,individual,1956-08-26,India,Guwahati,Retail
+SYN-C00141,Asha Verma,individual,2000-01-21,India,Kochi,Retail
+SYN-C00142,Vikram Lal Ghosh,individual,1974-03-23,India,Mumbai,Retail
+SYN-C00143,Meena Verma,individual,2002-05-05,India,Bhubaneswar,Retail
+SYN-C00144,Mary Mathew,individual,1973-11-27,India,Srinagar,Retail
+SYN-C00145,Arrjumand Gulzar Dar,individual,,Not known,Guwahati,Retail
+SYN-C00146,Rajesh Chandra Mathew,individual,1961-11-10,India,Kochi,NRI
+SYN-C00147,Thomas Lal Verma,individual,1974-04-17,India,Guwahati,Small business
+SYN-C00148,Nasreen Khan,individual,1990-02-15,India,Hyderabad,Retail
+SYN-C00149,Swati Kumar Thapa,individual,1973-06-05,India,Bhubaneswar,Retail
+SYN-C00150,Chitra Chandra Siddiqui,individual,1985-01-28,India,Kochi,NRI
+SYN-C00151,Syed Mohammad Yusuf Shah,individual,1978-07-22,India,Srinagar,NRI
+SYN-C00152,Dagalo Hamdan Rahim Abdul,individual,1972-09-01,Sudan,Guwahati,Retail
+SYN-C00153,Divya Devi Qureshi,individual,1995-02-19,India,Jaipur,Retail
+SYN-C00154,Silverline Traders Private Limited,entity,,India,Hyderabad,Trade finance
+SYN-C00155,Rahul Chandra Chatterjee,individual,1962-10-02,India,Amritsar,Retail
+SYN-C00156,Aravalli Pharma & Co,entity,,India,Mumbai,Trade finance
+SYN-C00157,D. Ozia Mazio,individual,1949-09-09,Democratic Republic of the Congo,Bengaluru,Retail
+SYN-C00158,Sarita Younes,individual,1983-02-25,India,Amritsar,Retail
+SYN-C00159,Lotus Traders Private Limited,entity,,India,Ahmedabad,MSME
+SYN-C00160,Yamini Rani Saxena,individual,1964-05-16,India,Ahmedabad,Retail
+SYN-C00161,Pooja Lal Verma,individual,1975-07-18,India,Ahmedabad,Retail
+SYN-C00162,Sarita Prasad Mishra,individual,1996-08-12,India,Pune,Retail
+SYN-C00163,Thomas Lal Chauhan,individual,1977-06-16,India,Kochi,NRI
+SYN-C00164,Potepkin Sergeyevich,individual,1981-02-13,Russia,Pune,Retail
+SYN-C00165,Yamini Kumar Rao,individual,1975-05-27,India,Coimbatore,Retail
+SYN-C00166,Sunil Thapa,individual,1999-06-05,India,Coimbatore,Retail
+SYN-C00167,Neha Kumar Khan,individual,1967-08-03,India,Indore,NRI
+SYN-C00168,Pradeep Gujjar,individual,1973-10-06,India,Kolkata,NRI
+SYN-C00169,Salma Husayn,individual,1975-04-12,India,Kolkata,Small business
+SYN-C00170,Tenzin Singh Mishra,individual,1980-11-04,India,Patna,Small business
+SYN-C00171,Sunil Mohan Patil,individual,1959-08-25,India,Coimbatore,Retail
+SYN-C00172,Irfan Kumar Mukherjee,individual,2000-05-01,India,Pune,Retail
+SYN-C00173,Sunita Lal Pathan,individual,1983-08-13,India,Pune,Small business
+SYN-C00174,Shihab Mohammed,individual,1956-12-02,Not known,Mumbai,Retail
+SYN-C00175,Faisal Rani Shaikh,individual,1955-08-17,India,Coimbatore,Retail
+SYN-C00176,Usha Singh Verma,individual,1982-10-05,India,Guwahati,NRI
+SYN-C00177,Harpreet Bai Siddiqui,individual,1999-09-23,India,Kolkata,NRI
+SYN-C00178,Priya Varghese,individual,1977-07-02,India,Coimbatore,Retail
+SYN-C00179,Tariq Kumar Dutta,individual,1994-07-16,India,Lucknow,Retail
+SYN-C00180,Luo Huining,individual,1973-07-23,India,Mumbai,Retail
+SYN-C00181,Mohammed Rani Nair,individual,1961-05-13,India,Ahmedabad,Retail
+SYN-C00182,Esha Saxena,individual,1972-09-25,India,Pune,Small business
+SYN-C00183,Ravi Bai Fernandes,individual,1992-03-20,India,Srinagar,Retail
+SYN-C00184,Lakshmi Chandra Ghosh,individual,1970-09-11,India,Jaipur,NRI
+SYN-C00185,Salma Gill,individual,1996-06-02,India,Bhubaneswar,Retail
+SYN-C00186,Avic Jonhon Optronic Technloogy Co. Ltd.,entity,,Not known,Jaipur,Corporate
+SYN-C00187,Thomas Khan,individual,1960-01-23,India,Delhi,Retail
+SYN-C00188,Sunita Mohan Kaur,individual,1967-06-12,India,Coimbatore,NRI
+SYN-C00189,Ko Tae Hunh,individual,1972-05-05,Democratic People's Republic of Korea,Chennai,Retail
+SYN-C00190,Rahul Lal Das,individual,1990-12-03,India,Bengaluru,Retail
+SYN-C00191,Zainab Shaikh,individual,1962-02-26,India,Indore,NRI
+SYN-C00192,Arjun Mukherjee,individual,1955-11-07,India,Chennai,Retail
+SYN-C00193,R. Nayef,individual,1958-04-15,Not known,Bhubaneswar,Retail
+SYN-C00194,Bindu Tiwari,individual,1976-12-11,India,Kolkata,Retail
+SYN-C00195,Brahmaputra Agro LLP,entity,,India,Kolkata,Trade finance
+SYN-C00196,Divya Iyer,individual,1962-10-23,India,Kochi,Retail
+SYN-C00197,Sunil Hegde,individual,1999-05-05,India,Kochi,Small business
+SYN-C00198,Esha Ali Thapa,individual,1997-02-21,India,Lucknow,Retail
+SYN-C00199,Joseph Verma,individual,1966-06-18,India,Bengaluru,Retail
+SYN-C00200,Pooja Mohan Khan,individual,1992-06-24,India,Indore,Retail
+SYN-C00201,Ahmed Mohan Sen,individual,1979-09-08,India,Chennai,NRI
+SYN-C00202,Harpreet Singh Das,individual,1986-06-27,India,Jaipur,Retail
+SYN-C00203,Esha Varghese,individual,1971-05-06,India,Patna,Small business
+SYN-C00204,Aditi Prasad Dutta,individual,1978-06-25,India,Lucknow,Small business
+SYN-C00205,Harpreet Mohan Pathan,individual,1961-01-20,India,Bhubaneswar,Retail
+SYN-C00206,Tenzin Devi Patil,individual,1986-11-17,India,Coimbatore,Retail
+SYN-C00207,Neha Nair,individual,1963-12-14,India,Bhubaneswar,Small business
+SYN-C00208,Usha Chandra Fernandes,individual,1994-02-28,India,Srinagar,Small business
+SYN-C00209,Rajesh Lal Tiwari,individual,1998-03-23,India,Lucknow,Retail
+SYN-C00210,Karan Mathew,individual,1997-12-21,India,Chennai,Retail
+SYN-C00211,Hasan Fattah,individual,1936-09-05,Not known,Kochi,Retail
+SYN-C00212,Farah Rathore,individual,1956-11-05,India,Guwahati,Retail
+SYN-C00213,Arjun Sen,individual,1966-11-05,India,Indore,Small business
+SYN-C00214,Imran Prasad Chatterjee,individual,1981-11-08,India,Bengaluru,Retail
+SYN-C00215,Usha Ismail,individual,1977-12-21,India,Chennai,Retail
+SYN-C00216,Farah Patil,individual,1973-05-15,India,Bhubaneswar,NRI
+SYN-C00217,Zheng Yaxniong,individual,1963-07-04,China,Srinagar,Small business
+SYN-C00218,Baardraan Komeil Salmani,individual,1985-02-09,Iran,Bhubaneswar,Retail
+SYN-C00219,Maria Prasad Pillai,individual,1973-03-09,India,Coimbatore,Retail
+SYN-C00220,Pooja Lal Pillai,individual,1988-08-15,India,Kolkata,Small business
+SYN-C00221,Rajesh Ali Bose,individual,1968-08-22,India,Chennai,Retail
+SYN-C00222,Nikhil Mehta,individual,1978-11-15,India,Coimbatore,Small business
+SYN-C00223,Lalit Thapa,individual,1973-05-15,India,Bengaluru,Small business
+SYN-C00224,Orchid Packaging Private Limited,entity,,India,Amritsar,MSME
+SYN-C00225,Vikram Chandra Saxena,individual,1970-12-26,India,Kochi,Small business
+SYN-C00226,Vindhya Logistics Private Limited,entity,,India,Guwahati,Trade finance
+SYN-C00227,Biju Mohan D'Souza,individual,1976-10-06,India,Kolkata,Retail
+SYN-C00228,Farah Mukherjee,individual,1968-09-05,India,Ahmedabad,Retail
+SYN-C00229,Isha Ali Mathew,individual,1975-05-19,India,Delhi,Retail
+SYN-C00230,Anjali Ghori,individual,1971-10-22,India,Patna,Small business
+SYN-C00231,Thomas Yadav,individual,1972-04-11,India,Bengaluru,Small business
+SYN-C00232,Dinesh Ali Gupta,individual,1980-06-20,India,Pune,Small business
+SYN-C00233,Sanjay Kulkarni,individual,1958-05-25,India,Hyderabad,Small business
+SYN-C00234,Fazel Rahim; Fazil Rahim,individual,1974-05-02,Afghanistan,Coimbatore,NRI
+SYN-C00235,Anil Lal Mukherjee,individual,1964-05-15,India,Bhubaneswar,Retail
+SYN-C00236,Akash Singh Thapa,individual,1976-04-18,India,Mumbai,Retail
+SYN-C00237,Salma Verma,individual,1990-03-21,India,Jaipur,Retail
+SYN-C00238,Anjali Singh Fernandes,individual,1971-02-23,India,Amritsar,Retail
+SYN-C00239,Zubair Mehta,individual,2002-07-05,India,Kochi,Retail
+SYN-C00240,Deepak Lal D'Souza,individual,1983-05-17,India,Pune,NRI
+SYN-C00241,Anthony Pathan,individual,1998-10-06,India,Bhubaneswar,Small business
+SYN-C00242,Aaneks Doo,entity,,Not known,Hyderabad,Corporate
+SYN-C00243,Imtiyaz Ahmad Kandoo,individual,,Not known,Patna,Small business
+SYN-C00244,Swati Rani Saxena,individual,1980-04-28,India,Kochi,Retail
+SYN-C00245,Nikhil Ali Pandey,individual,1995-08-10,India,Jaipur,NRI
+SYN-C00246,Swati Thapa,individual,1989-01-04,India,Kochi,NRI
+SYN-C00247,Mohammad Aleem Noorani,individual,1945-12-03,India,Coimbatore,Retail
+SYN-C00248,Sarita Kumar Sharma,individual,1973-04-27,India,Mumbai,Small business
+SYN-C00249,Mary Kumar Iyer,individual,1990-06-28,India,Ahmedabad,Retail
+SYN-C00250,Sundaram Ceramics Private Limited,entity,,India,Bengaluru,Corporate
+SYN-C00251,Sameer Chandra Hegde,individual,1997-01-27,India,Lucknow,Retail
+SYN-C00252,Chitra Singh Mukherjee,individual,1971-07-26,India,Kolkata,Retail
+SYN-C00253,Esha Kulkarni,individual,1974-03-28,India,Indore,Small business
+SYN-C00254,Salma Rani Bhatt,individual,1971-06-01,India,Delhi,Retail
+SYN-C00255,W. Singh Babbar,individual,,Not known,Guwahati,Retail
+SYN-C00256,Arun Bai Khan,individual,1977-02-14,India,Lucknow,Small business
+SYN-C00257,Shreya Rani Gill,individual,1983-04-06,India,Srinagar,Retail
+SYN-C00258,Kiran Mohan D'Souza,individual,1998-02-17,India,Indore,Retail
+SYN-C00259,Pooja Chandra Sandhu,individual,1985-02-21,India,Bengaluru,Small business
+SYN-C00260,Kavita Bai Naidu,individual,1978-04-19,India,Delhi,Small business
+SYN-C00261,Vinod D'Souza,individual,1961-12-03,India,Bhubaneswar,Retail
+SYN-C00262,Anjali Kumar Dutta,individual,1992-11-26,India,Pune,Retail
+SYN-C00263,Anthony Rani Gupta,individual,1985-01-02,India,Kolkata,Retail
+SYN-C00264,Anthony Chandra Patil,individual,1973-02-19,India,Chennai,Small business
+SYN-C00265,Zainab Bai Reddy,individual,1998-10-18,India,Srinagar,Small business
+SYN-C00266,Isha Alamgir,individual,1980-03-22,India,Bengaluru,NRI
+SYN-C00267,Lakshmi Chandra Desai,individual,1964-04-18,India,Jaipur,Retail
+SYN-C00268,Rafiq Singh Saxena,individual,1988-11-19,India,Amritsar,Retail
+SYN-C00269,Deccan Textiles Ltd,entity,,India,Coimbatore,MSME
+SYN-C00270,Asha Prasad Chauhan,individual,1962-09-17,India,Amritsar,NRI
+SYN-C00271,Harpreet Chandra Sharma,individual,1978-07-15,India,Mumbai,Small business
+SYN-C00272,Ahmed Joshi,individual,1959-09-19,India,Mumbai,Retail
+SYN-C00273,Imran Chatterjee,individual,1974-10-22,India,Hyderabad,Retail
+SYN-C00274,Neha Mohan Reddy,individual,1994-09-01,India,Pune,Retail
+SYN-C00275,Sameer Chandra Nair,individual,1988-07-23,India,Pune,Retail
+SYN-C00276,Priya Dutta,individual,1972-03-03,India,Coimbatore,Retail
+SYN-C00277,Simran Konstantin,individual,1961-01-05,India,Pune,Retail
+SYN-C00278,Maria Mohan Patel,individual,1987-04-26,India,Jaipur,NRI
+SYN-C00279,Aravalli Steel Private Limited,entity,,India,Hyderabad,MSME
+SYN-C00280,Sarita Devi Mehta,individual,1960-08-15,India,Guwahati,Small business
+SYN-C00281,Aarav Prasad Siddiqui,individual,1992-02-04,India,Ahmedabad,Retail
+SYN-C00282,Lakshmi Devi Verma,individual,1961-07-03,India,Hyderabad,Small business
+SYN-C00283,P. Il Kyu,individual,,Democratic People's Republic of Korea,Lucknow,Retail
+SYN-C00284,Priya Pathan,individual,1979-02-12,India,Bhubaneswar,Retail
+SYN-C00285,Nilgiri Agro Enterprises,entity,,India,Lucknow,Trade finance
+SYN-C00286,Harish Kumar Patel,individual,1982-04-09,India,Coimbatore,Small business
+SYN-C00287,Pradeep Singh Iyer,individual,1986-05-06,India,Kochi,NRI
+SYN-C00288,Rafiq Rathore,individual,1965-03-26,India,Lucknow,Small business
+SYN-C00289,Irfan Prasad Shah,individual,1988-04-13,India,Chennai,Retail
+SYN-C00290,Ganga Steel LLP,entity,,India,Ahmedabad,Corporate
+SYN-C00291,Nilgiri Ceramics Pvt Ltd,entity,,India,Bhubaneswar,Trade finance
+SYN-C00292,Sahyadri Traders & Co,entity,,India,Srinagar,MSME
+SYN-C00293,Geeta Prasad Rao,individual,1999-11-09,India,Kolkata,Retail
+SYN-C00294,Andreyev Anton Nikolaeyvich,individual,2004-07-02,India,Hyderabad,NRI
+SYN-C00295,Salma Chandra Sen,individual,1963-02-01,India,Coimbatore,NRI
+SYN-C00296,Abdul Saeed,individual,2002-05-19,India,Bengaluru,Small business
+SYN-C00297,Abu Musameh Sayed Salem,individual,1948-02-09,Not known,Lucknow,Retail
+SYN-C00298,Javed D'Souza,individual,1981-09-05,India,Kochi,Small business
+SYN-C00299,Sanjay Bai Ansari,individual,1961-06-06,India,Chennai,Retail
+SYN-C00300,Joseph Bai Chatterjee,individual,1977-11-27,India,Coimbatore,Small business
+SYN-C00301,Swati Patel,individual,1961-07-08,India,Kolkata,Retail
+SYN-C00302,Jaspreet Sharma,individual,1977-09-23,India,Indore,Retail
+SYN-C00303,You Qaun,individual,1954-12-09,China,Guwahati,Retail
+SYN-C00304,Haroon Rashid Ganai,individual,1993-02-12,India,Pune,Retail
+SYN-C00305,Rahul Devi Das,individual,1999-08-15,India,Srinagar,NRI
+SYN-C00306,Ritu Mahmoud,individual,1961-10-17,India,Jaipur,Retail
+SYN-C00307,Swati Prasad Nair,individual,1965-03-01,India,Hyderabad,Small business
+SYN-C00308,Shakti Textiles LLP,entity,,India,Ahmedabad,Trade finance
+SYN-C00309,Harish Devi Kulkarni,individual,2002-07-05,India,Coimbatore,Retail
+SYN-C00310,Nasreen Das,individual,1956-08-20,India,Lucknow,Retail
+SYN-C00311,Ravi Bai Pathan,individual,1999-01-26,India,Guwahati,Retail
+SYN-C00312,Ayesha Ali Shah,individual,1955-06-22,India,Patna,Retail
+SYN-C00313,Kaveri Traders Pvt Ltd,entity,,India,Mumbai,Trade finance
+SYN-C00314,Divya Pathan,individual,1994-02-09,India,Ahmedabad,Retail
+SYN-C00315,Ananya Kumar Saxena,individual,1978-06-15,India,Indore,Retail
+SYN-C00316,Abdur Rehman,individual,1950-09-23,India,Lucknow,Retail
+SYN-C00317,Kavita Chandra Bose,individual,1973-10-15,India,Bhubaneswar,NRI
+SYN-C00318,Meena Ali Pathan,individual,1995-07-04,India,Kolkata,Retail
+SYN-C00319,Yamini Lal Qureshi,individual,1989-11-06,India,Chennai,Retail
+SYN-C00320,Farah Mohan Patil,individual,1993-09-24,India,Patna,Retail
+SYN-C00321,Abdur Rehman Makki,individual,1981-02-16,India,Amritsar,Retail
+SYN-C00322,Ganga Foods Pvt Ltd,entity,,India,Jaipur,Trade finance
+SYN-C00323,Rekha Devi Thapa,individual,1980-08-03,India,Ahmedabad,Retail
+SYN-C00324,Farah Siddiqui,individual,1957-04-02,India,Lucknow,Small business
+SYN-C00325,Kavita Yadav,individual,1999-08-22,India,Patna,Small business
+SYN-C00326,Rajesh Devi Das,individual,1969-03-16,India,Lucknow,NRI
+SYN-C00327,Akash D'Souza,individual,1958-01-19,India,Kolkata,NRI
+SYN-C00328,Sundaram Agro Enterprises,entity,,India,Mumbai,Corporate
+SYN-C00329,Anil Ashtiani,individual,1977-01-06,India,Patna,NRI
+SYN-C00330,Gaurav Shah,individual,2001-07-11,India,Amritsar,Retail
+SYN-C00331,Dinesh Prasad Mishra,individual,1974-04-24,India,Srinagar,Retail
+SYN-C00332,Kavita Devi Menon,individual,1972-09-05,India,Jaipur,Retail
+SYN-C00333,Joseph Rathore,individual,1999-07-07,India,Patna,Small business
+SYN-C00334,Akash Lal Rathore,individual,1980-08-27,India,Kochi,Retail
+SYN-C00335,Pema Prasad Hegde,individual,1986-02-14,India,Srinagar,Small business
+SYN-C00336,Shabana Khan,individual,1995-08-22,India,Mumbai,Small business
+SYN-C00337,Joseph Bai Mishra,individual,1989-04-16,India,Mumbai,Small business
+SYN-C00338,Sheikh Sajad,individual,2001-05-09,India,Bhubaneswar,Retail
+SYN-C00339,Neha Ali Gill,individual,1973-10-28,India,Mumbai,Small business
+SYN-C00340,Libyan Islamic Fightting Group,entity,,Not known,Pune,Corporate
+SYN-C00341,Rohit Lal Sharma,individual,1994-02-04,India,Lucknow,Retail
+SYN-C00342,Abu Teir Mohammed,individual,1964-08-01,India,Bhubaneswar,Retail
+SYN-C00343,Arjun Chandra Kulkarni,individual,1993-03-16,India,Pune,Retail
+SYN-C00344,Ahmed Mohan Sen,individual,1977-07-27,India,Bhubaneswar,Retail
+SYN-C00345,Lalit Kumar Shaikh,individual,1997-05-18,India,Srinagar,NRI
+SYN-C00346,Ramesh Alejandrina,individual,1993-08-28,India,Jaipur,Retail
+SYN-C00347,Sheihk Sajad,individual,,Not known,Delhi,Retail
+SYN-C00348,Sarita Ali Gupta,individual,1982-10-21,India,Kochi,NRI
+SYN-C00349,Salma Rani Iyer,individual,1995-11-11,India,Guwahati,Retail
+SYN-C00350,Zainab Mehta,individual,1998-12-06,India,Bhubaneswar,Retail
+SYN-C00351,Malabar Infotech LLP,entity,,India,Ahmedabad,Corporate
+SYN-C00352,Khutaev Khusein Mrlovich,individual,1975-03-26,Russia,Kochi,Small business
+SYN-C00353,Pema Mohan Verma,individual,1977-10-28,India,Srinagar,Retail
+SYN-C00354,Zubair Mohan Kulkarni,individual,1978-05-17,India,Bhubaneswar,Retail
+SYN-C00355,Ahmed Kumar Gill,individual,1979-12-17,India,Delhi,Retail
+SYN-C00356,Maria Mohan Varghese,individual,1961-05-10,India,Mumbai,Retail
+SYN-C00357,Aarav Siddiqui,individual,1992-09-27,India,Delhi,Small business
+SYN-C00358,Joseph Singh Pal,individual,1970-08-28,India,Bengaluru,Retail
+SYN-C00359,Rauf Abbduul,individual,,Not known,Patna,Retail
+SYN-C00360,Sunil Singh Sharma,individual,1998-05-06,India,Jaipur,NRI
+SYN-C00361,Jammu And Kashmir Islamic Front,entity,,Not known,Indore,Trade finance
+SYN-C00362,Rajesh Rani Mukherjee,individual,1995-12-15,India,Amritsar,Small business
+SYN-C00363,Deccan Textiles Ltd,entity,,India,Kochi,Trade finance
+SYN-C00364,Office 39 Ltd,entity,,Not known,Kolkata,Trade finance
+SYN-C00365,Gavidia Flores Yoswal Alexander,individual,1980-01-22,India,Hyderabad,NRI
+SYN-C00366,Mohammad Afzal Rahmatullah,individual,1969-05-16,India,Patna,Retail
+SYN-C00367,Manpreet Patil,individual,1979-12-02,India,Srinagar,NRI
+SYN-C00368,Manpreet Hegde,individual,1988-03-02,India,Ahmedabad,Small business
+SYN-C00369,Mohammed Rani Sen,individual,1962-09-02,India,Coimbatore,Retail
+SYN-C00370,Pooja Ali Menon,individual,1974-06-18,India,Jaipur,Retail
+SYN-C00371,Abdul Kashmiri,individual,1956-11-09,India,Ahmedabad,Retail
+SYN-C00372,Everest Spices Pvt Ltd,entity,,India,Jaipur,MSME
+SYN-C00373,Konark Steel LLP,entity,,India,Bengaluru,Corporate
+SYN-C00374,Joseph Devi Mukherjee,individual,1971-05-04,India,Ahmedabad,Retail
+SYN-C00375,Harish Agarwal,individual,1992-07-21,India,Kolkata,Retail
+SYN-C00376,Lalit Lal Dutta,individual,1956-05-14,India,Guwahati,Small business
+SYN-C00377,Shabana Desai,individual,1963-10-02,India,Pune,Retail
+SYN-C00378,Aditi Yadav,individual,1970-08-02,India,Ahmedabad,Small business
+SYN-C00379,Esha Singh Hegde,individual,1981-10-18,India,Patna,Small business
+SYN-C00380,Chitra Rani Mukherjee,individual,1966-05-25,India,Indore,Retail
+SYN-C00381,Sunita Ali Gupta,individual,1967-03-01,India,Delhi,Small business
+SYN-C00382,Bluewave Pharma Ltd,entity,,India,Kochi,Corporate
+SYN-C00383,Gaurav Devi Nair,individual,1960-08-25,India,Lucknow,Retail
+SYN-C00384,Tenzin Lal Qureshi,individual,1985-08-21,India,Bengaluru,Retail
+SYN-C00385,Esha Lahbous,individual,1976-07-17,India,Kolkata,NRI
+SYN-C00386,Farhatullah Ghori,individual,,Not known,Guwahati,Retail
+SYN-C00387,Brahmaputra Logistics Enterprises,entity,,India,Pune,Trade finance
+SYN-C00388,Sameer Prasad Hegde,individual,1982-04-03,India,Bhubaneswar,NRI
+SYN-C00389,Coromandel Textiles & Co,entity,,India,Bhubaneswar,Corporate
+SYN-C00390,Arun Prasad Desai,individual,1965-08-27,India,Delhi,Retail
+SYN-C00391,Salma Saleh,individual,1994-08-03,India,Bhubaneswar,Small business
+SYN-C00392,Wu Weihua,individual,1941-07-17,India,Kolkata,NRI
+SYN-C00393,Ananya Bose,individual,1981-01-06,India,Amritsar,Small business
+SYN-C00394,Narmada Spices LLP,entity,,India,Pune,MSME
+SYN-C00395,Tenzin Prasad Kaur,individual,1970-12-23,India,Patna,Retail
+SYN-C00396,Manpreet Ali Mehta,individual,1995-11-25,India,Amritsar,Small business
+SYN-C00397,Fortia Baja Sur S.a. De C.v. Pvt Ltd,entity,,Not known,Bhubaneswar,Corporate
+SYN-C00398,Shreya Farooz,individual,1999-06-05,India,Bengaluru,Retail
+SYN-C00399,Shabana D'Souza,individual,1958-08-16,India,Guwahati,Retail
+SYN-C00400,Gaurav Khubaib,individual,1991-08-14,India,Mumbai,Retail
+SYN-C00401,Jaspreet Khan,individual,1988-09-16,India,Srinagar,Retail
+SYN-C00402,Lalit Devi Rao,individual,1963-10-28,India,Kolkata,Retail
+SYN-C00403,Isha Ali Saxena,individual,1994-07-16,India,Bengaluru,NRI
+SYN-C00404,Simran Lal Kaur,individual,1999-05-12,India,Patna,Small business
+SYN-C00405,Tenzin Iyer,individual,1997-01-09,India,Lucknow,Retail
+SYN-C00406,Rajesh Prasad Pandey,individual,1990-05-18,India,Amritsar,NRI
+SYN-C00407,Neha Patel,individual,1968-09-13,India,Bhubaneswar,Small business
+SYN-C00408,Gaurav Devi Dutta,individual,1998-10-01,India,Jaipur,Retail
+SYN-C00409,Everest Exports Enterprises,entity,,India,Patna,Corporate
+SYN-C00410,Abdul Gill,individual,1966-10-08,India,Mumbai,Retail
+SYN-C00411,Salma Arkadyevich,individual,1957-08-14,India,Ahmedabad,Small business
+SYN-C00412,Pooja Devi Das,individual,1984-08-25,India,Indore,Retail
+SYN-C00413,Shabana Dutta,individual,1991-11-24,India,Bengaluru,NRI
+SYN-C00414,Jaspreet Lal Shaikh,individual,1957-05-23,India,Chennai,Retail
+SYN-C00415,Rafiq Chandra Bose,individual,1966-09-06,India,Lucknow,Retail
+SYN-C00416,Maria Kulkarni,individual,1963-08-03,India,Patna,Retail
+SYN-C00417,Harish Singh Chatterjee,individual,1997-08-25,India,Hyderabad,Small business
+SYN-C00418,Esha Rani Agarwal,individual,1965-02-06,India,Pune,NRI
+SYN-C00419,Jalil Abdul Mallah,individual,1975-09-08,Syria,Bengaluru,NRI
+SYN-C00420,Sarita Mohan Verma,individual,1957-12-03,India,Srinagar,Retail
+SYN-C00421,Brahmaputra Logistics & Co,entity,,India,Bengaluru,MSME
+SYN-C00422,Neha Chauhan,individual,1959-05-07,India,Chennai,Retail
+SYN-C00423,Vijay Rao,individual,1971-11-27,India,Indore,Retail
+SYN-C00424,Sarita Bai Hegde,individual,1995-09-12,India,Bhubaneswar,Small business
+SYN-C00425,Lalit Joshi,individual,1971-09-17,India,Bhubaneswar,Retail
+SYN-C00426,Meena Chun,individual,1960-07-18,India,Pune,Small business
+SYN-C00427,Zubair Lal Naidu,individual,1994-03-05,India,Srinagar,Retail
+SYN-C00428,Coromandel Builders Enterprises,entity,,India,Pune,Trade finance
+SYN-C00429,A. Hamad,individual,1970-05-06,Iraq,Kolkata,Retail
+SYN-C00430,Anjali Gill,individual,1998-10-23,India,Patna,NRI
+SYN-C00431,Orchid Ceramics & Co,entity,,India,Kochi,Trade finance
+SYN-C00432,Gurpreet Rathore,individual,1997-06-11,India,Guwahati,Retail
+SYN-C00433,H. Rashid Ganai,individual,,Not known,Delhi,Retail
+SYN-C00434,Meena Ali Das,individual,1963-08-14,India,Jaipur,Retail
+SYN-C00435,Esha Prasad Kaur,individual,1984-10-08,India,Delhi,Small business
+SYN-C00436,Ramesh Mathew,individual,1980-12-21,India,Delhi,Retail
+SYN-C00437,Kiran Bai Chatterjee,individual,1975-10-11,India,Ahmedabad,Retail
+SYN-C00438,Abdrakhmanov Farid Khabibullovich,individual,1954-01-25,Russia,Chennai,Retail
+SYN-C00439,Lakshmi Rani Sen,individual,1975-03-18,India,Jaipur,Retail
+SYN-C00440,Nasreen Kong,individual,1993-06-12,India,Mumbai,Retail
+SYN-C00441,Nasreen D'Souza,individual,1958-09-18,India,Patna,Small business
+SYN-C00442,Hammad Fathi Ahmad,individual,1961-08-14,Not known,Delhi,Retail
+SYN-C00443,Abdul Prasad Hegde,individual,1978-01-20,India,Amritsar,NRI
+SYN-C00444,Ramadan Nizar,individual,1968-10-04,India,Ahmedabad,Retail
+SYN-C00445,Imran Rani Sandhu,individual,1978-09-28,India,Guwahati,NRI
+SYN-C00446,Mohammed Shaheed Faisal,individual,1976-06-10,India,Chennai,Retail
+SYN-C00447,Ri Won Hoh,individual,1964-02-27,Democratic People's Republic of Korea,Jaipur,NRI
+SYN-C00448,Deepak Devi Sen,individual,1979-09-17,India,Indore,Retail
+SYN-C00449,Irfan Prasad Bose,individual,1968-03-21,India,Pune,Retail
+SYN-C00450,Kiran Devi Bhatt,individual,1962-12-05,India,Hyderabad,Retail
+SYN-C00451,Mohammed Prasad Gupta,individual,1972-12-15,India,Delhi,Retail
+SYN-C00452,Kavita Devi Bhatt,individual,1972-04-11,India,Kolkata,Retail
+SYN-C00453,Ahmed Khalfan Ghaliani,individual,1974-02-19,United Republic of Tanzania,Kolkata,Small business
+SYN-C00454,Vindhya Spices Pvt Ltd,entity,,India,Mumbai,Trade finance
+SYN-C00455,National Socialist Council Of Nagaland Ltd,entity,,Not known,Chennai,MSME
+SYN-C00456,Geeta Lal Patil,individual,2002-04-04,India,Delhi,Retail
+SYN-C00457,Aditi Mohan D'Souza,individual,1956-02-21,India,Indore,Small business
+SYN-C00458,Ramesh Singh Verma,individual,1984-04-07,India,Indore,Small business
+SYN-C00459,Suresh Naidu,individual,1980-06-15,India,Chennai,Small business
+SYN-C00460,Nasreen Shaikh,individual,1964-09-26,India,Hyderabad,Small business
+SYN-C00461,Narmada Agro LLP,entity,,India,Patna,Trade finance
+SYN-C00462,Priya Kaur,individual,1971-02-10,India,Amritsar,Small business
+SYN-C00463,Hafiz Khalid Naik,individual,,Not known,Kolkata,Retail
+SYN-C00464,Dinesh Ali Qureshi,individual,1985-08-11,India,Chennai,Retail
+SYN-C00465,Mary Mohan Ghosh,individual,1976-12-25,India,Mumbai,Retail
+SYN-C00466,Pooja Singh Mishra,individual,2000-10-06,India,Pune,Small business
+SYN-C00467,Rohit Prasad Pillai,individual,1974-01-04,India,Delhi,Retail
+SYN-C00468,Aditi Prasad Iyer,individual,1961-04-01,India,Lucknow,Retail
+SYN-C00469,Zubair Bingxuan,individual,1973-10-13,India,Hyderabad,Retail
+SYN-C00470,Gurpreet Ali Varghese,individual,1963-08-13,India,Mumbai,Small business
+SYN-C00471,Medina Marmolejo Ricardo,individual,1959-06-08,Colombia,Mumbai,NRI
+SYN-C00472,Karan Chandra Mishra,individual,1985-10-13,India,Patna,Small business
+SYN-C00473,Ehsan Monajemi,individual,,Not known,Bengaluru,NRI
+SYN-C00474,Priya Bai Thapa,individual,1955-02-05,India,Kochi,Retail
+SYN-C00475,Aravalli Packaging & Co,entity,,India,Chennai,Trade finance
+SYN-C00476,Aarav Verma,individual,1991-09-20,India,Patna,NRI
+SYN-C00477,Ravi Chandra Yadav,individual,1962-11-28,India,Jaipur,Retail
+SYN-C00478,Neha Kumar Ghosh,individual,1979-09-23,India,Kochi,Retail
+SYN-C00479,Shahi Omid Abded Abed,individual,1983-10-10,Iran,Hyderabad,Retail
+SYN-C00480,Kwai-wah Li,individual,1964-10-21,China,Ahmedabad,Retail
+SYN-C00481,Meena Chauhan,individual,1993-08-26,India,Srinagar,NRI
+SYN-C00482,Nasreen Mishra,individual,1999-05-06,India,Indore,NRI
+SYN-C00483,Hannibal Muammar Qadhafi,individual,1988-02-15,India,Lucknow,NRI
+SYN-C00484,Adulhai Motmaen,individual,1973-11-10,Afghanistan,Bhubaneswar,Small business
+SYN-C00485,Anil Prasad Kulkarni,individual,1996-03-02,India,Amritsar,Retail
+SYN-C00486,Aravalli Steel Ltd,entity,,India,Coimbatore,Trade finance
+SYN-C00487,Sunil Mohan Hegde,individual,1976-03-22,India,Kochi,Small business
+SYN-C00488,Rohit Devi Shah,individual,1983-08-28,India,Kolkata,Small business
+SYN-C00489,Hao Mingjin,individual,1956-02-01,Not known,Amritsar,NRI
+SYN-C00490,Yamini Kumar Ghosh,individual,2001-02-10,India,Indore,Retail
+SYN-C00491,Mohammed Rani Patil,individual,1973-06-05,India,Indore,Retail
+SYN-C00492,Sunil Rani Nair,individual,1988-07-27,India,Delhi,Retail
+SYN-C00493,Ayesha Rao,individual,1971-02-08,India,Indore,Retail
+SYN-C00494,Harish Chandra Banerjee,individual,1979-03-20,India,Kochi,Small business
+SYN-C00495,Salma Kumar Thapa,individual,1981-02-13,India,Lucknow,Retail
+SYN-C00496,Zainab Kumar Varghese,individual,2000-12-03,India,Amritsar,Retail
+SYN-C00497,Harpreet Bai Rao,individual,1959-03-01,India,Srinagar,Retail
+SYN-C00498,Vindhya Pharma LLP,entity,,India,Guwahati,MSME
+SYN-C00499,Thomas Kumar Pillai,individual,1958-07-13,India,Ahmedabad,Retail
+SYN-C00500,Samson Alina,individual,1964-06-09,India,Coimbatore,Retail
+SYN-C00501,Shahzod Bhatti Network *****,entity,,Not known,Mumbai,Trade finance
+SYN-C00502,Ahmad Bhai,individual,,Not known,Jaipur,Retail
+SYN-C00503,Swati Prasad Gill,individual,1958-12-23,India,Indore,Retail
+SYN-C00504,Harish Rani Verma,individual,1989-04-28,India,Lucknow,Small business
+SYN-C00505,Nikhil Devi Thapa,individual,1982-12-14,India,Coimbatore,Retail
+SYN-C00506,Meena Singh Patil,individual,1975-03-25,India,Lucknow,Retail
+SYN-C00507,Sundaram Fintech Services Enterprises,entity,,India,Patna,MSME
+SYN-C00508,Biju Valeryevich,individual,1956-08-26,India,Amritsar,Retail
+SYN-C00509,Tenzin Chandra Pathan,individual,1994-08-18,India,Chennai,Retail
+SYN-C00510,Shakoor Abdul Hafiz,individual,,Not known,Hyderabad,Retail
+SYN-C00511,Ganzhou Guangwei International Trade Co Ltd,entity,,Not known,Guwahati,Trade finance
+SYN-C00512,Sa'd Ab-dal-majid Al-faisal Al-tikriti,individual,1944-10-01,Iraq,Patna,Retail
+SYN-C00513,Anil Ali Kulkarni,individual,1996-11-16,India,Mumbai,Retail
+SYN-C00514,Gurpreet Bai Mehta,individual,1992-05-07,India,Hyderabad,NRI
+SYN-C00515,Mohammed Devi Sen,individual,1990-12-01,India,Amritsar,Retail
+SYN-C00516,Asha Al-sahraoui,individual,1970-06-27,India,Hyderabad,Retail
+SYN-C00517,Shakti Agro LLP,entity,,India,Kolkata,Corporate
+SYN-C00518,Usha Rao,individual,1975-02-15,India,Amritsar,Retail
+SYN-C00519,Manpreet Hegde,individual,1962-03-01,India,Bhubaneswar,Retail
+SYN-C00520,Maria Fernandes,individual,1977-03-13,India,Bengaluru,Retail
+SYN-C00521,Konark Infotech Enterprises,entity,,India,Mumbai,MSME
+SYN-C00522,Coromandel Traders Enterprises,entity,,India,Delhi,Trade finance
+SYN-C00523,Rajesh Pathan,individual,1987-05-20,India,Guwahati,Retail
+SYN-C00524,Suresh Kumar Shaikh,individual,1993-05-26,India,Mumbai,Retail
+SYN-C00525,Trident Traders Private Limited,entity,,India,Jaipur,Corporate
+SYN-C00526,Ibrahim Athar,individual,1992-02-04,India,Srinagar,Retail
+SYN-C00527,Al-duri Ibrahim Izzat,individual,1942-09-08,Iraq,Lucknow,Retail
+SYN-C00528,Tariq Hegde,individual,1997-01-12,India,Coimbatore,Small business
+SYN-C00529,Javed Rao,individual,1984-10-12,India,Srinagar,Retail
+SYN-C00530,Everest Steel Private Limited,entity,,India,Chennai,Trade finance
+SYN-C00531,Asha Mohan Ghosh,individual,1992-10-11,India,Ahmedabad,Retail
+SYN-C00532,Shabana Prasad Thapa,individual,1962-08-05,India,Jaipur,NRI
+SYN-C00533,Shabana Ali Kulkarni,individual,1958-07-10,India,Bengaluru,Retail
+SYN-C00534,Manoj Kumar Banerjee,individual,1956-01-09,India,Amritsar,NRI
+SYN-C00535,Al-absi Amru,individual,1979-07-11,Not known,Bengaluru,Retail
+SYN-C00536,Abu Ras Marwan Mohammed,individual,1944-10-13,India,Patna,NRI
+SYN-C00537,Javed Lal Varghese,individual,1971-07-19,India,Patna,Small business
+SYN-C00538,Divya Banerjee,individual,1966-01-23,India,Guwahati,Small business
+SYN-C00539,Aditi Gerardo,individual,1964-06-06,India,Kolkata,Small business
+SYN-C00540,Ananya Pannun,individual,1983-09-17,India,Patna,Retail
+SYN-C00541,Manpreet Rani Yadav,individual,1981-11-19,India,Kochi,Small business
+SYN-C00542,Arjun Agarwal,individual,1979-12-26,India,Bengaluru,Retail
+SYN-C00543,Shreya Sen,individual,1998-01-18,India,Pune,NRI
+SYN-C00544,Rafiq Bai Das,individual,1957-09-20,India,Jaipur,Small business
+SYN-C00545,Vindhya Infotech Enterprises,entity,,India,Ahmedabad,Corporate
+SYN-C00546,Ritu Kumar Bose,individual,1997-09-05,India,Kolkata,Retail
+SYN-C00547,Vikram Mathew,individual,1987-11-28,India,Kolkata,Retail
+SYN-C00548,Sunil Lal Saxena,individual,1988-06-04,India,Lucknow,Small business
+SYN-C00549,Tgahipour Reza,individual,1957-09-27,Not known,Ahmedabad,Retail
+SYN-C00550,Sun Siddong,individual,1976-02-02,Not known,Mumbai,Retail
+SYN-C00551,Ghazy Al-mazidih,individual,1974-11-19,Syrian Arab Republic,Lucknow,Small business
+SYN-C00552,Mussadiq Mohammmid,individual,,Not known,Jaipur,Retail
+SYN-C00553,Esha Mahmoud,individual,1993-04-26,India,Patna,Small business
+SYN-C00554,Divya Bai Tiwari,individual,1976-11-25,India,Indore,Retail
+SYN-C00555,Ananya Bai Naidu,individual,1969-03-27,India,Mumbai,Small business
+SYN-C00556,Nazimovna Firuza Kerimova,individual,1967-08-24,Russia,Bhubaneswar,Retail
+SYN-C00557,Lotus Pharma Ltd,entity,,India,Chennai,Corporate
+SYN-C00558,Stepnyanski Elevator Oao Trading LLC,entity,,Not known,Kochi,Trade finance
+SYN-C00559,Narmada Fintech Services LLP,entity,,India,Amritsar,Trade finance
+SYN-C00560,Anil Yakovlevich,individual,1994-12-07,India,Mumbai,NRI
+SYN-C00561,Gurpreet Prasad Siddiqui,individual,1983-10-06,India,Delhi,Retail
