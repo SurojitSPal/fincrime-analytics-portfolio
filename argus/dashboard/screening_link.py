@@ -87,4 +87,7 @@ def render(sb) -> None:
             else:
                 st.rerun()
     d = lists_date()
-    box.caption(f"Lists: {d}." if d else "Lists not downloaded yet: run argus\\screening\\fetch_lists.py.")
+    if (SCR_DIR / "data" / ".update.lock").exists():
+        box.caption("Updating the lists in the background...")
+    box.caption(f"Lists: {d}. They refresh when ARGUS starts if over 24 hours old." if d
+                else "Lists not downloaded yet: press Update lists now on the Lists tab.")

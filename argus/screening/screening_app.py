@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import json
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,6 +25,7 @@ sys.path.insert(0, str(HERE))
 import analysis as A  # noqa: E402
 import customers as C  # noqa: E402
 import matcher as M  # noqa: E402
+import update_lists as U  # noqa: E402
 
 DATA = HERE / "data"
 REVIEW_LOG = DATA / "review_log.csv"
@@ -167,9 +169,13 @@ watch, cust, ans, lp, src = load_all(stamp)
 S = settings()
 sb.markdown("---")
 sb.markdown(f"**Live threshold:** {S['threshold']}  \n**Date-of-birth check:** {'on' if S['use_dob_check'] else 'off'}")
+age_h = U.lists_age_hours()
 if src:
-    sb.caption(f"Lists downloaded {src.get('snapshot_utc', '')[:10]} from official sites. Sandbox: synthetic customers, "
-               "never filed or frozen.")
+    age_txt = "" if age_h is None else (f" ({age_h:.0f} h ago)" if age_h < 48 else f" ({age_h / 24:.0f} days ago)")
+    sb.caption(f"Lists downloaded {src.get('snapshot_utc', '')[:16].replace('T', ' ')} UTC{age_txt} from official sites. "
+               "Sandbox: synthetic customers, never filed or frozen.")
+if U.running():
+    sb.info("Updating the lists in the background...")
 lists_here = [k for k in LIST_NAMES if k in set(watch["list"])]
 
 # ------------------------------------------------------------------ Lists
@@ -178,6 +184,35 @@ if tab == "lists":
     say("The public lists, exactly as downloaded from the official sites, with the date and a fingerprint (SHA-256) "
         "of each file, so anyone can check which version was screened. Names are real public designations; "
         "the customers screened against them are synthetic.")
+    u1, u2 = st.columns([1, 3])
+    if U.running():
+        u1.button("🔄 Update running...", disabled=True, width="stretch")
+        u2.info("An update is running (started by ARGUS at start-up or by this button). Refresh the page in a minute.")
+    elif u1.button("🔄 Update lists now", type="primary", width="stretch",
+                   help="Downloads all five lists again from the official sites, then re-screens the same customers."):
+        with st.spinner("Downloading the five lists and re-screening (about 1 to 2 minutes)..."):
+            r = subprocess.run([sys.executable, "update_lists.py"], cwd=HERE, capture_output=True, text=True, timeout=1500)
+        st.session_state["upd"] = (r.returncode, (r.stdout or "")[-5000:] + (r.stderr or "")[-1500:])
+        st.cache_data.clear()
+        st.cache_resource.clear()
+        st.rerun()
+    u2.caption("The lists update automatically each time ARGUS starts, if they are more than 24 hours old, and "
+               "whenever you press this button. If a download fails or a list looks incomplete, the previous lists are "
+               "kept and nothing is re-screened.")
+    if "upd" in st.session_state:
+        code, out = st.session_state["upd"]
+        (st.success if code == 0 else st.warning)("Lists updated and customers re-screened." if code == 0 else
+                                                   "The lists were not updated; the previous lists are still in use. Details below.")
+        with st.expander("Update output"):
+            st.code(out or "(no output)")
+    att_p = DATA / "last_update_attempt.json"
+    if att_p.exists():
+        att = json.loads(att_p.read_text(encoding="utf-8"))
+        if not att.get("replaced", True):
+            st.warning(f"Last update attempt ({att.get('attempt_utc', '')[:16].replace('T', ' ')} UTC) kept the previous "
+                       f"lists: {'; '.join(att.get('reasons', []))}.")
+    if age_h is not None and age_h > 24 * 7:
+        st.warning(f"The lists in use are {age_h / 24:.0f} days old. Press Update lists now.")
     cols = st.columns(max(len(lists_here), 1))
     colours = [T.CYAN, T.CORAL, T.GOLD, T.MINT, T.VIOLET]
     for col, L, colr in zip(cols, lists_here, colours):
@@ -185,15 +220,17 @@ if tab == "lists":
         kpi(col, LIST_NAMES[L], f"{part['list_ref'].nunique():,}", f"entries · {len(part):,} names incl. aliases", colr)
     rows = []
     for s in src.get("sources", []):
+        ch = s.get("changes") or {}
         rows.append({"List": s.get("source", ""), "Read OK": "yes" if s.get("ok") and s.get("names") else "NO",
                      "Entries": s.get("entries", 0), "Names": s.get("names", 0),
-                     "List's own date": s.get("list_date", ""), "Downloaded (UTC)": s.get("downloaded_utc", ""),
+                     "New since last update": ch.get("entries_added", ""), "Removed": ch.get("entries_removed", ""),
+                     "List's own date": s.get("list_date", ""), "Last updated (UTC)": (s.get("downloaded_utc") or "")[:16].replace("T", " "),
                      "Address": s.get("url", ""), "Served from": s.get("final_host", ""), "SHA-256 (first 16)": (s.get("sha256") or "")[:16],
                      "Problem": s.get("error", "")})
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption(f"Snapshot {src.get('snapshot_utc', '')} · {src.get('names', len(watch)):,} names · "
-               f"{src.get('snapshot_mb', '')} MB. Refresh: run `python fetch_lists.py` then `python build_screening.py`.")
+               f"{src.get('snapshot_mb', '')} MB. Refresh: press Update lists now (or run `python update_lists.py`).")
     st.subheader("Screen one name")
     logic("Type any name to see how the matcher scores it against every list, at the floor of "
           f"{S['floor']}. Use it to test a spelling you are unsure of. Nothing is saved.")

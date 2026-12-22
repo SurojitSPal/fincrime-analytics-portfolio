@@ -1,6 +1,9 @@
 """Build the screening sandbox from the list snapshot.
 
 Run from argus/screening (after fetch_lists.py):   python build_screening.py
+                                                   python build_screening.py --new-customers   (fresh customer set)
+Like a bank, the customers stay the same when the lists are updated: an existing customers.csv is kept and simply
+re-screened. If a true match's list entry has been removed (delisted), its answer becomes "no match".
 Writes:
 - data/customers.csv         synthetic customers (SYN-C00001 ...), checked by the synthetic-only guard
 - data/answer_key.csv        which customers are true matches, and to which list entry (hidden in the app until you decide)
@@ -58,20 +61,42 @@ def screen(customers: pd.DataFrame, answer: pd.DataFrame, watch: pd.DataFrame, s
     return pd.DataFrame(rows, columns=PAIR_COLS)
 
 
-def main(seed: int = 2026) -> int:
+def keep_customers(watch: pd.DataFrame):
+    """Existing customers and answer key, with delisted true matches turned into 'no match'; None if absent."""
+    cpath, apath = DATA / "customers.csv", DATA / "answer_key.csv"
+    if not (cpath.exists() and apath.exists()):
+        return None
+    customers = pd.read_csv(cpath, dtype=str, keep_default_na=False)
+    answer = pd.read_csv(apath, dtype=str, keep_default_na=False)
+    C.assert_synthetic(customers)
+    refs = set(zip(watch["list"], watch["list_ref"]))
+    gone = (answer["truth"] == "match") & ~pd.Series([(l, r) in refs for l, r in zip(answer["true_list"], answer["true_ref"])],
+                                                     index=answer.index)
+    if gone.any():
+        answer.loc[gone, "truth"] = "no match"
+        answer.loc[gone, "case_type"] = answer.loc[gone, "case_type"] + " (delisted)"
+        print(f"{int(gone.sum())} true match(es) are no longer on their list (delisted): now 'no match'.")
+    return customers, answer
+
+
+def main(seed: int = 2026, new_customers: bool = False) -> int:
     if not WATCHLIST.exists():
         print("No list snapshot yet. Run:  python fetch_lists.py")
         return 1
     t0 = time.time()
     settings = M.load_settings()
     watch = load_watchlist()
-    customers, answer = C.build(watch, seed=seed)
+    kept = None if new_customers else keep_customers(watch)
+    customers, answer = kept if kept is not None else C.build(watch, seed=seed)
+    print("Kept the existing synthetic customers; re-screening them." if kept is not None else "Built a new synthetic customer set.")
     pairs = screen(customers, answer, watch, settings)
     DATA.mkdir(exist_ok=True)
     customers.to_csv(DATA / "customers.csv", index=False)
     answer.to_csv(DATA / "answer_key.csv", index=False)
     pairs.to_csv(DATA / "screening_pairs.csv", index=False)
+    srcs = json.loads((DATA / "sources.json").read_text(encoding="utf-8")) if (DATA / "sources.json").exists() else {}
     log = {"built_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "seed": seed,
+           "lists_snapshot_utc": srcs.get("snapshot_utc", ""), "customers_kept": kept is not None,
            "customers": len(customers), "true_matches": int((answer["truth"] == "match").sum()),
            "pairs_at_or_above_floor": int((pairs["score"] >= settings["floor"]).sum()),
            "list_names": len(watch), "lists": watch.groupby("list").size().to_dict(),
@@ -83,4 +108,4 @@ def main(seed: int = 2026) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(new_customers="--new-customers" in sys.argv))

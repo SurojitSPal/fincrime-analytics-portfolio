@@ -31,13 +31,21 @@ It opens from the boxed **🛡️ Sanctions screening** section at the top of th
 
 About 560 customers: clean people and companies (made-up Indian names), **namesakes** (same name as a listed person, different birth year: not a match), **shared-word lookalikes** (not a match), and listed parties in disguise: spelling slips, swapped order, dropped middle name, transliteration, an alias, an initial, two changes at once, a company with "Pvt Ltd" added, plus a few exact copies. A guard refuses any customer file whose IDs are not `SYN-C…`, that carries NCRP or account columns, or that holds long numbers.
 
+## When the lists update
+
+- **Automatically when ARGUS starts:** `ARGUS_Dashboard.bat` (and `ARGUS_Screening.bat`) checks the age of the lists in use. If they are more than 24 hours old, it downloads all five again in a minimised window and re-screens the same customers, while the dashboard opens as usual. There is no fixed-time scheduled job.
+- **On demand:** press **🔄 Update lists now** on the Lists tab, or run `python update_lists.py`.
+- **Safety rule:** the new lists replace the old ones only if every list that loaded last time loads again (UN and OFAC SDN always), and no list shrinks by more than 20%. Otherwise the previous lists stay in use, nothing is re-screened, and the Lists tab shows why. After a failed try, the start-up check waits 3 hours before trying again.
+- **What changed:** the Lists tab shows each list's last-updated time and the entries added and removed since the previous update. The customers stay the same across updates; a true match whose entry is delisted becomes "no match".
+- An update changes the snapshot files in `data/`, so GitHub Desktop shows them as changed. They are public lists and can be committed with your next Argus change.
+
 ## Run it
 
 From Anaconda Prompt, in `argus\screening`:
 
 ```
-python fetch_lists.py        # downloads the public lists (needs internet)
-python build_screening.py    # makes the synthetic customers and screens them
+python update_lists.py       # downloads the five public lists (needs internet) and screens the customers
+                             # (the same as: python fetch_lists.py, then python build_screening.py)
 python check_screening.py    # 8 checks, including the real-data check
 python -m pytest tests -q    # unit tests (no internet needed)
 ```
@@ -51,6 +59,7 @@ Then double-click `ARGUS_Screening.bat`, or start the ARGUS dashboard and use th
 | `fetch_lists.py` | Downloads and reads the UN XML, OFAC CSVs and MHA pages and PDF; writes `data/watchlist.csv.gz` and `data/sources.json` |
 | `customers.py` | Synthetic customers, answer key and the synthetic-only guard |
 | `matcher.py` | Name cleaning, scoring, date-of-birth check, blocking |
+| `update_lists.py` | Download and re-screen in one step; used at ARGUS start-up (if lists are over 24 hours old) and by the Update lists now button |
 | `build_screening.py` | Screens every customer; writes `data/customers.csv`, `answer_key.csv`, `screening_pairs.csv`, `build_log.json` |
 | `analysis.py` | Threshold trade-off and reviewer results |
 | `screening_app.py` | The five-tab app |

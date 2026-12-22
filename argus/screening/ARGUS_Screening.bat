@@ -39,6 +39,8 @@ if errorlevel 1 (
   exit /b 1
 )
 
+rem Refresh the lists in the background if they are more than 24 hours old (keeps the old lists if a download fails)
+start "ARGUS list update" /min cmd /c ""%ACT%" base && python update_lists.py --if-older-than 24"
 start "ARGUS screening server" /min cmd /c ""%ACT%" base && streamlit run screening_app.py --server.port 8768 --server.address 127.0.0.1 --server.headless true"
 echo Starting ARGUS Sanctions screening... (about 10 seconds)
 ping -n 11 127.0.0.1 >nul

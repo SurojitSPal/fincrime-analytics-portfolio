@@ -2,3 +2,7 @@
 data/raw/
 # Your review decisions are local work, not part of the repo
 data/review_log.csv
+# The latest update attempt (kept locally; the snapshot in use is described by sources.json)
+data/last_update_attempt.json
+data/.update.lock
+data/update_log.txt

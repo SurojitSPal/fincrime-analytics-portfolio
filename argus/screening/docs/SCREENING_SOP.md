@@ -4,7 +4,7 @@
 |---|---|
 | Document | SOP for the ARGUS Sanctions screening add-on |
 | Owner | Surojit S Pal (design, settings and procedure) |
-| Version | 1.0, December 2026 |
+| Version | 1.1, December 2026 (automatic list refresh at start-up) |
 | Scope | Name screening of synthetic customers against the UN, OFAC and India UAPA lists, alert review, threshold tuning |
 | Status | Sandbox for learning and demonstration. Not live screening. Customers are synthetic; list names are real public designations. |
 
@@ -30,21 +30,20 @@ This SOP sets out, step by step, how to run the screening portal: refresh the li
 
 ## 4. Step 1: refresh the lists
 
-Do this when you start a screening cycle, and whenever a list is updated (the UN and OFAC lists change often; MHA adds names by notification).
+The lists refresh by themselves each time ARGUS starts, if the lists in use are more than 24 hours old (a minimised "ARGUS list update" window does it while the dashboard opens). Refresh them by hand at the start of a screening cycle, or whenever a list is updated (the UN and OFAC lists change often; MHA adds names by notification).
 
-1. Open Anaconda Prompt and go to `argus\screening`.
-2. Run `python fetch_lists.py`. Each list prints **OK** or **FAIL**, with entries and names read.
-3. Open the **📋 Lists** tab and confirm for every list: *Read OK* is yes, the entry count is in line with the last run, the list's own date is recent, and a fingerprint (SHA-256) is shown.
-4. If a list shows **NO** or a count far below the last run, do not screen on it. Note the problem shown, try again later, and record the gap.
-5. Keep the printout or a screenshot of the Lists tab as evidence of which list version was used.
+1. Open the **📋 Lists** tab and press **🔄 Update lists now**. (Or, in Anaconda Prompt in `argus\screening`, run `python update_lists.py`.) It takes one to two minutes.
+2. Confirm for every list: *Read OK* is yes, *Last updated* is today, the entry count is in line with the last run, and a fingerprint (SHA-256) is shown. Read *New since last update* and *Removed*: new designations are the names most worth re-screening against.
+3. If a warning says the previous lists were kept, do not treat the lists as current. Read the reason (a list that failed to download, or one that shrank by more than 20%), try again later, and record the gap.
+4. Keep a screenshot of the Lists tab as evidence of which list version was used.
 
 **Control:** never screen against a list you have not seen load correctly. A silent partial download is the classic way a match is missed.
 
 ## 5. Step 2: screen the customers
 
-1. Run `python build_screening.py`. It builds the synthetic customers (or rebuilds them on the new list) and screens every customer against every list.
+1. Step 1 already re-screened the same customers against the new lists. To screen again without downloading, run `python build_screening.py` (add `--new-customers` for a fresh synthetic set).
 2. Run `python check_screening.py`. All checks must pass; read any WARN line.
-3. Refresh the portal page.
+3. Refresh the portal page. A customer whose true list entry was delisted is now marked "no match" in the answer key.
 
 In a bank this step is the batch re-screen of the whole customer base after a list update, plus real-time screening at onboarding and on payments. The sandbox runs one batch.
 
@@ -116,6 +115,7 @@ Open **🔎 Alert review**. Work the **Open** view from the top (highest score f
 |---|---|---|
 | List versions screened | `data/sources.json` (address, download time, SHA-256) | In the repo with each snapshot |
 | Raw list files | `data/raw/<date>/` | On the laptop only |
+| Update attempts | `data/update_log.txt`, `data/last_update_attempt.json` | On the laptop only |
 | Review decisions | `data/review_log.csv` | On the laptop only (download from Results) |
 | Threshold changes | `config/threshold_log.csv` | In the repo |
 | Settings | `config/settings.json` | In the repo |
@@ -124,8 +124,8 @@ Open **🔎 Alert review**. Work the **Open** view from the top (highest score f
 
 | Problem | What to do |
 |---|---|
-| The portal says lists or customers are not built | Run `python fetch_lists.py`, then `python build_screening.py`, then refresh |
-| A list shows FAIL | Check the internet connection and run `fetch_lists.py` again later. The MHA site changes its layout now and then; the error in `data/sources.json` says what failed |
+| The portal says lists or customers are not built | Run `python update_lists.py`, then refresh |
+| A list shows FAIL, or the Lists tab says the previous lists were kept | Check the internet connection and press Update lists now again later. The start-up check retries after 3 hours. The MHA site changes its layout now and then; the error in `data/sources.json` says what failed |
 | `check_screening.py` fails the real-data check | A file under `argus/` looks like NCRP or bank data. Remove it from the commit; never commit it |
 | The sidebar box shows Start, and Start fails | Double-click `argus\screening\ARGUS_Screening.bat` |
 | Port 8768 is busy | Close the minimised "ARGUS screening server" window and start again |

@@ -241,7 +241,7 @@ def screen_one(name: str, party_type: str, dob, idx: ListIndex, norm: Normaliser
     floor = settings.get("floor", 70) if floor is None else floor
     ctoks = norm.tokens(name, party_type)
     best: dict[tuple, dict] = {}
-    for i in idx.candidates(ctoks):
+    for i in sorted(idx.candidates(ctoks)):   # sorted: same result every run when two names tie
         r = idx.rows[i]
         if party_type != r.get("party_type", "individual") and r.get("party_type") in ("individual", "entity"):
             continue  # a person is not screened against a company name, and the other way round

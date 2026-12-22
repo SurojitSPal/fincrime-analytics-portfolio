@@ -78,6 +78,10 @@ netstat -ano | findstr ":8767 " | findstr LISTENING >nul
 if errorlevel 1 if exist "%CD%\..\scenario_lab\review_desk_app.py" (
   start "ARGUS review desk server" /min /d "%CD%\..\scenario_lab" cmd /c ""%ACT%" base && streamlit run review_desk_app.py --server.port 8767 --server.address 127.0.0.1 --server.headless true"
 )
+rem Refresh the sanctions lists in the background if they are more than 24 hours old (keeps the old lists if a download fails)
+if exist "%CD%\..\screening\update_lists.py" (
+  start "ARGUS list update" /min /d "%CD%\..\screening" cmd /c ""%ACT%" base && python update_lists.py --if-older-than 24"
+)
 rem Also start Sanctions screening (public UN, OFAC and UAPA lists against synthetic customers) for the sidebar box
 netstat -ano | findstr ":8768 " | findstr LISTENING >nul
 if errorlevel 1 if exist "%CD%\..\screening\screening_app.py" (

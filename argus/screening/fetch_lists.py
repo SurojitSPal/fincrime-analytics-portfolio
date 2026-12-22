@@ -14,7 +14,16 @@ Output:
 - data/raw/<date>/...            the files exactly as downloaded (kept on your laptop only, never committed)
 - data/watchlist.csv.gz          one row per name (primary names and aliases), all lists together
 - data/sources.json              for each source: address, download time (UTC), size, SHA-256 fingerprint,
-                                 entries and names read, the list's own date where it gives one, and any error
+                                 entries and names read, the list's own date where it gives one, any error, and
+                                 what changed since the last snapshot (entries added and removed)
+- data/last_update_attempt.json  the latest attempt, also when it was refused
+
+When the lists update: only when this script runs (from Anaconda Prompt, or the "Update lists now" button on the
+Lists tab of the screening app). There is no automatic daily update.
+
+Safety rule (never screen on a partial list): the new snapshot replaces the old one only if every list that loaded
+last time loads again, UN and OFAC SDN are among them, and no list shrinks by more than 20% of its entries.
+Otherwise the old snapshot is kept, nothing is re-screened, and the reason is printed.
 
 The names are real public designations. The customers they are screened against are synthetic (see customers.py).
 """
@@ -25,6 +34,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -307,6 +317,52 @@ def uapa_org_rows(names: list[str], start: int = 1) -> list[dict]:
 
 
 # ------------------------------------------------------------------ snapshot
+CORE = ("UN", "OFAC-SDN")
+MAX_SHRINK = 0.20
+
+
+def previous_snapshot() -> tuple[dict, dict]:
+    """(sources.json of the snapshot in use, {list: set of entry refs}) or ({}, {}) if there is none."""
+    if not (SOURCES.exists() and WATCHLIST.exists()):
+        return {}, {}
+    try:
+        prev = json.loads(SOURCES.read_text(encoding="utf-8"))
+        refs: dict[str, set] = {}
+        with gzip.open(WATCHLIST, "rt", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                refs.setdefault(r["list"], set()).add(r["list_ref"])
+        return prev, refs
+    except Exception:
+        return {}, {}
+
+
+def safe_to_replace(rows: list[dict], sources: list[dict], prev: dict, prev_refs: dict) -> tuple[bool, list[str]]:
+    """The rule in the module note. Returns (ok, reasons it is not)."""
+    ok_now = {s["list"] for s in sources if s.get("ok") and s.get("names")}
+    reasons = [f"{L} did not load" for L in CORE if L not in ok_now]
+    was_ok = {s["list"] for s in prev.get("sources", []) if s.get("ok") and s.get("names")}
+    reasons += [f"{L} loaded last time but not now" for L in sorted(was_ok - ok_now) if L not in CORE]
+    new_refs: dict[str, set] = {}
+    for r in rows:
+        new_refs.setdefault(r["list"], set()).add(str(r["list_ref"]))
+    for L, old in prev_refs.items():
+        if L in ok_now and old and len(new_refs.get(L, ())) < (1 - MAX_SHRINK) * len(old):
+            reasons.append(f"{L} shrank from {len(old):,} to {len(new_refs.get(L, ())):,} entries")
+    return not reasons, reasons
+
+
+def note_changes(rows: list[dict], sources: list[dict], prev_refs: dict) -> None:
+    """Add to each source the entries added and removed since the snapshot it replaces."""
+    new_refs: dict[str, set] = {}
+    for r in rows:
+        new_refs.setdefault(r["list"], set()).add(str(r["list_ref"]))
+    for s in sources:
+        L = s["list"]
+        if L in prev_refs and s.get("ok"):
+            s["changes"] = {"entries_added": len(new_refs.get(L, set()) - prev_refs[L]),
+                            "entries_removed": len(prev_refs[L] - new_refs.get(L, set()))}
+
+
 def write_snapshot(rows: list[dict], sources: list[dict]) -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     seen, clean = set(), []
@@ -320,13 +376,17 @@ def write_snapshot(rows: list[dict], sources: list[dict]) -> None:
     w = csv.DictWriter(buf, fieldnames=COLUMNS)
     w.writeheader()
     w.writerows(clean)
-    with gzip.GzipFile(WATCHLIST, "wb", mtime=0) as fh:
+    tmp = WATCHLIST.with_suffix(".tmp")
+    with gzip.GzipFile(tmp, "wb", mtime=0) as fh:
         fh.write(buf.getvalue().encode("utf-8"))
+    os.replace(tmp, WATCHLIST)          # swap in one step, so the app never reads a half-written file
     out = {"snapshot_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "names": len(clean), "snapshot_mb": round(WATCHLIST.stat().st_size / 1e6, 2),
            "note": "Public lists from official sites. Names are real designations; customers screened against them are synthetic.",
            "sources": [{k: v for k, v in s.items() if not k.startswith("_")} for s in sources]}
-    SOURCES.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    tmp = SOURCES.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    os.replace(tmp, SOURCES)
 
 
 def main() -> int:
@@ -410,16 +470,32 @@ def main() -> int:
         main_rec["error"] = "; ".join(x.get("error", "") for x in org_recs if x.get("error")) or "no organisations read"
     note("MHA UAPA First Schedule (organisations)", "UAPA-ORG", main_rec, len(org_names), len(r))
 
+    attempt = {"attempt_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+               "sources": [{k: v for k, v in s.items() if not k.startswith("_")} for s in sources]}
     if not rows:
-        print("Nothing was downloaded. Check the internet connection and try again. No snapshot written.")
+        attempt.update(replaced=False, reasons=["nothing was downloaded"])
+        (DATA / "last_update_attempt.json").write_text(json.dumps(attempt, indent=2), encoding="utf-8")
+        print("Nothing was downloaded. Check the internet connection and try again. The old snapshot is kept.")
         return 1
+    prev, prev_refs = previous_snapshot()
+    ok, reasons = safe_to_replace(rows, sources, prev, prev_refs)
+    attempt.update(replaced=ok, reasons=reasons)
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / "last_update_attempt.json").write_text(json.dumps(attempt, indent=2), encoding="utf-8")
+    if not ok:
+        print("\nKEPT THE OLD SNAPSHOT (never screen on a partial list): " + "; ".join(reasons))
+        return 2
+    note_changes(rows, sources, prev_refs)
+    for s in sources:
+        if s.get("changes"):
+            c = s["changes"]
+            print(f"     {s['list']:<10} since last snapshot: +{c['entries_added']} entries, -{c['entries_removed']}")
     write_snapshot(rows, sources)
     mb = WATCHLIST.stat().st_size / 1e6
     print(f"\nSnapshot: {len(rows):,} names -> data/watchlist.csv.gz ({mb:.1f} MB); sources -> data/sources.json")
     if mb > MAX_SNAPSHOT_MB:
         print(f"WARNING: snapshot is over {MAX_SNAPSHOT_MB} MB; too heavy for the public repo.")
-    core_ok = all(any(s["list"] == L and s.get("ok") and s.get("names") for s in sources) for L in ("UN", "OFAC-SDN"))
-    return 0 if core_ok else 2
+    return 0
 
 
 if __name__ == "__main__":

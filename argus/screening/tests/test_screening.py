@@ -177,3 +177,60 @@ def test_app_opens_on_every_tab():
         at.query_params["tab"] = tab
         at.run()
         assert not at.exception, (tab, at.exception)
+
+
+# ------------------------------------------------------------------ list updates
+def _rows(list_code, n):
+    return [dict(list=list_code, list_ref=f"{list_code}-{i}", name=f"N {i}") for i in range(n)]
+
+
+def test_update_keeps_old_lists_when_a_list_fails_or_shrinks():
+    prev = {"sources": [{"list": L, "ok": True, "names": 10} for L in ("UN", "OFAC-SDN", "UAPA-IND")]}
+    prev_refs = {"UN": {f"UN-{i}" for i in range(100)}, "OFAC-SDN": {f"OFAC-SDN-{i}" for i in range(100)},
+                 "UAPA-IND": {f"UAPA-IND-{i}" for i in range(80)}}
+    good = [{"list": L, "ok": True, "names": 10} for L in ("UN", "OFAC-SDN", "UAPA-IND")]
+    rows = _rows("UN", 101) + _rows("OFAC-SDN", 100) + _rows("UAPA-IND", 80)
+    assert F.safe_to_replace(rows, good, prev, prev_refs)[0]
+    no_uapa = [s for s in good if s["list"] != "UAPA-IND"] + [{"list": "UAPA-IND", "ok": False, "names": 0}]
+    ok, why = F.safe_to_replace(_rows("UN", 101) + _rows("OFAC-SDN", 100), no_uapa, prev, prev_refs)
+    assert not ok and "UAPA-IND loaded last time but not now" in why
+    ok, why = F.safe_to_replace(_rows("UN", 50) + _rows("OFAC-SDN", 100) + _rows("UAPA-IND", 80), good, prev, prev_refs)
+    assert not ok and "UN shrank" in why[0]
+    no_un = [{"list": "UN", "ok": False, "names": 0}] + good[1:]
+    assert not F.safe_to_replace(rows, no_un, {}, {})[0]          # UN and OFAC SDN are always needed
+
+
+def test_changes_since_last_snapshot():
+    src = [{"list": "UN", "ok": True}]
+    F.note_changes(_rows("UN", 12), src, {"UN": {f"UN-{i}" for i in range(2, 14)}})
+    assert src[0]["changes"] == {"entries_added": 2, "entries_removed": 2}
+
+
+def test_start_up_check_only_when_lists_are_old(tmp_path, monkeypatch):
+    import json as _j
+    import update_lists as U
+    from datetime import datetime, timedelta, timezone
+    monkeypatch.setattr(U, "SOURCES", tmp_path / "sources.json")
+    monkeypatch.setattr(U, "ATTEMPT", tmp_path / "attempt.json")
+    now = datetime.now(timezone.utc)
+    U.SOURCES.write_text(_j.dumps({"snapshot_utc": (now - timedelta(hours=5)).isoformat()}))
+    assert not U.due(24)[0]
+    U.SOURCES.write_text(_j.dumps({"snapshot_utc": (now - timedelta(hours=30)).isoformat()}))
+    assert U.due(24)[0]
+    U.ATTEMPT.write_text(_j.dumps({"attempt_utc": (now - timedelta(hours=1)).isoformat()}))
+    assert not U.due(24)[0]                                       # a failed try an hour ago: wait before retrying
+
+
+def test_delisted_true_match_becomes_no_match(tmp_path, monkeypatch):
+    watch = _tiny_watch()
+    cust, ans = C.build(watch, seed=7, mix=dict(clean_person=10, clean_company=2, namesake=1, shared_word=1,
+                                                variant_person=3, exact_person=1, variant_company=1, exact_company=1))
+    monkeypatch.setattr(B, "DATA", tmp_path)
+    cust.to_csv(tmp_path / "customers.csv", index=False)
+    ans.to_csv(tmp_path / "answer_key.csv", index=False)
+    gone = ans[ans["truth"] == "match"].iloc[0]
+    smaller = watch[~((watch["list"] == gone["true_list"]) & (watch["list_ref"] == gone["true_ref"]))]
+    c2, a2 = B.keep_customers(smaller)
+    assert c2.equals(cust)
+    row = a2[a2["customer_id"] == gone["customer_id"]].iloc[0]
+    assert row["truth"] == "no match" and row["case_type"].endswith("(delisted)")
