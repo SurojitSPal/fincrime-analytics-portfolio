@@ -13,31 +13,43 @@ import store
 HERE = Path(__file__).resolve().parents[1]
 
 
+S = {"burst_count": 100, "burst_minutes": 300, "spread_accounts": 20, "spread_minutes": 300,
+     "value_amount": 500_000, "value_minutes": 1440, "normal_times": 3, "normal_min": 10}
+
+
 def _view(world):
     df, _, _ = A.normalise(C.screen(C.with_status(world["alerts"])))
     return df
 
 
 def test_mis_report_files_and_summary(world):
-    out = M.make(_view(world), store.settings())
+    out = M.make(_view(world), dict(S))
     assert out["html"].exists() and out["xlsx"].exists()
     assert "MIS report" in out["html"].read_text(encoding="utf-8")
     assert any("100 or more alerts" in p for p in out["summary"])
+    assert any("20 or more different accounts" in p for p in out["summary"])
+    assert "300 minutes" in out["facts"]["settings_line"]
+
+
+def test_mis_with_nothing_entered_says_not_run(world):
+    out = M.make(_view(world), store.empty_settings())
+    assert sum("not run" in p for p in out["summary"]) == 3
+    assert "Burst: not set" in out["facts"]["settings_line"]
     if M.docx_available():
         assert out["docx"].exists()
 
 
 def test_settings_change_the_numbers(world):
     df = _view(world)
-    a = M.build_facts(df, {**store.settings(), "burst_count": 100})
-    b = M.build_facts(df, {**store.settings(), "burst_count": 1000})
+    a = M.build_facts(df, {**S, "burst_count": 100})
+    b = M.build_facts(df, {**S, "burst_count": 1000})
     assert a["burst_scenarios_count"] > b["burst_scenarios_count"]
 
 
 def test_ai_facts_have_no_account_or_alert_ids(world):
-    p = M.save_ai_facts(M.build_facts(_view(world), store.settings()))
+    p = M.save_ai_facts(M.build_facts(_view(world), dict(S)))
     txt = p.read_text(encoding="utf-8")
-    assert "FAC" not in txt and "ALT" not in txt and "Account A" in txt
+    assert "A_F_" not in txt and "RDE-" not in txt and "Account A" in txt
     assert M.read_ai_summary() is None
     (p.parent / M.AI_SUMMARY).write_text("Test summary.", encoding="utf-8")
     assert M.read_ai_summary() == "Test summary."
@@ -63,16 +75,22 @@ def test_case_manager_export_then_dashboard(world):
     assert not at.exception and any("Exported" in s.value for s in at.success)
     at = _app("analytics")
     assert not at.exception
-    labels = [m.label for m in at.metric]
-    assert "Alerts" in labels and any(lb.startswith("Bursts") for lb in labels)
-    at.number_input[0].set_value(1000).run()                    # analyst raises the burst count
+    assert any("Enter" in i.value for i in at.info)              # nothing filled in: the panels ask for values
+    assert [m.value for m in at.metric if m.label == "Bursts"] == ["not set"]
+    for key, v in (("in_burst_count", 100), ("in_burst_minutes", 300), ("in_spread_accounts", 20),
+                   ("in_spread_minutes", 300), ("in_value_amount", 500_000), ("in_value_minutes", 1440)):
+        at.number_input(key=key).set_value(v)
+    at.run()
     assert not at.exception
+    vals = {m.label: m.value for m in at.metric}
+    assert vals["Bursts"] != "not set" and vals["Account spread"] != "not set" and vals["High value"] != "not set"
 
 
 def test_mis_page_makes_report(world):
     at = _app("mis")
     df = _view(world)
     at.session_state["tm_view"] = (df, df.created_on.min().floor("D"), df.created_on.max().ceil("D"))
+    at.session_state["tm_settings"] = dict(S)
     at.run()
     [b for b in at.button if "Make the MIS report" in b.label][0].click().run()
     assert not at.exception

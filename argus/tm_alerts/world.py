@@ -1,6 +1,6 @@
 """Builds the fictional bank: accounts and 14 days of transactions, with a few planted stories.
 
-Nothing here is real. Account numbers start with FAC (fictional account), counterparties with CP,
+Nothing here is real. Account numbers are made up (A_F_ and 15 digits), counterparties start with CP,
 branches are "Branch 01" to "Branch 40". The seed is fixed, so every run gives the same data.
 
 Planted stories (written to data/stories.csv) give the demo something to find:
@@ -45,6 +45,11 @@ HIGH_RISK = ("HRJ-1", "HRJ-2", "HRJ-3")          # fictional high-risk jurisdict
 LOW_RISK = ("FJ-A", "FJ-B", "FJ-C", "FJ-D")      # fictional ordinary jurisdictions
 
 
+def account_id(i: int) -> str:
+    """A made-up 15-digit account number after A_F_, one to one with i (a prime multiplier mod 9 x 10^14)."""
+    return f"A_F_{(10_000_000 + i * 37) * 982_451_653 % (9 * 10**14) + 10**14:015d}"
+
+
 def build_accounts(rng: np.random.Generator) -> pd.DataFrame:
     segs = list(SEGMENTS)
     seg = rng.choice(segs, size=N_ACCOUNTS, p=[SEGMENTS[s][0] for s in segs])
@@ -55,7 +60,7 @@ def build_accounts(rng: np.random.Generator) -> pd.DataFrame:
     dormant = (rng.random(N_ACCOUNTS) < 0.025) & ~young
     gap[dormant] = rng.integers(200, 520, dormant.sum())
     return pd.DataFrame({
-        "account_id": [f"FAC{10_000_000 + i * 37:08d}" for i in range(N_ACCOUNTS)],
+        "account_id": [account_id(i) for i in range(N_ACCOUNTS)],
         "segment": seg,
         "entity_type": [SEGMENTS[s][1] for s in seg],
         "branch": [f"Branch {b:02d}" for b in rng.integers(1, 41, N_ACCOUNTS)],
@@ -95,7 +100,7 @@ def build_normal(acc: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
         d = np.where(rng.random(tot) < 0.47, "CR", "DR")
         reg = rng.integers(0, 8, tot)
         own = rng.random(tot) < 0.85
-        cp = np.where(own, [f"CP{(int(a[3:]) * 7919) % 900_000 + r:07d}" for a, r in zip(ids, reg)],
+        cp = np.where(own, [f"CP{(int(a[4:]) * 7919) % 900_000 + r:07d}" for a, r in zip(ids, reg)],
                       [f"CP{x:07d}" for x in rng.integers(1_000_000, 9_999_999, tot)])
         parts.append(pd.DataFrame({"account_id": ids, "ts": ts, "direction": d, "channel": ch, "amount": amt,
                                    "counterparty": cp, "cp_country": "IN", "story": ""}))
@@ -227,7 +232,7 @@ def build(data_dir: Path | None = None) -> dict:
     tx = finish(pd.concat([normal, planted], ignore_index=True))
     acc.to_csv(data_dir / "accounts.csv", index=False)
     # payees each customer already paid before 1 Dec (the bank's beneficiary register), so "new beneficiary" is fair
-    reg = [(a, f"CP{(int(a[3:]) * 7919) % 900_000 + r:07d}") for a in acc.account_id for r in range(8)]
+    reg = [(a, f"CP{(int(a[4:]) * 7919) % 900_000 + r:07d}") for a in acc.account_id for r in range(8)]
     pd.DataFrame(reg, columns=["account_id", "counterparty"]).to_csv(data_dir / "payee_history.csv", index=False)
     tx.to_csv(data_dir / "transactions.csv", index=False)
     stories.to_csv(data_dir / "stories.csv", index=False)

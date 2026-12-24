@@ -208,7 +208,7 @@ def run(acc: pd.DataFrame, tx: pd.DataFrame, data_dir: Path | None = None, trace
                 continue
             if fired:
                 alerts.append((acct, meta.entity_type, sc["no"], sc["name"], sc["family_name"], sc["typology"],
-                               sc["description"], summ, _score(sc, value, limit, meta.risk_rating), t, tid, amt, ch, d,
+                               sc["description"], f"{sc['code']}: {summ}", _score(sc, value, limit, meta.risk_rating), t, tid, amt, ch, d,
                                meta.branch, meta.segment))
         if trace_txn is not None and tid == trace_txn:
             return pd.DataFrame(trace)
@@ -218,9 +218,10 @@ def run(acc: pd.DataFrame, tx: pd.DataFrame, data_dir: Path | None = None, trace
                                        "scenario_description", "summary", "alert_score", "t", "txn_id", "txn_amount",
                                        "channel", "direction", "branch", "segment"])
     al = al.sort_values(["t", "scenario_no"], kind="mergesort").reset_index(drop=True)
-    al["alert_id"] = [f"ALT{i + 1:07d}" for i in range(len(al))]
-    al["created_on"] = pd.to_datetime(al.t, unit="s")
-    al["received_at"] = al.created_on + pd.to_timedelta(5 + (al.index.values * 37) % 115, unit="s")
+    i = al.index.values
+    al["alert_id"] = [f"RDE-{k + 1:06d}-{(k * 37 + 11) % 90 + 10:02d}" for k in i]
+    al["created_on"] = pd.to_datetime(al.t, unit="s") + pd.to_timedelta((i * 137) % 1000, unit="ms")
+    al["received_at"] = al.created_on + pd.to_timedelta(5000 + (i * 37_013) % 115_000, unit="ms")
     return al.drop(columns="t")
 
 

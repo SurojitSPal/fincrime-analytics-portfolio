@@ -53,7 +53,7 @@ def alerts_now() -> pd.DataFrame:
 
 def settings() -> dict:
     if "tm_settings" not in st.session_state:
-        st.session_state.tm_settings = store.settings()
+        st.session_state.tm_settings = store.empty_settings()
     return st.session_state.tm_settings
 
 
@@ -68,32 +68,49 @@ def banner(text: str):
     st.caption(f"🧪 {text} · **Fictional data only, demo, not a real bank system**")
 
 
+def _num(box, label, key, help_, step=1, money=False):
+    s = settings()
+    v = box.number_input(label, min_value=0, value=s[key], step=step, placeholder="type a number", help=help_,
+                         key=f"in_{key}")
+    s[key] = None if v in (None, 0) else (int(v) if not money and float(v).is_integer() else v)
+    return s[key]
+
+
+def _mins(m):
+    return "" if m is None else f"= {m / 60:g} h"
+
+
 def settings_sidebar(df: pd.DataFrame) -> tuple[dict, pd.DataFrame, tuple]:
-    """The analyst's variable settings. Every panel recalculates when a number changes."""
+    """The analyst's checks. Nothing is filled in: every number and every window (in minutes) is typed by the analyst.
+    A check runs only once both of its values are entered."""
     s = settings()
     sb = st.sidebar
-    sb.markdown("### ⚙️ Your settings")
-    sb.caption("Change any number: every panel and the MIS report follow it.")
+    sb.markdown("### ⚙️ Your checks")
+    sb.caption("Nothing is pre-filled. Type the numbers and the minutes; each panel runs once both of its values are in.")
+    sb.markdown("**Alert burst:** a scenario or account with this many alerts or more ...")
     c1, c2 = sb.columns(2)
-    s["burst_count"] = int(c1.number_input("Burst: alerts", 1, 100_000, int(s["burst_count"]), 10,
-                                           help="How many alerts count as a burst"))
-    s["burst_hours"] = float(c2.number_input("within hours", 0.5, 168.0, float(s["burst_hours"]), 0.5,
-                                             help="Rolling window for the burst check"))
-    s["value_amount"] = int(c1.number_input("High value: Rs", 1_000, 1_000_000_000, int(s["value_amount"]), 50_000,
-                                            help="Cumulative amount that counts as high value"))
-    s["value_hours"] = float(c2.number_input("within hours ", 0.5, 720.0, float(s["value_hours"]), 1.0,
-                                             help="Rolling window for the value check"))
-    with sb.expander("Above-normal rule"):
-        s["normal_times"] = float(st.number_input("Times the usual rate", 1.0, 100.0, float(s["normal_times"]), 0.5))
-        s["normal_min"] = int(st.number_input("At least this many alerts", 1, 10_000, int(s["normal_min"]), 1))
-    sb.caption(f"Now: **{s['burst_count']}** alerts in **{s['burst_hours']:g} h** · **{rs(s['value_amount'])}** in "
-               f"**{s['value_hours']:g} h**")
-    b1, b2 = sb.columns(2)
-    if b1.button("Save as my defaults", width="stretch"):
-        store.save_settings(s)
-        sb.success("Saved.")
-    if b2.button("Reset", width="stretch"):
-        st.session_state.tm_settings = dict(store.DEFAULT_SETTINGS)
+    _num(c1, "Alerts", "burst_count", "How many alerts count as a burst")
+    _num(c2, "within minutes", "burst_minutes", "Rolling window in minutes (60 = 1 hour)")
+    sb.caption(_mins(s["burst_minutes"]))
+    sb.markdown("**Account spread:** one scenario hitting this many different accounts ...")
+    c1, c2 = sb.columns(2)
+    _num(c1, "Accounts", "spread_accounts", "How many different accounts one scenario must hit")
+    _num(c2, "within minutes ", "spread_minutes", "Rolling window in minutes")
+    sb.caption(_mins(s["spread_minutes"]))
+    sb.markdown("**High value:** an account whose alerted transactions add up to ...")
+    c1, c2 = sb.columns(2)
+    _num(c1, "Amount (Rs)", "value_amount", "Cumulative amount in rupees", step=1000)
+    _num(c2, "within minutes  ", "value_minutes", "Rolling window in minutes (1440 = 24 hours)")
+    sb.caption(_mins(s["value_minutes"]))
+    with sb.expander("Above-normal rule (uses the burst minutes)"):
+        v = st.number_input("Times the usual rate", min_value=0.0, value=s["normal_times"], step=0.5,
+                            placeholder="type a number", key="in_normal_times")
+        s["normal_times"] = None if v in (None, 0) else float(v)
+        _num(st, "At least this many alerts", "normal_min", "So 3 alerts against 0.5 are not called a spike")
+    if sb.button("Clear all values", width="stretch"):
+        for k in store.SETTING_KEYS:
+            st.session_state.pop(f"in_{k}", None)
+        st.session_state.tm_settings = store.empty_settings()
         st.rerun()
     sb.markdown("### 🔎 Filters")
     lo, hi = df.created_on.min().date(), df.created_on.max().date()
@@ -102,9 +119,13 @@ def settings_sidebar(df: pd.DataFrame) -> tuple[dict, pd.DataFrame, tuple]:
     start, end = pd.Timestamp(d0), pd.Timestamp(d1) + pd.Timedelta(days=1)
     scen = sorted(df.scenario_name.unique(), key=lambda x: (len(x), x))
     pick = sb.multiselect("Scenarios (empty = all)", scen)
-    et = sb.multiselect("Entity type (empty = all)", sorted(df.entity_type.astype(str).unique()))
+    et = sb.multiselect("Customer type (empty = all)", sorted(df.entity_type.astype(str).unique()))
     stt = sb.multiselect("Status (empty = all)", sorted(df.status.astype(str).unique()))
     return s, A.filtered(df, start, end, pick, stt, et), (start, end)
+
+
+def need(text: str):
+    st.info(f"Enter {text} in the left panel to see this.", icon="✍️")
 
 
 def source_picker() -> pd.DataFrame | None:
@@ -134,6 +155,8 @@ def source_picker() -> pd.DataFrame | None:
     note = f"Reading **{name}**: {len(df):,} alerts"
     if "Transaction Amount" in optional:
         note += " · no Transaction Amount column, so the high-value panel is off"
+    elif "Transaction Id" in optional:
+        note += " · no Transaction Id column, so each alert's amount is counted as its own transaction"
     st.caption(note)
     return df
 
@@ -186,7 +209,7 @@ def page_start():
     if example is None:
         st.info("No alerts yet.")
         return
-    tid = st.text_input("Transaction id (try any FTX number)", example)
+    tid = st.text_input("Transaction Id (try any FTX number)", example)
     try:
         row, trace = E.explain(tid.strip())
     except KeyError:
@@ -205,14 +228,13 @@ def page_start():
     st.markdown(f"**Step 3 · Alerts pop up in the case manager.** {len(mine)} alert(s): "
                 + ", ".join(f"`{a}`" for a in mine.alert_id.head(8)) + (" ..." if len(mine) > 8 else ""))
     if len(mine):
-        st.dataframe(C.screen(mine)[["Alert ID", "Scenario Name", "Summary", "Alert Score", "Status", "Received At"]],
-                     hide_index=True)
+        st.dataframe(C.screen(mine, main_only=True), hide_index=True)
         acct_alerts = al[al.entity_id == row.account_id]
-        n, w0, w1 = A.busiest_window(A.secs(acct_alerts.created_on), settings()["burst_hours"])
         st.markdown(f"**Step 4 · The analyst exports the list and the dashboard ranks it.** This account drew "
-                    f"**{int(n):,} alerts in its busiest {settings()['burst_hours']:g}-hour window** "
-                    f"({pd.Timestamp(w0, unit='s'):%d %b %H:%M} to {pd.Timestamp(w1, unit='s'):%H:%M}), so it tops the "
-                    f"burst panel when the burst setting is {settings()['burst_count']} alerts.")
+                    f"**{len(acct_alerts):,} alerts from {acct_alerts.scenario_name.nunique()} scenarios** between "
+                    f"{acct_alerts.created_on.min():%d %b %H:%M} and {acct_alerts.created_on.max():%d %b %H:%M}. "
+                    "Type an alert count and minutes in the dashboard (for example 100 alerts in 300 minutes) and it "
+                    "tops the burst panel.")
         st.markdown("**Step 5 · One click writes the MIS report** with the scenario ranking, bursts and high-value accounts.")
     with st.expander("The stories planted in the fictional bank"):
         st.dataframe(stories, hide_index=True)
@@ -265,14 +287,17 @@ def page_engine():
             st.rerun()
 
     st.subheader("Scenario library (200)")
-    q = st.text_input("Find a scenario", placeholder="e.g. Scenario 57, UPI, dormant, 24 hours")
+    q = st.text_input("Find a scenario", placeholder="e.g. 57, SCN 57, UPI, dormant, 24 hours")
     lib = S.as_table()
     fired = al.scenario_name.value_counts()
     lib.insert(1, "Alerts", lib["Scenario Name"].map(fired).fillna(0).astype(int))
     if q:
+        import re
         ql = q.lower().strip()
-        lib = lib[lib.apply(lambda r: ql == r["Scenario Name"].lower() if ql.startswith("scenario ") else
-                            ql in " ".join(map(str, r.values)).lower(), axis=1)]
+        if re.fullmatch(r"(scn|scenario)?\s*\d{1,3}", ql):
+            lib = lib[lib["Scenario Name"].str.startswith(f"SCN {int(re.findall(r'[0-9]+', ql)[0])}:")]
+        else:
+            lib = lib[lib.apply(lambda r: ql in " ".join(map(str, r.values)).lower(), axis=1)]
     st.dataframe(lib, hide_index=True, height=380)
     fam = al.groupby("rule_family").size().sort_values().reset_index(name="alerts")
     fig = px.bar(fam, x="alerts", y="rule_family", orientation="h", labels={"rule_family": "", "alerts": "Alerts"})
@@ -295,15 +320,16 @@ def page_case():
     c2.metric("Alerts on screen", f"{len(seen):,}")
     c3.metric("Arrived in the last hour", f"{len(last_hour):,}")
     f1, f2, f3 = st.columns([2, 1, 1])
-    q = f1.text_input("Search", placeholder="Account, alert id, Scenario 57, transaction id, analyst")
-    stt = f2.multiselect("Status", C.STATUSES, default=[])
+    q = f1.text_input("Search", placeholder="Alert Entity Id, Alert Id, 57 or SCN 57, Transaction Id, analyst")
+    stt = f2.multiselect("Disposition", C.STATUSES, default=[])
     only_new = f3.toggle("Only the last hour", value=False)
+    more = f3.toggle("Show extra columns", value=False, help="Transaction Id, channel, direction, disposition, customer type")
     shown = C.search(seen, q)
     if stt:
         shown = shown[shown.status.isin(stt)]
     if only_new:
         shown = shown[shown.received_at > clock - pd.Timedelta(hours=1)]
-    st.dataframe(C.screen(shown).head(2000), hide_index=True, height=380)
+    st.dataframe(C.screen(shown, main_only=not more).head(2000), hide_index=True, height=380)
     st.caption(f"{len(shown):,} alerts match" + (" (first 2,000 shown; the export has them all)" if len(shown) > 2000 else ""))
 
     e1, e2, e3 = st.columns(3)
@@ -359,91 +385,130 @@ def page_dash():
     if f.empty:
         st.warning("No alerts for these filters.")
         return
-    k = A.kpis(f)
-    b_sc = A.bursts(f, "scenario", s["burst_hours"], s["burst_count"])
-    b_ac = A.bursts(f, "account", s["burst_hours"], s["burst_count"])
+    ok_b = store.is_set(s, "burst_count", "burst_minutes")
+    ok_s = store.is_set(s, "spread_accounts", "spread_minutes")
+    ok_v = store.is_set(s, "value_amount", "value_minutes")
+    bh, sh, vh = store.hours(s, "burst_minutes"), store.hours(s, "spread_minutes"), store.hours(s, "value_minutes")
     has_amt = f.txn_amount.notna().any()
-    hv = A.high_value(f, s["value_hours"], s["value_amount"]) if has_amt else pd.DataFrame()
-    rank = A.scenario_ranking(f, s["burst_hours"], s["normal_times"], s["normal_min"], start, end)
+    k = A.kpis(f)
+    b_sc = A.bursts(f, "scenario", bh, s["burst_count"]) if ok_b else None
+    b_ac = A.bursts(f, "account", bh, s["burst_count"]) if ok_b else None
+    spread = A.account_spread(f, sh, s["spread_accounts"]) if ok_s else None
+    hv = A.high_value(f, vh, s["value_amount"]) if ok_v and has_amt else None
+    rank = A.scenario_ranking(f, bh, s["normal_times"], s["normal_min"], start, end)
     m = st.columns(7)
     m[0].metric("Alerts", f"{k['alerts']:,}")
     m[1].metric("Scenarios fired", k["scenarios"])
     m[2].metric("Accounts", f"{k['accounts']:,}")
-    m[3].metric("Open", f"{k['open']:,}")
-    m[4].metric("False positive %", k["false_positive_rate"] if k["false_positive_rate"] is not None else "-")
-    m[5].metric(f"Bursts ({s['burst_count']} in {s['burst_hours']:g} h)", f"{len(b_sc)} sc · {len(b_ac)} acc")
-    m[6].metric(f"High value ({rs(s['value_amount'])})", len(hv) if has_amt else "-")
+    m[3].metric("Open (CREATED)", f"{k['open']:,}")
+    m[4].metric("Bursts", f"{len(b_sc)} sc · {len(b_ac)} acc" if ok_b else "not set")
+    m[5].metric("Account spread", len(spread) if ok_s else "not set")
+    m[6].metric("High value", len(hv) if hv is not None else "not set")
+    st.caption(M.settings_line(s))
 
-    t = st.tabs(["🏆 Scenario ranking", "🔥 Bursts", "💰 High value", "👤 Accounts", "🔎 Search and drill-down",
-                 "⏱️ Ageing and workload"])
+    t = st.tabs(["🏆 Scenario ranking", "🔥 Bursts", "👥 Account spread", "💰 High value", "👤 Accounts",
+                 "🔎 Search and drill-down", "⏱️ Ageing and workload"])
     with t[0]:
-        st.caption(f"Ranked by alerts. **Above normal** = busiest {s['burst_hours']:g}-hour window is at least "
-                   f"{s['normal_times']:g} times the scenario's usual {s['burst_hours']:g} hours, with at least "
-                   f"{s['normal_min']} alerts.")
+        st.caption("Ranked by alerts, then accounts hit. Enter the burst minutes to see each scenario's busiest window "
+                   "against its usual one, and the above-normal rule to flag spikes.")
         top = rank.head(20).copy()
-        top["flag"] = top.above_normal.map({True: "Above normal", False: "Normal"})
+        top["flag"] = top.above_normal.map({True: "Above normal", False: "Normal"}).fillna("Rule not set")
         fig = px.bar(top, x="scenario_name", y="alerts", color="flag", hover_data=["accounts", "peak_window", "times_usual"],
-                     color_discrete_map={"Above normal": "#d6455d", "Normal": "#6b8bd6"},
+                     color_discrete_map={"Above normal": "#d6455d", "Normal": "#6b8bd6", "Rule not set": "#9aa5b8"},
                      labels={"scenario_name": "", "alerts": "Alerts", "flag": ""})
         fig.update_layout(height=340, margin=dict(l=10, r=10, t=10, b=10), template="plotly_white")
         st.plotly_chart(fig)
-        show(rank, {"rank": "Rank", "scenario_name": "Scenario", "alerts": "Alerts", "accounts": "Accounts hit",
-                    "alerts_per_account": "Alerts per account", "amount": "Amount (Rs, each txn once)",
-                    "avg_score": "Avg score", "open": "Open", "peak_window": f"Busiest {s['burst_hours']:g} h",
-                    "peak_start": "Busiest from", "usual_window": f"Usual {s['burst_hours']:g} h",
-                    "times_usual": "x usual", "above_normal": "Above normal", "description": "What it checks"}, 420)
+        cols = {"rank": "Rank", "scenario_name": "Scenario Name", "alerts": "Alerts", "accounts": "Accounts hit",
+                "alerts_per_account": "Alerts per account", "amount": "Amount (Rs, each txn once)",
+                "avg_score": "Avg score", "open": "Open"}
+        if bh:
+            cols.update({"peak_window": f"Busiest {s['burst_minutes']:g} min", "peak_start": "Busiest from",
+                         "usual_window": f"Usual {s['burst_minutes']:g} min", "times_usual": "x usual"})
+        if store.is_set(s, "burst_minutes", "normal_times", "normal_min"):
+            cols["above_normal"] = "Above normal"
+        cols["description"] = "What it checks"
+        show(rank, cols, 420)
     with t[1]:
-        by = st.radio("Burst by", ["Scenario", "Account", "Account and scenario"], horizontal=True)
-        key = {"Scenario": "scenario", "Account": "account", "Account and scenario": "pair"}[by]
-        b = {"scenario": b_sc, "account": b_ac}.get(key)
-        if b is None:
-            b = A.bursts(f, "pair", s["burst_hours"], s["burst_count"])
-        st.caption(f"Every {by.lower()} with **{s['burst_count']} or more alerts inside any {s['burst_hours']:g}-hour "
-                   "window** (the window slides, so a burst across a clock hour is not split).")
-        if b.empty:
-            st.info("Nothing crosses the burst setting. Lower the alert count or widen the hours in the sidebar.")
+        if not ok_b:
+            need("**Alert burst: Alerts** and **within minutes**")
         else:
-            show(b, {"entity_id": "Account", "scenario_name": "Scenario", "alerts_in_window": "Alerts in window",
-                     "window_start": "From", "window_end": "To", "accounts": "Accounts in window",
-                     "scenarios": "Scenarios in window", "open": "Open in window", "alerts_total": "Alerts in period"}, 300)
-            labels = [" · ".join(str(x) for x in r) for r in b[[c for c in ("entity_id", "scenario_name") if c in b]].values]
-            i = st.selectbox("See one on a timeline", range(len(b)), format_func=lambda j: labels[j])
-            r = b.iloc[i]
-            sub = f
-            if "entity_id" in b:
-                sub = sub[sub.entity_id == r.entity_id]
-            if "scenario_name" in b:
-                sub = sub[sub.scenario_name == r.scenario_name]
-            window_chart(sub, r.window_start, r.window_end, f"{labels[i]}: {r.alerts_in_window:,} alerts in the window")
+            by = st.radio("Burst by", ["Scenario", "Account", "Account and scenario"], horizontal=True)
+            key = {"Scenario": "scenario", "Account": "account", "Account and scenario": "pair"}[by]
+            b = {"scenario": b_sc, "account": b_ac}.get(key)
+            if b is None:
+                b = A.bursts(f, "pair", bh, s["burst_count"])
+            st.caption(f"Every {by.lower()} with **{s['burst_count']} or more alerts inside any {s['burst_minutes']:g}-minute "
+                       "window** (the window slides, so a burst across a clock hour is not split).")
+            if b.empty:
+                st.info("Nothing crosses these values. Try a lower alert count or more minutes.")
+            else:
+                show(b, {"entity_id": "Alert Entity Id", "scenario_name": "Scenario Name", "alerts_in_window": "Alerts in window",
+                         "window_start": "From", "window_end": "To", "accounts": "Accounts in window",
+                         "scenarios": "Scenarios in window", "open": "Open in window", "alerts_total": "Alerts in period"}, 300)
+                labels = [" · ".join(str(x) for x in r) for r in b[[c for c in ("entity_id", "scenario_name") if c in b]].values]
+                i = st.selectbox("See one on a timeline", range(len(b)), format_func=lambda j: labels[j])
+                r = b.iloc[i]
+                sub = f
+                if "entity_id" in b:
+                    sub = sub[sub.entity_id == r.entity_id]
+                if "scenario_name" in b:
+                    sub = sub[sub.scenario_name == r.scenario_name]
+                window_chart(sub, r.window_start, r.window_end, f"{labels[i]}: {r.alerts_in_window:,} alerts in the window")
     with t[2]:
+        if not ok_s:
+            need("**Account spread: Accounts** and **within minutes**")
+        else:
+            st.caption(f"Every scenario that hit **{s['spread_accounts']} or more different accounts inside any "
+                       f"{s['spread_minutes']:g}-minute window**: the sign of a coordinated event, such as a fraud surge "
+                       "feeding mule accounts, even when no single account looks busy.")
+            if spread.empty:
+                st.info("No scenario hits that many accounts in that time. Try fewer accounts or more minutes.")
+            else:
+                sp = spread.copy()
+                sp["amount_in_window"] = sp.amount_in_window.map(lambda v: rs(v) if v == v else "")
+                show(sp, {"scenario_name": "Scenario Name", "accounts_in_window": "Accounts in window",
+                          "window_start": "From", "window_end": "To", "alerts_in_window": "Alerts in window",
+                          "amount_in_window": "Amount in window", "open": "Open in window",
+                          "accounts_total": "Accounts in period", "alerts_total": "Alerts in period"}, 300)
+                sc = st.selectbox("See one scenario's accounts", spread.scenario_name)
+                r = spread[spread.scenario_name == sc].iloc[0]
+                sub = f[(f.scenario_name == sc) & (f.created_on >= r.window_start) & (f.created_on <= r.window_end)]
+                fig = px.scatter(sub, x="created_on", y="entity_id", color="alert_status", hover_data=["alert_id", "summary"],
+                                 labels={"created_on": "Time", "entity_id": "Alert Entity Id", "alert_status": "Alert Status"})
+                fig.update_layout(height=max(300, 14 * sub.entity_id.nunique()), margin=dict(l=10, r=10, t=30, b=10),
+                                  template="plotly_white", title=f"{sc}: {r.accounts_in_window} accounts in the window")
+                st.plotly_chart(fig)
+    with t[3]:
         if not has_amt:
             st.info("This export has no Transaction Amount column, so the value check cannot run.")
+        elif not ok_v:
+            need("**High value: Amount (Rs)** and **within minutes**")
         else:
             dsel = st.radio("Direction", ["All", "Credits", "Debits"], horizontal=True)
-            h = hv if dsel == "All" else A.high_value(f, s["value_hours"], s["value_amount"], "CR" if dsel == "Credits" else "DR")
+            h = hv if dsel == "All" else A.high_value(f, vh, s["value_amount"], "CR" if dsel == "Credits" else "DR")
             st.caption(f"Accounts whose alerted transactions add up to **{rs(s['value_amount'])} or more inside any "
-                       f"{s['value_hours']:g}-hour window**. Each transaction counts once, even if it fired several scenarios.")
+                       f"{s['value_minutes']:g}-minute window**. Each transaction counts once, even if it fired several scenarios.")
             if h.empty:
-                st.info("No account crosses the amount. Lower it or widen the hours.")
+                st.info("No account crosses that amount. Try a lower amount or more minutes.")
             else:
                 hh = h.copy()
                 hh["amount_in_window"] = hh.amount_in_window.map(rs)
-                show(hh, {"entity_id": "Account", "entity_type": "Entity type", "amount_in_window": "Amount in window",
+                show(hh, {"entity_id": "Alert Entity Id", "entity_type": "Customer type", "amount_in_window": "Amount in window",
                           "window_start": "From", "window_end": "To", "txns_in_window": "Transactions",
                           "alerts": "Alerts", "scenarios": "Scenarios", "top_scenario": "Top scenario", "open": "Open"}, 300)
                 acct = st.selectbox("See one account's transactions", h.entity_id.head(200))
                 r = h[h.entity_id == acct].iloc[0]
                 window_chart(f[f.entity_id == acct], r.window_start, r.window_end,
                              f"{acct}: {rs(r.amount_in_window)} in the window", amount=True)
-    with t[3]:
+    with t[4]:
         ar = A.account_ranking(f)
         if has_amt:
             ar["amount"] = ar.amount.map(lambda v: rs(v) if v == v else "")
-        show(ar, {"rank": "Rank", "entity_id": "Account", "entity_type": "Entity type", "alerts": "Alerts",
+        show(ar, {"rank": "Rank", "entity_id": "Alert Entity Id", "entity_type": "Customer type", "alerts": "Alerts",
                   "scenarios": "Scenarios", "avg_score": "Avg score", "open": "Open", "amount": "Amount (each txn once)",
                   "first": "First alert", "last": "Last alert"}, 460)
-    with t[4]:
-        q = st.text_input("Search an account, alert id, transaction id or scenario (e.g. 57 or Scenario 57)")
+    with t[5]:
+        q = st.text_input("Search an Alert Entity Id, Alert Id, Transaction Id or scenario (57 or SCN 57)")
         hit = A.search(f, q)
         if q and hit.empty:
             st.warning("Nothing found in the filtered alerts.")
@@ -453,14 +518,14 @@ def page_dash():
             c[1].metric("Accounts", hit.entity_id.nunique())
             c[2].metric("Scenarios", hit.scenario_name.nunique())
             c[3].metric("Amount (each txn once)", rs(hit.drop_duplicates("txn_id").txn_amount.sum()) if has_amt else "-")
-            fig = px.scatter(hit, x="created_on", y="scenario_name", color="status",
+            fig = px.scatter(hit, x="created_on", y="scenario_name", color="alert_status",
                              size=hit.txn_amount.fillna(0).clip(lower=1) ** 0.5 if has_amt else None,
                              hover_data=["alert_id", "entity_id", "summary"],
-                             labels={"created_on": "Time", "scenario_name": "", "status": "Status"})
+                             labels={"created_on": "Time", "scenario_name": "", "alert_status": "Alert Status"})
             fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), template="plotly_white")
             st.plotly_chart(fig)
-            st.dataframe(C.screen(hit), hide_index=True, height=320)
-    with t[5]:
+            show(hit, {c_: h_ for c_, h_ in C.COLUMNS.items() if h_ in C.MAIN_COLUMNS}, 320)
+    with t[6]:
         a, b = st.columns(2)
         ag = A.ageing(f)
         fig = px.bar(ag, x="age", y="open_alerts", labels={"age": "Open alerts aged", "open_alerts": "Alerts"})
@@ -486,8 +551,10 @@ def page_mis():
         return
     f, start, end = st.session_state.tm_view
     s = settings()
-    st.caption(f"{len(f):,} alerts, {start:%d %b} to {(end - pd.Timedelta(days=1)):%d %b %Y} · burst {s['burst_count']} in "
-               f"{s['burst_hours']:g} h · high value {rs(s['value_amount'])} in {s['value_hours']:g} h")
+    st.caption(f"{len(f):,} alerts, {start:%d %b} to {(end - pd.Timedelta(days=1)):%d %b %Y} · " + M.settings_line(s))
+    if not any(M.checks(s).values()):
+        st.info("No check has values yet. The report will still give totals, the scenario ranking and ageing; enter "
+                "values on the dashboard to add bursts, account spread and high value.")
     if st.button("Make the MIS report", type="primary"):
         with st.spinner("Writing the report..."):
             st.session_state.mis_out = M.make(f, dict(s), start, end)

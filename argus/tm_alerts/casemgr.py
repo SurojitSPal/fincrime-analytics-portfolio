@@ -17,14 +17,16 @@ import pandas as pd
 import store
 import world as W
 
-# The fixed detail columns, in screen and export order (internal name -> column heading)
+# The fixed detail columns, in screen and export order (internal name -> column heading).
+# The first eleven are the alert list as an analyst sees it; the rest are extra detail the analytics need.
 COLUMNS = {
-    "entity_id": "Alert Entity ID", "alert_id": "Alert ID", "entity_type": "Entity Type", "assignee": "Assignee",
-    "scenario_name": "Scenario Name", "summary": "Summary", "alert_score": "Alert Score", "status": "Status",
+    "entity_id": "Alert Entity Id", "alert_id": "Alert Id", "entity_name": "Entity Name", "assignee": "Assignee",
+    "scenario_name": "Scenario Name", "summary": "Summary", "alert_score": "Alert Score", "alert_status": "Alert Status",
     "created_on": "Created On", "received_at": "Received At", "txn_amount": "Transaction Amount",
-    "txn_id": "Transaction ID", "channel": "Channel", "direction": "Direction",
-    "scenario_description": "Scenario Description",
+    "txn_id": "Transaction Id", "channel": "Channel", "direction": "Direction", "status": "Disposition",
+    "entity_type": "Customer Type", "scenario_description": "Scenario Description",
 }
+MAIN_COLUMNS = list(COLUMNS.values())[:11]
 OPEN = ["New", "Assigned", "Under review", "Escalated to L2"]
 CLOSED = ["Closed - False positive", "Closed - Not suspicious", "Closed - STR referred"]
 STATUSES = OPEN + CLOSED
@@ -33,7 +35,7 @@ MIN_REMARK = 15
 
 
 def _u(ids: pd.Series, salt: int) -> np.ndarray:
-    n = ids.str[3:].astype(int).values
+    n = ids.str.replace(r"\D", "", regex=True).astype("int64").values
     return ((n * 2654435761 + salt * 97) % 10_000) / 10_000
 
 
@@ -61,6 +63,8 @@ def with_status(al: pd.DataFrame, now: pd.Timestamp = W.END, state: Path | None 
         al.loc[m, "status"] = a["status"]
         al.loc[m, "assignee"] = a["analyst"]
         al.loc[m, "remark"] = a["remark"]
+    al["alert_status"] = np.where(al.status.isin(OPEN), "CREATED", "CLOSED")
+    al["entity_name"] = "ACCOUNT"
     return al
 
 
@@ -77,12 +81,20 @@ def act(alert_id: str, status: str, remark: str, analyst: str, state: Path | Non
     return row
 
 
-def screen(al: pd.DataFrame) -> pd.DataFrame:
+def stamp(s: pd.Series) -> pd.Series:
+    """Dates written the way the alert list shows them, e.g. 9 December 2026 10:10:35.412"""
+    t = pd.to_datetime(s)
+    return (t.dt.day.astype(str) + t.dt.strftime(" %B %Y %H:%M:%S.") +
+            (t.dt.microsecond // 1000).astype(str).str.zfill(3))
+
+
+def screen(al: pd.DataFrame, main_only: bool = False) -> pd.DataFrame:
     """The alert list as the analyst sees it: fixed columns and headings, newest first."""
     out = al.sort_values("received_at", ascending=False)[list(COLUMNS)].rename(columns=COLUMNS)
     for c in ("Created On", "Received At"):
-        out[c] = pd.to_datetime(out[c]).dt.strftime("%Y-%m-%d %H:%M:%S")
-    return out
+        out[c] = stamp(out[c])
+    out["Transaction Amount"] = pd.to_numeric(out["Transaction Amount"]).round(0).astype("Int64")
+    return out[MAIN_COLUMNS] if main_only else out
 
 
 def search(al: pd.DataFrame, q: str) -> pd.DataFrame:
@@ -90,11 +102,12 @@ def search(al: pd.DataFrame, q: str) -> pd.DataFrame:
     if not q:
         return al
     import re
-    if re.fullmatch(r"(?i)scenario\s*\d+", q):
-        return al[al.scenario_name.str.lower() == "scenario " + re.findall(r"\d+", q)[0]]
+    if re.fullmatch(r"(?i)(scn|scenario)?\s*\d{1,3}", q):
+        n = int(re.findall(r"\d+", q)[0])
+        return al[al.scenario_no == n] if "scenario_no" in al else al[al.scenario_name.str.startswith(f"SCN {n}:")]
     ql = q.lower()
     hit = np.zeros(len(al), dtype=bool)
-    for c in ("entity_id", "alert_id", "scenario_name", "summary", "txn_id", "assignee", "status"):
+    for c in ("entity_id", "alert_id", "scenario_name", "summary", "txn_id", "assignee", "status", "alert_status"):
         hit |= al[c].astype(str).str.lower().str.contains(ql, regex=False).values
     return al[hit]
 

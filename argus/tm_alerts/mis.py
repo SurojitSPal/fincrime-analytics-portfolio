@@ -29,44 +29,71 @@ AI_FACTS = "mis_facts_for_ai.json"
 AI_SUMMARY = "mis_ai_summary.md"
 
 
+def _ts_cols(d: pd.DataFrame) -> pd.DataFrame:
+    d = d.copy()
+    for c in ("window_start", "window_end", "peak_start"):
+        if c in d:
+            d[c] = d[c].astype(str)
+    return d
+
+
+def checks(s: dict) -> dict:
+    """Which checks the analyst has set up (both values typed in)."""
+    return {"burst": store.is_set(s, "burst_count", "burst_minutes"),
+            "spread": store.is_set(s, "spread_accounts", "spread_minutes"),
+            "value": store.is_set(s, "value_amount", "value_minutes"),
+            "normal": store.is_set(s, "burst_minutes", "normal_times", "normal_min")}
+
+
+def settings_line(s: dict) -> str:
+    """The values the analyst entered, in words. A check with a value missing says 'not set'."""
+    def mins(m):
+        return f"{m:g} minutes ({m / 60:g} h)"
+    c = checks(s)
+    parts = [f"Burst: {s['burst_count']} alerts in {mins(s['burst_minutes'])}" if c["burst"] else "Burst: not set",
+             f"Account spread: {s['spread_accounts']} accounts in {mins(s['spread_minutes'])}" if c["spread"] else "Account spread: not set",
+             f"High value: {_rs(s['value_amount'])} in {mins(s['value_minutes'])}" if c["value"] else "High value: not set",
+             f"Above normal: {s['normal_times']:g}x usual, at least {s['normal_min']} alerts" if c["normal"] else "Above normal: not set"]
+    return " · ".join(parts)
+
+
 def build_facts(df: pd.DataFrame, s: dict, start=None, end=None, top: int = 10) -> dict:
     k = A.kpis(df)
-    rank = A.scenario_ranking(df, s["burst_hours"], s["normal_times"], s["normal_min"], start, end)
-    b_sc = A.bursts(df, "scenario", s["burst_hours"], s["burst_count"])
-    b_ac = A.bursts(df, "account", s["burst_hours"], s["burst_count"])
-    hv = A.high_value(df, s["value_hours"], s["value_amount"])
-    status = df.status.value_counts().to_dict()
+    c = checks(s)
+    bh, sh, vh = store.hours(s, "burst_minutes"), store.hours(s, "spread_minutes"), store.hours(s, "value_minutes")
+    rank = A.scenario_ranking(df, bh, s.get("normal_times"), s.get("normal_min"), start, end)
+    empty = pd.DataFrame()
+    b_sc = A.bursts(df, "scenario", bh, s["burst_count"]) if c["burst"] else empty
+    b_ac = A.bursts(df, "account", bh, s["burst_count"]) if c["burst"] else empty
+    sp = A.account_spread(df, sh, s["spread_accounts"]) if c["spread"] else empty
+    hv = A.high_value(df, vh, s["value_amount"]) if c["value"] else empty
+    an = rank[rank.above_normal == True] if c["normal"] else empty  # noqa: E712
+    cols = ["rank", "scenario_name", "alerts", "accounts", "description"] + (["peak_window", "times_usual"] if bh else [])
     return {
-        "period": {"from": str(pd.Timestamp(start or k["from"]).date()), "to": str(pd.Timestamp(end or k["to"]).date())},
-        "settings": dict(s), "kpis": {kk: (None if v is None else (str(v) if isinstance(v, pd.Timestamp) else v))
-                                      for kk, v in k.items()},
-        "status": {kk: int(v) for kk, v in status.items()},
+        "period": {"from": str(pd.Timestamp(start or k["from"]).date()),
+                   "to": str((pd.Timestamp(end) - pd.Timedelta(days=1)).date()) if end is not None else str(pd.Timestamp(k["to"]).date())},
+        "settings": dict(s), "checks": c, "settings_line": settings_line(s),
+        "kpis": {kk: (None if v is None else (str(v) if isinstance(v, pd.Timestamp) else v)) for kk, v in k.items()},
+        "status": {kk: int(v) for kk, v in df.status.value_counts().items()},
         "ageing": A.ageing(df).set_index("age").open_alerts.to_dict(),
-        "top_scenarios": rank.head(top)[["rank", "scenario_name", "alerts", "accounts", "peak_window", "times_usual",
-                                         "above_normal", "description"]].to_dict("records"),
-        "above_normal": rank[rank.above_normal][["scenario_name", "peak_window", "times_usual", "peak_start"]]
-        .head(top).assign(peak_start=lambda x: x.peak_start.astype(str)).to_dict("records"),
-        "above_normal_count": int(rank.above_normal.sum()) if not rank.empty else 0,
-        "burst_scenarios": b_sc.head(top).assign(window_start=lambda x: x.window_start.astype(str),
-                                                 window_end=lambda x: x.window_end.astype(str)).to_dict("records"),
-        "burst_scenarios_count": len(b_sc),
-        "burst_accounts": b_ac.head(top).assign(window_start=lambda x: x.window_start.astype(str),
-                                                window_end=lambda x: x.window_end.astype(str)).to_dict("records"),
-        "burst_accounts_count": len(b_ac),
-        "high_value": hv.head(top).assign(window_start=lambda x: x.window_start.astype(str),
-                                          window_end=lambda x: x.window_end.astype(str)).to_dict("records"),
-        "high_value_count": len(hv),
+        "top_scenarios": rank.head(top)[cols].to_dict("records"),
+        "above_normal": _ts_cols(an.head(top)[["scenario_name", "peak_window", "times_usual", "peak_start"]]).to_dict("records") if c["normal"] else [],
+        "above_normal_count": len(an),
+        "burst_scenarios": _ts_cols(b_sc.head(top)).to_dict("records"), "burst_scenarios_count": len(b_sc),
+        "burst_accounts": _ts_cols(b_ac.head(top)).to_dict("records"), "burst_accounts_count": len(b_ac),
+        "spread": _ts_cols(sp.head(top)).to_dict("records"), "spread_count": len(sp),
+        "high_value": _ts_cols(hv.head(top)).to_dict("records"), "high_value_count": len(hv),
         "made_at": datetime.now().strftime("%d %b %Y %H:%M"),
     }
 
 
-def _h(n):
-    return f"{n:g} hour" + ("" if n == 1 else "s")
+def _m(minutes):
+    return f"{minutes:g} minutes"
 
 
 def offline_summary(f: dict) -> list[str]:
     """Plain sentences from the facts. Same facts, same words, every time."""
-    k, s = f["kpis"], f["settings"]
+    k, s, c = f["kpis"], f["settings"], f["checks"]
     out = [f"Between {f['period']['from']} and {f['period']['to']}, {k['alerts']:,} alerts were raised by "
            f"{k['scenarios']} scenarios on {k['accounts']:,} accounts. {k['open']:,} are still open and "
            f"{k['closed']:,} are closed."]
@@ -77,28 +104,43 @@ def offline_summary(f: dict) -> list[str]:
         t = f["top_scenarios"][0]
         out.append(f"{t['scenario_name']} fired the most ({t['alerts']:,} alerts on {t['accounts']:,} accounts): "
                    f"{t['description'].rstrip('.')}.")
-    if f["burst_scenarios_count"]:
+    if not c["burst"]:
+        out.append("Burst check not run: no alert count and minutes were entered.")
+    elif f["burst_scenarios_count"]:
         b = f["burst_scenarios"][0]
         out.append(f"{f['burst_scenarios_count']} scenario(s) fired {s['burst_count']} or more alerts inside "
-                   f"{_h(s['burst_hours'])}. The worst was {b['scenario_name']} with {b['alerts_in_window']:,} alerts on "
-                   f"{b['accounts']:,} accounts between {b['window_start'][:16]} and {b['window_end'][11:16]}. "
-                   "Many accounts hitting one scenario at once points to a coordinated event, such as a fraud surge, "
-                   "and needs a quick look across those accounts together.")
+                   f"{_m(s['burst_minutes'])}. The worst was {b['scenario_name']} with {b['alerts_in_window']:,} alerts on "
+                   f"{b['accounts']:,} accounts between {b['window_start'][:16]} and {b['window_end'][11:16]}.")
     else:
-        out.append(f"No scenario reached {s['burst_count']} alerts inside {_h(s['burst_hours'])}.")
-    if f["burst_accounts_count"]:
+        out.append(f"No scenario reached {s['burst_count']} alerts inside {_m(s['burst_minutes'])}.")
+    if c["burst"] and f["burst_accounts_count"]:
         b = f["burst_accounts"][0]
         out.append(f"{f['burst_accounts_count']} account(s) drew {s['burst_count']} or more alerts inside "
-                   f"{_h(s['burst_hours'])}; the top one drew {b['alerts_in_window']:,} from {b['scenarios']} scenarios. "
+                   f"{_m(s['burst_minutes'])}; the top one drew {b['alerts_in_window']:,} from {b['scenarios']} scenarios. "
                    "These accounts should be reviewed first as possible mule or taken-over accounts.")
-    if f["high_value_count"]:
+    if not c["spread"]:
+        out.append("Account-spread check not run: no number of accounts and minutes were entered.")
+    elif f["spread_count"]:
+        p = f["spread"][0]
+        out.append(f"{f['spread_count']} scenario(s) hit {s['spread_accounts']} or more different accounts inside "
+                   f"{_m(s['spread_minutes'])}. The widest was {p['scenario_name']}, on {p['accounts_in_window']:,} accounts "
+                   f"between {p['window_start'][:16]} and {p['window_end'][11:16]}. Many accounts hitting one scenario at once "
+                   "points to a coordinated event, such as a fraud surge feeding mule accounts, and those accounts need a "
+                   "look together.")
+    else:
+        out.append(f"No scenario hit {s['spread_accounts']} different accounts inside {_m(s['spread_minutes'])}.")
+    if not c["value"]:
+        out.append("High-value check not run: no amount and minutes were entered.")
+    elif f["high_value_count"]:
         h = f["high_value"][0]
         out.append(f"{f['high_value_count']} account(s) moved {_rs(s['value_amount'])} or more in alerted transactions "
-                   f"inside {_h(s['value_hours'])}; the highest was {_rs(h['amount_in_window'])}. Each transaction is "
+                   f"inside {_m(s['value_minutes'])}; the highest was {_rs(h['amount_in_window'])}. Each transaction is "
                    "counted once even when it fired several scenarios.")
-    if f["above_normal_count"]:
+    else:
+        out.append(f"No account reached {_rs(s['value_amount'])} inside {_m(s['value_minutes'])}.")
+    if c["normal"] and f["above_normal_count"]:
         out.append(f"{f['above_normal_count']} scenario(s) ran at least {s['normal_times']:g} times their usual rate in "
-                   "their busiest window; their thresholds and the accounts behind the spike are worth checking.")
+                   "their busiest burst window; their thresholds and the accounts behind the spike are worth checking.")
     old = f["ageing"].get("Over 72 h", 0)
     if old:
         out.append(f"{old:,} open alerts are older than 72 hours and are past a three-day turnaround.")
@@ -166,6 +208,8 @@ def _cols(kind):
                 ("From", ("window_start", t)), ("To", ("window_end", t)), ("Accounts", ("accounts", n))],
         "bac": [("Account", ("entity_id", None)), ("Alerts in window", ("alerts_in_window", n)),
                 ("From", ("window_start", t)), ("To", ("window_end", t)), ("Scenarios", ("scenarios", n))],
+        "sp": [("Scenario", ("scenario_name", None)), ("Accounts in window", ("accounts_in_window", n)),
+               ("From", ("window_start", t)), ("To", ("window_end", t)), ("Alerts in window", ("alerts_in_window", n))],
         "hv": [("Account", ("entity_id", None)), ("Amount in window", ("amount_in_window", r)),
                ("From", ("window_start", t)), ("To", ("window_end", t)), ("Transactions", ("txns_in_window", n)),
                ("Top scenario", ("top_scenario", None))],
@@ -180,12 +224,17 @@ margin:4px 14px 4px 0}.kpi b{font-size:18px;display:block}.ai{background:#f6f3ff
 @media print{body{margin:0}}"""
 
 
+def _section(f, check, key, kind):
+    if not f["checks"][check]:
+        return "<p><i>Not run: no value entered for this check.</i></p>"
+    return _table_html(f[key], _cols(kind))
+
+
 def render_html(f: dict, summary: list[str], ai: str | None = None) -> str:
     k, s = f["kpis"], f["settings"]
     kp = [("Alerts", f"{k['alerts']:,}"), ("Scenarios fired", k["scenarios"]), ("Accounts", f"{k['accounts']:,}"),
           ("Open", f"{k['open']:,}"), ("False positive %", k["false_positive_rate"]), ("STR referred", k["str_referred"])]
-    sett = (f"Burst: {s['burst_count']} alerts in {_h(s['burst_hours'])} &middot; High value: {_rs(s['value_amount'])} in "
-            f"{_h(s['value_hours'])} &middot; Above normal: {s['normal_times']:g}x usual, at least {s['normal_min']} alerts")
+    sett = html.escape(f["settings_line"]).replace(" · ", " &middot; ")
     ai_block = (f"<h2>AI-written summary (Claude Code, from counts and totals only)</h2><div class='ai'>"
                 f"{'<br>'.join(html.escape(x) for x in ai.splitlines())}</div>") if ai else ""
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>TM alerts MIS {f['period']['from']} to {f['period']['to']}</title>
@@ -198,9 +247,10 @@ def render_html(f: dict, summary: list[str], ai: str | None = None) -> str:
 <h2>Summary</h2>{''.join(f'<p>{html.escape(x)}</p>' for x in summary)}
 {ai_block}
 <h2>Top scenarios</h2>{_table_html(f['top_scenarios'], _cols('top'))}
-<h2>Scenario bursts ({s['burst_count']}+ alerts in {_h(s['burst_hours'])})</h2>{_table_html(f['burst_scenarios'], _cols('bsc'))}
-<h2>Account bursts</h2>{_table_html(f['burst_accounts'], _cols('bac'))}
-<h2>High-value accounts ({_rs(s['value_amount'])}+ in {_h(s['value_hours'])})</h2>{_table_html(f['high_value'], _cols('hv'))}
+<h2>Scenario bursts</h2>{_section(f, 'burst', 'burst_scenarios', 'bsc')}
+<h2>Account bursts</h2>{_section(f, 'burst', 'burst_accounts', 'bac')}
+<h2>Account spread (one scenario on many accounts)</h2>{_section(f, 'spread', 'spread', 'sp')}
+<h2>High-value accounts</h2>{_section(f, 'value', 'high_value', 'hv')}
 <h2>Status and ageing</h2>
 {_table_html([{'k': a, 'v': b} for a, b in f['status'].items()], [('Status', ('k', None)), ('Alerts', ('v', lambda v: f'{v:,}'))])}
 {_table_html([{'k': a, 'v': b} for a, b in f['ageing'].items()], [('Open alerts aged', ('k', None)), ('Alerts', ('v', lambda v: f'{v:,}'))])}
@@ -225,9 +275,7 @@ def render_docx(f: dict, summary: list[str], ai: str | None = None) -> bytes | N
     d.styles["Normal"].font.size = Pt(10)
     d.add_heading("Transaction monitoring alerts: MIS report", 1)
     d.add_paragraph(f"Period {f['period']['from']} to {f['period']['to']} · made {f['made_at']} · fictional data, not a real bank")
-    s = f["settings"]
-    d.add_paragraph(f"Settings: burst {s['burst_count']} alerts in {_h(s['burst_hours'])}; high value {_rs(s['value_amount'])} "
-                    f"in {_h(s['value_hours'])}; above normal {s['normal_times']:g}x usual.")
+    d.add_paragraph("Values entered: " + f["settings_line"])
     d.add_heading("Summary", 2)
     for x in summary:
         d.add_paragraph(x)
@@ -236,10 +284,14 @@ def render_docx(f: dict, summary: list[str], ai: str | None = None) -> bytes | N
         for x in ai.splitlines():
             if x.strip():
                 d.add_paragraph(x.strip())
-    for title, key, kind in (("Top scenarios", "top_scenarios", "top"), ("Scenario bursts", "burst_scenarios", "bsc"),
-                             ("Account bursts", "burst_accounts", "bac"), ("High-value accounts", "high_value", "hv")):
+    for title, key, kind, chk in (("Top scenarios", "top_scenarios", "top", None), ("Scenario bursts", "burst_scenarios", "bsc", "burst"),
+                                  ("Account bursts", "burst_accounts", "bac", "burst"),
+                                  ("Account spread", "spread", "sp", "spread"), ("High-value accounts", "high_value", "hv", "value")):
         d.add_heading(title, 2)
         rows, cols = f[key], _cols(kind)
+        if chk and not f["checks"][chk]:
+            d.add_paragraph("Not run: no value entered for this check.")
+            continue
         if not rows:
             d.add_paragraph("None in this period at these settings.")
             continue
@@ -257,13 +309,20 @@ def render_docx(f: dict, summary: list[str], ai: str | None = None) -> bytes | N
 
 
 def excel_annex(df: pd.DataFrame, s: dict, start=None, end=None) -> bytes:
+    c = checks(s)
+    bh, sh, vh = store.hours(s, "burst_minutes"), store.hours(s, "spread_minutes"), store.hours(s, "value_minutes")
     buf = io.BytesIO()
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
-        A.scenario_ranking(df, s["burst_hours"], s["normal_times"], s["normal_min"], start, end).to_excel(
+        pd.DataFrame({"Values entered": settings_line(s).split(" · ")}).to_excel(xw, index=False, sheet_name="Values entered")
+        A.scenario_ranking(df, bh, s.get("normal_times"), s.get("normal_min"), start, end).to_excel(
             xw, index=False, sheet_name="Scenario ranking")
-        A.bursts(df, "scenario", s["burst_hours"], s["burst_count"]).to_excel(xw, index=False, sheet_name="Scenario bursts")
-        A.bursts(df, "account", s["burst_hours"], s["burst_count"]).to_excel(xw, index=False, sheet_name="Account bursts")
-        A.high_value(df, s["value_hours"], s["value_amount"]).to_excel(xw, index=False, sheet_name="High value")
+        if c["burst"]:
+            A.bursts(df, "scenario", bh, s["burst_count"]).to_excel(xw, index=False, sheet_name="Scenario bursts")
+            A.bursts(df, "account", bh, s["burst_count"]).to_excel(xw, index=False, sheet_name="Account bursts")
+        if c["spread"]:
+            A.account_spread(df, sh, s["spread_accounts"]).to_excel(xw, index=False, sheet_name="Account spread")
+        if c["value"]:
+            A.high_value(df, vh, s["value_amount"]).to_excel(xw, index=False, sheet_name="High value")
         A.account_ranking(df).to_excel(xw, index=False, sheet_name="Account ranking")
     return buf.getvalue()
 

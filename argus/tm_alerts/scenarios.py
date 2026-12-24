@@ -1,4 +1,4 @@
-"""The scenario library: 200 fictional TM scenarios, named Scenario 1 to Scenario 200.
+"""The scenario library: 200 fictional TM scenarios, named "SCN 1: Scenario 1" to "SCN 200: Scenario 200".
 
 They are built from 13 rule families. Each family is one plain idea (for example "credits from many
 different senders"); the 200 scenarios are that idea with a different channel, time window or limit,
@@ -11,6 +11,11 @@ from __future__ import annotations
 
 LAKH = 100_000
 WINDOW_HOURS = {"30 min": 0.5, "1 hour": 1, "3 hours": 3, "6 hours": 6, "24 hours": 24, "7 days": 168}
+
+CODES = {"F01": "HIGH_VALUE_TXN", "F02": "CASH_BELOW_LINE", "F03": "PASS_THROUGH", "F04": "MANY_SENDERS",
+         "F05": "MANY_BENEFICIARIES", "F06": "VELOCITY", "F07": "CUMULATIVE_VALUE", "F08": "DORMANT_REACTIVATED",
+         "F09": "NEW_ACCOUNT_CREDITS", "F10": "HIGH_RISK_JURISDICTION", "F11": "ROUND_FIGURES", "F12": "NEW_BENEFICIARY_DEBIT",
+         "F13": "PROFILE_MISMATCH"}
 
 FAMILIES = {
     "F01": ("High-value single transaction", 45, "Large-value movement"),
@@ -150,7 +155,8 @@ def catalogue() -> list[dict]:
     assert len(rows) == 200, len(rows)
     for i, r in enumerate(rows, 1):
         r["no"] = i
-        r["name"] = f"Scenario {i}"
+        r["name"] = f"SCN {i}: Scenario {i}"
+        r["code"] = f"S{i}_{CODES[r['family']]}"
     return rows
 
 

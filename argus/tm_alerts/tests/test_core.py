@@ -11,7 +11,8 @@ import world as W
 
 def test_library_has_200_named_scenarios():
     cat = S.catalogue()
-    assert [c["name"] for c in cat] == [f"Scenario {i}" for i in range(1, 201)]
+    assert [c["name"] for c in cat] == [f"SCN {i}: Scenario {i}" for i in range(1, 201)]
+    assert all(c["code"].startswith(f"S{c['no']}_") for c in cat)
     assert len({c["description"] for c in cat}) == 200          # every scenario checks something different
 
 
@@ -63,10 +64,11 @@ def test_explain_shows_what_fired(world):
 # ------------------------------------------------------------------ analytics on hand-made data
 def _df(times, accts=None, scen=None, amt=None, txn=None):
     n = len(times)
-    raw = pd.DataFrame({"Alert Entity ID": accts or ["FAC1"] * n, "Alert ID": [f"ALT{i}" for i in range(n)],
-                        "Scenario Name": scen or ["Scenario 1"] * n, "Created On": times,
-                        "Transaction Amount": amt or [1000] * n, "Transaction ID": txn or [f"T{i}" for i in range(n)],
-                        "Status": ["New"] * n})
+    raw = pd.DataFrame({"Alert Entity Id": accts or ["A_F_100000000000001"] * n,
+                        "Alert Id": [f"RDE-{i:06d}-10" for i in range(n)],
+                        "Scenario Name": scen or ["SCN 1: Scenario 1"] * n, "Created On": times,
+                        "Transaction Amount": amt or [1000] * n, "Transaction Id": txn or [f"T{i}" for i in range(n)],
+                        "Alert Status": ["CREATED"] * n})
     return A.normalise(raw)[0]
 
 
@@ -84,7 +86,7 @@ def test_window_end_is_exclusive():
 
 def test_high_value_counts_each_transaction_once():
     t = ["2026-12-01 10:00"] * 3 + ["2026-12-01 12:00"]
-    df = _df(t, scen=["Scenario 1", "Scenario 2", "Scenario 3", "Scenario 1"], amt=[300_000] * 3 + [250_000],
+    df = _df(t, scen=["SCN 1: Scenario 1", "SCN 2: Scenario 2", "SCN 3: Scenario 3", "SCN 1: Scenario 1"], amt=[300_000] * 3 + [250_000],
              txn=["T1", "T1", "T1", "T2"])
     hv = A.high_value(df, 24, 500_000)
     assert len(hv) == 1 and hv.iloc[0].amount_in_window == 550_000
@@ -94,9 +96,32 @@ def test_high_value_counts_each_transaction_once():
 def test_above_normal_flag():
     quiet = list(pd.date_range("2026-12-01", periods=14, freq="D"))
     burst = list(pd.date_range("2026-12-10 10:00", periods=30, freq="5min"))
-    df = _df(quiet + burst, scen=["Scenario 1"] * 14 + ["Scenario 2"] * 30)
+    df = _df(quiet + burst, scen=["SCN 1: Scenario 1"] * 14 + ["SCN 2: Scenario 2"] * 30)
     r = A.scenario_ranking(df, 5, 3, 10).set_index("scenario_name")
-    assert r.loc["Scenario 2", "above_normal"] and not r.loc["Scenario 1", "above_normal"]
+    assert r.loc["SCN 2: Scenario 2", "above_normal"] and not r.loc["SCN 1: Scenario 1", "above_normal"]
+    blank = A.scenario_ranking(df)                                   # nothing entered: no window, no flag
+    assert blank.peak_window.isna().all() and blank.above_normal.isna().all()
+
+
+def test_account_spread_counts_different_accounts():
+    t = list(pd.date_range("2026-12-01 10:00", periods=6, freq="10min")) + ["2026-12-01 18:00"]
+    accts = ["A1", "A2", "A3", "A3", "A4", "A5", "A6"]
+    df = _df(t, accts=accts, scen=["SCN 9: Scenario 9"] * 7)
+    sp = A.account_spread(df, 1, 5)                                  # 5 different accounts inside 60 minutes
+    assert len(sp) == 1 and sp.iloc[0].accounts_in_window == 5 and sp.iloc[0].alerts_in_window == 6
+    assert A.account_spread(df, 1, 6).empty
+
+
+def test_dates_in_alert_list_style_are_read():
+    df = _df(["9 December 2026 10:10:35.412", "20 December 2026 21:21:05.793"])
+    assert df.created_on.iloc[0] == pd.Timestamp("2026-12-09 10:10:35.412")
+    assert df.created_on.iloc[1].day == 20
+
+
+def test_no_values_are_filled_in():
+    import store
+    assert all(v is None for v in store.empty_settings().values())
+    assert store.hours({"burst_minutes": 300}, "burst_minutes") == 5
 
 
 def test_missing_columns_are_reported():
@@ -105,16 +130,16 @@ def test_missing_columns_are_reported():
 
 
 def test_other_headings_are_understood():
-    raw = pd.DataFrame({"Account No": ["FAC1"], "alert id": ["A1"], "Scenario": ["Scenario 7"],
+    raw = pd.DataFrame({"Account No": ["A_F_100000000000001"], "alert id": ["A1"], "Scenario": ["SCN 7: Scenario 7"],
                         "created_at": ["2026-12-01 10:00"], "Amount": ["5000"]})
     df, missing, _ = A.normalise(raw)
     assert not missing and df.txn_amount.iloc[0] == 5000
 
 
 def test_search_scenario_number_is_exact():
-    df = _df(["2026-12-01"] * 3, scen=["Scenario 7", "Scenario 70", "Scenario 170"])
-    assert list(A.search(df, "7").scenario_name) == ["Scenario 7"]
-    assert list(A.search(df, "Scenario 70").scenario_name) == ["Scenario 70"]
+    df = _df(["2026-12-01"] * 3, scen=["SCN 7: Scenario 7", "SCN 70: Scenario 70", "SCN 170: Scenario 170"])
+    assert list(A.search(df, "7").scenario_name) == ["SCN 7: Scenario 7"]
+    assert list(A.search(df, "SCN 70").scenario_name) == ["SCN 70: Scenario 70"]
 
 
 # ------------------------------------------------------------------ case manager
@@ -129,8 +154,19 @@ def test_closing_needs_a_remark(world):
 
 def test_export_has_the_fixed_columns_in_order(world):
     p = C.export(C.with_status(world["alerts"]).head(50))
-    assert list(pd.read_csv(p, nrows=1).columns) == list(C.COLUMNS.values())
+    got = pd.read_csv(p, nrows=3)
+    assert list(got.columns) == list(C.COLUMNS.values())
+    assert list(got.columns[:11]) == ["Alert Entity Id", "Alert Id", "Entity Name", "Assignee", "Scenario Name", "Summary",
+                                      "Alert Score", "Alert Status", "Created On", "Received At", "Transaction Amount"]
+    assert got["Alert Entity Id"].str.match(r"^A_F_\d{15}$").all() and got["Alert Id"].str.match(r"^RDE-\d{6}-\d{2}$").all()
+    assert set(got["Alert Status"]) <= {"CREATED", "CLOSED"} and (got["Entity Name"] == "ACCOUNT").all()
+    assert got["Summary"].str.match(r"^S\d+_[A-Z_]+: ").all()
     assert C.latest_export() == p
+
+
+def test_alert_list_with_only_the_main_columns_loads(world):
+    df, missing, _ = A.normalise(C.screen(C.with_status(world["alerts"]), main_only=True))
+    assert not missing and len(df) == len(world["alerts"]) and df.created_on.notna().all()
 
 
 def test_audit_chain_holds_and_catches_edits(world):

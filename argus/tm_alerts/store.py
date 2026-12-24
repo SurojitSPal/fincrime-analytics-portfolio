@@ -4,7 +4,6 @@
   audit_chain.jsonl  hash-chained log of every step: engine runs, injected events, analyst actions,
                      exports, report runs. Changing or deleting an earlier line breaks every hash
                      after it, and verify() shows where. Same chain rule as the rest of Argus.
-  settings.json      the analyst's saved default thresholds for the analytics dashboard
 """
 from __future__ import annotations
 
@@ -20,14 +19,31 @@ STATE = Path(os.environ.get("ARGUS_TM_STATE", HERE / "state"))
 EXPORTS = Path(os.environ.get("ARGUS_TM_EXPORTS", HERE / "exports"))
 REPORTS = Path(os.environ.get("ARGUS_TM_REPORTS", HERE / "reports"))
 
-DEFAULT_SETTINGS = {
-    "burst_count": 100,       # alerts that count as a burst ...
-    "burst_hours": 5,         # ... inside any rolling window of this many hours
-    "value_amount": 500_000,  # cumulative amount (Rs) that counts as high value ...
-    "value_hours": 24,        # ... inside any rolling window of this many hours
-    "normal_times": 3,        # a scenario is "above normal" when its busiest window is this many times its usual window
-    "normal_min": 10,         # ... and has at least this many alerts (so 3 alerts against 0.5 do not count)
+# The analyst's checks. There are no default values: every number and every window is typed in by the
+# analyst, and a check runs only once both of its values are entered. Windows are in minutes.
+SETTING_KEYS = {
+    "burst_count": "alerts that count as a burst ...",
+    "burst_minutes": "... inside any rolling window of this many minutes",
+    "spread_accounts": "different accounts one scenario must hit ...",
+    "spread_minutes": "... inside any rolling window of this many minutes",
+    "value_amount": "cumulative amount (Rs) that counts as high value ...",
+    "value_minutes": "... inside any rolling window of this many minutes",
+    "normal_times": "above normal: busiest burst window at least this many times the usual ...",
+    "normal_min": "... and at least this many alerts in it",
 }
+
+
+def empty_settings() -> dict:
+    return {k: None for k in SETTING_KEYS}
+
+
+def is_set(s: dict, *keys) -> bool:
+    return all(s.get(k) not in (None, 0) for k in keys)
+
+
+def hours(s: dict, key: str) -> float | None:
+    """A window entered in minutes, as hours for the sums."""
+    return None if s.get(key) in (None, 0) else float(s[key]) / 60
 
 
 def _canon(o):
@@ -93,17 +109,3 @@ def read(name: str, state: Path | None = None) -> list[dict]:
         return []
     return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
 
-
-def settings(state: Path | None = None) -> dict:
-    s = dict(DEFAULT_SETTINGS)
-    p = (state or STATE) / "settings.json"
-    if p.exists():
-        s.update({k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if k in DEFAULT_SETTINGS})
-    return s
-
-
-def save_settings(s: dict, state: Path | None = None) -> None:
-    p = (state or STATE) / "settings.json"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({k: s[k] for k in DEFAULT_SETTINGS}, indent=2), encoding="utf-8")
-    log("analyst", "settings_saved", {k: s[k] for k in DEFAULT_SETTINGS}, state)
