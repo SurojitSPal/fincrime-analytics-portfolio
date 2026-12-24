@@ -18,15 +18,16 @@ import store
 import world as W
 
 # The fixed detail columns, in screen and export order (internal name -> column heading).
-# The first eleven are the alert list as an analyst sees it; the rest are extra detail the analytics need.
+# The first thirteen are the alert list as an analyst sees it; the rest are extra detail the analytics need.
 COLUMNS = {
     "entity_id": "Alert Entity Id", "alert_id": "Alert Id", "entity_name": "Entity Name", "assignee": "Assignee",
     "scenario_name": "Scenario Name", "summary": "Summary", "alert_score": "Alert Score", "alert_status": "Alert Status",
     "created_on": "Created On", "received_at": "Received At", "txn_amount": "Transaction Amount",
-    "txn_id": "Transaction Id", "channel": "Channel", "direction": "Direction", "status": "Disposition",
+    "txn_time": "Txn Time", "channel": "Txn Channel",
+    "txn_id": "Transaction Id", "direction": "Direction", "status": "Disposition",
     "entity_type": "Customer Type", "scenario_description": "Scenario Description",
 }
-MAIN_COLUMNS = list(COLUMNS.values())[:11]
+MAIN_COLUMNS = list(COLUMNS.values())[:13]
 OPEN = ["New", "Assigned", "Under review", "Escalated to L2"]
 CLOSED = ["Closed - False positive", "Closed - Not suspicious", "Closed - STR referred"]
 STATUSES = OPEN + CLOSED
@@ -91,7 +92,7 @@ def stamp(s: pd.Series) -> pd.Series:
 def screen(al: pd.DataFrame, main_only: bool = False) -> pd.DataFrame:
     """The alert list as the analyst sees it: fixed columns and headings, newest first."""
     out = al.sort_values("received_at", ascending=False)[list(COLUMNS)].rename(columns=COLUMNS)
-    for c in ("Created On", "Received At"):
+    for c in ("Created On", "Received At", "Txn Time"):
         out[c] = stamp(out[c])
     out["Transaction Amount"] = pd.to_numeric(out["Transaction Amount"]).round(0).astype("Int64")
     return out[MAIN_COLUMNS] if main_only else out

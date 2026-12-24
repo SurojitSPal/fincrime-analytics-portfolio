@@ -220,7 +220,8 @@ def run(acc: pd.DataFrame, tx: pd.DataFrame, data_dir: Path | None = None, trace
     al = al.sort_values(["t", "scenario_no"], kind="mergesort").reset_index(drop=True)
     i = al.index.values
     al["alert_id"] = [f"RDE-{k + 1:06d}-{(k * 37 + 11) % 90 + 10:02d}" for k in i]
-    al["created_on"] = pd.to_datetime(al.t, unit="s") + pd.to_timedelta((i * 137) % 1000, unit="ms")
+    al["txn_time"] = pd.to_datetime(al.t, unit="s")
+    al["created_on"] = al.txn_time + pd.to_timedelta((i * 137) % 1000, unit="ms")
     al["received_at"] = al.created_on + pd.to_timedelta(5000 + (i * 37_013) % 115_000, unit="ms")
     return al.drop(columns="t")
 
@@ -248,7 +249,12 @@ def load(data_dir: Path | None = None) -> pd.DataFrame:
     data_dir = Path(data_dir or DATA)
     if not (data_dir / "alerts.csv").exists():
         return build(data_dir)
-    return pd.read_csv(data_dir / "alerts.csv", parse_dates=["created_on", "received_at"])
+    al = pd.read_csv(data_dir / "alerts.csv", parse_dates=["created_on", "received_at"])
+    if "txn_time" in al:
+        al["txn_time"] = pd.to_datetime(al.txn_time)
+    else:                                       # alerts built before Txn Time was added
+        al["txn_time"] = al.created_on.dt.floor("s")
+    return al
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 from datetime import timedelta
 
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -18,6 +19,7 @@ import engine as E
 import mis as M
 import scenarios as S
 import store
+import watch as WT
 import world as W
 
 PORT = 8772
@@ -47,8 +49,42 @@ def alerts_now() -> pd.DataFrame:
         if not (W.DATA / "transactions.csv").exists():
             W.build()
         E.build()
-    al = _alerts(_mtime(W.DATA / "alerts.csv"))
-    return C.with_status(al)
+    al = C.with_status(_alerts(_mtime(W.DATA / "alerts.csv")))
+    al["is_open"] = al.alert_status != "CLOSED"
+    return al
+
+
+DEMO_EMP_ID, DEMO_PASSWORD = "123", "123"     # demo login for a fictional app; not real security
+
+
+@st.cache_data(show_spinner=False)
+def _flags(stamp: float, n_actions: int, settings_json: str) -> pd.Series:
+    import json
+    return A.limit_flags(alerts_now(), json.loads(settings_json))
+
+
+def flagged(al: pd.DataFrame) -> pd.Series:
+    """Which of the analyst's entered limits each alert breaks: dashboard checks and threshold watches."""
+    import json
+    s = settings()
+    f = _flags(_mtime(W.DATA / "alerts.csv"), len(store.read("actions.jsonl")), json.dumps(s, sort_keys=True))
+    f = f.reindex(al.index).fillna("") if len(f) else pd.Series("", index=al.index)
+    clock = st.session_state.get("live_clock")
+    for row in st.session_state.get("watch_rows", []):
+        if clock is None:
+            break
+        r = WT.status(al, row, clock)
+        if r["state"] == "breach":
+            m = (al.scenario_name == row["scenario"]) & (al.received_at >= pd.Timestamp(row["start"])) & (al.received_at <= r["at"])
+            f[m] = np.where(f[m] == "", "Watch breach", f[m] + " · Watch breach")
+    return f
+
+
+def highlight(table: pd.DataFrame):
+    """Rows breaking an entered limit shown in light red, with the reason in the Limit column."""
+    if "Limit" not in table or not (table["Limit"] != "").any():
+        return table
+    return table.style.apply(lambda r: ["background-color: #fde2e2" if r["Limit"] else "" for _ in r], axis=1)
 
 
 def settings() -> dict:
@@ -329,7 +365,13 @@ def page_case():
         shown = shown[shown.status.isin(stt)]
     if only_new:
         shown = shown[shown.received_at > clock - pd.Timedelta(hours=1)]
-    st.dataframe(C.screen(shown, main_only=not more).head(2000), hide_index=True, height=380)
+    view = C.screen(shown, main_only=not more).head(2000)
+    view.insert(0, "Limit", flagged(al).reindex(view.index).fillna(""))
+    n_lim = int((view["Limit"] != "").sum())
+    if n_lim:
+        st.error(f"⚠️ {n_lim:,} alerts on screen break a limit you entered (dashboard checks or threshold watch). "
+                 "They are shaded red.", icon="🚨")
+    st.dataframe(highlight(view), hide_index=True, height=380)
     st.caption(f"{len(shown):,} alerts match" + (" (first 2,000 shown; the export has them all)" if len(shown) > 2000 else ""))
 
     e1, e2, e3 = st.columns(3)
@@ -609,6 +651,362 @@ def page_audit():
         st.info("Nothing recorded yet.")
 
 
+# =============================================================== analyst desk
+def page_board():
+    st.title("📈 Dashboard")
+    banner("Numbers only, in charts")
+    al = alerts_now()
+    lo, hi = al.created_on.min().date(), al.created_on.max().date()
+    rng = st.date_input("Alert dates", (lo, hi), lo, hi)
+    d0, d1 = (rng if isinstance(rng, (tuple, list)) and len(rng) == 2 else (lo, hi))
+    f = al[(al.created_on >= pd.Timestamp(d0)) & (al.created_on < pd.Timestamp(d1) + pd.Timedelta(days=1))]
+    if f.empty:
+        st.info("No alerts in these dates.")
+        return
+    k = A.kpis(f)
+    m = st.columns(6)
+    m[0].metric("Alerts", f"{k['alerts']:,}")
+    m[1].metric("Open (CREATED)", f"{k['open']:,}")
+    m[2].metric("Closed", f"{k['closed']:,}")
+    m[3].metric("Accounts", f"{k['accounts']:,}")
+    m[4].metric("Scenarios fired", k["scenarios"])
+    m[5].metric("Amount (each txn once)", rs(k["amount"] or 0))
+
+    def chart(fig, h=300, title=None):
+        fig.update_layout(height=h, margin=dict(l=10, r=10, t=40 if title else 10, b=10), template="plotly_white",
+                          title=title)
+        return fig
+    hr = A.hourly(f)
+    st.plotly_chart(chart(px.area(hr, x="created_on", y="alerts", labels={"created_on": "", "alerts": "Alerts per hour"}),
+                          280, "Alerts per hour"))
+    a, b, c = st.columns(3)
+    ch = f.groupby("channel").size().reset_index(name="alerts").sort_values("alerts")
+    a.plotly_chart(chart(px.bar(ch, x="alerts", y="channel", orientation="h", labels={"channel": "", "alerts": "Alerts"}),
+                         title="Alerts by Txn Channel"))
+    stt = f.alert_status.value_counts().reset_index()
+    stt.columns = ["status", "alerts"]
+    b.plotly_chart(chart(px.pie(stt, names="status", values="alerts", hole=0.55), title="Alert Status"))
+    ct = f.entity_type.value_counts().reset_index()
+    ct.columns = ["type", "alerts"]
+    c.plotly_chart(chart(px.pie(ct, names="type", values="alerts", hole=0.55), title="Customer type"))
+    a, b = st.columns(2)
+    top = f.scenario_name.value_counts().head(10).sort_values().reset_index()
+    top.columns = ["scenario", "alerts"]
+    a.plotly_chart(chart(px.bar(top, x="alerts", y="scenario", orientation="h", labels={"scenario": "", "alerts": "Alerts"}),
+                         340, "Top 10 scenarios"))
+    fam = f.groupby("rule_family").size().sort_values().reset_index(name="alerts") if "rule_family" in f else None
+    if fam is not None:
+        b.plotly_chart(chart(px.bar(fam, x="alerts", y="rule_family", orientation="h",
+                                    labels={"rule_family": "", "alerts": "Alerts"}), 340, "Alerts by rule family"))
+    a, b, c = st.columns(3)
+    amt = f.drop_duplicates("txn_id").groupby("channel").txn_amount.sum().reset_index()
+    a.plotly_chart(chart(px.bar(amt, x="channel", y="txn_amount", labels={"channel": "", "txn_amount": "Rs"}),
+                         title="Alerted amount by Txn Channel (each txn once)"))
+    b.plotly_chart(chart(px.histogram(f, x="alert_score", nbins=20, labels={"alert_score": "Alert Score"}),
+                         title="Alert Score spread"))
+    ag = A.ageing(f)
+    c.plotly_chart(chart(px.bar(ag, x="age", y="open_alerts", labels={"age": "", "open_alerts": "Open alerts"}),
+                         title="Open alerts by age"))
+
+
+def page_consolidated():
+    st.title("🗃️ Alert consolidated")
+    banner("Every alert in one place")
+    al = alerts_now()
+    lim = flagged(al)
+    c1, c2, c3, c4 = st.columns([2, 1, 1, 1])
+    q = c1.text_input("Search", placeholder="Alert Entity Id, Alert Id, 57 or SCN 57, Transaction Id, analyst",
+                      key="con_q")
+    chs = c2.multiselect("Txn Channel", sorted(al.channel.unique()))
+    sts = c3.multiselect("Alert Status", ["CREATED", "CLOSED"])
+    only = c4.toggle("Only alerts breaking my limits", value=False)
+    d1, d2, d3, d4 = st.columns(4)
+    lo, hi = al.created_on.min().date(), al.created_on.max().date()
+    rng = d1.date_input("Alert dates", (lo, hi), lo, hi, key="con_dates")
+    da, db = (rng if isinstance(rng, (tuple, list)) and len(rng) == 2 else (lo, hi))
+    scen = d2.multiselect("Scenarios", sorted(al.scenario_name.unique(), key=lambda x: (len(x), x)))
+    amin = d3.text_input("Amount from (Rs)", placeholder="type", key="con_amin")
+    amax = d4.text_input("Amount up to (Rs)", placeholder="type", key="con_amax")
+    f = C.search(al, q)
+    f = f[(f.created_on >= pd.Timestamp(da)) & (f.created_on < pd.Timestamp(db) + pd.Timedelta(days=1))]
+    if chs:
+        f = f[f.channel.isin(chs)]
+    if sts:
+        f = f[f.alert_status.isin(sts)]
+    if scen:
+        f = f[f.scenario_name.isin(scen)]
+    for txt, op in ((amin, "ge"), (amax, "le")):
+        try:
+            v = float(txt.replace(",", "")) if txt.strip() else None
+        except ValueError:
+            st.warning(f"'{txt}' is not a number, so it was left out.")
+            v = None
+        if v is not None:
+            f = f[f.txn_amount >= v] if op == "ge" else f[f.txn_amount <= v]
+    if only:
+        f = f[lim.reindex(f.index).fillna("") != ""]
+    k = st.columns(5)
+    k[0].metric("Alerts", f"{len(f):,}")
+    k[1].metric("CREATED", f"{int((f.alert_status == 'CREATED').sum()):,}")
+    k[2].metric("Accounts", f"{f.entity_id.nunique():,}")
+    k[3].metric("Scenarios", f.scenario_name.nunique())
+    k[4].metric("Breaking my limits", f"{int((lim.reindex(f.index).fillna('') != '').sum()):,}")
+    mode = st.radio("Show", ["Alert list", "By scenario", "By account"], horizontal=True)
+    if mode == "Alert list":
+        view = C.screen(f, main_only=True).head(3000)
+        view.insert(0, "Limit", lim.reindex(view.index).fillna(""))
+        st.dataframe(highlight(view), hide_index=True, height=460)
+        if len(f) > 3000:
+            st.caption(f"First 3,000 of {len(f):,} shown; the download has them all.")
+    else:
+        key = "scenario_name" if mode == "By scenario" else "entity_id"
+        g = f.assign(lim=lim.reindex(f.index).fillna("") != "").groupby(key).agg(
+            Alerts=("alert_id", "size"), Accounts=("entity_id", "nunique"), Scenarios=("scenario_name", "nunique"),
+            CREATED=("is_open", "sum"), Breaking_limits=("lim", "sum"), Avg_score=("alert_score", "mean"),
+            First=("created_on", "min"), Last=("created_on", "max")).sort_values("Alerts", ascending=False).reset_index()
+        g["Avg_score"] = g.Avg_score.round(1)
+        g = g.rename(columns={"scenario_name": "Scenario Name", "entity_id": "Alert Entity Id",
+                              "Breaking_limits": "Breaking my limits", "Avg_score": "Avg score"})
+        st.dataframe(g, hide_index=True, height=460)
+    e1, e2, e3 = st.columns(3)
+    e1.download_button("Download CSV", C.screen(f).to_csv(index=False).encode(), "alert_consolidated.csv", "text/csv",
+                       width="stretch")
+    e2.download_button("Download Excel", C.excel_bytes(f.head(50_000)), "alert_consolidated.xlsx", width="stretch")
+    if len(f):
+        pick = e3.selectbox("Investigate", f.alert_id.head(500), index=None, placeholder="pick an Alert Id",
+                            label_visibility="collapsed")
+        if pick:
+            st.session_state.inv_id = pick
+            st.page_link(PAGES["investigate"], label=f"Open {pick} in Alert investigation", icon="🕵️")
+
+
+def page_investigate():
+    st.title("🕵️ Alert investigation")
+    banner("One alert and its account, with the transactions behind it")
+    al = alerts_now()
+    q = st.text_input("Alert Id or Alert Entity Id", st.session_state.get("inv_id", ""),
+                      placeholder="e.g. an RDE- alert id or an A_F_ account")
+    q = q.strip()
+    if not q:
+        st.info("Type an Alert Id or an Alert Entity Id, or pick one in Alert consolidated.")
+        return
+    hit = al[al.alert_id == q]
+    acct = hit.entity_id.iloc[0] if len(hit) else (q if (al.entity_id == q).any() else None)
+    if acct is None:
+        st.warning("No alert or account with that id.")
+        return
+    acc, tx = _tx(_mtime(W.DATA / "transactions.csv") + _mtime(W.DATA / "injected.csv"))
+    prof = acc[acc.account_id == acct].iloc[0]
+    mine = al[al.entity_id == acct].sort_values("received_at")
+    t = tx[tx.account_id == acct].sort_values("ts")
+    st.subheader(f"Account {acct}")
+    m = st.columns(6)
+    m[0].metric("Customer type", prof.entity_type)
+    m[1].metric("Segment", prof.segment)
+    m[2].metric("Risk rating", prof.risk_rating)
+    m[3].metric("Opened", str(prof.opened_on))
+    m[4].metric("Alerts", f"{len(mine):,}")
+    m[5].metric("Scenarios hit", mine.scenario_name.nunique())
+    m = st.columns(4)
+    m[0].metric("Money in", rs(t[t.direction == "CR"].amount.sum()))
+    m[1].metric("Money out", rs(t[t.direction == "DR"].amount.sum()))
+    m[2].metric("Transactions", f"{len(t):,}")
+    m[3].metric("Different counterparties", f"{t.counterparty.nunique():,}")
+    alert_id = q if len(hit) else st.selectbox("Alert to look at", mine.alert_id[::-1])
+    r = al[al.alert_id == alert_id].iloc[0]
+    a, b = st.columns([3, 2])
+    a.markdown(f"**{r.alert_id}** · {r.scenario_name} · Alert Score **{r.alert_score}** · {r.alert_status} "
+               f"({r.status}) · {r.assignee}\n\n**Summary:** {r.summary}\n\n**What the scenario checks:** "
+               f"{r.scenario_description}\n\n**Transaction:** {r.txn_id} · Txn Time {C.stamp(pd.Series([r.txn_time])).iloc[0]} · "
+               f"Txn Channel {r.channel} · {r.direction} · {rs(r.txn_amount)}")
+    with a.expander("Why did it fire? Every scenario that looked at this transaction"):
+        try:
+            _, trace = E.explain(r.txn_id)
+            st.dataframe(trace.sort_values("Result"), hide_index=True, height=240)
+        except KeyError:
+            st.caption("Transaction not found.")
+    with b.form("inv_act"):
+        new = st.selectbox("Your action", C.STATUSES, index=C.STATUSES.index(r.status) if r.status in C.STATUSES else 0)
+        rem = st.text_area("Remark (needed to close or escalate, at least 15 characters)")
+        who = st.text_input("Analyst", st.session_state.get("tm_user", "Analyst 01"))
+        if st.form_submit_button("Save action", type="primary"):
+            try:
+                C.act(r.alert_id, new, rem, who)
+                st.success("Saved and written to the audit trail.")
+                st.rerun()
+            except ValueError as ex:
+                st.error(str(ex))
+    fig = px.scatter(t, x="ts", y="amount", color="channel", symbol="direction", hover_data=["txn_id", "counterparty"],
+                     labels={"ts": "Txn Time", "amount": "Amount (Rs)", "channel": "Txn Channel"})
+    fig.add_scatter(x=mine.txn_time, y=mine.txn_amount, mode="markers", name="alerted",
+                    marker=dict(symbol="circle-open", size=14, color="red"))
+    fig.update_layout(height=360, margin=dict(l=10, r=10, t=30, b=10), template="plotly_white",
+                      title="The account's transactions (red rings = alerted)")
+    st.plotly_chart(fig)
+    c1, c2 = st.columns(2)
+    sc = mine.scenario_name.value_counts().head(15).sort_values().reset_index()
+    sc.columns = ["scenario", "alerts"]
+    f1 = px.bar(sc, x="alerts", y="scenario", orientation="h", labels={"scenario": "", "alerts": "Alerts"})
+    f1.update_layout(height=320, margin=dict(l=10, r=10, t=30, b=10), template="plotly_white", title="Scenarios hit")
+    c1.plotly_chart(f1)
+    cp = t.groupby(["counterparty", "direction"]).amount.agg(["count", "sum"]).reset_index().sort_values("sum", ascending=False)
+    cp["sum"] = cp["sum"].map(rs)
+    c2.markdown("**Top counterparties**")
+    c2.dataframe(cp.head(15).rename(columns={"counterparty": "Counterparty", "direction": "Direction", "count": "Txns",
+                                             "sum": "Amount"}), hide_index=True, height=290)
+    st.markdown("**All alerts on this account**")
+    view = C.screen(mine, main_only=True)
+    view.insert(0, "Limit", flagged(al).reindex(view.index).fillna(""))
+    st.dataframe(highlight(view), hide_index=True, height=300)
+
+
+def _num_text(label, value, key, help_=None):
+    """Typed-only number box: text, so there are no + and - buttons. Empty means no value."""
+    txt = st.text_input(label, "" if value in (None, "") else f"{value:g}", key=key, placeholder="type", help=help_,
+                        label_visibility="collapsed")
+    txt = (txt or "").replace(",", "").strip()
+    if not txt:
+        return None
+    try:
+        v = float(txt)
+        return v if v > 0 else None
+    except ValueError:
+        st.caption("⚠️ numbers only")
+        return None
+
+
+def _clock_controls():
+    al = alerts_now()
+    lo, hi = al.received_at.min().floor("min"), al.received_at.max().ceil("min")
+    if "live_clock" not in st.session_state:
+        st.session_state.live_clock = lo
+    clk = pd.Timestamp(st.session_state.live_clock)
+    st.markdown(f"### 🕒 Live clock: **{clk:%d %b %Y %H:%M}**")
+    a, b, c, d, e, f = st.columns([2, 1.3, 1, 1, 1, 1])
+    day = a.date_input("Set the clock to a day", clk.date(), lo.date(), hi.date(), key="lc_day")
+    tm = b.time_input("and time", clk.time().replace(second=0, microsecond=0), key="lc_time", step=60)
+    if a.button("Set clock", key="lc_set"):
+        st.session_state.live_clock = pd.Timestamp.combine(day, tm)
+        st.rerun()
+    for col, mins in ((c, 1), (d, 5), (e, 15), (f, 60)):
+        if col.button(f"+{mins} min", key=f"lc_{mins}", width="stretch"):
+            st.session_state.live_clock = clk + pd.Timedelta(minutes=mins)
+            st.rerun()
+    return al, clk
+
+
+def page_watch():
+    st.title("🎯 Threshold watch")
+    banner("Your own live limits per scenario")
+    st.caption("Press **+ Add row**, pick a scenario and type any of: number of alerts, amount (Rs) and time in minutes. "
+               "Press **Start** to watch from the live clock. As the clock moves, the row tells you the moment one of its "
+               "limits is reached first. Nothing is pre-filled.")
+    al, clk = _clock_controls()
+    if "watch_rows" not in st.session_state:
+        st.session_state.watch_rows = WT.load_rows()
+    rows = st.session_state.watch_rows
+    names = [s_["name"] for s_ in S.catalogue()]
+    notified = st.session_state.setdefault("watch_notified", set())
+    hdr = st.columns([3, 1.2, 1.4, 1.2, 3.2, 0.9, 0.6])
+    for col, h in zip(hdr, ["Scenario", "No of alerts", "Amount (Rs)", "Minutes", "Status", "", ""]):
+        col.markdown(f"**{h}**")
+    changed, alarms = False, []
+    for i, row in enumerate(list(rows)):
+        c = st.columns([3, 1.2, 1.4, 1.2, 3.2, 0.9, 0.6])
+        sc = c[0].selectbox("Scenario", names, index=names.index(row["scenario"]) if row["scenario"] in names else None,
+                            placeholder="choose a scenario", key=f"w_sc_{row['id']}", label_visibility="collapsed")
+        with c[1]:
+            na = _num_text("No of alerts", row["alerts"], f"w_n_{row['id']}")
+        with c[2]:
+            am = _num_text("Amount", row["amount"], f"w_a_{row['id']}")
+        with c[3]:
+            mi = _num_text("Minutes", row["minutes"], f"w_m_{row['id']}")
+        new = {**row, "scenario": sc, "alerts": int(na) if na else None, "amount": am, "minutes": mi}
+        if any(new[k] != row[k] for k in ("scenario", "alerts", "amount", "minutes")):
+            new["start"] = None                      # a changed limit starts a fresh watch
+            changed = True
+        rows[i] = row = new
+        stt = WT.status(al, row, clk)
+        text = WT.describe(row, stt) if WT.ready(row) else "Pick a scenario and type at least one limit"
+        if stt["state"] == "breach":
+            c[4].error("🚨 " + text)
+            alarms.append((row, stt))
+        elif stt["state"] == "time up":
+            c[4].warning("⏱️ " + text)
+            alarms.append((row, stt))
+        elif stt["state"] == "watching":
+            c[4].info("👀 Watching since " + f"{pd.Timestamp(row['start']):%d %b %H:%M}: " + text)
+        else:
+            c[4].caption(text if stt["state"] == "not ready" else "Ready. Press Start.")
+        if c[5].button("Restart" if row.get("start") else "Start", key=f"w_go_{row['id']}", disabled=not WT.ready(row),
+                       width="stretch"):
+            row["start"] = str(clk)
+            notified.discard(row["id"])
+            changed = True
+        if c[6].button("🗑", key=f"w_rm_{row['id']}", help="Remove this row"):
+            rows.pop(i)
+            WT.save_rows(rows)
+            st.rerun()
+    if st.button("➕ Add row", type="primary"):
+        rows.append(WT.new_row())
+        changed = True
+    if changed:
+        WT.save_rows(rows)
+        st.rerun()
+    if alarms:
+        st.subheader("Notifications")
+    for row, stt in alarms:
+        tag = f"{row['id']}|{row['start']}|{stt['state']}"
+        if tag not in notified:
+            notified.add(tag)
+            st.toast(("🚨 " if stt["state"] == "breach" else "⏱️ ") + WT.describe(row, stt))
+            store.log(f"analyst:{st.session_state.get('tm_user', 'analyst')}", "watch_" + stt["state"].replace(" ", "_"),
+                      {"scenario": row["scenario"], "alerts": stt["alerts"], "amount": stt["amount"], "hit": stt["hit"],
+                       "at": str(stt["at"]), "limits": {k: row[k] for k in ("alerts", "amount", "minutes")}})
+        box = st.container(border=True)
+        box.markdown(("🚨 **Limit reached.** " if stt["state"] == "breach" else "⏱️ **Time is up.** ") + WT.describe(row, stt))
+        if stt["state"] == "breach" and box.button("Raise prevention alert", key=f"w_pa_{tag}", type="primary"):
+            WT.raise_prevention(row, stt, st.session_state.get("tm_user", "analyst"))
+            box.success("Prevention alert raised and written to the audit trail.")
+    pa = WT.prevention_alerts()
+    if pa:
+        st.subheader("Prevention alerts raised")
+        st.dataframe(pd.DataFrame([{"Raised (UTC)": p_["at"], "Analyst": p_["analyst"], "Scenario": p_["scenario"],
+                                    "Trigger": p_["trigger"], "Alerts": p_["alerts"], "Amount": rs(p_["amount"]),
+                                    "Reached at": p_["hit_at"][:19]} for p_ in pa[::-1]]), hide_index=True)
+
+
+# =============================================================== login and header
+def login_screen():
+    st.markdown("<div style='height:8vh'></div>", unsafe_allow_html=True)
+    _, mid, _ = st.columns([1, 1.2, 1])
+    with mid:
+        st.markdown("## 🔐 Analyst login")
+        st.caption("Demo login for a fictional app. It is not real security.")
+        with st.form("login"):
+            emp = st.text_input("Employee ID")
+            pwd = st.text_input("Password", type="password")
+            if st.form_submit_button("Log in", type="primary", width="stretch"):
+                if emp.strip() == DEMO_EMP_ID and pwd == DEMO_PASSWORD:
+                    st.session_state.tm_user = emp.strip()
+                    store.log(f"analyst:{emp.strip()}", "login", {})
+                    st.rerun()
+                else:
+                    st.error("Employee ID or password is not right.")
+
+
+def top_bar():
+    user = st.session_state.tm_user
+    _, hello, out = st.columns([8, 2, 1])
+    hello.markdown(f"<div style='text-align:right;padding-top:6px'>👋 <b>Hello Mr. {user}</b></div>",
+                   unsafe_allow_html=True)
+    if out.button("Logout", key="logout"):
+        store.log(f"analyst:{user}", "logout", {})
+        for k in ("tm_user", "watch_notified"):
+            st.session_state.pop(k, None)
+        st.rerun()
+
+
 # =============================================================== navigation
 _FIRST = os.environ.get("ARGUS_TM_PAGE", "start")   # automated tests open a chosen page first
 PAGES = {
@@ -617,11 +1015,22 @@ PAGES = {
     "case": st.Page(page_case, title="2 · Case manager (mock)", icon="🗂️", url_path="case-manager", default=_FIRST == "case-manager"),
     "dash": st.Page(page_dash, title="3 · TM analytics dashboard", icon="📊", url_path="analytics", default=_FIRST == "analytics"),
     "mis": st.Page(page_mis, title="4 · MIS report", icon="📝", url_path="mis", default=_FIRST == "mis"),
+    "board": st.Page(page_board, title="Dashboard", icon="📈", url_path="dashboard", default=_FIRST == "dashboard"),
+    "consolidated": st.Page(page_consolidated, title="Alert consolidated", icon="🗃️", url_path="consolidated",
+                            default=_FIRST == "consolidated"),
+    "investigate": st.Page(page_investigate, title="Alert investigation", icon="🕵️", url_path="investigation",
+                           default=_FIRST == "investigation"),
+    "watch": st.Page(page_watch, title="Threshold watch", icon="🎯", url_path="watch", default=_FIRST == "watch"),
     "how": st.Page(page_how, title="How it works", icon="ℹ️", url_path="how", default=_FIRST == "how"),
     "audit": st.Page(page_audit, title="Audit trail", icon="🛡️", url_path="audit", default=_FIRST == "audit"),
 }
+if "tm_user" not in st.session_state:
+    login_screen()
+    st.stop()
 nav = st.navigation({"Demo flow": [PAGES[k] for k in ("start", "engine", "case", "dash", "mis")],
+                     "Analyst desk": [PAGES[k] for k in ("board", "consolidated", "investigate", "watch")],
                      "Help and control": [PAGES["how"], PAGES["audit"]]})
+top_bar()
 sb = st.sidebar
 sb.markdown("## 📈 ARGUS TM alerts")
 sb.caption("Demo · fictional bank · nothing leaves this computer")

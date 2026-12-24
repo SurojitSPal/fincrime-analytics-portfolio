@@ -156,8 +156,10 @@ def test_export_has_the_fixed_columns_in_order(world):
     p = C.export(C.with_status(world["alerts"]).head(50))
     got = pd.read_csv(p, nrows=3)
     assert list(got.columns) == list(C.COLUMNS.values())
-    assert list(got.columns[:11]) == ["Alert Entity Id", "Alert Id", "Entity Name", "Assignee", "Scenario Name", "Summary",
-                                      "Alert Score", "Alert Status", "Created On", "Received At", "Transaction Amount"]
+    assert list(got.columns[:13]) == ["Alert Entity Id", "Alert Id", "Entity Name", "Assignee", "Scenario Name", "Summary",
+                                      "Alert Score", "Alert Status", "Created On", "Received At", "Transaction Amount",
+                                      "Txn Time", "Txn Channel"]
+    assert set(got["Txn Channel"]) <= {"UPI", "IMPS", "NEFT", "RTGS", "CASH", "SWIFT"}
     assert got["Alert Entity Id"].str.match(r"^A_F_\d{15}$").all() and got["Alert Id"].str.match(r"^RDE-\d{6}-\d{2}$").all()
     assert set(got["Alert Status"]) <= {"CREATED", "CLOSED"} and (got["Entity Name"] == "ACCOUNT").all()
     assert got["Summary"].str.match(r"^S\d+_[A-Z_]+: ").all()
@@ -180,6 +182,33 @@ def test_audit_chain_holds_and_catches_edits(world):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     assert not au.verify()["ok"]
     path.unlink()
+
+
+def test_threshold_watch_whichever_first():
+    import watch as WT
+    t = list(pd.date_range("2026-12-01 10:00", periods=30, freq="1min"))
+    df = _df(t, scen=["SCN 45: Scenario 45"] * 30, amt=[10_000] * 30)
+    df["received_at"] = df.created_on
+    row = {**WT.new_row(), "scenario": "SCN 45: Scenario 45", "minutes": 20}
+    assert WT.status(df, row, "2026-12-01 10:30")["state"] == "not started"
+    row["start"] = "2026-12-01 10:00"
+    s = WT.status(df, {**row, "alerts": 5}, "2026-12-01 10:30")          # 5 alerts arrive by 10:04
+    assert s["state"] == "breach" and s["hit"] == "alerts" and s["at"] == pd.Timestamp("2026-12-01 10:04")
+    s = WT.status(df, {**row, "alerts": 25, "amount": 30_000}, "2026-12-01 10:30")   # Rs 30,000 by 10:02, first
+    assert s["state"] == "breach" and s["hit"] == "amount" and s["alerts"] == 3
+    s = WT.status(df, {**row, "alerts": 500}, "2026-12-01 10:30")        # 20 minutes pass first
+    assert s["state"] == "time up" and s["alerts"] == 21
+    s = WT.status(df, {**row, "alerts": 500}, "2026-12-01 10:10")
+    assert s["state"] == "watching" and s["alerts"] == 11
+    assert WT.status(df, {**WT.new_row(), "scenario": "SCN 45: Scenario 45"}, "2026-12-01 10:30")["state"] == "not ready"
+
+
+def test_limit_flags_mark_alerts_in_breaching_windows():
+    t = list(pd.date_range("2026-12-01 10:00", periods=12, freq="2min")) + ["2026-12-02 10:00"]
+    df = _df(t, scen=["SCN 3: Scenario 3"] * 13)
+    f = A.limit_flags(df, {"burst_count": 10, "burst_minutes": 60})
+    assert (f.iloc[:12] != "").all() and f.iloc[12] == ""
+    assert (A.limit_flags(df, {}) == "").all()
 
 
 def test_inject_adds_new_alerts(world):

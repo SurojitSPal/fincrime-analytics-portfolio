@@ -59,12 +59,55 @@ def _app(page):
     from streamlit.testing.v1 import AppTest
     os.environ["ARGUS_TM_PAGE"] = page
     at = AppTest.from_file(str(HERE / "tm_app.py"), default_timeout=180)
+    at.session_state["tm_user"] = "123"
     at.run()
     return at
 
 
+def test_login_works_and_greets(world):
+    from streamlit.testing.v1 import AppTest
+    os.environ["ARGUS_TM_PAGE"] = "start"
+    at = AppTest.from_file(str(HERE / "tm_app.py"), default_timeout=180)
+    at.run()
+    assert any("Analyst login" in m.value for m in at.markdown)
+    at.text_input[0].input("123")
+    at.text_input[1].input("999")
+    at.button[0].click().run()
+    assert any("not right" in e.value for e in at.error) and "tm_user" not in at.session_state
+    at.text_input[0].input("123")
+    at.text_input[1].input("123")
+    at.button[0].click().run()
+    assert not at.exception and at.session_state["tm_user"] == "123"
+    assert any("Hello Mr. 123" in m.value for m in at.markdown)
+    [b for b in at.button if b.label == "Logout"][0].click().run()
+    assert "tm_user" not in at.session_state
+
+
+def test_threshold_watch_page_notifies(world):
+    at = _app("watch")
+    [b for b in at.button if "Add row" in b.label][0].click().run()
+    assert not at.exception
+    sb = [s for s in at.selectbox if s.placeholder == "choose a scenario"][0]
+    sb.set_value("SCN 79: Scenario 79").run()
+    boxes = [t for t in at.text_input if t.placeholder == "type"]
+    boxes[0].input("50").run()                                    # 50 alerts ...
+    boxes = [t for t in at.text_input if t.placeholder == "type"]
+    boxes[2].input("120").run()                                   # ... or 120 minutes
+    at.session_state["live_clock"] = pd.Timestamp("2026-12-12 13:00")
+    at.run()
+    [b for b in at.button if b.label == "Start"][0].click().run()
+    at.session_state["live_clock"] = pd.Timestamp("2026-12-12 15:00")
+    at.run()
+    assert not at.exception
+    assert any("reached" in e.value for e in at.error)            # the surge hits 50 alerts inside 2 hours
+    [b for b in at.button if b.label == "Raise prevention alert"][0].click().run()
+    import watch as WT
+    assert WT.prevention_alerts() and WT.prevention_alerts()[-1]["scenario"] == "SCN 79: Scenario 79"
+
+
 def test_every_page_loads(world):
-    for page in ("start", "engine", "case-manager", "analytics", "mis", "how", "audit"):
+    for page in ("start", "engine", "case-manager", "analytics", "mis", "dashboard", "consolidated", "investigation",
+                 "watch", "how", "audit"):
         at = _app(page)
         assert not at.exception, (page, [e.value for e in at.exception])
 

@@ -26,7 +26,8 @@ REQUIRED = ["entity_id", "alert_id", "scenario_name", "created_on"]
 _ALIASES = {re.sub(r"[^a-z]", "", v.lower()): k for k, v in COLUMNS.items()}
 _ALIASES.update({"accountno": "entity_id", "accountnumber": "entity_id", "account": "entity_id", "alertentity": "entity_id",
                  "scenario": "scenario_name", "amount": "txn_amount", "txnamount": "txn_amount", "createdat": "created_on",
-                 "score": "alert_score", "status": "alert_status", "entitytype": "entity_type", "transactionid": "txn_id"})
+                 "score": "alert_score", "status": "alert_status", "entitytype": "entity_type", "transactionid": "txn_id",
+                 "channel": "channel", "transactiontime": "txn_time", "txndate": "txn_time"})
 
 
 # ----------------------------------------------------------------------------- loading
@@ -53,6 +54,7 @@ def normalise(raw: pd.DataFrame) -> tuple[pd.DataFrame, list[str], list[str]]:
         return df, missing, optional
     df["created_on"] = parse_dates(df["created_on"])
     df["received_at"] = parse_dates(df["received_at"]) if "received_at" in df else df["created_on"]
+    df["txn_time"] = parse_dates(df["txn_time"]) if "txn_time" in df else df["created_on"]
     df["txn_amount"] = pd.to_numeric(df["txn_amount"], errors="coerce") if "txn_amount" in df else np.nan
     df["alert_score"] = pd.to_numeric(df["alert_score"], errors="coerce") if "alert_score" in df else np.nan
     for c, default in (("entity_type", "Unknown"), ("assignee", ""), ("summary", ""), ("entity_name", ""),
@@ -285,6 +287,36 @@ def search(df: pd.DataFrame, q: str) -> pd.DataFrame:
     for c in ("entity_id", "alert_id", "txn_id", "scenario_name"):
         m |= df[c].astype(str).str.lower().str.contains(ql, regex=False).values
     return df[m]
+
+
+def limit_flags(df: pd.DataFrame, s: dict) -> pd.Series:
+    """For each alert, which of the analyst's entered limits its scenario or account breaks ("" = none).
+
+    Burst: the alert sits inside a breaching burst window (its scenario's, or its account's).
+    Spread: its scenario hit the entered number of accounts in the window and the alert is inside it.
+    Value: its account crossed the entered amount and the alert is inside that window.
+    """
+    import store
+    out = pd.Series("", index=df.index, dtype=object)
+
+    def mark(mask, label):
+        out.loc[mask] = np.where(out.loc[mask] == "", label, out.loc[mask] + " · " + label)
+
+    if store.is_set(s, "burst_count", "burst_minutes"):
+        h = store.hours(s, "burst_minutes")
+        for by, col, lab in (("scenario", "scenario_name", "Scenario burst"), ("account", "entity_id", "Account burst")):
+            for r in bursts(df, by, h, s["burst_count"]).itertuples():
+                key = getattr(r, col)
+                mark((df[col] == key) & (df.created_on >= r.window_start) & (df.created_on <= r.window_end), lab)
+    if store.is_set(s, "spread_accounts", "spread_minutes"):
+        for r in account_spread(df, store.hours(s, "spread_minutes"), s["spread_accounts"]).itertuples():
+            mark((df.scenario_name == r.scenario_name) & (df.created_on >= r.window_start) & (df.created_on <= r.window_end),
+                 "Account spread")
+    if store.is_set(s, "value_amount", "value_minutes") and df.txn_amount.notna().any():
+        for r in high_value(df, store.hours(s, "value_minutes"), s["value_amount"]).itertuples():
+            mark((df.entity_id == r.entity_id) & (df.created_on >= r.window_start) & (df.created_on <= r.window_end),
+                 "High value")
+    return out
 
 
 def hourly(df: pd.DataFrame, freq: str = "1h") -> pd.DataFrame:
