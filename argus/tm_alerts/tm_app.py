@@ -21,11 +21,12 @@ import scenarios as S
 import store
 import watch as WT
 import world as W
+import look as LOOK
 
 PORT = 8772
 DASH_URL = "http://localhost:8765"
 st.set_page_config(page_title="ARGUS | TM alerts (demo)", page_icon="📈", layout="wide", initial_sidebar_state="expanded")
-st.markdown("<style>div[data-testid='stMetricValue']{font-size:1.5rem}</style>", unsafe_allow_html=True)
+LOOK.apply()
 rs = S._rs
 
 
@@ -84,7 +85,7 @@ def highlight(table: pd.DataFrame):
     """Rows breaking an entered limit shown in light red, with the reason in the Limit column."""
     if "Limit" not in table or not (table["Limit"] != "").any():
         return table
-    return table.style.apply(lambda r: ["background-color: #fde2e2" if r["Limit"] else "" for _ in r], axis=1)
+    return table.style.apply(lambda r: [LOOK.LIMIT_ROW if r["Limit"] else "" for _ in r], axis=1)
 
 
 def settings() -> dict:
@@ -211,22 +212,22 @@ def window_chart(sub: pd.DataFrame, w0, w1, title: str, amount: bool = False):
     else:
         h = sub.set_index("created_on").resample("15min").size().rename("alerts").reset_index()
         fig = px.bar(h, x="created_on", y="alerts", labels={"created_on": "Time (15-minute bars)", "alerts": "Alerts"})
-    fig.add_vrect(x0=w0, x1=w1, fillcolor="red", opacity=0.12, line_width=0, annotation_text="busiest window",
+    fig.add_vrect(x0=w0, x1=w1, fillcolor=LOOK.RED, opacity=0.18, line_width=0, annotation_text="busiest window",
                   annotation_position="top left")
-    fig.update_layout(title=title, height=320, margin=dict(l=10, r=10, t=40, b=10), template="plotly_white")
+    fig.update_layout(title=title, height=320, margin=dict(l=10, r=10, t=40, b=10), template=LOOK.TEMPLATE)
     st.plotly_chart(fig)
 
 
 # =============================================================== pages
 def page_start():
-    st.title("📈 ARGUS TM alerts: from transaction to MIS")
+    LOOK.hero("📈 ARGUS TM alerts: from transaction to MIS")
     banner("Walkthrough")
     st.markdown("A demo of how a transaction monitoring alert is born and analysed, in four linked parts. "
                 "Everything below runs on a fictional bank.")
-    st.graphviz_chart("""digraph{rankdir=LR;node[shape=box,style="rounded,filled",fillcolor="#eef3ff",fontname="Arial"];
+    st.graphviz_chart("""digraph{rankdir=LR;bgcolor="transparent";node[shape=box,style="rounded,filled",fillcolor="#1B2D5E",color="#2E4A8F",fontcolor="#EAF0FF",fontname="Arial"];edge[color="#9FB1DD",fontcolor="#9FB1DD",fontname="Arial"];
       T[label="Transactions\\n(fictional bank)"];E[label="1 · Alert engine\\n200 scenarios"];
-      C[label="2 · Case manager\\n(mock alert list)"];X[label="Export file\\n(CSV)",shape=note,fillcolor="#fff7e0"];
-      D[label="3 · TM analytics\\ndashboard",fillcolor="#e5f7ec"];R[label="4 · MIS report",fillcolor="#f3ecff"];
+      C[label="2 · Case manager\\n(mock alert list)"];X[label="Export file\\n(CSV)",shape=note,fillcolor="#3A2F12",color="#F5C451"];
+      D[label="3 · TM analytics\\ndashboard",fillcolor="#123A2C",color="#4FE3A1"];R[label="4 · MIS report",fillcolor="#2A1F55",color="#A98BFF"];
       T->E[label="each transaction\\nchecked as it posts"];E->C[label="alert raised"];C->X[label="analyst exports"];
       X->D[label="loaded"];D->R[label="one click"];}""")
     c = st.columns(4)
@@ -277,7 +278,7 @@ def page_start():
 
 
 def page_engine():
-    st.title("⚙️ 1 · Alert engine")
+    LOOK.hero("⚙️ 1 · Alert engine")
     banner("Alert engine simulator")
     acc, tx = _tx(_mtime(W.DATA / "transactions.csv") + _mtime(W.DATA / "injected.csv"))
     al = alerts_now()
@@ -337,12 +338,12 @@ def page_engine():
     st.dataframe(lib, hide_index=True, height=380)
     fam = al.groupby("rule_family").size().sort_values().reset_index(name="alerts")
     fig = px.bar(fam, x="alerts", y="rule_family", orientation="h", labels={"rule_family": "", "alerts": "Alerts"})
-    fig.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10), template="plotly_white", title="Alerts by rule family")
+    fig.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10), template=LOOK.TEMPLATE, title="Alerts by rule family")
     st.plotly_chart(fig)
 
 
 def page_case():
-    st.title("🗂️ 2 · Case manager (mock)")
+    LOOK.hero("🗂️ 2 · Case manager (mock)")
     banner("Mock case manager, a generic alert list built for this demo")
     al = alerts_now()
     lo, hi = al.received_at.min(), al.received_at.max()
@@ -417,7 +418,7 @@ def page_case():
 
 
 def page_dash():
-    st.title("📊 3 · TM analytics dashboard")
+    LOOK.hero("📊 3 · TM analytics dashboard")
     banner("Analyst's analytics on the exported alert list")
     df = source_picker()
     if df is None:
@@ -456,9 +457,9 @@ def page_dash():
         top = rank.head(20).copy()
         top["flag"] = top.above_normal.map({True: "Above normal", False: "Normal"}).fillna("Rule not set")
         fig = px.bar(top, x="scenario_name", y="alerts", color="flag", hover_data=["accounts", "peak_window", "times_usual"],
-                     color_discrete_map={"Above normal": "#d6455d", "Normal": "#6b8bd6", "Rule not set": "#9aa5b8"},
+                     color_discrete_map={"Above normal": LOOK.CORAL, "Normal": LOOK.CYAN, "Rule not set": LOOK.MUTED},
                      labels={"scenario_name": "", "alerts": "Alerts", "flag": ""})
-        fig.update_layout(height=340, margin=dict(l=10, r=10, t=10, b=10), template="plotly_white")
+        fig.update_layout(height=340, margin=dict(l=10, r=10, t=10, b=10), template=LOOK.TEMPLATE)
         st.plotly_chart(fig)
         cols = {"rank": "Rank", "scenario_name": "Scenario Name", "alerts": "Alerts", "accounts": "Accounts hit",
                 "alerts_per_account": "Alerts per account", "amount": "Amount (Rs, each txn once)",
@@ -518,7 +519,7 @@ def page_dash():
                 fig = px.scatter(sub, x="created_on", y="entity_id", color="alert_status", hover_data=["alert_id", "summary"],
                                  labels={"created_on": "Time", "entity_id": "Alert Entity Id", "alert_status": "Alert Status"})
                 fig.update_layout(height=max(300, 14 * sub.entity_id.nunique()), margin=dict(l=10, r=10, t=30, b=10),
-                                  template="plotly_white", title=f"{sc}: {r.accounts_in_window} accounts in the window")
+                                  template=LOOK.TEMPLATE, title=f"{sc}: {r.accounts_in_window} accounts in the window")
                 st.plotly_chart(fig)
     with t[3]:
         if not has_amt:
@@ -564,19 +565,19 @@ def page_dash():
                              size=hit.txn_amount.fillna(0).clip(lower=1) ** 0.5 if has_amt else None,
                              hover_data=["alert_id", "entity_id", "summary"],
                              labels={"created_on": "Time", "scenario_name": "", "alert_status": "Alert Status"})
-            fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), template="plotly_white")
+            fig.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), template=LOOK.TEMPLATE)
             st.plotly_chart(fig)
             show(hit, {c_: h_ for c_, h_ in C.COLUMNS.items() if h_ in C.MAIN_COLUMNS}, 320)
     with t[6]:
         a, b = st.columns(2)
         ag = A.ageing(f)
         fig = px.bar(ag, x="age", y="open_alerts", labels={"age": "Open alerts aged", "open_alerts": "Alerts"})
-        fig.update_layout(height=300, margin=dict(l=10, r=10, t=30, b=10), template="plotly_white",
+        fig.update_layout(height=300, margin=dict(l=10, r=10, t=30, b=10), template=LOOK.TEMPLATE,
                           title="Open alerts by age (turnaround check)")
         a.plotly_chart(fig)
         wl = f[f.is_open].groupby("assignee").size().sort_values().reset_index(name="open")
         fig = px.bar(wl, x="open", y="assignee", orientation="h", labels={"assignee": "", "open": "Open alerts"})
-        fig.update_layout(height=300, margin=dict(l=10, r=10, t=30, b=10), template="plotly_white", title="Open alerts by analyst")
+        fig.update_layout(height=300, margin=dict(l=10, r=10, t=30, b=10), template=LOOK.TEMPLATE, title="Open alerts by analyst")
         b.plotly_chart(fig)
         stt = f.status.value_counts().reset_index()
         stt.columns = ["Status", "Alerts"]
@@ -585,7 +586,7 @@ def page_dash():
 
 
 def page_mis():
-    st.title("📝 4 · MIS report")
+    LOOK.hero("📝 4 · MIS report")
     banner("One-click MIS from the analytics view")
     if "tm_view" not in st.session_state:
         st.info("Open the TM analytics dashboard first: the report uses its data, filters and settings.")
@@ -630,13 +631,13 @@ def page_mis():
 
 
 def page_how():
-    st.title("ℹ️ How it works")
+    LOOK.hero("ℹ️ How it works")
     p = store.HERE / "docs" / "HOW_IT_WORKS.md"
     st.markdown(p.read_text(encoding="utf-8") if p.exists() else "See README.md.")
 
 
 def page_audit():
-    st.title("🛡️ Audit trail")
+    LOOK.hero("🛡️ Audit trail")
     banner("Every engine run, injected event, analyst action, export and report")
     au = store.audit()
     v = au.verify()
@@ -653,7 +654,7 @@ def page_audit():
 
 # =============================================================== analyst desk
 def page_board():
-    st.title("📈 Dashboard")
+    LOOK.hero("📈 Dashboard")
     banner("Numbers only, in charts")
     al = alerts_now()
     lo, hi = al.created_on.min().date(), al.created_on.max().date()
@@ -673,7 +674,7 @@ def page_board():
     m[5].metric("Amount (each txn once)", rs(k["amount"] or 0))
 
     def chart(fig, h=300, title=None):
-        fig.update_layout(height=h, margin=dict(l=10, r=10, t=40 if title else 10, b=10), template="plotly_white",
+        fig.update_layout(height=h, margin=dict(l=10, r=10, t=40 if title else 10, b=10), template=LOOK.TEMPLATE,
                           title=title)
         return fig
     hr = A.hourly(f)
@@ -710,7 +711,7 @@ def page_board():
 
 
 def page_consolidated():
-    st.title("🗃️ Alert consolidated")
+    LOOK.hero("🗃️ Alert consolidated")
     banner("Every alert in one place")
     al = alerts_now()
     lim = flagged(al)
@@ -781,7 +782,7 @@ def page_consolidated():
 
 
 def page_investigate():
-    st.title("🕵️ Alert investigation")
+    LOOK.hero("🕵️ Alert investigation")
     banner("One alert and its account, with the transactions behind it")
     al = alerts_now()
     q = st.text_input("Alert Id or Alert Entity Id", st.session_state.get("inv_id", ""),
@@ -839,15 +840,15 @@ def page_investigate():
     fig = px.scatter(t, x="ts", y="amount", color="channel", symbol="direction", hover_data=["txn_id", "counterparty"],
                      labels={"ts": "Txn Time", "amount": "Amount (Rs)", "channel": "Txn Channel"})
     fig.add_scatter(x=mine.txn_time, y=mine.txn_amount, mode="markers", name="alerted",
-                    marker=dict(symbol="circle-open", size=14, color="red"))
-    fig.update_layout(height=360, margin=dict(l=10, r=10, t=30, b=10), template="plotly_white",
+                    marker=dict(symbol="circle-open", size=14, color=LOOK.RED))
+    fig.update_layout(height=360, margin=dict(l=10, r=10, t=30, b=10), template=LOOK.TEMPLATE,
                       title="The account's transactions (red rings = alerted)")
     st.plotly_chart(fig)
     c1, c2 = st.columns(2)
     sc = mine.scenario_name.value_counts().head(15).sort_values().reset_index()
     sc.columns = ["scenario", "alerts"]
     f1 = px.bar(sc, x="alerts", y="scenario", orientation="h", labels={"scenario": "", "alerts": "Alerts"})
-    f1.update_layout(height=320, margin=dict(l=10, r=10, t=30, b=10), template="plotly_white", title="Scenarios hit")
+    f1.update_layout(height=320, margin=dict(l=10, r=10, t=30, b=10), template=LOOK.TEMPLATE, title="Scenarios hit")
     c1.plotly_chart(f1)
     cp = t.groupby(["counterparty", "direction"]).amount.agg(["count", "sum"]).reset_index().sort_values("sum", ascending=False)
     cp["sum"] = cp["sum"].map(rs)
@@ -896,7 +897,7 @@ def _clock_controls():
 
 
 def page_watch():
-    st.title("🎯 Threshold watch")
+    LOOK.hero("🎯 Threshold watch")
     banner("Your own live limits per scenario")
     st.caption("Press **+ Add row**, pick a scenario and type any of: number of alerts, amount (Rs) and time in minutes. "
                "Press **Start** to watch from the live clock. As the clock moves, the row tells you the moment one of its "
@@ -981,8 +982,7 @@ def login_screen():
     st.markdown("<div style='height:8vh'></div>", unsafe_allow_html=True)
     _, mid, _ = st.columns([1, 1.2, 1])
     with mid:
-        st.markdown("## 🔐 Analyst login")
-        st.caption("Demo login for a fictional app. It is not real security.")
+        LOOK.hero("Analyst login", "Demo login for a fictional app. It is not real security.", badge="Demo")
         with st.form("login"):
             emp = st.text_input("Employee ID")
             pwd = st.text_input("Password", type="password")
@@ -998,7 +998,7 @@ def login_screen():
 def top_bar():
     user = st.session_state.tm_user
     _, hello, out = st.columns([8, 2, 1])
-    hello.markdown(f"<div style='text-align:right;padding-top:6px'>👋 <b>Hello Mr. {user}</b></div>",
+    hello.markdown(f"<div class='hello'>👋 <b>Hello Mr. {user}</b></div>",
                    unsafe_allow_html=True)
     if out.button("Logout", key="logout"):
         store.log(f"analyst:{user}", "logout", {})
@@ -1036,3 +1036,4 @@ sb.markdown("## 📈 ARGUS TM alerts")
 sb.caption("Demo · fictional bank · nothing leaves this computer")
 sb.link_button("🛰️ Back to ARGUS dashboard ↗", DASH_URL, width="stretch")
 nav.run()
+LOOK.foot()
