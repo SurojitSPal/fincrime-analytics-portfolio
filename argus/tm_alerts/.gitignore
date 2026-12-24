@@ -1,0 +1,6 @@
+data/
+state/
+exports/
+reports/
+__pycache__/
+.pytest_cache/

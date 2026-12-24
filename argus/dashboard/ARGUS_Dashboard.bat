@@ -87,6 +87,11 @@ netstat -ano | findstr ":8768 " | findstr LISTENING >nul
 if errorlevel 1 if exist "%CD%\..\screening\screening_app.py" (
   start "ARGUS screening server" /min /d "%CD%\..\screening" cmd /c ""%ACT%" base && streamlit run screening_app.py --server.port 8768 --server.address 127.0.0.1 --server.headless true"
 )
+rem Also start the TM alerts demo (argus\tm_alerts, fictional bank only) for the sidebar card
+netstat -ano | findstr ":8772 " | findstr LISTENING >nul
+if errorlevel 1 if exist "%CD%\..\tm_alerts\tm_app.py" (
+  start "ARGUS TM alerts server" /min /d "%CD%\..\tm_alerts" cmd /c ""%ACT%" base && streamlit run tm_app.py --server.port 8772 --server.address 127.0.0.1 --server.headless true"
+)
 start "" msedge --app=http://localhost:8765
 if errorlevel 1 start "" http://localhost:8765
 exit /b 0

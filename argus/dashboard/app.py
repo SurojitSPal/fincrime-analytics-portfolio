@@ -17,6 +17,7 @@ import panels as P
 import engine as E
 import lab_link
 import powerbi_link
+import tm_alerts_link
 import screening_link
 import pdf_report as PR
 import qa
@@ -82,6 +83,7 @@ sb.caption("Mule-network intelligence | exploration mode")
 screening_link.render(sb)                                  # Sanctions screening (argus/screening), top of the sidebar on every screen
 lab_link.render(sb)                                        # Scenario lab entry (argus/scenario_lab), on every screen
 powerbi_link.render(sb)                                    # Power BI MI report entry (argus/powerbi), on every screen
+tm_alerts_link.render(sb)                                  # TM alerts demo (argus/tm_alerts), on every screen
 sb.markdown("### 1 · Load your file")
 up = sb.file_uploader("Excel or CSV (.xlsx, .xls, .csv)", type=["xlsx", "xlsm", "xls", "csv"], label_visibility="collapsed")
 if up is None and os.environ.get("ARGUS_TEST_FILE"):      # automated tests only: AppTest cannot click an upload box
