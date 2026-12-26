@@ -92,6 +92,25 @@ netstat -ano | findstr ":8772 " | findstr LISTENING >nul
 if errorlevel 1 if exist "%CD%\..\tm_alerts\tm_app.py" (
   start "ARGUS TM alerts server" /min /d "%CD%\..\tm_alerts" cmd /c ""%ACT%" base && streamlit run tm_app.py --server.port 8772 --server.address 127.0.0.1 --server.headless true"
 )
+rem Also start the ARGUS Command Center (front page, synthetic data only) for the sidebar card
+netstat -ano | findstr ":8773 " | findstr LISTENING >nul
+if errorlevel 1 if exist "%CD%\..\command_center\cc_app.py" (
+  start "ARGUS command center server" /min /d "%CD%\..\command_center" cmd /c ""%ACT%" base && streamlit run cc_app.py --server.port 8773 --server.address 127.0.0.1 --server.headless true"
+)
 start "" msedge --app=http://localhost:8765
 if errorlevel 1 start "" http://localhost:8765
+rem Open the Command Center last, so it sits on top as the front page (the dashboard window stays open behind it)
+if not exist "%CD%\..\command_center\cc_app.py" goto ccdone
+set /a cctries=0
+:ccwait
+netstat -ano | findstr ":8773 " | findstr LISTENING >nul
+if %errorlevel%==0 goto ccopen
+set /a cctries+=1
+if %cctries% GEQ 40 goto ccdone
+ping -n 2 127.0.0.1 >nul
+goto ccwait
+:ccopen
+start "" msedge --app=http://127.0.0.1:8773
+if errorlevel 1 start "" http://127.0.0.1:8773
+:ccdone
 exit /b 0

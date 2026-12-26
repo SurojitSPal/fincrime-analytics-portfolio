@@ -16,6 +16,7 @@ import charts as C
 import panels as P
 import engine as E
 import lab_link
+import command_center_link
 import powerbi_link
 import tm_alerts_link
 import screening_link
@@ -81,6 +82,7 @@ sb = st.sidebar
 sb.markdown("## 🛰️ ARGUS")
 sb.caption("Mule-network intelligence | exploration mode")
 screening_link.render(sb)                                  # Sanctions screening (argus/screening), top of the sidebar on every screen
+command_center_link.render(sb)                            # Command Center front page (argus/command_center), on every screen
 lab_link.render(sb)                                        # Scenario lab entry (argus/scenario_lab), on every screen
 powerbi_link.render(sb)                                    # Power BI MI report entry (argus/powerbi), on every screen
 tm_alerts_link.render(sb)                                  # TM alerts demo (argus/tm_alerts), on every screen

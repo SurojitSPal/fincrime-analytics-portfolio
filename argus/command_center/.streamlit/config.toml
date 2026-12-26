@@ -1,0 +1,14 @@
+# Dark theme for the ARGUS Command Center (Streamlit reads this when the app is started from this folder)
+[theme]
+base = "dark"
+primaryColor = "#1FD1A5"
+backgroundColor = "#060B12"
+secondaryBackgroundColor = "#101C26"
+textColor = "#E6EEF2"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
