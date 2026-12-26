@@ -43,8 +43,9 @@ def link(ctx: Ctx, key: str, label: str | None = None) -> str:
 
 
 def head(title: str, icon: str | None = None, right: str = "") -> str:
+    """Panel title; the link or status sits at the right and drops under the title when the card is narrow."""
     ic = T.icon(icon, 16) if icon else ""
-    return f'<div class="ph"><div class="ph-t">{ic}{E(title)}</div><div>{right}</div></div>'
+    return f'<div class="ph"><div class="ph-t">{ic}{E(title)}</div><div class="ph-r">{right}</div></div>'
 
 
 def delta_html(d, pts=False, good_down=False, unit="vs last period") -> str:
@@ -65,7 +66,7 @@ def spark_svg(vals, color, w=118, h=42) -> str:
     pts = [(i * w / (len(v) - 1), h - 4 - (x - lo) / rng * (h - 8)) for i, x in enumerate(v)]
     line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     gid = f"g{abs(hash((color, line))) % 10**8}"
-    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="overflow:visible"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
+    return (f'<svg class="sp" width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="overflow:visible"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
             f'<stop offset="0" stop-color="{color}" stop-opacity=".35"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>'
             f'<polygon points="0,{h} {line} {w},{h}" fill="url(#{gid})"/>'
             f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="1.8" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px {color})"/></svg>')
@@ -77,14 +78,14 @@ KPI_ICON = {"alerts": "shield", "high": "alert", "str": "file", "txns": "card", 
 def kpi_html(k: dict, unit="vs last period", link_html: str = "") -> str:
     c = T.KPI_COLOURS[k["key"]]
     sp = spark_svg(k["spark"], c) if k.get("spark") else ""
-    return (f'<div class="kpi" style="--c:{c}"><div><div class="kt"><span class="ki">{T.icon(KPI_ICON[k["key"]], 15)}</span>{E(k["label"])}</div>'
+    return (f'<div class="cck" style="--c:{c}"><div><div class="kt"><span class="ki">{T.icon(KPI_ICON[k["key"]], 15)}</span>{E(k["label"])}</div>'
             f'<div class="kv">{E(k["value"])}</div><div class="kd">{delta_html(k.get("delta"), k.get("pts", False), k.get("good_down", False), unit)}</div>'
             f'<div class="ka">{link_html}</div></div><div>{sp}</div></div>')
 
 
 def kpi_row(ui, ctx: Ctx, kpis: list[dict], links: dict | None = None, unit=None):
     unit = unit if unit is not None else ("vs last 7 days" if ctx.days == 7 else "vs last 30 days")
-    cols = ui.columns([1] * len(kpis))
+    cols = ui.box("cc_kpis").columns([1] * len(kpis))
     for col, k in zip(cols, kpis):
         lk = link(ctx, links[k["key"]], "Details") if links and k["key"] in links else ""
         col.panel("k_" + re.sub(r"[^a-z0-9]+", "_", f"{k['key']}_{k['label']}".lower())[:40]).html(kpi_html(k, unit, lk))
@@ -92,8 +93,8 @@ def kpi_row(ui, ctx: Ctx, kpis: list[dict], links: dict | None = None, unit=None
 
 def legend(items, total=None) -> str:
     total = total or sum(v for _, v, _ in items) or 1
-    rows = "".join(f'<div class="row"><span><span class="sw" style="--c:{c}"></span>{E(n)}</span>'
-                   f'<span class="n">{v:,}<span class="p">({v / total * 100:.1f}%)</span></span></div>' for n, v, c in items)
+    rows = "".join(f'<div class="row"><span class="nm" title="{E(n)}"><span class="sw" style="--c:{c}"></span>{E(n)}</span>'
+                   f'<span class="n">{v:,}<span class="p">{v / total * 100:.0f}%</span></span></div>' for n, v, c in items)
     return f'<div class="lg">{rows}</div>'
 
 
@@ -110,9 +111,12 @@ def bars_html(items, maxv=None, suffix="%", level=None) -> str:
     return "".join(out)
 
 
-def table(cols, rows, right=()) -> str:
-    th = "".join(f'<th class="{"r" if i in right else ""}">{E(c)}</th>' for i, c in enumerate(cols))
-    body = "".join("<tr>" + "".join(f'<td class="{"r" if i in right else ""}">{v}</td>' for i, v in enumerate(r)) + "</tr>" for r in rows)
+def table(cols, rows, right=(), wrap=()) -> str:
+    """wrap: columns that may be cut short with … (long names), so the table never runs past its card."""
+    def cls(i):
+        return " ".join(x for x, on in (("r", i in right), ("w", i in wrap)) if on)
+    th = "".join(f'<th class="{cls(i)}">{E(c)}</th>' for i, c in enumerate(cols))
+    body = "".join("<tr>" + "".join(f'<td class="{cls(i)}">{v}</td>' for i, v in enumerate(r)) + "</tr>" for r in rows)
     return f'<table class="tb"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>'
 
 
@@ -124,8 +128,36 @@ def screen_head(ui, title: str, sub: str, right: str = ""):
     ui.html(f'<div class="ph" style="margin:2px 0 4px"><div><div class="hd-t">{E(title)}</div><div class="hd-s">{E(sub)}</div></div><div>{right}</div></div>')
 
 
-FOOT = ('<div class="foot">Synthetic demo data made up by Argus for {when} · no bank, customer, NCRP or vendor data · '
+FOOT = ('<div class="ccfoot">Synthetic demo data made up by Argus for {when} · no bank, customer, NCRP or vendor data · '
         'scores are leads, never verdicts · map outlines © DataMeet (CC BY 2.5 IN), not an official map</div>')
+
+
+def _mark(text: str, words: list[str]) -> str:
+    out = E(str(text))
+    for w_ in words:
+        i = out.lower().find(E(w_).lower())
+        if i >= 0:
+            out = out[:i] + "<mark class='hit'>" + out[i:i + len(E(w_))] + "</mark>" + out[i + len(E(w_)):]
+    return out
+
+
+def search_panel(ui, pool: pd.DataFrame, query: str, now: datetime, scope: str, right: str = "", n: int = 8):
+    """Search results right under the header: matches across the whole history, or a clear 'no matches' line."""
+    hits = D.search(pool, query)
+    words = [x for x in query.lower().split() if x]
+    p = ui.panel("search")
+    p.html(head("Search results", "search", right) +
+           f'<div class="sr-h">“{E(query.strip())}” <span>· {len(hits):,} match{"es" if len(hits) != 1 else ""} {E(scope)}'
+           f'{f", newest {n} shown" if len(hits) > n else ""}</span></div>')
+    if not len(hits):
+        p.html('<div class="sr-none">No matches. Try part of an alert ID (ALT-88), a customer (SYN-C0), a typology '
+               '(structuring, mule hub) or a state (Rajasthan).</div>')
+        return hits
+    rows = [(_mark(r.alert_id, words), _mark(r.type, words), _mark(r.customer, words), _mark(r.state_show, words),
+             f'<span class="dotsc" style="--c:{T.BAND[r.band]}">{r.score:.0f}</span>', f'<span class="m">{D.ago(r.ts, now)}</span>')
+            for r in hits.head(n).itertuples()]
+    p.html(table(["Alert ID", "Type", "Customer", "State", "Risk", "Raised"], rows, right=(4, 5), wrap=(1, 3)))
+    return hits
 
 
 # ------------------------------------------------------------------ 1. Command Center (the main dashboard)
@@ -134,21 +166,24 @@ def overview(ui, ctx: Ctx):
     top = ui.columns([2.3, 2.2, 1.05, 0.85])
     top[0].html('<div class="hd-t">ARGUS Command Center</div><div class="hd-s">Mule-network and transaction monitoring at a glance. '
                 'Every tile opens the add-on behind it.</div>')
-    ctx.query = top[1].text("Search", "q", "Search alerts by ID, customer, typology or state")
-    choice = top[2].select("Period", ["Last 7 days", "Last 30 days"], "period", index=0 if ctx.days == 7 else 1,
+    ctx.query = top[1].text("Search", "cc_q", "Search alert ID, SYN-C customer, typology or state, then press Enter")
+    choice = top[2].select("Period", ["Last 7 days", "Last 30 days"], "cc_period", index=0 if ctx.days == 7 else 1,
                            fmt=lambda o: f"📅  {o}")
     ctx.days = 7 if choice.startswith("Last 7") else 30
-    pop = top[3].popover("⚙ Filters")
-    ctx.bands = pop.multiselect("Risk levels", ["High", "Medium", "Low"], ctx.bands or ["High", "Medium", "Low"], "bands") or ["High", "Medium", "Low"]
+    pop = top[3].popover("⚙ Filters", key="cc_filters")
+    ctx.bands = pop.multiselect("Risk levels", ["High", "Medium", "Low"], ctx.bands or ["High", "Medium", "Low"], "cc_w_bands") or ["High", "Medium", "Low"]
 
     cur, _ = D.window(w, ctx.days, ctx.bands)
+    if ctx.query.strip():
+        pool = w.alerts if not ctx.bands else w.alerts[w.alerts["band"].isin(ctx.bands)]
+        search_panel(ui, pool, ctx.query, w.now, "in the last 60 days", link(ctx, "desk", "Review in Review desk"))
     kpi_row(ui, ctx, D.kpis(w, ctx.days, ctx.bands),
             links={"alerts": "tm", "high": "desk", "str": "desk", "txns": "tm", "score": "dashboard"})
 
     # row 2: heatmap | risk donut + alerts over time | top typologies
     r2 = ui.columns([2.05, 1.45, 1.35])
     p = r2[0].panel("map")
-    metric_lbl = p.radio("Map shows", ["Alerts", "High-risk alerts", "Amount flagged"], "map_metric")
+    metric_lbl = p.radio("Map shows", ["Alerts", "High-risk alerts", "Amount flagged"], "cc_map_metric")
     metric = {"Alerts": "alerts", "High-risk alerts": "high", "Amount flagged": "amount"}[metric_lbl]
     sd = D.by_state(cur, metric)
     p.html(head("India risk heatmap", "map", link(ctx, "dashboard", "Open district map")))
@@ -159,10 +194,10 @@ def overview(ui, ctx: Ctx):
     bc = D.band_counts(cur)
     p = r2[1].panel("donut")
     p.html(head("Alerts by risk level", None, link(ctx, "tm", "View all")))
-    c1, c2 = p.columns([1, 1.15])
+    c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
     c1.chart(C.donut(["High", "Medium", "Low"], [bc["High"], bc["Medium"], bc["Low"]], [T.RED, T.AMBER, T.GREEN],
                      f"{sum(bc.values()):,}", "Total", h=140), "donut")
-    c2.html(legend([("High risk", bc["High"], T.RED), ("Medium risk", bc["Medium"], T.AMBER), ("Low risk", bc["Low"], T.GREEN)]))
+    c2.html(legend([("High", bc["High"], T.RED), ("Medium", bc["Medium"], T.AMBER), ("Low", bc["Low"], T.GREEN)]))
     p = r2[1].panel("aot")
     s = D.alerts_over_time(cur, ctx.days)
     kk = D.kpis(w, ctx.days, ctx.bands)[0]
@@ -181,18 +216,16 @@ def overview(ui, ctx: Ctx):
     # row 3: recent alerts | transaction feed | AI risk intelligence
     r3 = ui.columns([1.4, 1.5, 1.35])
     p = r3[0].panel("recent")
-    rec = D.recent(cur, ctx.query, 6)
+    rec = D.recent(cur, "", 6)
     p.html(head("Recent alerts", "alert", link(ctx, "desk", "Review in Review desk")))
-    rows = [(f'<span class="tri">{T.icon("alert", 13)}</span>{E(r.alert_id)}', E(r.type), E(r.customer),
-             f'<span class="dotsc" style="--c:{T.BAND[r.band]}">{r.score:.0f}</span>', f'<span class="m">{D.ago(r.ts, w.now)}</span>')
+    rows = [(f'<span class="tri">{T.icon("alert", 12)}</span>{E(r.alert_id)}', f'<span title="{E(r.typology)}">{E(r.type)}</span>', E(r.customer),
+             f'<span class="dotsc" style="--c:{T.BAND[r.band]}">{r.score:.0f}</span>', f'<span class="m">{D.ago(r.ts, w.now).replace(" ago", "")}</span>')
             for r in rec.itertuples()]
-    p.html(table(["Alert ID", "Type", "Customer", "Risk", "Time"], rows, right=(3, 4)) if rows else
-           '<div class="hd-s">No alert matches that search in this period.</div>')
-    if ctx.query:
-        p.html(f'<div class="hd-s">Showing matches for “{E(ctx.query)}”.</div>')
+    p.html(table(["Alert ID", "Type", "Customer", "Risk", "Age"], rows, right=(3, 4), wrap=(1,)) if rows else
+           '<div class="hd-s">No alerts in this period and filter.</div>')
 
     def feed(fu):
-        live = fu.toggle("Live feed", "live", True) if fu.live else True
+        live = fu.toggle("Live updates", "cc_live", True) if fu.live else True
         st_ = _feed_state()
         if fu.live and live:
             st_["i"] += 1
@@ -202,7 +235,7 @@ def overview(ui, ctx: Ctx):
         rows = [(E(r["txn"]), E(r["customer"]), E(r["channel"]), D.fmt_inr(r["amount"]), pill(r["band"]),
                  f'<span class="m">{_secs_ago(r["at"], now)}</span>') for r in st_["rows"]]
         fu.html(head("Transaction monitoring", "card", ('<span class="live">Live feed</span>' if live else "") + link(ctx, "tm", "View all")))
-        fu.html(table(["Transaction", "Customer", "Channel", "Amount", "Risk", "Time"], rows, right=(3, 5)))
+        fu.html(table(["Transaction", "Customer", "Channel", "Amount", "Risk", "Time"], rows, right=(3, 5), wrap=(1,)))
 
     r3[1].panel("feed").fragment(feed, run_every="4s")
 
@@ -210,8 +243,8 @@ def overview(ui, ctx: Ctx):
     cases = D.explain_cases(w, cur)
     p.html(head("AI risk intelligence", "eye", link(ctx, "agent", "Open ARGUS Agent")))
     if cases:
-        opt = p.select("Case", list(range(len(cases))), "ai_case",
-                       fmt=lambda i: f"{cases[i]['alert_id']} · {D.SHORT[cases[i]['typology']]} · score {cases[i]['score']}")
+        opt = p.select("Case", list(range(len(cases))), "cc_ai_case",
+                       fmt=lambda i: f"{cases[i]['alert_id']} · score {cases[i]['score']}")
         p.html(ai_card(cases[opt], ctx))
     else:
         p.html('<div class="hd-s">No high-risk alerts in this period and filter.</div>')
@@ -221,10 +254,10 @@ def overview(ui, ctx: Ctx):
     p = r4[0].panel("cust")
     cb = D.band_counts(w.customers)
     p.html(head("Customer risk distribution", "user", link(ctx, "dashboard", "View all")))
-    c1, c2 = p.columns([1, 1.1])
+    c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
     c1.chart(C.donut(["High", "Medium", "Low"], [cb["High"], cb["Medium"], cb["Low"]], [T.RED, T.AMBER, T.GREEN],
                      f"{len(w.customers):,}", "Customers", h=150), "cust")
-    c2.html(legend([("High risk", cb["High"], T.RED), ("Medium risk", cb["Medium"], T.AMBER), ("Low risk", cb["Low"], T.GREEN)]))
+    c2.html(legend([("High", cb["High"], T.RED), ("Medium", cb["Medium"], T.AMBER), ("Low", cb["Low"], T.GREEN)]))
 
     p = r4[1].panel("trend")
     dd = w.daily.tail(30)
@@ -255,7 +288,7 @@ def ai_card(c: dict, ctx: Ctx) -> str:
                "Structuring below reporting threshold": "Structuring detected", "AePS / ATM cash-out": "Fast cash-out detected",
                "Dormant account reactivation": "Dormant account woke up", "Round-tripping between linked accounts": "Round-tripping detected",
                "Sanctions name match": "Possible sanctions match", "PEP match": "Possible PEP"}[c["typology"]]
-    reasons = "".join(f'<div class="r"><b>+{pts}</b>{E(name)} <span>· {E(txt)}</span></div>' for name, txt, pts in c["reasons"])
+    reasons = "".join(f'<div class="r"><b>+{pts}</b><span>{E(name)}</span><span class="why">{E(txt)}</span></div>' for name, txt, pts in c["reasons"])
     parts = " + ".join([f"base {c['base']}"] + [str(p) for *_, p in c["reasons"]])
     return (f'<div class="ai"><div><div class="tt">{E(pattern)}</div>'
             f'<div class="tx">{E(c["customer"])} in {E(c["state"])}: {c["n_txn"]} transactions, {D.fmt_inr(c["amount"])} moved, '
@@ -304,7 +337,7 @@ def tm_screen(ui, ctx: Ctx):
     p = r[1].panel("tm_band")
     b = d["bands"]
     p.html(head("Alerts by risk level"))
-    c1, c2 = p.columns([1, 1.1])
+    c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
     c1.chart(C.donut(["High", "Medium", "Low"], [b["High"], b["Medium"], b["Low"]], [T.RED, T.AMBER, T.GREEN],
                      f"{b['High'] / max(sum(b.values()), 1) * 100:.0f}%", "High risk", h=160), "tm_band")
     c2.html(legend([("High", b["High"], T.RED), ("Medium", b["Medium"], T.AMBER), ("Low", b["Low"], T.GREEN)]))
@@ -340,7 +373,7 @@ def mule_screen(ui, ctx: Ctx):
     ch = d["channels"]
     cols = [T.TEAL, T.BLUE, T.AMBER, T.VIOLET, T.ORANGE, T.GREEN]
     p.html(head("Fraud by channel", "card"))
-    c1, c2 = p.columns([1, 1.1])
+    c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
     c1.chart(C.donut([n for n, _ in ch], [v for _, v in ch], cols, f"{ch[0][1]}%", ch[0][0], h=170), "mu_ch")
     c2.html(legend([(n, v, c) for (n, v), c in zip(ch, cols)]))
     p.html(head("Top fraud types (share of complaints)", "list"))
@@ -382,7 +415,7 @@ def sanctions_screen(ui, ctx: Ctx):
     mt = d["match"]
     cols = [T.TEAL, T.BLUE, T.AMBER, T.VIOLET]
     p.html(head("How alerts matched", None, link(ctx, "screening", "Tune the threshold")))
-    c1, c2 = p.columns([1, 1.1])
+    c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
     c1.chart(C.donut([n for n, _ in mt], [v for _, v in mt], cols, f"{mt[1][1]}%", "Fuzzy", h=170), "sa_match")
     c2.html(legend([(n, v, c) for (n, v), c in zip(mt, cols)]))
     ag = d["ageing"]
@@ -408,7 +441,7 @@ def kyc_screen(ui, ctx: Ctx):
     p = r[0].panel("ky_dist")
     b = d["bands"]
     p.html(head("Customer risk distribution", "user"))
-    c1, c2 = p.columns([1, 1.1])
+    c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
     c1.chart(C.donut(["Low", "Medium", "High"], [b["Low"], b["Medium"], b["High"]], [T.GREEN, T.AMBER, T.RED],
                      f"{b['Low'] / max(sum(b.values()), 1) * 100:.0f}%", "Low risk", h=170), "ky_dist")
     c2.html(legend([("Low", b["Low"], T.GREEN), ("Medium", b["Medium"], T.AMBER), ("High", b["High"], T.RED)]))
@@ -421,8 +454,8 @@ def kyc_screen(ui, ctx: Ctx):
     p = r[2].panel("ky_due")
     p.html(head("Periodic reviews falling due", "pulse"))
     p.chart(C.vbars([m.strftime("%b") for m in d["months"]], d["due"], [T.BLUE] * 6, h=190, text=[str(v) for v in d["due"]]), "ky_due")
-    p.html(f'<div class="rs"><div class="r"><b style="color:{T.RED}">!</b>{d["edd"][2][1]} high-risk customers have EDD overdue</div>'
-           f'<div class="r"><b style="color:{T.AMBER}">!</b>Pvt Ltd and Trust customers carry the highest risk share</div></div>')
+    p.html(f'<div class="rs"><div class="r one"><b style="color:{T.RED}">!</b>{d["edd"][2][1]} high-risk customers have EDD overdue</div>'
+           f'<div class="r one"><b style="color:{T.AMBER}">!</b>Pvt Ltd and Trust customers carry the highest risk share</div></div>')
     ui.html(FOOT.format(when=E(ctx.w.now.strftime("%d %b %Y, %H:%M"))))
 
 
@@ -441,7 +474,7 @@ def cases_screen(ui, ctx: Ctx):
     pr = d["prio"]
     cols = [T.RED, T.ORANGE, T.AMBER, T.TEAL]
     p.html(head("Open cases by priority"))
-    c1, c2 = p.columns([1, 1.1])
+    c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
     c1.chart(C.donut([n for n, _ in pr], [v for _, v in pr], cols, f"{pr[0][1] + pr[1][1]}%", "Critical + high", h=180), "cs_prio")
     c2.html(legend([(n, v, c) for (n, v), c in zip(pr, cols)]))
     p = r[2].panel("cs_flow")
@@ -478,7 +511,7 @@ def geo_screen(ui, ctx: Ctx):
     rg = X.regions(sd)
     cols = [T.TEAL, T.BLUE, T.AMBER, T.VIOLET, T.ORANGE, T.GREEN]
     p.html(head("Alerts by region"))
-    c1, c2 = p.columns([1, 1.1])
+    c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
     c1.chart(C.donut(list(rg.index), list(rg.values), cols[:len(rg)], f"{rg.iloc[0] / rg.sum() * 100:.0f}%", rg.index[0], h=170), "ge_reg")
     c2.html(legend([(n, int(v), c) for (n, v), c in zip(rg.items(), cols)]))
     ui.html(FOOT.format(when=E(ctx.w.now.strftime("%d %b %Y, %H:%M"))))
@@ -498,7 +531,7 @@ def controls_screen(ui, ctx: Ctx):
     p.html(head("Audit findings trend", "pulse"))
     p.chart(C.lines([m.strftime("%b") for m in d["months"]], {"Opened": (d["opened"], T.RED), "Closed": (d["closed"], T.GREEN)}, h=180), "co_trend")
     p.html(head("Top issues", "alert"))
-    p.html('<div class="rs">' + "".join(f'<div class="r"><b style="color:{T.RED}">●</b>{E(i)}</div>' for i in d["issues"]) + "</div>")
+    p.html('<div class="rs">' + "".join(f'<div class="r one"><b style="color:{T.RED}">●</b>{E(i)}</div>' for i in d["issues"]) + "</div>")
     ui.html(FOOT.format(when=E(ctx.w.now.strftime("%d %b %Y, %H:%M"))))
 
 
@@ -531,7 +564,7 @@ def model_screen(ui, ctx: Ctx):
     p.html(table(["", "Flagged", "Not flagged"], [("<b>Mule</b>", f"{c['tp']:,}", f"{c['fn']:,}"),
                                                   ("<b>Genuine</b>", f"{c['fp']:,}", f"{c['tn']:,}")], right=(1, 2)))
     p.html(head("Early warning signs", "alert"))
-    p.html('<div class="rs">' + "".join(f'<div class="r"><b style="color:{T.RED}">●</b>{E(x)}</div>' for x in d["warn"]) + "</div>")
+    p.html('<div class="rs">' + "".join(f'<div class="r one"><b style="color:{T.RED}">●</b>{E(x)}</div>' for x in d["warn"]) + "</div>")
     ui.html(FOOT.format(when=E(ctx.w.now.strftime("%d %b %Y, %H:%M"))))
 
 

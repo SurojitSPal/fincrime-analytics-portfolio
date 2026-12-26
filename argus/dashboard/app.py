@@ -17,6 +17,7 @@ import panels as P
 import engine as E
 import lab_link
 import command_center_link
+import command_center_page
 import powerbi_link
 import tm_alerts_link
 import screening_link
@@ -287,7 +288,7 @@ if "nav_n" not in st.session_state:
     st.session_state["nav_n"] = 0
 if "goto" in st.session_state:                 # a chart click asked to jump to another tab
     st.session_state["page"] = st.session_state.pop("goto")
-page = st.radio("Page", PAGES, horizontal=True, key="page", label_visibility="collapsed")
+page = st.radio("Page", [command_center_page.LABEL] + PAGES, horizontal=True, key="page", label_visibility="collapsed")
 label_to_id = {lab: a for a, lab in alias.items()}
 PLAIN = {"displayModeBar": False}
 
@@ -397,7 +398,10 @@ def picked(event):
     return pts[0] if pts else None
 
 
-if page == PAGES[0]:
+if page == command_center_page.LABEL:                     # Command Center filled from this file (argus/command_center)
+    command_center_page.render(ds, scores, alias, v, show_ids=show_ids, source=source_label)
+    st.stop()
+elif page == PAGES[0]:
     main, right = st.columns([3.3, 1], gap="medium")
     with main:
         kp = P.kpis(ds, v)

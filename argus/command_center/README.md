@@ -8,6 +8,18 @@ any add-on. Scores are leads for a person to review, never verdicts.
 Opens at http://127.0.0.1:8773 with `ARGUS_Command_Center.bat`, or first thing when you start `ARGUS_Dashboard.bat`
 once `install\Link_Dashboard.bat` has been run.
 
+## Inside the ARGUS dashboard
+
+After `install\Link_Dashboard.bat`, the dashboard's first page tab is **🛰️ Command Center**, drawn by `cc_file.py`
+from the file loaded there (dashboard filters applied, IDs masked unless "Show real account IDs" is on). One complaint =
+one alert; score = highest hub score among the accounts that received its money; High = money reached a hub.
+The theme screens stay in this app on synthetic data.
+
+## Guided tour
+
+`cc_tour.py`: starts once by itself (remembered in `state/tour_seen.txt`, ignored by git), and from **Take the tour**.
+It spotlights each part by its Streamlit key class and needs no outside script, so it works offline.
+
 ## Screens (left menu)
 
 | Screen | What it shows | Opens |
@@ -38,7 +50,7 @@ once `install\Link_Dashboard.bat` has been run.
 
 `cc_app.py` app and left menu · `cc_views.py` the screens · `cc_data.py`, `cc_extra.py` synthetic data ·
 `cc_charts.py` Plotly charts · `cc_theme.py` colours and the glass look · `addons.py` add-on list and ports ·
-`ui.py` live/preview drawing layer · `geo/` map outlines (DataMeet, CC BY 2.5 IN) · `install/` link, unlink, tests ·
+`ui.py` live/preview drawing layer · `cc_file.py` the page inside the dashboard · `cc_tour.py` guided tour · `geo/` map outlines (DataMeet, CC BY 2.5 IN) · `install/` link, unlink, tests ·
 `tests/` checks · `.streamlit/config.toml` dark theme.
 
 Ports in use across Argus: 8760 Hub, 8765 dashboard, 8766 Scenario lab, 8767 Review desk, 8768 screening,

@@ -13,11 +13,12 @@ import streamlit as st
 import addons as A
 import cc_data as D
 import cc_theme as T
+import cc_tour
 import cc_views as V
 from ui import StUI
 
 st.set_page_config(page_title="ARGUS | Command Center", page_icon="🛰️", layout="wide", initial_sidebar_state="expanded")
-st.markdown(T.CSS, unsafe_allow_html=True)
+st.markdown(T.GLOBAL_CSS + T.PANEL_CSS, unsafe_allow_html=True)
 st.markdown("""<style>
 [data-testid="stSidebar"] div[role="radiogroup"] { gap: 2px; }
 [data-testid="stSidebar"] div[role="radiogroup"] > label { padding: 8px 10px; border-radius: 10px; margin: 0; width: 100%;
@@ -51,10 +52,12 @@ names = [n for n, _, _ in V.SCREENS]
 screen = sb.radio("Screens", names, key="screen", label_visibility="collapsed",
                   format_func=lambda n: {"Command Center": "◉  Command Center"}.get(n, "•  " + n))
 
-sb.markdown('<div class="sb-h">Add-ons</div>', unsafe_allow_html=True)
+tour_go = sb.button("🧭  Take the tour", key="cc_tour_btn", width="stretch", help="Walks you through this screen, one part at a time")
+adds = sb.container(key="cc_addons")
+adds.markdown('<div class="sb-h">Add-ons</div>', unsafe_allow_html=True)
 for a in A.ADDONS:
     on = status[a.key]
-    c1, c2 = sb.columns([3, 1.25], vertical_alignment="center")
+    c1, c2 = adds.columns([3, 1.25], vertical_alignment="center")
     c1.markdown(f'<div class="sb-i"><span class="d {"on" if on else ""}"></span>{a.emoji} {a.name}</div>', unsafe_allow_html=True)
     if on:
         c2.link_button("Open", a.url, width="stretch", help=f"Opens {a.name} in a new tab ({a.url})")
@@ -66,7 +69,7 @@ for a in A.ADDONS:
                 ok = A.start(a.key)
             if ok:
                 st.rerun()
-            sb.warning(f"{a.name} did not start. Try its own .bat file.")
+            adds.warning(f"{a.name} did not start. Try its own .bat file.")
     else:
         c2.caption("via Hub")
 
@@ -84,3 +87,12 @@ if screen != "Command Center":
     ctx.days = 7 if choice.startswith("Last 7") else 30
 fn(StUI(st), ctx)
 ss["cc_days"], ss["cc_bands"] = ctx.days, ctx.bands
+
+# guided tour: by itself on the very first run, then whenever "Take the tour" is pressed
+if cc_tour.first_run() and not ss.get("cc_tour_auto_done"):
+    ss["cc_tour_auto_done"] = True
+    cc_tour.mark_seen()
+    tour_go = True
+if tour_go:
+    ss["cc_tour_n"] = ss.get("cc_tour_n", 0) + 1
+    cc_tour.start(screen, nonce=f"{screen}-{ss['cc_tour_n']}")

@@ -16,6 +16,7 @@ import plotly.offline  # noqa: E402
 import addons as A  # noqa: E402
 import cc_data as D  # noqa: E402
 import cc_theme as T  # noqa: E402
+import cc_tour  # noqa: E402
 import cc_views as V  # noqa: E402
 from ui import PREVIEW_CSS, HtmlUI  # noqa: E402
 
@@ -29,8 +30,9 @@ def page(i: int, w: D.World, plotly_src: str) -> str:
                   for j, (n, _, _) in enumerate(V.SCREENS))
     adds = "".join(f'<div class="sb-i"><span class="d"></span>{a.emoji} {a.name}</div>' for a in A.ADDONS)
     side = (f'<div class="h-side" data-testid="stSidebar"><div class="brand">{T.LOGO}<div><div class="bt">ARGUS</div>'
-            f'<div class="bs">Mule-network intelligence</div></div></div><div class="h-nav">{nav}</div>'
-            f'<div class="sb-h">Add-ons</div>{adds}<div class="sb-card"><div class="t">🧠 Explainable scores</div><div class="x">'
+            f'<div class="bs">Mule-network intelligence</div></div></div><div class="h-nav st-key-screen">{nav}</div>'
+            '<div class="st-key-cc_tour_btn"><button class="tour-btn" onclick="window.ccTour&&window.ccTour()">🧭&nbsp; Take the tour</button></div>'
+            f'<div class="st-key-cc_addons"><div class="sb-h">Add-ons</div>{adds}</div><div class="sb-card"><div class="t">🧠 Explainable scores</div><div class="x">'
             'Every score lists the reasons that add up to it. Leads for review, never verdicts. All figures are synthetic.</div></div></div>')
     css = T.CSS.replace(".stApp {", "body {", 1)
     meta = ('<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="claude:search" content="A static preview of the '
@@ -40,7 +42,8 @@ def page(i: int, w: D.World, plotly_src: str) -> str:
     note = ('<div class="hd-s" style="margin:-6px 0 10px;color:#F5A524">Static preview of the Streamlit app: buttons, filters and the live '
             'feed only work in the app itself. Synthetic data.</div>')
     return (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>ARGUS Command Center · {name}</title>{meta}{plotly_src}{css}{PREVIEW_CSS}'
-            f'</head><body class="stApp"><div class="h-shell">{side}<div class="h-main">{note}{ui.render()}</div></div></body></html>')
+            f'</head><body class="stApp"><div class="h-shell">{side}<div class="h-main">{note}{ui.render()}</div></div>'
+            f'{cc_tour.preview_js(name)}</body></html>')
 
 
 def fname(i: int) -> str:

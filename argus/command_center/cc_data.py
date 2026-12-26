@@ -159,6 +159,7 @@ def build(now: datetime | None = None, seed: int = SEED) -> World:
                                          "tat_h", "outcome"])
     alerts["band"] = alerts["score"].map(band)
     alerts["type"] = alerts["typology"].map(SHORT)
+    alerts["state_show"] = alerts["state"].map(MAP_TO_SHOW)
     daily = pd.DataFrame(daily)
     avg = alerts.groupby(alerts["ts"].dt.date)["score"].mean()
     daily["avg_score"] = daily["day"].map(avg)
@@ -248,13 +249,24 @@ def alerts_over_time(df: pd.DataFrame, days: int) -> pd.Series:
     return s
 
 
-def recent(df: pd.DataFrame, query: str = "", n: int = 6) -> pd.DataFrame:
+SEARCH_FIELDS = ("alert_id", "customer", "type", "typology", "state", "state_show")
+
+
+def search(df: pd.DataFrame, query: str) -> pd.DataFrame:
+    """Rows whose alert ID, customer, typology or state contains every word typed (any case), newest first."""
     d = df.sort_values("ts", ascending=False)
-    if query:
-        q = query.strip().lower()
-        d = d[d["alert_id"].str.lower().str.contains(q, regex=False) | d["customer"].str.lower().str.contains(q, regex=False)
-              | d["type"].str.lower().str.contains(q, regex=False) | d["state"].str.lower().str.contains(q, regex=False)]
-    return d.head(n)
+    words = [w for w in str(query or "").lower().split() if w]
+    if not words:
+        return d
+    hay = d[[c for c in SEARCH_FIELDS if c in d.columns]].astype(str).apply(lambda r: " | ".join(r).lower(), axis=1)
+    ok = pd.Series(True, index=d.index)
+    for w in words:
+        ok &= hay.str.contains(w, regex=False)
+    return d[ok]
+
+
+def recent(df: pd.DataFrame, query: str = "", n: int = 6) -> pd.DataFrame:
+    return search(df, query).head(n)
 
 
 def ago(ts: datetime, now: datetime) -> str:
