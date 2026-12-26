@@ -24,7 +24,7 @@ st.markdown("""<style>
 [data-testid="stSidebar"] div[role="radiogroup"] > label { padding: 8px 10px; border-radius: 10px; margin: 0; width: 100%;
   border: 1px solid transparent; cursor: pointer; }
 [data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child { display: none; }
-[data-testid="stSidebar"] div[role="radiogroup"] > label p { color: #C9D6DD; font-size: .86rem; }
+[data-testid="stSidebar"] div[role="radiogroup"] > label p { color: #C9D6DD; font-size: 15px; }
 [data-testid="stSidebar"] div[role="radiogroup"] > label:hover { background: rgba(255,255,255,.03); }
 [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) { border-color: rgba(31,209,165,.35);
   background: linear-gradient(90deg, rgba(31,209,165,.16), rgba(31,209,165,.03)); }
@@ -57,7 +57,7 @@ adds = sb.container(key="cc_addons")
 adds.markdown('<div class="sb-h">Add-ons</div>', unsafe_allow_html=True)
 for a in A.ADDONS:
     on = status[a.key]
-    c1, c2 = adds.columns([3, 1.25], vertical_alignment="center")
+    c1, c2 = adds.columns([2.3, 1.7], vertical_alignment="center")
     c1.markdown(f'<div class="sb-i"><span class="d {"on" if on else ""}"></span>{a.emoji} {a.name}</div>', unsafe_allow_html=True)
     if on:
         c2.link_button("Open", a.url, width="stretch", help=f"Opens {a.name} in a new tab ({a.url})")

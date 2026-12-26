@@ -78,7 +78,7 @@ KPI_ICON = {"alerts": "shield", "high": "alert", "str": "file", "txns": "card", 
 def kpi_html(k: dict, unit="vs last period", link_html: str = "") -> str:
     c = T.KPI_COLOURS[k["key"]]
     sp = spark_svg(k["spark"], c) if k.get("spark") else ""
-    return (f'<div class="cck" style="--c:{c}"><div><div class="kt"><span class="ki">{T.icon(KPI_ICON[k["key"]], 15)}</span>{E(k["label"])}</div>'
+    return (f'<div class="cck" style="--c:{c}"><div><div class="kt"><span class="ki">{T.icon(KPI_ICON[k["key"]], 17)}</span>{E(k["label"])}</div>'
             f'<div class="kv">{E(k["value"])}</div><div class="kd">{delta_html(k.get("delta"), k.get("pts", False), k.get("good_down", False), unit)}</div>'
             f'<div class="ka">{link_html}</div></div><div>{sp}</div></div>')
 
@@ -187,7 +187,7 @@ def overview(ui, ctx: Ctx):
     metric = {"Alerts": "alerts", "High-risk alerts": "high", "Amount flagged": "amount"}[metric_lbl]
     sd = D.by_state(cur, metric)
     p.html(head("India risk heatmap", "map", link(ctx, "dashboard", "Open district map")))
-    p.chart(C.state_map(sd, metric, metric_lbl, h=318, fmt=D.fmt_inr if metric == "amount" else None), "map")
+    p.chart(C.state_map(sd, metric, metric_lbl, h=430, fmt=D.fmt_inr if metric == "amount" else None), "map")
     lead = sd.iloc[0]
     p.html(f'<div class="hd-s">Brightest: <b style="color:#fff">{E(lead["show"])}</b> · glowing dots mark the top 5 states for {E(metric_lbl.lower())}.</div>')
 

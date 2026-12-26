@@ -21,6 +21,7 @@ import command_center_page
 import powerbi_link
 import tm_alerts_link
 import screening_link
+import addon_strip
 import pdf_report as PR
 import qa
 import qa_ncrp as QN
@@ -82,11 +83,10 @@ def load_demo():
 sb = st.sidebar
 sb.markdown("## 🛰️ ARGUS")
 sb.caption("Mule-network intelligence | exploration mode")
-screening_link.render(sb)                                  # Sanctions screening (argus/screening), top of the sidebar on every screen
-command_center_link.render(sb)                            # Command Center front page (argus/command_center), on every screen
-lab_link.render(sb)                                        # Scenario lab entry (argus/scenario_lab), on every screen
-powerbi_link.render(sb)                                    # Power BI MI report entry (argus/powerbi), on every screen
-tm_alerts_link.render(sb)                                  # TM alerts demo (argus/tm_alerts), on every screen
+# Add-ons (Sanctions screening, Command Center, Scenario lab, Review desk, Power BI, TM alerts) sit in one strip along
+# the top of the page, so the sidebar starts with loading the file and the main area keeps its full width.
+# addon_strip.py reuses screening_link, command_center_link, lab_link, powerbi_link and tm_alerts_link (same Start buttons).
+addon_strip.render(st)
 sb.markdown("### 1 · Load your file")
 up = sb.file_uploader("Excel or CSV (.xlsx, .xls, .csv)", type=["xlsx", "xlsm", "xls", "csv"], label_visibility="collapsed")
 if up is None and os.environ.get("ARGUS_TEST_FILE"):      # automated tests only: AppTest cannot click an upload box

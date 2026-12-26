@@ -1,4 +1,4 @@
-"""Power BI MI report entry in the dashboard sidebar. Run from argus/dashboard:  python -m pytest tests -q"""
+"""Power BI MI report entry in the add-on strip along the top of the dashboard. Run from argus/dashboard:  python -m pytest tests -q"""
 import sys
 from pathlib import Path
 
@@ -7,11 +7,11 @@ sys.path.insert(0, str(DASH))
 import powerbi_link  # noqa: E402
 
 
-def test_sidebar_shows_power_bi_entry():
+def test_strip_shows_power_bi_entry():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(DASH / "app.py"), default_timeout=60).run()
     assert not at.exception
-    keys = [b.key for b in at.sidebar.button]
+    keys = [b.key for b in at.main.button]
     assert "pbi_open" in keys, keys
 
 
