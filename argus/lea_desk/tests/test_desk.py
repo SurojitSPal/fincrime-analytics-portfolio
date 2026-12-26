@@ -252,6 +252,22 @@ def _load(name, path):
     return mod
 
 
+def _unlink_copy(mod, fake):
+    """Take the installer's own additions back out of a copied dashboard (no-op on one that was never linked)."""
+    strip, bat = fake / "dashboard" / "addon_strip.py", fake / "dashboard" / "ARGUS_Dashboard.bat"
+    if strip.exists():
+        s = strip.read_text(encoding="utf-8")
+        s = s.replace(mod.STRIP_IMPORT_AFTER + mod.STRIP_IMPORT, mod.STRIP_IMPORT_AFTER).replace(mod.STRIP_ENTRY_NEW, mod.STRIP_ENTRY_OLD)
+        s = s.replace("\n" + mod.STRIP_BLOCK, "\n").rstrip() + "\n"
+        strip.write_text(s, encoding="utf-8")
+    b = bat.read_bytes().decode("utf-8")
+    nl = "\r\n" if "\r\n" in b else "\n"
+    bat.write_bytes(b.replace(mod.BAT_BLOCK.replace("\n", nl), "").encode("utf-8"))
+    ad = fake / "command_center" / "addons.py"
+    ad.write_text(ad.read_text(encoding="utf-8").replace(mod.ADDON_LINE, ""), encoding="utf-8")
+    (fake / "dashboard" / "lea_desk_link.py").unlink(missing_ok=True)
+
+
 def test_link_installer(tmp_path):
     argus = HERE.parent
     if not (argus / "dashboard" / "app.py").exists() or not (argus / "command_center" / "addons.py").exists():
@@ -267,6 +283,8 @@ def test_link_installer(tmp_path):
              ("command_center", "addons.py")]
     orig = {(s_, n): (fake / s_ / n).read_bytes() for s_, n in names if (fake / s_ / n).exists()}
     mod.BACKUP = tmp_path / "backup"
+    _unlink_copy(mod, fake)              # after install the real dashboard is already linked: test on an unlinked copy
+    orig = {(s_, n): (fake / s_ / n).read_bytes() for s_, n in names if (fake / s_ / n).exists()}
     assert mod.link(fake).startswith("Linked")
     strip = fake / "dashboard" / "addon_strip.py"
     code = (strip if strip.exists() else fake / "dashboard" / "app.py").read_text(encoding="utf-8")

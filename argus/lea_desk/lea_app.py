@@ -235,16 +235,89 @@ elif tab == TABS[1]:
     order = sorted(MS.values(), key=lambda d: d.get("received") or "", reverse=True)
     with st.container(key="lea_mails"):
         st.markdown("#### Inbox, as read")
-        rows = []
+        maker = role == "Maker"
+        st.markdown(
+            '<div style="font-size:14px;color:#C9D6FF;margin:-4px 0 6px">'
+            + ("<b>Act in one select:</b> each row is one account line from a mail, pre-filled with what the reader found "
+               "(left blank when its confidence is low). Change or pick the <b>Action</b> (or tick <b>✔ Act</b> if the pre-fill is "
+               "already right), then press <b>Apply</b>: as Maker it proposes the action to the checker, exactly as the full form does."
+               if maker else
+               "<b>Decide in one select:</b> pick the same action the maker proposed to <b>approve</b> it, "
+               "<i>Reject (return to maker)</i> or a different action to send it back, or <i>Ask LEA for clarification</i>. "
+               "A row with a conflict needs <b>Conflict reviewed</b> ticked and a <b>Remark</b>, as in the full form.")
+            + " Maker-checker, the conflict checks and the audit log all apply; a blocked row shows why in <b>Result</b>.</div>",
+            unsafe_allow_html=True)
+        res = ss.get("inbox_res", {})
+        rows, meta_rows = [], {}
         for d in order:
-            acts = sorted({P.LABEL.get(r["action"], "?") for r in d["rows"] if r["action"]})
-            rows.append({"Received": fmt_t(d.get("received")), "Mail": d["mail_id"],
-                         "From": (d.get("lea") or d.get("sender_name") or "")[:46], "Subject": d.get("subject", "")[:70],
-                         "Kind": {"request": "Request", "info": "Info only", "unclear": "Unclear"}.get(d.get("kind"), d.get("kind")),
-                         "Asks for": ", ".join(acts) or "-", "Accounts": len(d["rows"]),
-                         "Case": " / ".join(x for x in (d.get("ack") and "Ack " + d["ack"], d.get("fir") and "FIR " + d["fir"]) if x),
-                         "Confidence": conf_txt(d.get("confidence", "")), "Corrected": "✏️" if d.get("corrected_by") else ""})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=360)
+            lines = [x for x in Q if x["mail_id"] == d["mail_id"]] or [None]
+            for it in lines:
+                key = it["id"] if it else d["mail_id"]
+                case = " / ".join(x for x in (d.get("ack") and "Ack " + d["ack"], d.get("fir") and "FIR " + d["fir"]) if x)
+                if it:
+                    cks = S.checks(it, Q)
+                    conf = [t for lvl, t in cks if lvl == "conflict"]
+                    status = it["status"] + (f" · {it['stage']}" if it["stage"] else "")
+                    open_for_maker = it["status"] in (S.NEW, S.WIP) and it["stage"] != S.AWAIT
+                    found = P.LABEL.get(it["action"], "") if it.get("action") else ""
+                    if maker:
+                        pre = found if (open_for_maker and found and d.get("confidence") != "Low") else ""
+                    else:
+                        pre = ""
+                    proposed = (S.NOACTION_CHOICE if it.get("close") else P.LABEL.get(it.get("action"), "")) \
+                        if it["stage"] == S.AWAIT else ""
+                    checks_txt = ("⛔ " + " | ".join(conf)) if conf else ("ℹ️ " + cks[0][1] if cks else "✅ no conflict")
+                else:
+                    status, proposed, found = "No account line", "", ""
+                    pre = S.NOACTION_CHOICE if (maker and d.get("kind") == "info" and d.get("confidence") != "Low") else ""
+                    checks_txt = "ℹ️ no account line read from this mail"
+                r = res.get(key)
+                rows.append({"key": key, "Mail": d["mail_id"], "Received": fmt_t(d.get("received")),
+                             "From": (d.get("lea") or d.get("sender_name") or "")[:40],
+                             "Account": it["account"] if it else "-", "Amount": amt(it["amount"]) if it else "",
+                             "Reader found": found or ({"info": "Info only", "unclear": "Unclear"}.get(d.get("kind"), "-")),
+                             "Confidence": conf_txt(d.get("confidence", "")), "Case": case, "Status": status,
+                             **({} if maker else {"Maker proposed": proposed}),
+                             "Checks": checks_txt, "Action": pre, "✔ Act": False, "Remark": "", "Conflict reviewed": False,
+                             "Result": ("✅ " if r[0] else "⛔ ") + r[1] if r else ""})
+                meta_rows[key] = dict(item_id=it["id"] if it else None, mail_id=d["mail_id"], pre=pre)
+        base = pd.DataFrame(rows).set_index("key")
+        ver = ss.setdefault("inbox_ver", 0)
+        choices = S.MAKER_CHOICES if maker else S.CHECKER_CHOICES
+        ed = st.data_editor(
+            base, hide_index=True, width="stretch", height=min(560, 42 + 35 * len(base)), key=f"inbox_ed_{role}_{ver}",
+            disabled=[c for c in base.columns if c not in ("Action", "✔ Act", "Remark", "Conflict reviewed")],
+            column_order=["Mail", "Account", "Reader found", "Confidence", *([] if maker else ["Maker proposed"]), "Action", "✔ Act",
+                          "Remark", "Conflict reviewed", "Result", "Checks", "Status", "Amount", "From", "Case", "Received"],
+            column_config={
+                "Action": st.column_config.SelectboxColumn("Action ✏️", options=choices, width="medium",
+                                                           help="Pre-filled with what the reader found. Pick to act on this row."),
+                "Remark": st.column_config.TextColumn("Remark ✏️", width="medium",
+                                                      help="Needed when you approve over a conflict, ask for clarification or reject"),
+                "✔ Act": st.column_config.CheckboxColumn("✔ Act", width="small",
+                                                         help="Tick to act on a row whose pre-filled Action is already right. "
+                                                              "Changing the Action counts by itself."),
+                "Conflict reviewed": st.column_config.CheckboxColumn("Conflict reviewed ✏️", width="medium",
+                                                                     help="Checker: tick when you reviewed the ⛔ conflict and the action is still right"),
+                "Checks": st.column_config.TextColumn("Checks", width="large"),
+                "Result": st.column_config.TextColumn("Result", width="large"),
+                "Mail": st.column_config.TextColumn("Mail", width="small"),
+                "Account": st.column_config.TextColumn("Account", width="medium"),
+            })
+        changes = [dict(key=k_, choice=row["Action"], remark=row["Remark"], reviewed=row["Conflict reviewed"], **meta_rows[k_])
+                   for k_, row in ed.iterrows()
+                   if row["Action"] and (row["Action"] != meta_rows[k_]["pre"] or row["✔ Act"])]
+        a1, a2 = st.columns([1, 3], vertical_alignment="center")
+        go_ = a1.button(f"✅ Apply {len(changes)} changed row(s)" if changes else "✅ Apply", type="primary", width="stretch",
+                        key="inbox_apply", disabled=not changes)
+        a2.caption("Applied: rows whose Action you changed, and rows you ticked ✔ Act. Other pre-filled rows do nothing until you act.")
+        if go_ and changes:
+            out = S.inbox_apply(changes, user, role)
+            ss["inbox_res"] = out
+            ss["inbox_ver"] = ver + 1                    # fresh table: statuses and pre-fills follow the new state
+            n_ok = sum(1 for ok_, _ in out.values() if ok_)
+            ss["_flash"] = f"{n_ok} of {len(out)} row(s) applied." + (" See Result for the rows a check blocked." if n_ok < len(out) else "")
+            st.rerun()
     with st.container(key="lea_detail"):
         ids = [d["mail_id"] for d in order]
         pick = st.selectbox("Open a mail", ids, key="mail_pick",

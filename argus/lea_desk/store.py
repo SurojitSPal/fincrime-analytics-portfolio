@@ -23,7 +23,8 @@ STATE = Path(os.environ.get("ARGUS_LEA_STATE", HERE / "state"))
 INBOX = DATA / "inbox"
 
 NEW, WIP, DONE, REJ = "New", "In progress", "Done", "Rejected - needs clarification"
-STATUSES = (NEW, WIP, DONE, REJ)
+CLOSED = "Closed - no action"         # maker proposed and checker agreed that nothing is to be done on the account
+STATUSES = (NEW, WIP, DONE, REJ, CLOSED)
 AWAIT, RETURNED = "Awaiting checker", "Returned to maker"
 DEFAULT_SLA = {"FREEZE": 24, "LIEN_MARK": 24, "UNFREEZE": 72, "LIEN_REMOVE": 72, "immediate": 4}
 AUDIT_COLS = ["time", "user", "role", "item_id", "mail_id", "event", "from_status", "to_status", "remark", "prev_hash", "hash"]
@@ -199,8 +200,8 @@ def deadline(it: dict, sla: dict) -> tuple[datetime | None, str]:
 def ageing(it: dict, now: datetime, sla: dict) -> tuple[str, float | None]:
     """('done' | 'overdue' | 'due soon' | 'on time', hours left). Due soon = less than a third of the allowed time is left."""
     dl, _ = deadline(it, sla)
-    if it["status"] in (DONE, REJ):
-        return ("done" if it["status"] == DONE else "parked"), None
+    if it["status"] in (DONE, REJ, CLOSED):
+        return ("parked" if it["status"] == REJ else "done"), None
     if dl is None:
         return "on time", None
     left = (dl - now).total_seconds() / 3600
@@ -266,7 +267,7 @@ def checks(it: dict, items: list[dict]) -> list[tuple[str, str]]:
                                 "before acting (fake police mails are used to unfreeze mule accounts)"))
     if act in ("LIEN_MARK", "LIEN_REMOVE") and it.get("amount") in (None, 0):
         out.append(("conflict", "Lien amount not stated"))
-    others = [x for x in items if x["id"] != it["id"] and x["status"] != REJ]
+    others = [x for x in items if x["id"] != it["id"] and x["status"] not in (REJ, CLOSED)]
     for x in others:
         if x["account"] == acc and x.get("action") == act and act and same_case(x, it) and \
                 (x.get("received") or "", x["id"]) < (it.get("received") or "", it["id"]):
@@ -349,9 +350,24 @@ def propose(item_id: str, user: str, remark: str = "", now: datetime | None = No
     if not it.get("action"):
         raise DeskError("Set the action first (correct the mail in the Inbox tab), or mark it as needing clarification")
     frm = it["status"]
-    it.update(status=WIP, stage=AWAIT, maker=user, proposed_at=now.isoformat(), remark=remark or it["remark"])
+    it.update(status=WIP, stage=AWAIT, maker=user, proposed_at=now.isoformat(), remark=remark or it["remark"], close=False)
     _save("queue.json", q)
     audit(user, "Maker", "Proposed", item_id, it["mail_id"], frm, WIP, remark, when=now)
+    return it
+
+
+def propose_close(item_id: str, user: str, remark: str = "", now: datetime | None = None) -> dict:
+    """Maker: nothing is to be done on this account (for example the mail only asks for information). Goes to the checker
+    like any other proposal; once approved it is Closed - no action, and the account's position does not change."""
+    user, now, q = _need(user), now or datetime.now(), queue()
+    it = _find(q, item_id)
+    if it["status"] not in (NEW, WIP) or it["stage"] == AWAIT:
+        raise DeskError(f"{item_id} is {it['status'].lower()}{' (' + it['stage'].lower() + ')' if it['stage'] else ''}: "
+                        "only new or returned actions can be proposed")
+    frm = it["status"]
+    it.update(status=WIP, stage=AWAIT, maker=user, proposed_at=now.isoformat(), remark=remark or "No action needed", close=True)
+    _save("queue.json", q)
+    audit(user, "Maker", "Proposed: no action", item_id, it["mail_id"], frm, WIP, remark or "No action needed", when=now)
     return it
 
 
@@ -363,6 +379,11 @@ def approve(item_id: str, user: str, remark: str = "", reviewed: bool = False, n
         raise DeskError(f"{item_id} is not waiting for a checker")
     if user.lower() == (it["maker"] or "").lower():
         raise DeskError("The checker must be a different person from the maker")
+    if it.get("close"):                       # agreeing that nothing is done: the account does not change, so no conflict gate
+        it.update(status=CLOSED, stage="", checker=user, done_at=now.isoformat(), remark=remark or it["remark"])
+        _save("queue.json", q)
+        audit(user, "Checker", "Approved: closed, no action", item_id, it["mail_id"], WIP, CLOSED, remark, when=now)
+        return it
     conf = [t for lvl, t in checks(it, q) if lvl == "conflict"]
     if conf and not (reviewed and remark.strip()):
         raise DeskError("This action has an open conflict: tick that you reviewed it and write why it is still right")
@@ -392,7 +413,7 @@ def clarify(item_id: str, user: str, role: str, remark: str, now: datetime | Non
     """Maker or checker: park it as Rejected - needs clarification from the LEA, with what is missing."""
     user, now, q = _need(user), now or datetime.now(), queue()
     it = _find(q, item_id)
-    if it["status"] in (DONE, REJ):
+    if it["status"] in (DONE, REJ, CLOSED):
         raise DeskError(f"{item_id} is already {it['status'].lower()}")
     if not remark.strip():
         raise DeskError("Write what the LEA must clarify")
@@ -458,6 +479,95 @@ def correct(mail_id: str, user: str, fields: dict, rows: list[dict], now: dateti
     return [x for x in q if x["mail_id"] == mail_id]
 
 
+# ------------------------------------------------------------------ acting from the inbox table (one select per row)
+CLARIFY_CHOICE, NOACTION_CHOICE, REJECT_CHOICE = "Ask LEA for clarification", "Info only / no action", "Reject (return to maker)"
+CODE = {lab: code for code, lab in P.LABEL.items()}
+MAKER_CHOICES = [*P.LABEL.values(), CLARIFY_CHOICE, NOACTION_CHOICE]
+CHECKER_CHOICES = [*P.LABEL.values(), CLARIFY_CHOICE, NOACTION_CHOICE, REJECT_CHOICE]
+
+
+def set_action(item_id: str, action: str, user: str, now: datetime | None = None) -> dict:
+    """Maker: change the action of one account line before proposing it (same rule as a hand correction: not once it is
+    with the checker or done). The mail's reading is updated to match and the change is logged."""
+    user, now, q, ms = _need(user), now or datetime.now(), queue(), mails()
+    it = _find(q, item_id)
+    if action not in P.TYPES:
+        raise DeskError(f"Unknown action {action}")
+    if it["status"] not in (NEW, WIP) or it["stage"] == AWAIT:
+        raise DeskError(f"{item_id} is {it['status'].lower()}{' (' + it['stage'].lower() + ')' if it['stage'] else ''}: "
+                        "its action can no longer be changed")
+    old = it.get("action")
+    if old == action:
+        return it
+    it["action"] = action
+    d = ms.get(it["mail_id"])
+    n = int(item_id.rsplit("-", 1)[1]) - 1
+    if d and 0 <= n < len(d.get("rows", [])):
+        d["rows"][n]["action"] = action
+        d["corrected_by"] = d.get("corrected_by") or user
+        _save("mails.json", ms)
+    _save("queue.json", q)
+    audit(user, "Maker", "Action set in inbox", item_id, it["mail_id"], it["status"], it["status"],
+          f"{P.LABEL.get(old, 'not stated')} -> {P.LABEL[action]}", when=now)
+    return it
+
+
+def inbox_apply(changes: list[dict], user: str, role: str, now: datetime | None = None) -> dict[str, tuple[bool, str]]:
+    """Apply the choices made in the inbox table. changes: [{key, item_id (or None for a mail with no account line), mail_id,
+    choice, remark, reviewed}]. Each row goes through the same maker-checker steps as the full form (propose, approve,
+    send_back, clarify), so the same person can never propose and approve, conflict checks still gate approval, and every
+    step is in the audit log. Returns {key: (done, message)}: a blocked row keeps its reason."""
+    user, now = _need(user), now or datetime.now()
+    out: dict[str, tuple[bool, str]] = {}
+    for c in changes:
+        key, iid, choice = c["key"], c.get("item_id"), c["choice"]
+        remark, reviewed = (c.get("remark") or "").strip(), bool(c.get("reviewed"))
+        try:
+            if not iid:
+                if role == "Maker" and choice == NOACTION_CHOICE:
+                    audit(user, "Maker", "Marked info only", mail_id=c["mail_id"], remark=remark or "No account action in this mail",
+                          when=now)
+                    out[key] = (True, "Noted as info only (logged)")
+                else:
+                    raise DeskError("No account line in this mail: open it below and correct the reading first")
+                continue
+            it = _find(queue(), iid)
+            if role == "Maker":
+                if choice == REJECT_CHOICE:
+                    raise DeskError("Only a checker can reject a proposal")
+                if it["status"] == REJ and choice != CLARIFY_CHOICE:
+                    raise DeskError("Parked for LEA clarification: reopen it in the Action queue first")
+                if choice == CLARIFY_CHOICE:
+                    clarify(iid, user, "Maker", remark or "Asked the LEA to clarify the request (from the inbox)", now)
+                    out[key] = (True, "Parked: clarification asked from the LEA")
+                elif choice == NOACTION_CHOICE:
+                    propose_close(iid, user, remark, now)
+                    out[key] = (True, "Sent to the checker: close with no action")
+                else:
+                    set_action(iid, CODE[choice], user, now)
+                    propose(iid, user, remark, now)
+                    out[key] = (True, f"Sent to the checker: {choice}")
+            else:
+                if it["stage"] != AWAIT:
+                    raise DeskError("Not proposed by a maker yet: nothing for a checker to decide")
+                proposed = NOACTION_CHOICE if it.get("close") else P.LABEL.get(it.get("action"), "")
+                if choice == CLARIFY_CHOICE:
+                    if user.lower() == (it["maker"] or "").lower():
+                        raise DeskError("The checker must be a different person from the maker")
+                    clarify(iid, user, "Checker", remark or "Checker asked the LEA to clarify (from the inbox)", now)
+                    out[key] = (True, "Parked: clarification asked from the LEA")
+                elif choice == proposed:
+                    approve(iid, user, remark, reviewed, now)
+                    out[key] = (True, "Approved: closed with no action" if it.get("close") else f"Approved and done: {choice}")
+                else:
+                    why = "Rejected" if choice == REJECT_CHOICE else f"Checker chose {choice}; maker proposed {proposed}"
+                    send_back(iid, user, why + (f". {remark}" if remark else ""), now)
+                    out[key] = (True, f"Returned to the maker ({why.lower()})")
+        except DeskError as e:
+            out[key] = (False, str(e))
+    return out
+
+
 # ------------------------------------------------------------------ reply draft (shown, never sent)
 def reply_draft(mail_id: str, user: str = "") -> str:
     ms, q = mails(), queue()
@@ -491,6 +601,8 @@ def reply_draft(mail_id: str, user: str = "") -> str:
                 if still:
                     extra = " Please note the account continues under debit freeze in " + "; ".join(case_label(f) for f in still) + "."
             lines.append(f"{n}. A/c {acc}: {txt} on {when}.{extra}")
+        elif it["status"] == CLOSED:
+            lines.append(f"{n}. A/c {acc}: no action on the account is required on this letter; noted for record.")
         elif it["status"] == REJ:
             lines.append(f"{n}. A/c {acc}: we request you to clarify the following before we can act: {it['remark']}")
         else:
