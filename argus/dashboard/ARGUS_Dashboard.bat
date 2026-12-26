@@ -97,6 +97,11 @@ netstat -ano | findstr ":8773 " | findstr LISTENING >nul
 if errorlevel 1 if exist "%CD%\..\command_center\cc_app.py" (
   start "ARGUS command center server" /min /d "%CD%\..\command_center" cmd /c ""%ACT%" base && streamlit run cc_app.py --server.port 8773 --server.address 127.0.0.1 --server.headless true"
 )
+rem Also start the LEA requests desk (argus\lea_desk, fictional mails only) for the sidebar card
+netstat -ano | findstr ":8774 " | findstr LISTENING >nul
+if errorlevel 1 if exist "%CD%\..\lea_desk\lea_app.py" (
+  start "ARGUS LEA desk server" /min /d "%CD%\..\lea_desk" cmd /c ""%ACT%" base && streamlit run lea_app.py --server.port 8774 --server.address 127.0.0.1 --server.headless true"
+)
 start "" msedge --app=http://localhost:8765
 if errorlevel 1 start "" http://localhost:8765
 rem Open the Command Center last, so it sits on top as the front page (the dashboard window stays open behind it)

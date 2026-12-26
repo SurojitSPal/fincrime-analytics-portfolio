@@ -1,0 +1,9 @@
+[theme]
+base = "dark"
+primaryColor = "#22C7FF"
+backgroundColor = "#0B1530"
+secondaryBackgroundColor = "#14224A"
+textColor = "#EAF0FF"
+
+[browser]
+gatherUsageStats = false

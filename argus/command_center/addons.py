@@ -54,6 +54,8 @@ ADDONS = [
           "Synthetic customers screened against the public UN, OFAC and UAPA lists."),
     AddOn("agent", "ARGUS Agent (triage)", "🤖", "argus/triage_agent", "triage_app.py", 8769,
           "Reads each new complaint and proposes freeze, watch or close. You decide."),
+    AddOn("lea", "LEA requests desk", "🚔", "argus/lea_desk", "lea_app.py", 8774,
+          "Police and cyber cell mails into freeze, lien and unfreeze actions, maker-checker. Fictional."),
     AddOn("themis", "THEMIS tuning", "⚖️", "themis", "tuning/app.py", 8770,
           "Threshold tuning sign-offs, rulebook history and the change memo.", startable=False),
     AddOn("aegis", "AEGIS approvals", "✅", ".", "aegis/approval_screen.py", 8771,

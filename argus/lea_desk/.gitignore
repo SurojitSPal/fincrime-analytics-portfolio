@@ -1,0 +1,6 @@
+# Local working files of the LEA requests desk demo (fictional data, rebuilt on first run)
+data/
+state/
+exports/
+__pycache__/
+.pytest_cache/

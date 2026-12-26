@@ -15,6 +15,7 @@ import lab_link as LAB
 import powerbi_link as PBI
 import screening_link as SCR
 import tm_alerts_link as TM
+import lea_desk_link as LEA
 
 CSS = """<style>
 .st-key-addon_strip { background: rgba(255,255,255,.025); border: 1px solid rgba(120,200,190,.13); border-radius: 12px;
@@ -37,7 +38,7 @@ def entries() -> list[str]:
     """Names of the add-ons installed here, in strip order (for tests and the How-it-works text)."""
     out = []
     for name, ok in (("Sanctions screening", SCR.installed()), ("Command Center", CC.installed()), ("Scenario lab", LAB.lab_installed()),
-                     ("Review desk", LAB.desk_installed()), ("Power BI MI report", PBI.installed()), ("TM alerts", TM.installed())):
+                     ("Review desk", LAB.desk_installed()), ("Power BI MI report", PBI.installed()), ("TM alerts", TM.installed()), ("LEA requests desk", LEA.installed())):
         if ok:
             out.append(name)
     return out
@@ -120,3 +121,14 @@ def render(target=st) -> None:
         else:
             _start_button(c, "📈 Start TM alerts", "tm_start", "Starts the TM alerts app (fictional data only) in a minimised window.",
                           TM.start, "TM alerts did not start. Try argus\\tm_alerts\\ARGUS_TM_Alerts.bat.", note)
+
+    if LEA.installed():
+        c = next(cols)
+        if LEA.running():
+            c.link_button("🚔 LEA desk ↗", LEA.URL, width="stretch",
+                          help="Police and cyber cell mails into freeze, lien and unfreeze actions, maker-checker. "
+                               "Fictional mails. The dashboard sends it no data.")
+        else:
+            _start_button(c, "🚔 Start LEA desk", "lea_start", "Starts the LEA requests desk (fictional mails only) in a "
+                          "minimised window.", LEA.start,
+                          "The LEA requests desk did not start. Try argus\\lea_desk\\ARGUS_LEA_Desk.bat.", note)
