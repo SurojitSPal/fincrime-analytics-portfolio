@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import zlib
 from pathlib import Path
 
 import pandas as pd
@@ -22,6 +23,7 @@ import powerbi_link
 import tm_alerts_link
 import screening_link
 import addon_strip
+import load_progress
 import pdf_report as PR
 import qa
 import qa_ncrp as QN
@@ -66,10 +68,13 @@ def read_workbook(name: str, data: bytes):
 
 
 @st.cache_data(show_spinner="Cleaning and scoring...")
-def build(hops_raw: pd.DataFrame, mapping_json: str, comp_raw, comp_mapping_json: str):
+def build(hops_raw: pd.DataFrame, mapping_json: str, comp_raw, comp_mapping_json: str, _progress=None):
+    # _progress: the load progress bar's callback. Streamlit leaves arguments starting with "_" out of the cache key,
+    # so the cache works exactly as before (same file and matching = cache hit).
     import json
-    ds = E.prepare(hops_raw, json.loads(mapping_json), comp_raw, json.loads(comp_mapping_json) if comp_mapping_json else None)
-    return ds, E.score_accounts(ds.hops, ds.ncrp)
+    ds = E.prepare(hops_raw, json.loads(mapping_json), comp_raw, json.loads(comp_mapping_json) if comp_mapping_json else None,
+                   progress=_progress)
+    return ds, E.score_accounts(ds.hops, ds.ncrp, progress=_progress)
 
 
 def load_demo():
@@ -108,12 +113,18 @@ if up is not None:
 hops_raw = comp_raw = None
 source_label = ""
 mapping, comp_mapping = {}, {}
+LP = None                                       # load progress bar (load_progress.py): stage, percent, time remaining
 
 if up is not None:
+    raw_bytes = up.getvalue()
+    LP = load_progress.Loader(f"file|{up.name}|{len(raw_bytes)}|{zlib.crc32(raw_bytes)}", nbytes=len(raw_bytes), kind=Path(up.name).suffix.lower())
     try:
-        tables = read_workbook(up.name, up.getvalue())
+        tables = LP.run("read", read_workbook, up.name, raw_bytes)
+        LP.set_rows(sum(len(t) for t in tables.values()))
+        LP.mark("sheets")
         auto_h, auto_c = E.auto_sheets(tables)
     except Exception as e:  # unreadable file
+        LP.clear()
         st.error(f"Could not read this file: {e}")
         st.stop()
     names = list(tables)
@@ -130,6 +141,8 @@ if up is not None:
         raw = tables[hs]
         hr = st.number_input("Header row", 1, max(1, min(30, len(raw))), E.detect_header_row(raw) + 1, key=f"hr_{up.name}_{hs}") - 1
     hops_raw = E.with_header(raw, hr)
+    LP.set_rows(len(hops_raw))
+    LP.mark("match")
     guess = E.guess_mapping(hops_raw.columns)
     opts = ["(not in file)"] + list(hops_raw.columns)
     with sb.expander("Column matching (auto-guessed, change if wrong)", expanded=bool(E.missing_required(guess))):
@@ -148,10 +161,15 @@ if up is not None:
                 comp_mapping[f] = None if pick == "(not in file)" else pick
     source_label = up.name
 elif st.session_state.get("demo"):
-    hops_raw, comp_raw = load_demo()
+    LP = load_progress.Loader("demo", kind=".csv")
+    LP.skip("sheets")
+    hops_raw, comp_raw = LP.run("read", load_demo)
     if hops_raw is None:
+        LP.clear()
         st.error("Demo data not found. Upload a file instead.")
         st.stop()
+    LP.set_rows(len(hops_raw))
+    LP.mark("match")
     mapping = E.guess_mapping(hops_raw.columns)
     comp_mapping = E.guess_mapping(comp_raw.columns, E.COMPLAINT_FIELDS)
     source_label = "Synthetic demo data (fictional)"
@@ -177,10 +195,14 @@ import json  # noqa: E402
 
 miss = E.missing_required(mapping)
 if miss:
+    LP.clear()
     st.warning("Please match these required columns in the left panel: " + ", ".join(miss))
     st.stop()
+mapping_json = json.dumps(mapping, sort_keys=True)
+comp_mapping_json = json.dumps(comp_mapping, sort_keys=True) if comp_mapping else ""
+LP.ensure(f"{LP.file_key}#{zlib.crc32((mapping_json + comp_mapping_json).encode())}")   # new matching on the same file: show again
 try:
-    ds, scores_all = build(hops_raw, json.dumps(mapping, sort_keys=True), comp_raw, json.dumps(comp_mapping, sort_keys=True) if comp_mapping else "")
+    ds, scores_all = LP.run("clean", build, hops_raw, mapping_json, comp_raw, comp_mapping_json, _progress=LP.progress)
 except Exception as e:
     st.error(f"Could not prepare the data: {e}")
     st.stop()
@@ -192,8 +214,14 @@ with sb.expander("Hub rule (same cut-offs as the governed scorer)"):
     s_cut = st.slider("Flag as a hub if the hub score is at least", 40, 100, E.DEFAULT_SCORE_CUTOFF,
                       help="Hub score runs from 0 to 100: fan-in 40 points, complaints 40, speed 20.")
     c_cut = st.slider("or if the account is linked to at least this many complaints", 2, 20, E.DEFAULT_COMPLAINT_CUTOFF)
+LP.mark("hub")
 scores, alias = E.apply_hub_rule(scores_all, s_cut, c_cut)
 CLOCK["known"] = bool(ds.health.get("clock_known", True))
+_h, _n = ds.health, len(ds.notes)
+LP.finish(f"Loaded {_h['rows_read']:,} rows from {source_label}: {_h['rows_used']:,} used, {_h['complaints']:,} complaints, "
+          f"{len(scores_all):,} accounts scored, {int(scores['is_hub'].sum()):,} hubs · data quality {_h['score']:.0f}/100 · "
+          + ("all checks passed" if not _n else f"{_n} data warning{'s' if _n > 1 else ''} (see the Dashboard tab)"),
+          level="success" if not _n else "warning")
 
 show_d = sb.toggle("Show district dots on the state outlines", value=True)
 fit = sb.radio("Screen fit", ["Compact (laptop)", "Standard", "Large display"], index=1, horizontal=False,

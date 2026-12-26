@@ -481,8 +481,14 @@ def records(hops_df: pd.DataFrame, mapping: dict) -> pd.DataFrame:
     return R
 
 
+def _tick(progress, stage: str, frac: float) -> None:
+    """Report a load stage to the dashboard's progress bar (load_progress.py). No callback: nothing happens."""
+    if progress is not None:
+        progress(stage, frac)
+
+
 def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | None = None,
-            comp_mapping: dict | None = None) -> Dataset:
+            comp_mapping: dict | None = None, progress=None) -> Dataset:
     """Clean a raw hops table (and optional complaints table) into a Dataset.
 
     Two kinds of file:
@@ -494,8 +500,10 @@ def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | 
     miss = missing_required(mapping)
     if miss:
         raise ValueError("Please map these required columns: " + ", ".join(miss))
+    _tick(progress, "clean", 0)
     R = records(hops_df, mapping)
     n0 = len(R)
+    _tick(progress, "trail", 0)
     ncrp = bool(mapping.get("onward_account"))
     R = R[R["complaint_id"].notna()].reset_index(drop=True)
 
@@ -545,14 +553,17 @@ def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | 
         notes.append(f"{int(h['ts'].isna().sum())} transfers have a date/time that could not be read.")
 
     # ---- complaints (one row per acknowledgement / complaint ID) ---------------
+    _tick(progress, "complaints", 0)
     ids = R["complaint_id"].unique() if ncrp else h["complaint_id"].unique()
     comp = pd.DataFrame({"complaint_id": ids}).set_index("complaint_id")
     Rs = R[R["complaint_id"].isin(set(ids))].sort_values(["complaint_id", "layer"], kind="stable", na_position="last")
     g = Rs.groupby("complaint_id")
     comp["first_ts"] = g["ts"].min() if ncrp else h.groupby("complaint_id")["ts"].min()
-    for f, src_col in (("victim_state", "state_raw"), ("victim_district", "district_raw"), ("complaint_loss", "loss_raw"),
-                       ("reported_date", "complaint_date"), ("subcategory", "subcategory"), ("modus", "modus")):
+    _tick(progress, "complaints", 0.05)
+    for i, (f, src_col) in enumerate((("victim_state", "state_raw"), ("victim_district", "district_raw"), ("complaint_loss", "loss_raw"),
+                                      ("reported_date", "complaint_date"), ("subcategory", "subcategory"), ("modus", "modus"))):
         comp[f] = g[src_col].agg(_first_valid)
+        _tick(progress, "complaints", 0.05 + 0.13 * (i + 1))      # the per-complaint first-value pass is the slow part
 
     if complaints_df is not None and comp_mapping and comp_mapping.get("complaint_id"):
         cdf = complaints_df.copy()
@@ -569,6 +580,7 @@ def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | 
         notes.append(f"{len(bad_states)} state name(s) not recognised and left off the map: " + ", ".join(bad_states[:5]) + ("..." if len(bad_states) > 5 else ""))
     comp["district"] = comp["district_raw"].map(lambda x: None if x is None or (not isinstance(x, str) and pd.isna(x)) else str(x).strip())
 
+    _tick(progress, "complaints", 0.88)
     # loss per complaint
     if ncrp:
         # NCRP rule (same as the Phase 7 page): Disputed Amount on the complaint's first-layer rows,
@@ -600,6 +612,7 @@ def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | 
     comp = comp.reset_index()[["complaint_id", "state", "district", "loss", "reported", "first_ts", "subcategory", "modus",
                                "records", "max_layer", "n_layers", "has_onward"]]
 
+    _tick(progress, "health", 0)
     has_channel = bool(mapping.get("channel"))
     health = {
         "rows_read": n0, "rows_used": len(R) if ncrp else len(h), "complaints": len(comp),
@@ -618,6 +631,7 @@ def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | 
     if ncrp:
         parts.append(health["account_known_pct"])
     health["score"] = round(float(np.mean(parts)), 1)
+    _tick(progress, "health", 1)
     return Dataset(hops=h, complaints=comp, notes=notes, health=health, rows=R, ncrp=ncrp)
 
 
@@ -631,11 +645,12 @@ def _log1p_minmax(series: pd.Series, invert=False) -> pd.Series:
     return (100 - scaled) if invert else scaled
 
 
-def score_accounts(hops: pd.DataFrame, ncrp: bool = False) -> pd.DataFrame:
+def score_accounts(hops: pd.DataFrame, ncrp: bool = False, progress=None) -> pd.DataFrame:
     """One row per account in the file with the Phase 3 signals and score (no hub flag yet).
     ncrp=True: a transfer with no known sender came from that complaint's victim, so each complaint counts
     as its own sender (many victims paying one account = high fan-in). Off for transfer lists, so the
     numbers stay identical to the governed Phase 3 scorer."""
+    _tick(progress, "score", 0)
     acc = pd.Index(sorted(set(hops["to_id"].dropna()) | set(hops["from_id"].dropna())), name="account_id")
     # complaints touched (as sender OR receiver)
     touched = pd.concat([hops[["complaint_id", "to_id"]].rename(columns={"to_id": "a"}),
@@ -646,6 +661,7 @@ def score_accounts(hops: pd.DataFrame, ncrp: bool = False) -> pd.DataFrame:
     fan_in_unique = hops.assign(src=src).groupby("to_id")["src"].nunique().reindex(acc, fill_value=0)
 
     # fastest drain: credit -> first debit of the SAME account in the SAME complaint
+    _tick(progress, "score", 0.45)
     drain = pd.Series(np.nan, index=acc)
     cr = hops.dropna(subset=["ts"])[["complaint_id", "to_id", "ts"]].rename(columns={"to_id": "a", "ts": "t"})
     db = hops.dropna(subset=["ts", "from_id"])[["complaint_id", "from_id", "ts"]].rename(columns={"from_id": "a", "ts": "td"})
@@ -668,6 +684,7 @@ def score_accounts(hops: pd.DataFrame, ncrp: bool = False) -> pd.DataFrame:
     df["sig_complaints"] = COMPLAINT_WEIGHT * _log1p_minmax(df["distinct_complaint_count"])
     df["sig_velocity"] = VELOCITY_WEIGHT * _log1p_minmax(filled, invert=True)
     df["mule_hub_score"] = df["sig_fan_in"] + df["sig_complaints"] + df["sig_velocity"]
+    _tick(progress, "score", 1)
     return df
 
 
