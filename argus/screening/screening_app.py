@@ -31,7 +31,9 @@ DATA = HERE / "data"
 REVIEW_LOG = DATA / "review_log.csv"
 THRESH_LOG = HERE / "config" / "threshold_log.csv"
 LOG_COLS = ["alert_id", "customer_id", "list", "list_ref", "score", "threshold_used", "decision", "reason", "note",
-            "reviewer", "decided_utc"]
+            "reviewer", "decided_utc", "escalated_to"]
+NA = "NA"
+ESCALATE_TO = [NA, "Principal Officer / MLRO", "Sanctions screening team lead", "Head of Financial Crime Compliance"]
 
 _dash = HERE.parent / "dashboard"
 try:
@@ -58,10 +60,10 @@ st.markdown("""<style>
 </style>""", unsafe_allow_html=True)
 PLAIN = {"displayModeBar": False}
 
-FP_REASONS = ["Date of birth differs", "Nationality or place differs", "Only a common word matches (e.g. surname)",
+FP_REASONS = [NA, "Date of birth differs", "Nationality or place differs", "Only a common word matches (e.g. surname)",
               "Person screened against a company, or the other way round", "Different middle or father's name",
               "Other (explain in the note)"]
-ESC_REASONS = ["Name and date of birth match", "Name matches, date of birth unknown on one side",
+ESC_REASONS = [NA, "Name and date of birth match", "Name matches, date of birth unknown on one side",
                "Matches a listed alias", "Company name matches a listed entity", "Not enough to rule it out",
                "Other (explain in the note)"]
 LIST_NAMES = {"UN": "UN Security Council Consolidated List", "OFAC-SDN": "OFAC SDN list",
@@ -123,6 +125,10 @@ def read_log() -> pd.DataFrame:
 def append_log(row: dict) -> None:
     DATA.mkdir(exist_ok=True)
     new = not REVIEW_LOG.exists()
+    if not new:
+        old = pd.read_csv(REVIEW_LOG, dtype=str, keep_default_na=False)
+        if list(old.columns) != LOG_COLS:          # older log: rewrite once with the current columns
+            old.reindex(columns=LOG_COLS, fill_value="").to_csv(REVIEW_LOG, index=False, encoding="utf-8")
     with REVIEW_LOG.open("a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=LOG_COLS)
         if new:
@@ -244,8 +250,12 @@ if tab == "lists":
         st.caption(f"Cleaned as: **{norm.clean(q, ptype)}**")
         if hits:
             df = pd.DataFrame(hits)
-            df["alert at live threshold"] = df["score"] >= S["threshold"]
+            live_col = "score_with_dob" if S["use_dob_check"] else "score"
+            df["alert at live threshold"] = df[live_col] >= S["threshold"]
             st.dataframe(df.head(25), hide_index=True, width="stretch")
+            st.caption("The tick in 'alert at live threshold' is read-only: it shows whether this name would raise an "
+                       f"alert at the live threshold of {S['threshold']}. Entering a birth year turns on the "
+                       "date-of-birth check for this test.")
         else:
             st.success(f"No list name scores {S['floor']} or more.")
 
@@ -325,7 +335,8 @@ elif tab == "review":
     if alerts.empty:
         st.info("No alerts at this threshold.")
         st.stop()
-    c1, c2, c3 = st.columns([1, 1, 2])
+    c1, c2 = st.columns([1, 3])
+    c3 = st.container()
     show = c1.radio("Show", ["Open", "Decided", "All"], horizontal=True)
     lists_f = c2.multiselect("Lists", lists_here, default=lists_here)
     view = alerts[alerts["list"].isin(lists_f)]
@@ -369,13 +380,20 @@ elif tab == "review":
     with st.form(f"dec_{a['alert_id']}"):
         dec = st.radio("Decision", ["Clear as false positive", "Escalate"], horizontal=True)
         r1, r2 = st.columns(2)
-        fp_r = r1.selectbox("If clearing: reason", FP_REASONS)
-        esc_r = r2.selectbox("If escalating: reason", ESC_REASONS)
+        fp_r = r1.selectbox("If clearing: reason", FP_REASONS, help="Pick NA when you escalate.")
+        esc_r = r2.selectbox("If escalating: reason", ESC_REASONS, help="Pick NA when you clear.")
+        esc_to = r2.selectbox("Escalate to", ESCALATE_TO, help="Pick NA when you clear.")
         note = st.text_input("Note (what you compared)", placeholder="e.g. List DOB 1961, customer 1988; nationality differs.")
         who = st.text_input("Reviewer", value=st.session_state.get("reviewer", ""), placeholder="Reviewer name or ID")
         if st.form_submit_button("Save decision", type="primary"):
-            needs_note = dec == "Escalate" or (dec != "Escalate" and fp_r.startswith("Other"))
-            if not who.strip():
+            escalating = dec == "Escalate"
+            needs_note = escalating or fp_r.startswith("Other")
+            if escalating and (esc_r == NA or esc_to == NA or fp_r != NA):
+                st.error("To escalate: pick an escalation reason and who it goes to (Escalate to), and set the "
+                         "clearing reason to NA.")
+            elif not escalating and (fp_r == NA or esc_r != NA or esc_to != NA):
+                st.error("To clear: pick a clearing reason, and set the escalation reason and Escalate to to NA.")
+            elif not who.strip():
                 st.error("Write the reviewer name.")
             elif needs_note and not note.strip():
                 st.error("An escalation, or an 'Other' reason, needs a note.")
@@ -385,7 +403,8 @@ elif tab == "review":
                                 score=a["score_with_dob" if use_dob else "score"], threshold_used=t,
                                 decision="Escalate" if dec == "Escalate" else "Clear",
                                 reason=esc_r if dec == "Escalate" else fp_r, note=note.strip(), reviewer=who.strip(),
-                                decided_utc=datetime.now(timezone.utc).isoformat(timespec="seconds")))
+                                decided_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                escalated_to=esc_to if escalating else ""))
                 st.success("Saved to data/review_log.csv.")
                 st.rerun()
     st.caption("Escalated alerts would go to the Principal Officer / MLRO. In a real bank, a confirmed match to a UN or "
