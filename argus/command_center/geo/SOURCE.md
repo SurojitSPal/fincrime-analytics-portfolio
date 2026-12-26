@@ -2,7 +2,8 @@
 
 ## india_states_light.geojson
 
-- One outline per state, made by joining the district outlines below (`build_state_geojson.py`, needs shapely once; the app does not). Used by the state heatmaps and the corridor map, with each state's name and a point inside it for labels.
+- One outline per state, made by joining the full-detail 2011 district outlines in `argus/app/geo/india_districts_2011.geojson` (same DataMeet source and licence as below) with `build_state_geojson.py` (needs shapely once; the app does not). Light thinning only (about 300 m) and coordinates rounded to 3 decimals (about 110 m), so the outlines stay sharp when the page is zoomed; gaps under about 25 km2 between source districts are closed, so no stray lines show inside a state; about 270 KB. Used by the state heatmaps and the corridor map, with each state's name and the point deepest inside its main shape, for centred labels.
+- State names are drawn as map text (vector, with a text shadow), so they stay crisp at any zoom. The maps are fixed on India: Plotly's geo maps cannot limit zooming to a region, so zoom and pan are turned off on them.
 - Outer rings run clockwise. Plotly draws an anticlockwise outer ring as "the whole world except this shape", which floods the map, so both builders fix the direction.
 
 ## india_districts_light.geojson

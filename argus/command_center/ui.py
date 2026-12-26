@@ -34,7 +34,7 @@ class StUI:
         self.t.markdown(s, unsafe_allow_html=True)
 
     def chart(self, fig, key: str):
-        self.t.plotly_chart(fig, width="stretch", config=C.CONFIG, key=f"cc_ch_{key}")
+        self.t.plotly_chart(fig, width="stretch", config=C.config_for(fig), key=f"cc_ch_{key}")
 
     def select(self, label, options, key, index=0, fmt=None):
         return self.t.selectbox(label, options, index=index, key=key, format_func=fmt or str, label_visibility="collapsed")
@@ -94,7 +94,7 @@ class HtmlUI:
 
     def chart(self, fig, key: str):
         div = f"chart_{key}_{next(_ids)}"
-        self.parts.append(fig.to_html(full_html=False, include_plotlyjs=False, config=C.CONFIG, div_id=div))
+        self.parts.append(fig.to_html(full_html=False, include_plotlyjs=False, config=C.config_for(fig), div_id=div))
 
     def _box(self, text, key=""):
         self.parts.append(f'<div class="fake-in st-key-{_h.escape(str(key))}">{_h.escape(str(text))}</div>')

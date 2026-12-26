@@ -14,6 +14,15 @@ import cc_theme as T
 GEO_FILE = Path(__file__).resolve().parent / "geo" / "india_districts_light.geojson"
 STATE_FILE = Path(__file__).resolve().parent / "geo" / "india_states_light.geojson"
 CONFIG = {"displayModeBar": False, "responsive": True}
+# India maps: Plotly 6.3 geo maps cannot lock the view to a region (no min zoom or bounds), so zoom and pan are off and
+# the map stays fixed on India. Hover still works, and browser zoom (Ctrl +) keeps it sharp (outlines and names are vector).
+CONFIG_MAP = {**CONFIG, "scrollZoom": False, "doubleClick": False, "showTips": False}
+GEO_TRACES = {"choropleth", "scattergeo"}
+
+
+def config_for(fig: go.Figure) -> dict:
+    """The fixed-view config for India maps, the normal one for every other chart."""
+    return CONFIG_MAP if any(t.type in GEO_TRACES for t in fig.data) else CONFIG
 
 
 def base(fig: go.Figure, h: int, margin=(4, 4, 4, 4), legend=False) -> go.Figure:
@@ -148,10 +157,12 @@ def centroids() -> dict:
 
 
 def _geo_layout(fig, h):
-    """Zoomed to India (mainland plus the islands), filling the whole chart area."""
+    """Fixed on India (mainland plus the islands), filling the whole chart area. No drag-pan (config_for turns off scroll-zoom)."""
     fig.update_geos(visible=False, bgcolor="rgba(0,0,0,0)", projection_type="mercator",
                     lonaxis_range=[67.6, 97.6], lataxis_range=[6.2, 37.4], center=dict(lon=82.6, lat=22.6))
-    return base(fig, h, margin=(0, 0, 0, 0))
+    fig = base(fig, h, margin=(0, 0, 0, 0))
+    fig.update_layout(dragmode=False)
+    return fig
 
 
 def state_map(state_df: pd.DataFrame, metric: str, label: str, h: int = 460, glow: int = 5, fmt=None, labels: int = 6,
@@ -173,13 +184,13 @@ def state_map(state_df: pd.DataFrame, metric: str, label: str, h: int = 460, glo
                                         marker=dict(size=size, color=_rgba(T.TEAL if size > 6 else "#E8FFF8", op), line=dict(width=0))))
     named = [s for s in state_df["state"].head(labels) if s in c]
     if named:
-        lon, lat = [c[s][0] for s in named], [c[s][1] - 1.0 for s in named]
-        names = [f"<b>{show.get(s, s).split(' /')[0]}</b>" for s in named]
-        for dx, dy in ((-.07, 0), (.07, 0), (0, -.07), (0, .07)):    # dark halo behind each name, so it reads on any colour
-            fig.add_trace(go.Scattergeo(lon=[x + dx for x in lon], lat=[y + dy for y in lat], mode="text", text=names, hoverinfo="skip",
-                                        textfont=dict(color="rgba(4,9,14,.9)", size=label_size, family=T.FONT)))
-        fig.add_trace(go.Scattergeo(lon=lon, lat=lat, mode="text", text=names, hoverinfo="skip",
-                                    textfont=dict(color="#FFFFFF", size=label_size, family=T.FONT)))
+        glowing = set(top)
+        lon = [c[s][0] for s in named]
+        lat = [c[s][1] - (0.9 if s in glowing else 0) for s in named]      # under the glow dot, else at the state's centre
+        # one vector text label per state; a CSS text shadow (not offset copies) keeps it crisp at any zoom
+        fig.add_trace(go.Scattergeo(lon=lon, lat=lat, mode="text", text=[show.get(s, s).split(" /")[0] for s in named], hoverinfo="skip",
+                                    textfont=dict(color="#FFFFFF", size=label_size, family=T.FONT, weight=700,
+                                                  shadow="0 0 3px rgba(2,6,10,.95), 0 0 6px rgba(2,6,10,.8)")))
     return _geo_layout(fig, h)
 
 
