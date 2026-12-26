@@ -49,8 +49,9 @@ All features below run on synthetic data in this repository.
 | 10 | Executive layout: header filters, a KPI band and panels that filter each other when clicked. |
 | 11 | NCRP-format files in the dashboard: rows linked layer to layer through "Money transfer TO", each victim counted as a separate sender, the disputed amount counted once per complaint. Ask ARGUS grows to 115 ready-made questions in 8 groups. Later fixes: mixed date formats read correctly, a PDF download beside each report download, and the dashboard served on this computer only. |
 
-**The dashboard today** (`argus/dashboard`, opens at http://localhost:8765 on your own computer only) has six tabs:
+**The dashboard today** (`argus/dashboard`, opens at http://localhost:8765 on your own computer only) has an add-on strip along the top (Start or Open buttons for each add-on below) and seven tabs. Loading a file shows a progress bar with the current step, percent done and time remaining, then a one-line summary (rows loaded, checks passed or data warnings); reloading the same file is instant.
 
+- **Command Center:** the Command Center's dashboard view, filled from the loaded file.
 - **Dashboard:** filters for victim state, sub category, modus operandi and complaint date; KPI band; layer bars; five donuts; sub-category table; top hubs; monthly trend; weekday and hour heatmap; top 10 hotspot states on the right.
 - **Ask ARGUS:** ready-made questions in boxes (115 for an NCRP-format file, 15 for the demo layout). Each is answered by a fixed calculation on the loaded file; a missing column is named, never guessed. No AI service is called.
 - **Hub map & details:** hub bubble map, hub lead table and each hub's profile (who sent money in, where it went, every transfer), with CSV and PDF downloads.
@@ -58,9 +59,13 @@ All features below run on synthetic data in this repository.
 - **Layers:** how far the money travels from the victim, layer by layer.
 - **About & limits:** what the dashboard is and is not.
 
-At the top of the sidebar, in its own box, is **🛡️ Sanctions screening** (`argus/screening`): synthetic customers screened against the public UN, OFAC and India UAPA lists, with tunable fuzzy matching, a threshold trade-off chart and an alert review screen. See [the screening README](./screening/README.md) and [SOP](./screening/docs/SCREENING_SOP.md).
+The add-on strip opens:
 
-The sidebar also opens the **Power BI MI report** (`argus/powerbi`), a four-page management view of the same results on synthetic data: complaint trend, mule exposure, money frozen and response-time KRIs. See [POWERBI_GUIDE.md](./powerbi/POWERBI_GUIDE.md).
+- **🛰️ Command Center** (`argus/command_center`): a front page and 8 theme screens on synthetic data, a dashboard tab built from the loaded file, and a guided tour.
+- **🛡️ Sanctions screening** (`argus/screening`): synthetic customers screened against the public UN, OFAC and India UAPA lists, with tunable fuzzy matching, a threshold trade-off chart and an alert review screen (reason codes with NA where one does not apply, and an "Escalate to" field). See [the screening README](./screening/README.md) and [SOP](./screening/docs/SCREENING_SOP.md).
+- **Power BI MI report** (`argus/powerbi`), a four-page management view of the same results on synthetic data: complaint trend, mule exposure, money frozen and response-time KRIs. See [POWERBI_GUIDE.md](./powerbi/POWERBI_GUIDE.md).
+- **🚔 LEA requests desk** (`argus/lea_desk`): fictional police and cyber cell mails turned into a maker-checker queue of freeze, lien, unmark lien and unfreeze actions, with conflict checks. Made-up mails and accounts at a made-up "Demo Bank"; nothing is sent. See [the desk README](./lea_desk/README.md).
+- The Scenario lab, Review desk and TM alerts.
 
 
 ## Screenshots

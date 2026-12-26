@@ -28,11 +28,13 @@ A portfolio of financial-crime analytics projects built on real-world AML/CFT an
 
 ## Add-ons to ARGUS
 
-Each add-on extends ARGUS with one part of the work a bank's financial-crime team does around detection: testing, tuning, review and governance. The Sanctions screening module, the Scenario lab, the Review desk and the Power BI MI report open in their own pane, with direct links from the ARGUS dashboard. THEMIS and AEGIS run as separate apps beside it.
+Each add-on extends ARGUS with one part of the work a bank's financial-crime team does around detection: testing, tuning, review and governance. The Command Center, Sanctions screening, the Scenario lab, the Review desk, the Power BI MI report, TM alerts and the LEA requests desk open in their own pane, started from the add-on strip along the top of the ARGUS dashboard. THEMIS and AEGIS run as separate apps beside it.
 
 | Add-on | What it adds to ARGUS | Status |
 |---|---|---|
-| [Sanctions screening](./argus/screening) | Screens synthetic customers against the public UN, OFAC (SDN and non-SDN) and India UAPA lists: tunable fuzzy name matching, a threshold chart of false positives against missed hits, an alert review screen with reason codes, and a step-by-step SOP | Built |
+| [Command Center](./argus/command_center) | A front page plus 8 theme screens on synthetic data, a dashboard tab drawn from the file loaded in ARGUS (India state map fixed on India), and a guided tour | Built |
+| [Sanctions screening](./argus/screening) | Screens synthetic customers against the public UN, OFAC (SDN and non-SDN) and India UAPA lists: tunable fuzzy name matching, a threshold chart of false positives against missed hits, an alert review screen with reason codes (NA where a reason does not apply) and an "Escalate to" field, and a step-by-step SOP | Built |
+| [LEA requests desk](./argus/lea_desk) | Turns fictional police and cyber cell request mails into a queue of freeze, lien, unmark lien and unfreeze actions, with maker-checker, conflict checks and SLA timers. Made-up mails and accounts only; nothing is sent | Built |
 | [Scenario lab](./argus/scenario_lab) | Plants known mule typologies in synthetic data, tests detection scenarios against them, and keeps every threshold version with a fingerprint | Built |
 | [Review desk](./argus/scenario_lab) | Alert review with reason codes, below-the-line testing, STR narrative drafting, a one-page tuning memo per threshold change, and a four-eyes QC sample of closed alerts | Built |
 | [Power BI MI report](./argus/powerbi) | Management reporting on ARGUS results for a Head of FCC: complaint trend, mule exposure, money frozen and response-time KRIs, on a star-schema model with DAX measures, built from the same engine as the dashboard | Built |
