@@ -331,7 +331,7 @@ def open_hub(event):
         cd = pts[0].get("customdata")
         lab = cd[-1] if isinstance(cd, (list, tuple)) else cd
         if lab in label_to_id:
-            st.session_state["hub_open"] = label_to_id[lab]
+            st.session_state["hub_open"] = st.session_state["hub_sel"] = label_to_id[lab]
             st.session_state["goto"] = PAGES[2]
             st.rerun()
 
@@ -634,11 +634,59 @@ elif page == PAGES[2]:
         if show_ids:
             st.warning("Real account IDs are on screen and in downloads. Handle under your organisation's data policy.")
     else:
-        hero("Hub map & details", f"{k['hubs']:,} probable mule hubs · click a bubble or a table row to open a hub's profile",
+        hero("Hub map & details", f"{k['hubs']:,} probable mule hubs · click a bubble, a bar or a table row to open a hub's profile",
              "Investigative leads, not verdicts")
-        ev2 = st.plotly_chart(C.hub_bubble(v, show_ids), width="stretch", on_select="rerun", selection_mode="points",
-                              key=f"bubble_{st.session_state['nav_n']}", config=PLAIN)
+        sel_hub = st.session_state.get("hub_sel") if st.session_state.get("hub_sel") in alias else None
+        st.markdown(
+            '<div class="howto" style="font-size:14px;line-height:1.55;color:#EAF0FF;background:rgba(255,255,255,.035);'
+            'border:1px solid rgba(160,180,230,.18);border-radius:10px;padding:10px 14px;margin:4px 0 8px">'
+            '<b style="color:#F5C451">How to read this</b><br>'
+            'Each bubble is one account. <b>Further right</b> = more complaints point to it; <b>higher</b> = stronger mule-hub '
+            'pattern; <b>bigger</b> = more money received.<br>'
+            '<b style="color:#FF6B6B">Top-right = check first</b> (the Priority triage zone beyond the dashed lines). Colour is the '
+            'hub score: red 75+, amber 50 to 74, blue under 50. These are investigative leads to check, not findings.</div>',
+            unsafe_allow_html=True)
+        tg = st.columns([1.5, 1.1, 1.4], vertical_alignment="center")
+        log_x = tg[0].toggle("Log scale on complaints (spreads out crowded bubbles)", value=True, key="hub_log",
+                             help="On a log scale each step right is a multiple (1, 2, 5, 10, 20...), so the many accounts with "
+                                  "a few complaints no longer pile up in one corner.")
+        with tg[1].popover("⚙️ Chart settings: dashed lines", width="stretch"):
+            score_line = st.number_input("Hub score line", 0, 100, 60, 5, key="hub_score_line",
+                                         help="Horizontal dashed line. Above it = stronger mule-hub pattern.")
+            comp_line = st.number_input("Complaints line", 1, 100000, 50, 5, key="hub_comp_line",
+                                        help="Vertical dashed line. Right of it = more complaints point to the account.")
+            st.caption("These only move the chart lines and the Priority triage zone. The hub rule itself uses the sidebar cut-offs.")
+        n_zero = int((v["hubs"]["complaints"] <= 0).sum()) if len(v["hubs"]) else 0
+        if sel_hub:
+            if tg[2].button(f"✕ Clear highlight ({sel_hub if show_ids else alias[sel_hub]})", key="hub_sel_clear"):
+                st.session_state["hub_sel"] = None
+                st.rerun()
+        elif n_zero:
+            tg[2].caption(f"{n_zero:,} hubs with no complaint in the current filters are not plotted.")
+        ev2 = st.plotly_chart(C.hub_bubble(v, show_ids, score_line, comp_line, log_x, unit, sel_hub), width="stretch",
+                              on_select="rerun", selection_mode="points", key=f"bubble_{st.session_state['nav_n']}", config=PLAIN)
         open_hub(ev2)
+        mid = st.columns([40, 35, 25], gap="medium")
+        head = ('<div style="font-size:16px;font-weight:700;color:#F5C451;margin:6px 0 0">{}</div>'
+                '<div style="font-size:14px;color:#9FB1DD;margin:0 0 2px">{}</div>')
+        with mid[0]:
+            out_note = "thin bar = sent on" if C.has_outbound(v["hubs"]) else "outbound trail not in file"
+            st.markdown(head.format(f"Top 10 hubs by money received ({C.UNITS[unit][1]})",
+                                    f"Colour = hub score, as on the map · {out_note} · click a bar"), unsafe_allow_html=True)
+            ev3 = st.plotly_chart(C.hub_money_bars(v, unit, show_ids, sel_hub), width="stretch", on_select="rerun",
+                                  selection_mode="points", key=f"hubbars_{st.session_state['nav_n']}", config=PLAIN)
+            open_hub(ev3)
+        with mid[1]:
+            st.markdown(head.format("What drove the score",
+                                    ("The selected hub and the next 4" if sel_hub else "Top 5 hubs by score")
+                                    + " · the scorer's own three parts"), unsafe_allow_html=True)
+            ev4 = st.plotly_chart(C.hub_score_parts(v, show_ids, sel_hub), width="stretch", on_select="rerun",
+                                  selection_mode="points", key=f"hubparts_{st.session_state['nav_n']}", config=PLAIN)
+            open_hub(ev4)
+            st.caption("Money received is not part of the hub score; it is the bubble size and the bars on the left.")
+        with mid[2]:
+            st.markdown(head.format("Hub tiers", f"All {len(v['hubs']):,} hubs by hub score"), unsafe_allow_html=True)
+            st.plotly_chart(C.hub_tiers(v), width="stretch", config=PLAIN, key=f"hubtiers_{st.session_state['nav_n']}")
         st.markdown('<div class="note">Each row is an <b>investigative lead</b>: an account whose pattern matches the mule-hub rule. '
                     'It is not a finding that the account holder committed an offence.</div>', unsafe_allow_html=True)
         h = v["hubs"].copy()
@@ -653,11 +701,24 @@ elif page == PAGES[2]:
             f"Sent on ({C.UNITS[unit][1]})": (h["sent_on"] / div).round(2), "Fastest pass-through": h["min_drain_seconds"].map(fmt_drain)})
         if show_ids:
             out.insert(1, "Account ID", h["account_id"])
-        st.caption("Click a row to open that hub's profile.")
-        sel = st.dataframe(out, width="stretch", hide_index=True, height=480, on_select="rerun", selection_mode="single-row",
+        outbound = C.has_outbound(h) or h["min_drain_seconds"].notna().any()
+        grey_cols = [f"Sent on ({C.UNITS[unit][1]})", "Fastest pass-through"]
+        cap = st.columns([3, 2], vertical_alignment="center")
+        cap[0].caption("Click a row to highlight that hub in the charts above and open its profile. "
+                       "Search: the magnifier at the table's top right.")
+        if not outbound:
+            cap[1].markdown('<div style="text-align:right"><span style="font-size:13px;color:#C9D6FF;background:rgba(160,180,230,.14);'
+                            'border:1px solid rgba(160,180,230,.3);border-radius:999px;padding:3px 10px">'
+                            'Outbound trail not in file · "Sent on" and "Fastest pass-through" greyed</span></div>',
+                            unsafe_allow_html=True)
+        shown = out
+        if not outbound:            # every 'sent on' is 0 and every pass-through is n/a: grey them so it does not look broken
+            fl = [c for c in out.columns if out[c].dtype.kind == "f"]
+            shown = out.style.format(precision=2, subset=fl).set_properties(subset=grey_cols, **{"color": "#6E7FA8"})
+        sel = st.dataframe(shown, width="stretch", hide_index=True, height=480, on_select="rerun", selection_mode="single-row",
                            key=f"hubtable_{st.session_state['nav_n']}")
         if sel.selection.rows:
-            st.session_state["hub_open"] = h.iloc[sel.selection.rows[0]]["account_id"]
+            st.session_state["hub_open"] = st.session_state["hub_sel"] = h.iloc[sel.selection.rows[0]]["account_id"]
             st.rerun()
         dl = st.columns([1, 1, 3])
         dl[0].download_button("Download this table (CSV)", out.to_csv(index=False).encode("utf-8-sig"), "argus_hub_leads.csv", "text/csv")

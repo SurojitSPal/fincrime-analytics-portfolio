@@ -158,22 +158,170 @@ def top_hubs(v, unit="lakh", n=10, show_ids=False):
 
 
 
-def hub_bubble(v, show_ids=False):
+# ---------------------------------------------------------------- hub map & details (one hub-score colour scale)
+TIERS = (("Tier 1 · high priority", 75, 101, T.RED), ("Tier 2 · medium", 50, 75, T.YELLOW), ("Tier 3 · watch", 0, 50, "#5BA8E8"))
+# the same stepped scale on the bubbles, the money bars and the tier chart: under 50 blue, 50 to 74 amber, 75 and over red
+SCORE_SCALE = [[0, "#5BA8E8"], [0.5, "#5BA8E8"], [0.5, T.YELLOW], [0.75, T.YELLOW], [0.75, T.RED], [1, T.RED]]
+SIGNAL_PARTS = (("sig_complaints", "Complaint volume", "#E879F9", 40), ("sig_fan_in", "Unique senders", "#22D3EE", 40),
+                ("sig_velocity", "Pass-through speed", "#A3E635", 20))
+HL = "#FFFFFF"   # ring around the hub picked in the table or a chart
+
+
+def score_colour(s: float) -> str:
+    return next(c for _, lo, hi, c in TIERS if lo <= s < hi) if s < 101 else T.RED
+
+
+def _hub_text(fig, h=360):
+    _base(fig, None, h)
+    fig.update_layout(font=dict(size=14), hoverlabel=dict(font_size=14))
+    fig.update_xaxes(tickfont=dict(size=14), title_font=dict(size=14, color=T.TEXT), automargin=True)
+    fig.update_yaxes(tickfont=dict(size=14), title_font=dict(size=14, color=T.TEXT), automargin=True)
+    return fig
+
+
+def has_outbound(h: pd.DataFrame) -> bool:
+    """True when the file shows money leaving the hubs (a sending-account trail); False when every 'sent on' is 0."""
+    return bool(len(h)) and float(h["sent_on"].fillna(0).sum()) > 0
+
+
+def hub_bubble(v, show_ids=False, score_line=60, complaint_line=50, log_x=True, unit="lakh", highlight=None):
+    """Hub map: complaints (right = more) against hub score (up = stronger pattern); bubble size = money received;
+    colour = hub score on the tier scale. Dashed lines at the two chart settings; beyond both = Priority triage zone.
+    Only hubs with a complaint in the current filters are plotted (a log axis cannot show zero)."""
+    h = v["hubs"]
+    h = h[h["complaints"] > 0] if len(h) else h
+    if h.empty:
+        return empty("No hubs with a complaint in the current filters", h=500)
+    div, ulab = UNITS[unit]
+    lab = h["account_id"] if show_ids else h["hub_label"]
+    size = np.sqrt(h["received"].clip(lower=1)) / np.sqrt(max(h["received"].max(), 1)) * 40 + 7
+    xmax = max(float(h["complaints"].max()), complaint_line * 1.6)
+    r0, r1 = (0.8, xmax * 1.5) if log_x else (0.0, xmax * 1.08)    # data units (shapes use these on a log axis too)
+    A = np.log10 if log_x else (lambda a: a)                         # axis range and annotations take log10 on a log axis
+    y0, y1 = min(-4.0, float(h["mule_hub_score"].min()) - 4), 114.0  # room above 100 for the zone name
+    fig = go.Figure()
+    fig.add_shape(type="rect", xref="x", yref="y", layer="below", line_width=0, fillcolor="rgba(255,77,77,0.13)",
+                  x0=complaint_line, x1=r1, y0=score_line, y1=y1)
+    fig.add_annotation(xref="x", yref="y", x=A(r1), y=y1, xanchor="right", yanchor="top", xshift=-8, yshift=-4, showarrow=False,
+                       text="<b>Priority triage zone</b>", font=dict(size=15, color="#FF8A8A"))
+    dash = dict(color="#C9D6FF", width=1.4, dash="dash")
+    fig.add_shape(type="line", xref="x", yref="y", x0=complaint_line, x1=complaint_line, y0=y0, y1=y1, line=dash)
+    fig.add_shape(type="line", xref="x", yref="y", x0=r0, x1=r1, y0=score_line, y1=score_line, line=dash)
+    fig.add_annotation(xref="x", yref="y", x=A(complaint_line), y=y0, xanchor="left", yanchor="bottom", xshift=4, yshift=2,
+                       showarrow=False, text=f"{complaint_line:,} complaints", font=dict(size=13, color=T.MUTED))
+    fig.add_annotation(xref="x", yref="y", x=A(r0), y=score_line, xanchor="left", yanchor="bottom", xshift=4, showarrow=False,
+                       text=f"score {score_line:g}", font=dict(size=13, color=T.MUTED))
+    top5 = list(h.sort_values(["mule_hub_score", "complaints"], ascending=False).index[:5])
+    spots = ["middle left", "bottom center", "middle right", "top center", "bottom left"]   # spread the 5 names out
+    pos = {i: spots[n] for n, i in enumerate(top5) if h.at[i, "account_id"] != highlight}   # the picked hub gets its own tag
+    fig.add_trace(go.Scatter(
+        x=h["complaints"], y=h["mule_hub_score"], mode="markers+text", showlegend=False,
+        text=[lab[i] if i in pos else "" for i in h.index], textposition=[pos.get(i, "top center") for i in h.index],
+        textfont=dict(color=T.TEXT, size=13),
+        marker=dict(size=size, color=h["mule_hub_score"], cmin=0, cmax=100, colorscale=SCORE_SCALE, opacity=0.82,
+                    line=dict(color="#0B1530", width=1),
+                    colorbar=dict(title=dict(text="Hub score", side="top", font=dict(size=14, color=T.TEXT)),
+                                  tickvals=[25, 62.5, 87.5], ticktext=["Watch<br>under 50", "Medium<br>50 to 74", "High<br>75+"],
+                                  tickfont=dict(size=13, color=T.TEXT), thickness=12, len=0.85, x=1.01, xpad=6)),
+        customdata=np.c_[lab, h["fan_in_unique_count"], h["received"] / div, h["hub_label"]],
+        hovertemplate="<b>%{customdata[0]}</b><br>Complaints: %{x:,}<br>Hub score: %{y:.1f}<br>Unique senders: %{customdata[1]:,}"
+                      "<br>Money received: %{customdata[2]:,.2f} " + ulab.split()[1] + "<br><i>Click to open the hub profile</i><extra></extra>"))
+    if highlight is not None and (h["account_id"] == highlight).any():
+        r = h[h["account_id"] == highlight].iloc[0]
+        fig.add_trace(go.Scatter(x=[r["complaints"]], y=[r["mule_hub_score"]], mode="markers+text", showlegend=False,
+                                 hoverinfo="skip", text=[f"▶ {r['account_id'] if show_ids else r['hub_label']}"],
+                                 textposition="bottom center", textfont=dict(size=14, color=HL),
+                                 marker=dict(size=float(size[r.name]) + 12, color="rgba(0,0,0,0)", line=dict(color=HL, width=3))))
+    _hub_text(fig, 500)
+    fig.update_layout(clickmode="event+select", margin=dict(l=64, r=10, t=12, b=56))
+    if log_x:   # plain 1, 2, 5, 10, 20, 50... ticks instead of plotly's crowded minor labels
+        ticks = [m * 10 ** e for e in range(0, 7) for m in (1, 2, 5) if r0 <= m * 10 ** e <= r1]
+        fig.update_xaxes(tickvals=ticks, ticktext=[f"{t:,}" for t in ticks])
+    fig.update_xaxes(type="log" if log_x else "linear", range=[A(r0), A(r1)],
+                     title=dict(text="Complaints pointing to the account (more →)" + (" · log scale" if log_x else ""), standoff=10))
+    fig.update_yaxes(range=[y0, y1], tickvals=[0, 20, 40, 60, 80, 100], zeroline=False,
+                     title=dict(text="Hub score (stronger pattern ↑)", standoff=10))
+    return fig
+
+
+def hub_money_bars(v, unit="lakh", show_ids=False, highlight=None, n=10):
+    """Top hubs by money received, bars coloured by hub score (same scale as the bubbles); a thin 'sent on' bar beside each
+    when the file has an outbound trail."""
+    h = v["hubs"]
+    h = h[h["received"] > 0].sort_values("received", ascending=False).head(n).iloc[::-1] if len(h) else h
+    if h.empty:
+        return empty("No money received by hubs in the current filters", h=380)
+    div, ulab = UNITS[unit]
+    lab = (h["account_id"] if show_ids else h["hub_label"]).tolist()
+    lab = [f"▶ {t}" if a == highlight else t for t, a in zip(lab, h["account_id"])]
+    out = has_outbound(h)
+    fig = go.Figure(go.Bar(
+        y=lab, x=h["received"] / div, orientation="h", name="Received", width=0.56 if out else 0.7, offset=-0.36 if out else None,
+        marker=dict(color=[score_colour(s) for s in h["mule_hub_score"]],
+                    line=dict(color=[HL if a == highlight else "rgba(0,0,0,0)" for a in h["account_id"]], width=2.5)),
+        text=[f"{x / div:,.1f}" for x in h["received"]], textposition="outside", cliponaxis=False, textfont=dict(size=13, color=T.TEXT),
+        customdata=np.c_[h["mule_hub_score"], h["complaints"], h["sent_on"] / div, h["hub_label"]],
+        hovertemplate="%{y}<br>Received: %{x:,.2f}<br>Sent on: %{customdata[2]:,.2f}<br>Hub score: %{customdata[0]:.1f}"
+                      "<br>Complaints: %{customdata[1]:,}<br><i>Click to open the hub profile</i><extra></extra>"))
+    if out:
+        fig.add_trace(go.Bar(y=lab, x=h["sent_on"] / div, orientation="h", name="Sent on", width=0.16, offset=0.22,
+                             marker=dict(color="rgba(201,214,255,0.75)"), customdata=h["hub_label"],
+                             hovertemplate="%{y}<br>Sent on: %{x:,.2f}<extra></extra>"))
+    _hub_text(fig, 400)
+    fig.update_layout(clickmode="event+select", barmode="overlay", showlegend=out, margin=dict(l=8, r=40, t=8, b=50),
+                      legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", font=dict(size=13, color=T.TEXT)))
+    fig.update_xaxes(title=f"Money received ({ulab})")
+    return fig
+
+
+def hub_score_parts(v, show_ids=False, selected=None, n=5):
+    """What drove each hub score: the scorer's own three parts (complaint volume and unique senders up to 40 points each,
+    pass-through speed up to 20). Top 5 hubs by score, or the selected hub and the next 4."""
     h = v["hubs"]
     if h.empty:
-        return empty("No hubs to plot")
-    lab = h["account_id"] if show_ids else h["hub_label"]
-    lab_txt = [t if i < 8 else "" for i, t in enumerate(lab)]
-    fig = go.Figure(go.Scatter(
-        x=h["complaints"], y=h["mule_hub_score"], mode="markers+text", text=lab_txt, customdata=np.c_[lab, h["hub_label"]], textposition="top center", textfont=dict(color=T.MUTED, size=9),
-        marker=dict(size=np.sqrt(h["received"].clip(lower=1)) / np.sqrt(max(h["received"].max(), 1)) * 38 + 8, color=h["fan_in_unique_count"],
-                    colorscale=[[0, T.CYAN], [0.5, T.VIOLET], [1, T.PINK]], line=dict(color="#fff", width=0.7), opacity=0.85,
-                    colorbar=dict(title=dict(text="Senders", font=dict(color=T.MUTED)), thickness=8, len=0.6, tickfont=dict(color=T.MUTED))),
-        hovertemplate="%{customdata[0]}<br>Complaints %{x}<br>Score %{y:.1f}<br><i>Click to open hub profile</i><extra></extra>"))
-    fig.update_layout(clickmode="event+select")
-    fig.update_xaxes(title="Complaints touching the account")
-    fig.update_yaxes(title="Hub score")
-    return _base(fig, "Hub score against complaints · bubble size = money received · click a bubble to open the hub", 360)
+        return empty("No hubs to break down", h=380)
+    top = h.sort_values("mule_hub_score", ascending=False)
+    if selected is not None and (h["account_id"] == selected).any():
+        top = pd.concat([top[top["account_id"] == selected], top[top["account_id"] != selected].head(n - 1)])
+    else:
+        top = top.head(n)
+    top = top.iloc[::-1]
+    lab = [("▶ " if a == selected else "") + (a if show_ids else l) for a, l in zip(top["account_id"], top["hub_label"])]
+    fig = go.Figure()
+    for col, name, colour, mx in SIGNAL_PARTS:
+        fig.add_trace(go.Bar(y=lab, x=top[col], orientation="h", name=f"{name} (of {mx})", marker_color=colour,
+                             customdata=top["hub_label"], text=[f"{x:.0f}" if x >= 4 else "" for x in top[col]],
+                             textposition="inside", insidetextanchor="middle", textfont=dict(size=13, color="#0B1530"),
+                             hovertemplate="%{y}<br>" + name + ": %{x:.1f} of " + str(mx) + " points<extra></extra>"))
+    fig.add_trace(go.Scatter(y=lab, x=top["mule_hub_score"], mode="text", text=[f"{s:.0f}" for s in top["mule_hub_score"]],
+                             textposition="middle right", textfont=dict(size=14, color=T.TEXT), showlegend=False, hoverinfo="skip"))
+    _hub_text(fig, 400)
+    fig.update_layout(barmode="stack", clickmode="event+select", margin=dict(l=8, r=30, t=8, b=50), showlegend=True,
+                      legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", font=dict(size=13, color=T.TEXT)))
+    fig.update_xaxes(title="Hub score points (0 to 100)", range=[0, 112])
+    return fig
+
+
+def hub_tiers(v):
+    """All hubs in three tiers by hub score: Tier 1 75+, Tier 2 50 to 74, Tier 3 under 50."""
+    s = v["hubs"]["mule_hub_score"] if len(v["hubs"]) else pd.Series(dtype=float)
+    if s.empty:
+        return empty("No hubs", h=380)
+    names, counts, colours = [], [], []
+    for name, lo, hi, c in TIERS:
+        names.append(name)
+        counts.append(int(((s >= lo) & (s < hi)).sum()) if hi <= 100 else int((s >= lo).sum()))
+        colours.append(c)
+    tot = max(sum(counts), 1)
+    fig = go.Figure(go.Bar(x=names[::-1], y=counts[::-1], marker_color=colours[::-1],
+                           text=[f"<b>{c:,}</b><br>{c / tot:.0%}" for c in counts[::-1]], textposition="outside", cliponaxis=False,
+                           textfont=dict(size=14, color=T.TEXT),
+                           hovertemplate="%{x}: %{y:,} hubs<extra></extra>"))
+    _hub_text(fig, 400)
+    fig.update_layout(margin=dict(l=8, r=8, t=24, b=10))
+    fig.update_xaxes(tickvals=names[::-1], ticktext=["Tier 3<br>watch<br>under 50", "Tier 2<br>medium<br>50 to 74", "Tier 1<br>high<br>75+"])
+    fig.update_yaxes(title="Hubs", range=[0, max(counts) * 1.3 + 1])
+    return fig
 
 
 def pareto(v, show_ids=False, unit="lakh"):

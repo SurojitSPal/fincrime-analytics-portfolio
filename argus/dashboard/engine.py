@@ -875,7 +875,7 @@ def build_view(ds: Dataset, scores: pd.DataFrame, alias: dict, complaint_ids) ->
     sent = h[h["from_id"].isin(hub_ids)].groupby("from_id")["amount"].sum()
     comp_n = hub_touch.groupby("a")["complaint_id"].nunique()
     ht = scores[scores["is_hub"]][["account_id", "hub_label", "mule_hub_score", "fan_in_unique_count", "min_drain_seconds",
-                                   "distinct_complaint_count"]].copy()
+                                   "distinct_complaint_count", "sig_fan_in", "sig_complaints", "sig_velocity"]].copy()
     ht = ht.rename(columns={"distinct_complaint_count": "complaints_all"})
     ht["complaints"] = ht["account_id"].map(comp_n).fillna(0).astype(int)
     ht["received"] = ht["account_id"].map(recv).fillna(0.0)
