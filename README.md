@@ -11,6 +11,7 @@ A portfolio of financial-crime analytics projects built on real-world AML/CFT an
 ## Start here
 
 - **Read the story:** [Thirty victims, one account](https://www.linkedin.com/pulse/thirty-victims-one-account-what-building-mule-network-surojit-s-pal-lk0pc/), my LinkedIn article on why I designed ARGUS and what building it taught me.
+- **Watch it:** [3-minute ARGUS demo video](https://youtu.be/HYs_BQLfdA4), one mule case from detection to sign-off, on fictional data.
 - **See it:** [ARGUS screenshots](./argus#screenshots), all on synthetic data.
 - **Run it yourself:** [how to run ARGUS on synthetic data](./argus#how-to-run-it-on-synthetic-data).
 - **Who did what:** [division of labour](./docs/PORTFOLIO-OVERVIEW.md#division-of-labour) between my design and Claude's code.
