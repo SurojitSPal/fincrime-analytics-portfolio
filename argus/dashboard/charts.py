@@ -159,7 +159,7 @@ def top_hubs(v, unit="lakh", n=10, show_ids=False):
 
 
 # ---------------------------------------------------------------- hub map & details (one hub-score colour scale)
-TIERS = (("Tier 1 · high priority", 75, 101, T.RED), ("Tier 2 · medium", 50, 75, T.YELLOW), ("Tier 3 · watch", 0, 50, "#5BA8E8"))
+TIERS = (("Tier 1 · high priority", 75, 101, T.RED), ("Tier 2 · medium", 50, 75, T.YELLOW), ("Tier 3 · flagged, lower score", 0, 50, "#5BA8E8"))
 # the same stepped scale on the bubbles, the money bars and the tier chart: under 50 blue, 50 to 74 amber, 75 and over red
 SCORE_SCALE = [[0, "#5BA8E8"], [0.5, "#5BA8E8"], [0.5, T.YELLOW], [0.75, T.YELLOW], [0.75, T.RED], [1, T.RED]]
 SIGNAL_PARTS = (("sig_complaints", "Complaint volume", "#E879F9", 40), ("sig_fan_in", "Unique senders", "#22D3EE", 40),
@@ -319,7 +319,7 @@ def hub_tiers(v):
                            hovertemplate="%{x}: %{y:,} hubs<extra></extra>"))
     _hub_text(fig, 400)
     fig.update_layout(margin=dict(l=8, r=8, t=24, b=10))
-    fig.update_xaxes(tickvals=names[::-1], ticktext=["Tier 3<br>watch<br>under 50", "Tier 2<br>medium<br>50 to 74", "Tier 1<br>high<br>75+"])
+    fig.update_xaxes(tickvals=names[::-1], ticktext=["Tier 3<br>flagged, lower<br>under 50", "Tier 2<br>medium<br>50 to 74", "Tier 1<br>high<br>75+"])
     fig.update_yaxes(title="Hubs", range=[0, max(counts) * 1.3 + 1])
     return fig
 

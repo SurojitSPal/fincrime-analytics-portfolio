@@ -150,8 +150,9 @@ What I can explain unaided: why each signal and weight was chosen, why scores ar
 
 1. Back-test the hub list against labelled synthetic cases and report false positives.
 2. Network growth over time, once more than one batch is loaded.
-3. A short demo video on synthetic data.
-4. Check the AI risk score and its link rule on real data inside an approved environment before relying on its catch rates.
+3. Check the AI risk score and its link rule on real data inside an approved environment before relying on its catch rates.
+
+Done since this roadmap was first written: the [3-minute demo video](https://youtu.be/HYs_BQLfdA4) on synthetic data.
 
 ---
 

@@ -6,12 +6,12 @@ This policy applies to every project in this repository without exception.
 
 **No real customer, complaint, account, or transaction data — de-identified or otherwise — is ever committed to this repository.**
 
-All real NCRP/CFCFRMS complaint data and any other production-sourced banking data used during development stays strictly local, under India's DPDP Act 2023 and the author's employer information-security policy. It is never uploaded to any third-party AI tool and never leaves the local machine.
+Everything in this repository is synthetic. If a real NCRP/CFCFRMS export or any other production banking file is ever opened with these tools, it is opened on a local machine only, under India's DPDP Act 2023 and the employer's information-security policy. It is never committed, never uploaded to any third-party AI tool and never leaves that machine.
 
 ## What goes in the public repo instead
 
 - Every dataset published here is **synthetically generated** — built by purpose-written generators that reproduce the *statistical shape and typology patterns* of real financial-crime data without containing a single real account, complaint, or individual.
-- Where a real dataset informed design decisions (e.g. rulebook thresholds, schema shape), only the **de-identified structural learnings** are reflected in code and documentation — never the underlying records.
+- The schema follows the **column layout** of the NCRP export format, and the rule thresholds are the author's own design calls. No real record, figure or value derived from one appears in code or documentation.
 - Geographic references in any dashboard or map view are limited to **district-level names only**; no finer-grained location data is published.
 
 ## Enforcement

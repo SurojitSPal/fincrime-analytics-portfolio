@@ -2,7 +2,7 @@
 
 A portfolio of financial-crime analytics projects built on real-world AML/CFT and fraud-investigation experience, aimed at transaction-monitoring and financial-crime analytics roles in India, East Asia and Europe. It draws on India's RBI and PMLA framework and is aligned to the EU AMLR and AMLA framework.
 
-**Author:** Surojit S Pal — CAMS, NISM Series XXIV, CAIIB, ECBA (IIBA), IFSCA Certified Business Analyst. ~13 years in banking, including hands-on work in fraud risk management covering mule-account detection, cyber-enabled fraud response, and transaction-monitoring investigation under India's AML/CFT and PMLA framework.
+**Author:** Surojit S Pal — CAMS, NISM Series XXIV, NISM-IFSCA-01 (AML and CFT in the IFSC), CAIIB, ECBA (IIBA). ~13 years in banking, including hands-on work in fraud risk management covering mule-account detection, cyber-enabled fraud response, and transaction-monitoring investigation under India's AML/CFT and PMLA framework.
 
 > **Status note:** this portfolio is under active, disciplined build — see each project's own README for its honest current status. Nothing here is represented as production-deployed or regulator-certified; everything is framed, as stated throughout, as **investigative leads and analyst tooling, never criminal verdicts or production systems.**
 
@@ -52,7 +52,7 @@ All add-ons share one approval queue and audit log ([`agentcore/`](./agentcore))
 - **Built with:** PostgreSQL and SQL, Python (pandas, NumPy, scikit-learn, NetworkX) and Streamlit.
 - **Deliberately left out:** Neo4j, FastAPI, React, Docker, XGBoost, LightGBM, SHAP, R and cloud platforms, to stay honestly scoped to what is built and defensible, not to signal a production platform this isn't.
 
-Reference frameworks drawn on throughout: FATF, Europol, FinCEN, EBA, Chainalysis, Elliptic, TRM Labs typology taxonomies; EU AMLR, DORA, EU AI Act, AMLA supervisory architecture.
+Reference frameworks drawn on throughout: FATF, Europol, FinCEN and EBA typology guidance; EU AMLR, DORA, EU AI Act, AMLA supervisory architecture.
 
 ## Data governance — read before touching any project folder
 
@@ -64,4 +64,4 @@ Throughout this portfolio: confirmed fact, observed pattern, statistical associa
 
 ---
 
-*This repository is updated as each project phase is built and defended. A phase is only marked complete here once it has been built, independently re-run, and defended against its own defence sheet.*
+*This repository is updated as each project phase is built and defended. A phase is only marked complete here once it has been built, re-run by the author on a clean copy with its tests passing, and defended in writing against its own defence sheet. No phase has been independently validated.*
