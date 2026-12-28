@@ -1,0 +1,21 @@
+# Everything the Argus parts need, in one list, for Setup_ARGUS.bat (installed into Anaconda "base",
+# the same Python every Argus start file already uses). Minimum versions come from each part's own list.
+# Argus dashboard and add-ons
+streamlit>=1.68      # AEGIS needs 1.68; the dashboard needs 1.50
+plotly>=5.18
+openpyxl>=3.1
+matplotlib>=3.7
+pandas>=2.0
+numpy>=1.24
+scikit-learn
+tabulate
+psutil               # memory figure and Stop in the Hub
+# THEMIS and ATLAS
+psycopg2-binary>=2.9
+# AEGIS and the shared agent layer
+pydantic>=2.13
+jsonschema>=4.26
+mcp>=2.3.0
+anyio>=4
+pytest>=9
+# Not installed by default: claude-agent-sdk (only for a paid AI run, on your go-ahead)

@@ -56,6 +56,8 @@ ADDONS = [
           "Reads each new complaint and proposes freeze, watch or close. You decide."),
     AddOn("lea", "LEA requests desk", "🚔", "argus/lea_desk", "lea_app.py", 8774,
           "Police and cyber cell mails into freeze, lien and unfreeze actions, maker-checker. Fictional."),
+    AddOn("hub", "ARGUS Hub", "🧭", "argus/hub", "hub_app.py", 8760,
+          "One screen to start, open and stop every Argus part, THEMIS and AEGIS included."),
     AddOn("themis", "THEMIS tuning", "⚖️", "themis", "tuning/app.py", 8770,
           "Threshold tuning sign-offs, rulebook history and the change memo.", startable=False),
     AddOn("aegis", "AEGIS approvals", "✅", ".", "aegis/approval_screen.py", 8771,

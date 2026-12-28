@@ -1,0 +1,4 @@
+# This laptop's own Hub settings, logs, move packs and restore backups. Never pushed.
+local/
+__pycache__/
+.pytest_cache/

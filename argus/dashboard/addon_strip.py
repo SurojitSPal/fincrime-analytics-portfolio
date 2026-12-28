@@ -16,6 +16,7 @@ import powerbi_link as PBI
 import screening_link as SCR
 import tm_alerts_link as TM
 import lea_desk_link as LEA
+import hub_link as HUB
 
 CSS = """<style>
 .st-key-addon_strip { background: rgba(255,255,255,.025); border: 1px solid rgba(120,200,190,.13); border-radius: 12px;
@@ -38,7 +39,7 @@ def entries() -> list[str]:
     """Names of the add-ons installed here, in strip order (for tests and the How-it-works text)."""
     out = []
     for name, ok in (("Sanctions screening", SCR.installed()), ("Command Center", CC.installed()), ("Scenario lab", LAB.lab_installed()),
-                     ("Review desk", LAB.desk_installed()), ("Power BI MI report", PBI.installed()), ("TM alerts", TM.installed()), ("LEA requests desk", LEA.installed())):
+                     ("Review desk", LAB.desk_installed()), ("Power BI MI report", PBI.installed()), ("TM alerts", TM.installed()), ("LEA requests desk", LEA.installed()), ("ARGUS Hub", HUB.installed())):
         if ok:
             out.append(name)
     return out
@@ -132,3 +133,12 @@ def render(target=st) -> None:
             _start_button(c, "🚔 Start LEA desk", "lea_start", "Starts the LEA requests desk (fictional mails only) in a "
                           "minimised window.", LEA.start,
                           "The LEA requests desk did not start. Try argus\\lea_desk\\ARGUS_LEA_Desk.bat.", note)
+
+    if HUB.installed():
+        c = next(cols)
+        if HUB.running():
+            c.link_button("🧭 ARGUS Hub ↗", HUB.URL, width="stretch",
+                          help="One screen to start, open and stop every Argus part. The dashboard sends it no data.")
+        else:
+            _start_button(c, "🧭 Start ARGUS Hub", "hub_start", "Starts the ARGUS Hub in a minimised window.", HUB.start,
+                          "The ARGUS Hub did not start. Try argus\\hub\\ARGUS_Hub.bat.", note)
