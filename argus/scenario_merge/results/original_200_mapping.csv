@@ -1,0 +1,201 @@
+no,name,family_name,typology,description,merged_into
+1,SCN 1: Scenario 1,High-value single transaction,Large-value movement,Single CASH credit of Rs 5 lakh or more,M01
+2,SCN 2: Scenario 2,High-value single transaction,Large-value movement,Single CASH credit of Rs 10 lakh or more,M01
+3,SCN 3: Scenario 3,High-value single transaction,Large-value movement,Single UPI credit of Rs 0.5 lakh or more,M02
+4,SCN 4: Scenario 4,High-value single transaction,Large-value movement,Single UPI credit of Rs 1 lakh or more,M02
+5,SCN 5: Scenario 5,High-value single transaction,Large-value movement,Single IMPS credit of Rs 2 lakh or more,M03
+6,SCN 6: Scenario 6,High-value single transaction,Large-value movement,Single IMPS credit of Rs 5 lakh or more,M03
+7,SCN 7: Scenario 7,High-value single transaction,Large-value movement,Single NEFT credit of Rs 5 lakh or more,M04
+8,SCN 8: Scenario 8,High-value single transaction,Large-value movement,Single NEFT credit of Rs 10 lakh or more,M04
+9,SCN 9: Scenario 9,High-value single transaction,Large-value movement,Single RTGS credit of Rs 10 lakh or more,M05
+10,SCN 10: Scenario 10,High-value single transaction,Large-value movement,Single RTGS credit of Rs 25 lakh or more,M05
+11,SCN 11: Scenario 11,High-value single transaction,Large-value movement,Single CASH debit of Rs 5 lakh or more,M06
+12,SCN 12: Scenario 12,High-value single transaction,Large-value movement,Single CASH debit of Rs 10 lakh or more,M03
+13,SCN 13: Scenario 13,High-value single transaction,Large-value movement,Single UPI debit of Rs 0.5 lakh or more,M07
+14,SCN 14: Scenario 14,High-value single transaction,Large-value movement,Single UPI debit of Rs 1 lakh or more,M07
+15,SCN 15: Scenario 15,High-value single transaction,Large-value movement,Single IMPS debit of Rs 2 lakh or more,M08
+16,SCN 16: Scenario 16,High-value single transaction,Large-value movement,Single IMPS debit of Rs 5 lakh or more,M08
+17,SCN 17: Scenario 17,High-value single transaction,Large-value movement,Single NEFT debit of Rs 5 lakh or more,M09
+18,SCN 18: Scenario 18,High-value single transaction,Large-value movement,Single NEFT debit of Rs 10 lakh or more,M09
+19,SCN 19: Scenario 19,High-value single transaction,Large-value movement,Single RTGS debit of Rs 10 lakh or more,M10
+20,SCN 20: Scenario 20,High-value single transaction,Large-value movement,Single RTGS debit of Rs 25 lakh or more,M10
+21,SCN 21: Scenario 21,Just below the cash reporting line,Structuring,"3 or more cash credits between Rs 45,000 and Rs 49,999 within 24 hours",M11
+22,SCN 22: Scenario 22,Just below the cash reporting line,Structuring,"3 or more cash credits between Rs 45,000 and Rs 49,999 within 7 days",M11
+23,SCN 23: Scenario 23,Just below the cash reporting line,Structuring,"4 or more cash credits between Rs 45,000 and Rs 49,999 within 24 hours",M11
+24,SCN 24: Scenario 24,Just below the cash reporting line,Structuring,"4 or more cash credits between Rs 45,000 and Rs 49,999 within 7 days",M12
+25,SCN 25: Scenario 25,Just below the cash reporting line,Structuring,"5 or more cash credits between Rs 45,000 and Rs 49,999 within 24 hours",M11
+26,SCN 26: Scenario 26,Just below the cash reporting line,Structuring,"5 or more cash credits between Rs 45,000 and Rs 49,999 within 7 days",M12
+27,SCN 27: Scenario 27,Just below the cash reporting line,Structuring,"3 or more cash debits between Rs 45,000 and Rs 49,999 within 24 hours",M13
+28,SCN 28: Scenario 28,Just below the cash reporting line,Structuring,"3 or more cash debits between Rs 45,000 and Rs 49,999 within 7 days",M13
+29,SCN 29: Scenario 29,Just below the cash reporting line,Structuring,"4 or more cash debits between Rs 45,000 and Rs 49,999 within 24 hours",M13
+30,SCN 30: Scenario 30,Just below the cash reporting line,Structuring,"4 or more cash debits between Rs 45,000 and Rs 49,999 within 7 days",M13
+31,SCN 31: Scenario 31,Just below the cash reporting line,Structuring,"5 or more cash debits between Rs 45,000 and Rs 49,999 within 24 hours",M13
+32,SCN 32: Scenario 32,Just below the cash reporting line,Structuring,"5 or more cash debits between Rs 45,000 and Rs 49,999 within 7 days",M13
+33,SCN 33: Scenario 33,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of UPI credits of Rs 0.5 lakh+ received in the last 30 min,M14
+34,SCN 34: Scenario 34,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of UPI credits of Rs 1 lakh+ received in the last 30 min,M14
+35,SCN 35: Scenario 35,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of UPI credits of Rs 0.5 lakh+ received in the last 1 hour,M15
+36,SCN 36: Scenario 36,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of UPI credits of Rs 1 lakh+ received in the last 1 hour,M15
+37,SCN 37: Scenario 37,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of UPI credits of Rs 0.5 lakh+ received in the last 3 hours,M15
+38,SCN 38: Scenario 38,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of UPI credits of Rs 1 lakh+ received in the last 3 hours,M15
+39,SCN 39: Scenario 39,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of IMPS credits of Rs 0.5 lakh+ received in the last 30 min,M16
+40,SCN 40: Scenario 40,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of IMPS credits of Rs 1 lakh+ received in the last 30 min,M16
+41,SCN 41: Scenario 41,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of IMPS credits of Rs 0.5 lakh+ received in the last 1 hour,M17
+42,SCN 42: Scenario 42,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of IMPS credits of Rs 1 lakh+ received in the last 1 hour,M17
+43,SCN 43: Scenario 43,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of IMPS credits of Rs 0.5 lakh+ received in the last 3 hours,M17
+44,SCN 44: Scenario 44,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of IMPS credits of Rs 1 lakh+ received in the last 3 hours,M18
+45,SCN 45: Scenario 45,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of NEFT credits of Rs 0.5 lakh+ received in the last 30 min,M19
+46,SCN 46: Scenario 46,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of NEFT credits of Rs 1 lakh+ received in the last 30 min,M19
+47,SCN 47: Scenario 47,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of NEFT credits of Rs 0.5 lakh+ received in the last 1 hour,M20
+48,SCN 48: Scenario 48,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of NEFT credits of Rs 1 lakh+ received in the last 1 hour,M20
+49,SCN 49: Scenario 49,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of NEFT credits of Rs 0.5 lakh+ received in the last 3 hours,M21
+50,SCN 50: Scenario 50,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of NEFT credits of Rs 1 lakh+ received in the last 3 hours,M21
+51,SCN 51: Scenario 51,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of CASH credits of Rs 0.5 lakh+ received in the last 30 min,M22
+52,SCN 52: Scenario 52,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of CASH credits of Rs 1 lakh+ received in the last 30 min,M22
+53,SCN 53: Scenario 53,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of CASH credits of Rs 0.5 lakh+ received in the last 1 hour,M22
+54,SCN 54: Scenario 54,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of CASH credits of Rs 1 lakh+ received in the last 1 hour,M23
+55,SCN 55: Scenario 55,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of CASH credits of Rs 0.5 lakh+ received in the last 3 hours,M22
+56,SCN 56: Scenario 56,"Rapid pass-through (money in, money out)",Mule pass-through / layering,Debit taking out 80% or more of CASH credits of Rs 1 lakh+ received in the last 3 hours,M23
+57,SCN 57: Scenario 57,Credits from many different senders,Mule collection account,Credits by UPI from 5 or more different senders within 1 hour (individual accounts),M24
+58,SCN 58: Scenario 58,Credits from many different senders,Mule collection account,Credits by UPI from 10 or more different senders within 1 hour (individual accounts),M24
+59,SCN 59: Scenario 59,Credits from many different senders,Mule collection account,Credits by UPI from 5 or more different senders within 6 hours (individual accounts),M24
+60,SCN 60: Scenario 60,Credits from many different senders,Mule collection account,Credits by UPI from 10 or more different senders within 6 hours (individual accounts),M24
+61,SCN 61: Scenario 61,Credits from many different senders,Mule collection account,Credits by UPI from 5 or more different senders within 24 hours (individual accounts),M24
+62,SCN 62: Scenario 62,Credits from many different senders,Mule collection account,Credits by UPI from 10 or more different senders within 24 hours (individual accounts),M24
+63,SCN 63: Scenario 63,Credits from many different senders,Mule collection account,Credits by IMPS from 5 or more different senders within 1 hour (individual accounts),M25
+64,SCN 64: Scenario 64,Credits from many different senders,Mule collection account,Credits by IMPS from 10 or more different senders within 1 hour (individual accounts),M25
+65,SCN 65: Scenario 65,Credits from many different senders,Mule collection account,Credits by IMPS from 5 or more different senders within 6 hours (individual accounts),M25
+66,SCN 66: Scenario 66,Credits from many different senders,Mule collection account,Credits by IMPS from 10 or more different senders within 6 hours (individual accounts),M25
+67,SCN 67: Scenario 67,Credits from many different senders,Mule collection account,Credits by IMPS from 5 or more different senders within 24 hours (individual accounts),M25
+68,SCN 68: Scenario 68,Credits from many different senders,Mule collection account,Credits by IMPS from 10 or more different senders within 24 hours (individual accounts),M25
+69,SCN 69: Scenario 69,Credits from many different senders,Mule collection account,Credits by NEFT from 5 or more different senders within 1 hour (individual accounts),M26
+70,SCN 70: Scenario 70,Credits from many different senders,Mule collection account,Credits by NEFT from 10 or more different senders within 1 hour (individual accounts),M26
+71,SCN 71: Scenario 71,Credits from many different senders,Mule collection account,Credits by NEFT from 5 or more different senders within 6 hours (individual accounts),M26
+72,SCN 72: Scenario 72,Credits from many different senders,Mule collection account,Credits by NEFT from 10 or more different senders within 6 hours (individual accounts),M26
+73,SCN 73: Scenario 73,Credits from many different senders,Mule collection account,Credits by NEFT from 5 or more different senders within 24 hours (individual accounts),M26
+74,SCN 74: Scenario 74,Credits from many different senders,Mule collection account,Credits by NEFT from 10 or more different senders within 24 hours (individual accounts),M26
+75,SCN 75: Scenario 75,Credits from many different senders,Mule collection account,Credits by any channel from 5 or more different senders within 1 hour (individual accounts),M27
+76,SCN 76: Scenario 76,Credits from many different senders,Mule collection account,Credits by any channel from 10 or more different senders within 1 hour (individual accounts),M27
+77,SCN 77: Scenario 77,Credits from many different senders,Mule collection account,Credits by any channel from 5 or more different senders within 6 hours (individual accounts),M26
+78,SCN 78: Scenario 78,Credits from many different senders,Mule collection account,Credits by any channel from 10 or more different senders within 6 hours (individual accounts),M27
+79,SCN 79: Scenario 79,Credits from many different senders,Mule collection account,Credits by any channel from 5 or more different senders within 24 hours (individual accounts),M24
+80,SCN 80: Scenario 80,Credits from many different senders,Mule collection account,Credits by any channel from 10 or more different senders within 24 hours (individual accounts),M24
+81,SCN 81: Scenario 81,Debits to many different beneficiaries,Dispersal / layering,Debits by UPI to 5 or more different beneficiaries within 1 hour (individual accounts),M28
+82,SCN 82: Scenario 82,Debits to many different beneficiaries,Dispersal / layering,Debits by UPI to 10 or more different beneficiaries within 1 hour (individual accounts),M28
+83,SCN 83: Scenario 83,Debits to many different beneficiaries,Dispersal / layering,Debits by UPI to 5 or more different beneficiaries within 6 hours (individual accounts),M28
+84,SCN 84: Scenario 84,Debits to many different beneficiaries,Dispersal / layering,Debits by UPI to 10 or more different beneficiaries within 6 hours (individual accounts),M28
+85,SCN 85: Scenario 85,Debits to many different beneficiaries,Dispersal / layering,Debits by UPI to 5 or more different beneficiaries within 24 hours (individual accounts),M28
+86,SCN 86: Scenario 86,Debits to many different beneficiaries,Dispersal / layering,Debits by UPI to 10 or more different beneficiaries within 24 hours (individual accounts),M28
+87,SCN 87: Scenario 87,Debits to many different beneficiaries,Dispersal / layering,Debits by IMPS to 5 or more different beneficiaries within 1 hour (individual accounts),M29
+88,SCN 88: Scenario 88,Debits to many different beneficiaries,Dispersal / layering,Debits by IMPS to 10 or more different beneficiaries within 1 hour (individual accounts),M29
+89,SCN 89: Scenario 89,Debits to many different beneficiaries,Dispersal / layering,Debits by IMPS to 5 or more different beneficiaries within 6 hours (individual accounts),M29
+90,SCN 90: Scenario 90,Debits to many different beneficiaries,Dispersal / layering,Debits by IMPS to 10 or more different beneficiaries within 6 hours (individual accounts),M29
+91,SCN 91: Scenario 91,Debits to many different beneficiaries,Dispersal / layering,Debits by IMPS to 5 or more different beneficiaries within 24 hours (individual accounts),M29
+92,SCN 92: Scenario 92,Debits to many different beneficiaries,Dispersal / layering,Debits by IMPS to 10 or more different beneficiaries within 24 hours (individual accounts),M29
+93,SCN 93: Scenario 93,Debits to many different beneficiaries,Dispersal / layering,Debits by NEFT to 5 or more different beneficiaries within 1 hour (individual accounts),M30
+94,SCN 94: Scenario 94,Debits to many different beneficiaries,Dispersal / layering,Debits by NEFT to 10 or more different beneficiaries within 1 hour (individual accounts),M30
+95,SCN 95: Scenario 95,Debits to many different beneficiaries,Dispersal / layering,Debits by NEFT to 5 or more different beneficiaries within 6 hours (individual accounts),M30
+96,SCN 96: Scenario 96,Debits to many different beneficiaries,Dispersal / layering,Debits by NEFT to 10 or more different beneficiaries within 6 hours (individual accounts),M30
+97,SCN 97: Scenario 97,Debits to many different beneficiaries,Dispersal / layering,Debits by NEFT to 5 or more different beneficiaries within 24 hours (individual accounts),M30
+98,SCN 98: Scenario 98,Debits to many different beneficiaries,Dispersal / layering,Debits by NEFT to 10 or more different beneficiaries within 24 hours (individual accounts),M30
+99,SCN 99: Scenario 99,Debits to many different beneficiaries,Dispersal / layering,Debits by any channel to 5 or more different beneficiaries within 1 hour (individual accounts),M31
+100,SCN 100: Scenario 100,Debits to many different beneficiaries,Dispersal / layering,Debits by any channel to 10 or more different beneficiaries within 1 hour (individual accounts),M31
+101,SCN 101: Scenario 101,Debits to many different beneficiaries,Dispersal / layering,Debits by any channel to 5 or more different beneficiaries within 6 hours (individual accounts),M29
+102,SCN 102: Scenario 102,Debits to many different beneficiaries,Dispersal / layering,Debits by any channel to 10 or more different beneficiaries within 6 hours (individual accounts),M31
+103,SCN 103: Scenario 103,Debits to many different beneficiaries,Dispersal / layering,Debits by any channel to 5 or more different beneficiaries within 24 hours (individual accounts),M28
+104,SCN 104: Scenario 104,Debits to many different beneficiaries,Dispersal / layering,Debits by any channel to 10 or more different beneficiaries within 24 hours (individual accounts),M28
+105,SCN 105: Scenario 105,High transaction velocity,Unusual activity / account takeover,10 or more UPI credits within 1 hour (individual accounts),M24
+106,SCN 106: Scenario 106,High transaction velocity,Unusual activity / account takeover,25 or more UPI credits within 6 hours (individual accounts),M24
+107,SCN 107: Scenario 107,High transaction velocity,Unusual activity / account takeover,50 or more UPI credits within 24 hours (individual accounts),M24
+108,SCN 108: Scenario 108,High transaction velocity,Unusual activity / account takeover,8 or more IMPS credits within 1 hour (individual accounts),M25
+109,SCN 109: Scenario 109,High transaction velocity,Unusual activity / account takeover,15 or more IMPS credits within 6 hours (individual accounts),M25
+110,SCN 110: Scenario 110,High transaction velocity,Unusual activity / account takeover,30 or more IMPS credits within 24 hours (individual accounts),M32
+111,SCN 111: Scenario 111,High transaction velocity,Unusual activity / account takeover,3 or more CASH credits within 1 hour (individual accounts),M33
+112,SCN 112: Scenario 112,High transaction velocity,Unusual activity / account takeover,5 or more CASH credits within 6 hours (individual accounts),M33
+113,SCN 113: Scenario 113,High transaction velocity,Unusual activity / account takeover,8 or more CASH credits within 24 hours (individual accounts),M33
+114,SCN 114: Scenario 114,High transaction velocity,Unusual activity / account takeover,15 or more any channel credits within 1 hour (individual accounts),M27
+115,SCN 115: Scenario 115,High transaction velocity,Unusual activity / account takeover,35 or more any channel credits within 6 hours (individual accounts),M27
+116,SCN 116: Scenario 116,High transaction velocity,Unusual activity / account takeover,70 or more any channel credits within 24 hours (individual accounts),M34
+117,SCN 117: Scenario 117,High transaction velocity,Unusual activity / account takeover,10 or more UPI debits within 1 hour (individual accounts),M28
+118,SCN 118: Scenario 118,High transaction velocity,Unusual activity / account takeover,25 or more UPI debits within 6 hours (individual accounts),M28
+119,SCN 119: Scenario 119,High transaction velocity,Unusual activity / account takeover,50 or more UPI debits within 24 hours (individual accounts),M28
+120,SCN 120: Scenario 120,High transaction velocity,Unusual activity / account takeover,8 or more IMPS debits within 1 hour (individual accounts),M29
+121,SCN 121: Scenario 121,High transaction velocity,Unusual activity / account takeover,15 or more IMPS debits within 6 hours (individual accounts),M29
+122,SCN 122: Scenario 122,High transaction velocity,Unusual activity / account takeover,30 or more IMPS debits within 24 hours (individual accounts),M29
+123,SCN 123: Scenario 123,High transaction velocity,Unusual activity / account takeover,3 or more CASH debits within 1 hour (individual accounts),M35
+124,SCN 124: Scenario 124,High transaction velocity,Unusual activity / account takeover,5 or more CASH debits within 6 hours (individual accounts),M35
+125,SCN 125: Scenario 125,High transaction velocity,Unusual activity / account takeover,8 or more CASH debits within 24 hours (individual accounts),M35
+126,SCN 126: Scenario 126,High transaction velocity,Unusual activity / account takeover,15 or more any channel debits within 1 hour (individual accounts),M31
+127,SCN 127: Scenario 127,High transaction velocity,Unusual activity / account takeover,35 or more any channel debits within 6 hours (individual accounts),M31
+128,SCN 128: Scenario 128,High transaction velocity,Unusual activity / account takeover,70 or more any channel debits within 24 hours (individual accounts),M28
+129,SCN 129: Scenario 129,High cumulative value in a period,Large-value movement,Total CASH credits of Rs 5 lakh or more within 24 hours,M01
+130,SCN 130: Scenario 130,High cumulative value in a period,Large-value movement,Total CASH credits of Rs 10 lakh or more within 24 hours,M01
+131,SCN 131: Scenario 131,High cumulative value in a period,Large-value movement,Total CASH credits of Rs 10 lakh or more within 7 days,M01
+132,SCN 132: Scenario 132,High cumulative value in a period,Large-value movement,Total CASH credits of Rs 20 lakh or more within 7 days,M36
+133,SCN 133: Scenario 133,High cumulative value in a period,Large-value movement,Total UPI credits of Rs 2 lakh or more within 24 hours (individual accounts),M24
+134,SCN 134: Scenario 134,High cumulative value in a period,Large-value movement,Total UPI credits of Rs 5 lakh or more within 24 hours (individual accounts),M24
+135,SCN 135: Scenario 135,High cumulative value in a period,Large-value movement,Total UPI credits of Rs 5 lakh or more within 7 days (individual accounts),M34
+136,SCN 136: Scenario 136,High cumulative value in a period,Large-value movement,Total UPI credits of Rs 10 lakh or more within 7 days (individual accounts),M34
+137,SCN 137: Scenario 137,High cumulative value in a period,Large-value movement,Total any channel credits of Rs 10 lakh or more within 24 hours (individual accounts),M32
+138,SCN 138: Scenario 138,High cumulative value in a period,Large-value movement,Total any channel credits of Rs 25 lakh or more within 24 hours (individual accounts),M37
+139,SCN 139: Scenario 139,High cumulative value in a period,Large-value movement,Total any channel credits of Rs 25 lakh or more within 7 days (individual accounts),M37
+140,SCN 140: Scenario 140,High cumulative value in a period,Large-value movement,Total any channel credits of Rs 50 lakh or more within 7 days (individual accounts),M38
+141,SCN 141: Scenario 141,High cumulative value in a period,Large-value movement,Total CASH debits of Rs 5 lakh or more within 24 hours,M06
+142,SCN 142: Scenario 142,High cumulative value in a period,Large-value movement,Total CASH debits of Rs 10 lakh or more within 24 hours,M39
+143,SCN 143: Scenario 143,High cumulative value in a period,Large-value movement,Total CASH debits of Rs 10 lakh or more within 7 days,M39
+144,SCN 144: Scenario 144,High cumulative value in a period,Large-value movement,Total CASH debits of Rs 20 lakh or more within 7 days,M40
+145,SCN 145: Scenario 145,High cumulative value in a period,Large-value movement,Total UPI debits of Rs 2 lakh or more within 24 hours (individual accounts),M41
+146,SCN 146: Scenario 146,High cumulative value in a period,Large-value movement,Total UPI debits of Rs 5 lakh or more within 24 hours (individual accounts),M41
+147,SCN 147: Scenario 147,High cumulative value in a period,Large-value movement,Total UPI debits of Rs 5 lakh or more within 7 days (individual accounts),M42
+148,SCN 148: Scenario 148,High cumulative value in a period,Large-value movement,Total UPI debits of Rs 10 lakh or more within 7 days (individual accounts),M42
+149,SCN 149: Scenario 149,High cumulative value in a period,Large-value movement,Total any channel debits of Rs 10 lakh or more within 24 hours (individual accounts),M43
+150,SCN 150: Scenario 150,High cumulative value in a period,Large-value movement,Total any channel debits of Rs 25 lakh or more within 24 hours (individual accounts),M43
+151,SCN 151: Scenario 151,High cumulative value in a period,Large-value movement,Total any channel debits of Rs 25 lakh or more within 7 days (individual accounts),M44
+152,SCN 152: Scenario 152,High cumulative value in a period,Large-value movement,Total any channel debits of Rs 50 lakh or more within 7 days (individual accounts),M44
+153,SCN 153: Scenario 153,Dormant account suddenly active,Dormant account misuse,Any credit of Rs 0.5 lakh+ within 30 days of waking after 180+ days with no activity,M45
+154,SCN 154: Scenario 154,Dormant account suddenly active,Dormant account misuse,Cash credit of Rs 0.5 lakh+ within 30 days of waking after 180+ days with no activity,M45
+155,SCN 155: Scenario 155,Dormant account suddenly active,Dormant account misuse,Any credit of Rs 1 lakh+ within 30 days of waking after 180+ days with no activity,M46
+156,SCN 156: Scenario 156,Dormant account suddenly active,Dormant account misuse,Cash credit of Rs 1 lakh+ within 30 days of waking after 180+ days with no activity,M45
+157,SCN 157: Scenario 157,Dormant account suddenly active,Dormant account misuse,Any credit of Rs 5 lakh+ within 30 days of waking after 180+ days with no activity,M46
+158,SCN 158: Scenario 158,Dormant account suddenly active,Dormant account misuse,Cash credit of Rs 5 lakh+ within 30 days of waking after 180+ days with no activity,M08
+159,SCN 159: Scenario 159,Dormant account suddenly active,Dormant account misuse,Any credit of Rs 0.5 lakh+ within 30 days of waking after 365+ days with no activity,M47
+160,SCN 160: Scenario 160,Dormant account suddenly active,Dormant account misuse,Cash credit of Rs 0.5 lakh+ within 30 days of waking after 365+ days with no activity,M47
+161,SCN 161: Scenario 161,Dormant account suddenly active,Dormant account misuse,Any credit of Rs 1 lakh+ within 30 days of waking after 365+ days with no activity,M47
+162,SCN 162: Scenario 162,Dormant account suddenly active,Dormant account misuse,Cash credit of Rs 1 lakh+ within 30 days of waking after 365+ days with no activity,M45
+163,SCN 163: Scenario 163,Dormant account suddenly active,Dormant account misuse,Any credit of Rs 5 lakh+ within 30 days of waking after 365+ days with no activity,M46
+164,SCN 164: Scenario 164,Dormant account suddenly active,Dormant account misuse,Cash credit of Rs 5 lakh+ within 30 days of waking after 365+ days with no activity,M45
+165,SCN 165: Scenario 165,New account with high credits,New-account mule,Account under 30 days old receiving Rs 1 lakh+ in credits within 24 hours (individual accounts),M48
+166,SCN 166: Scenario 166,New account with high credits,New-account mule,Account under 30 days old receiving Rs 2 lakh+ in credits within 24 hours (individual accounts),M48
+167,SCN 167: Scenario 167,New account with high credits,New-account mule,Account under 30 days old receiving Rs 5 lakh+ in credits within 24 hours (individual accounts),M48
+168,SCN 168: Scenario 168,New account with high credits,New-account mule,Account under 90 days old receiving Rs 1 lakh+ in credits within 24 hours (individual accounts),M48
+169,SCN 169: Scenario 169,New account with high credits,New-account mule,Account under 90 days old receiving Rs 2 lakh+ in credits within 24 hours (individual accounts),M49
+170,SCN 170: Scenario 170,New account with high credits,New-account mule,Account under 90 days old receiving Rs 5 lakh+ in credits within 24 hours (individual accounts),M49
+171,SCN 171: Scenario 171,High-risk jurisdiction transfer,Cross-border risk,"Cross-border credit with a high-risk jurisdiction (fictional list), any amount",M50
+172,SCN 172: Scenario 172,High-risk jurisdiction transfer,Cross-border risk,"Cross-border credit with a high-risk jurisdiction (fictional list), Rs 1 lakh or more",M50
+173,SCN 173: Scenario 173,High-risk jurisdiction transfer,Cross-border risk,"Cross-border credit with a high-risk jurisdiction (fictional list), Rs 5 lakh or more",M50
+174,SCN 174: Scenario 174,High-risk jurisdiction transfer,Cross-border risk,"Cross-border debit with a high-risk jurisdiction (fictional list), any amount",M51
+175,SCN 175: Scenario 175,High-risk jurisdiction transfer,Cross-border risk,"Cross-border debit with a high-risk jurisdiction (fictional list), Rs 1 lakh or more",M51
+176,SCN 176: Scenario 176,High-risk jurisdiction transfer,Cross-border risk,"Cross-border debit with a high-risk jurisdiction (fictional list), Rs 5 lakh or more",M51
+177,SCN 177: Scenario 177,Repeated round-figure amounts,Layering,"3 or more round-figure transactions (multiples of Rs 10,000) of Rs 0.5 lakh+ within 24 hours (individual accounts)",M52
+178,SCN 178: Scenario 178,Repeated round-figure amounts,Layering,"3 or more round-figure transactions (multiples of Rs 10,000) of Rs 0.5 lakh+ within 7 days (individual accounts)",M52
+179,SCN 179: Scenario 179,Repeated round-figure amounts,Layering,"3 or more round-figure transactions (multiples of Rs 10,000) of Rs 1 lakh+ within 24 hours (individual accounts)",M52
+180,SCN 180: Scenario 180,Repeated round-figure amounts,Layering,"3 or more round-figure transactions (multiples of Rs 10,000) of Rs 1 lakh+ within 7 days (individual accounts)",M52
+181,SCN 181: Scenario 181,Repeated round-figure amounts,Layering,"5 or more round-figure transactions (multiples of Rs 10,000) of Rs 0.5 lakh+ within 24 hours (individual accounts)",M52
+182,SCN 182: Scenario 182,Repeated round-figure amounts,Layering,"5 or more round-figure transactions (multiples of Rs 10,000) of Rs 0.5 lakh+ within 7 days (individual accounts)",M52
+183,SCN 183: Scenario 183,Repeated round-figure amounts,Layering,"5 or more round-figure transactions (multiples of Rs 10,000) of Rs 1 lakh+ within 24 hours (individual accounts)",M52
+184,SCN 184: Scenario 184,Repeated round-figure amounts,Layering,"5 or more round-figure transactions (multiples of Rs 10,000) of Rs 1 lakh+ within 7 days (individual accounts)",M52
+185,SCN 185: Scenario 185,Large debit to a new beneficiary,Account takeover / cyber fraud,Individual account debit of Rs 0.5 lakh+ to a beneficiary never paid before,M53
+186,SCN 186: Scenario 186,Large debit to a new beneficiary,Account takeover / cyber fraud,Non-individual account debit of Rs 0.5 lakh+ to a beneficiary never paid before,M54
+187,SCN 187: Scenario 187,Large debit to a new beneficiary,Account takeover / cyber fraud,Individual account debit of Rs 1 lakh+ to a beneficiary never paid before,M53
+188,SCN 188: Scenario 188,Large debit to a new beneficiary,Account takeover / cyber fraud,Non-individual account debit of Rs 1 lakh+ to a beneficiary never paid before,M54
+189,SCN 189: Scenario 189,Large debit to a new beneficiary,Account takeover / cyber fraud,Individual account debit of Rs 2 lakh+ to a beneficiary never paid before,M53
+190,SCN 190: Scenario 190,Large debit to a new beneficiary,Account takeover / cyber fraud,Non-individual account debit of Rs 2 lakh+ to a beneficiary never paid before,M54
+191,SCN 191: Scenario 191,Large debit to a new beneficiary,Account takeover / cyber fraud,Individual account debit of Rs 5 lakh+ to a beneficiary never paid before,M53
+192,SCN 192: Scenario 192,Large debit to a new beneficiary,Account takeover / cyber fraud,Non-individual account debit of Rs 5 lakh+ to a beneficiary never paid before,M54
+193,SCN 193: Scenario 193,Cash deposits not in line with profile,Profile mismatch,Student customer with cash deposits of Rs 1 lakh+ within 7 days,M55
+194,SCN 194: Scenario 194,Cash deposits not in line with profile,Profile mismatch,Student customer with cash deposits of Rs 2 lakh+ within 7 days,M55
+195,SCN 195: Scenario 195,Cash deposits not in line with profile,Profile mismatch,Salaried customer with cash deposits of Rs 1 lakh+ within 7 days,M56
+196,SCN 196: Scenario 196,Cash deposits not in line with profile,Profile mismatch,Salaried customer with cash deposits of Rs 2 lakh+ within 7 days,M56
+197,SCN 197: Scenario 197,Cash deposits not in line with profile,Profile mismatch,Homemaker customer with cash deposits of Rs 1 lakh+ within 7 days,M57
+198,SCN 198: Scenario 198,Cash deposits not in line with profile,Profile mismatch,Homemaker customer with cash deposits of Rs 2 lakh+ within 7 days,M57
+199,SCN 199: Scenario 199,Cash deposits not in line with profile,Profile mismatch,Pensioner customer with cash deposits of Rs 1 lakh+ within 7 days,M58
+200,SCN 200: Scenario 200,Cash deposits not in line with profile,Profile mismatch,Pensioner customer with cash deposits of Rs 2 lakh+ within 7 days,M58

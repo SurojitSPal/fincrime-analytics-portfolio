@@ -1,0 +1,349 @@
+month,merged_id,scenario,typology_id,alerts_before_merge,alerts,alerted_accounts,true_positive_alerts,false_positive_alerts,precision_pct,own_mules_planted,own_mules_caught,hit_rate_pct,other_mules_caught,own_lookalikes_planted,own_lookalikes_flagged,fp_from_lookalikes,fp_from_ordinary,alerts_saved_by_merge,mom_alert_change_pct
+2026-07,M01,"M01: High value + cumulative value, CASH credits (lead: Rs 10 lakh in 7 days)",T-M01,49,19,6,9,10,47.4,3,2,66.7,2,2,1,10,0,30,
+2026-08,M01,"M01: High value + cumulative value, CASH credits (lead: Rs 10 lakh in 7 days)",T-M01,77,38,11,21,17,55.3,1,1,100.0,6,2,1,17,0,39,100.0
+2026-09,M01,"M01: High value + cumulative value, CASH credits (lead: Rs 10 lakh in 7 days)",T-M01,142,56,11,52,4,92.9,3,3,100.0,7,2,0,4,0,86,47.4
+2026-10,M01,"M01: High value + cumulative value, CASH credits (lead: Rs 10 lakh in 7 days)",T-M01,79,34,12,14,20,41.2,3,3,100.0,3,3,1,20,0,45,-39.3
+2026-11,M01,"M01: High value + cumulative value, CASH credits (lead: Rs 10 lakh in 7 days)",T-M01,41,17,6,15,2,88.2,3,3,100.0,2,5,0,2,0,24,-50.0
+2026-12,M01,"M01: High value + cumulative value, CASH credits (lead: Rs 10 lakh in 7 days)",T-M01,84,42,8,22,20,52.4,3,3,100.0,1,4,0,20,0,42,147.1
+2026-07,M02,"M02: High value, UPI credits (lead: Rs 0.5 lakh)",T-M02,105,71,26,37,34,52.1,4,4,100.0,7,1,0,34,0,34,
+2026-08,M02,"M02: High value, UPI credits (lead: Rs 0.5 lakh)",T-M02,85,61,20,47,14,77.0,2,2,100.0,12,1,0,14,0,24,-14.1
+2026-09,M02,"M02: High value, UPI credits (lead: Rs 0.5 lakh)",T-M02,125,100,24,80,20,80.0,2,2,100.0,14,2,0,20,0,25,63.9
+2026-10,M02,"M02: High value, UPI credits (lead: Rs 0.5 lakh)",T-M02,129,88,29,59,29,67.0,3,3,100.0,16,2,0,29,0,41,-12.0
+2026-11,M02,"M02: High value, UPI credits (lead: Rs 0.5 lakh)",T-M02,212,132,47,76,56,57.6,2,2,100.0,27,2,0,56,0,80,50.0
+2026-12,M02,"M02: High value, UPI credits (lead: Rs 0.5 lakh)",T-M02,110,81,22,62,19,76.5,3,3,100.0,11,1,0,19,0,29,-38.6
+2026-07,M03,"M03: High value, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M03,32,22,15,17,5,77.3,2,2,100.0,9,1,0,4,1,10,
+2026-08,M03,"M03: High value, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M03,39,27,22,21,6,77.8,2,2,100.0,14,1,0,3,3,12,22.7
+2026-09,M03,"M03: High value, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M03,20,13,11,5,8,38.5,2,2,100.0,3,5,2,6,2,7,-51.9
+2026-10,M03,"M03: High value, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M03,18,14,14,9,5,64.3,1,1,100.0,8,1,1,4,1,4,7.7
+2026-11,M03,"M03: High value, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M03,53,35,25,25,10,71.4,3,2,66.7,17,9,2,10,0,18,150.0
+2026-12,M03,"M03: High value, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M03,40,30,22,19,11,63.3,1,1,100.0,11,1,0,7,4,10,-14.3
+2026-07,M04,"M04: High value, NEFT credits (lead: Rs 5 lakh)",T-M04,22,20,20,6,14,30.0,1,1,100.0,5,6,2,7,7,2,
+2026-08,M04,"M04: High value, NEFT credits (lead: Rs 5 lakh)",T-M04,29,22,21,11,11,50.0,3,2,66.7,9,1,0,6,5,7,10.0
+2026-09,M04,"M04: High value, NEFT credits (lead: Rs 5 lakh)",T-M04,37,28,27,16,12,57.1,3,3,100.0,13,3,0,5,7,9,27.3
+2026-10,M04,"M04: High value, NEFT credits (lead: Rs 5 lakh)",T-M04,25,21,20,10,11,47.6,1,1,100.0,8,2,1,6,5,4,-25.0
+2026-11,M04,"M04: High value, NEFT credits (lead: Rs 5 lakh)",T-M04,25,19,18,9,10,47.4,2,2,100.0,6,2,1,5,5,6,-9.5
+2026-12,M04,"M04: High value, NEFT credits (lead: Rs 5 lakh)",T-M04,30,27,27,13,14,48.1,4,3,75.0,10,2,1,9,5,3,42.1
+2026-07,M05,"M05: High value, RTGS credits (lead: Rs 10 lakh)",T-M05,684,596,310,171,425,28.7,3,3,100.0,83,1,1,176,249,88,
+2026-08,M05,"M05: High value, RTGS credits (lead: Rs 10 lakh)",T-M05,770,676,343,208,468,30.8,1,1,100.0,100,1,1,201,267,94,13.4
+2026-09,M05,"M05: High value, RTGS credits (lead: Rs 10 lakh)",T-M05,717,612,330,163,449,26.6,3,3,100.0,82,2,1,201,248,105,-9.5
+2026-10,M05,"M05: High value, RTGS credits (lead: Rs 10 lakh)",T-M05,715,627,325,186,441,29.7,2,2,100.0,88,1,1,185,256,88,2.5
+2026-11,M05,"M05: High value, RTGS credits (lead: Rs 10 lakh)",T-M05,688,602,327,214,388,35.5,4,4,100.0,105,4,4,152,236,86,-4.0
+2026-12,M05,"M05: High value, RTGS credits (lead: Rs 10 lakh)",T-M05,695,602,319,201,401,33.4,1,1,100.0,94,3,2,154,247,93,0.0
+2026-07,M06,"M06: High value + cumulative value, CASH debits (lead: Rs 5 lakh in 24 hours)",T-M06,52,39,14,21,18,53.8,2,2,100.0,6,1,1,18,0,13,
+2026-08,M06,"M06: High value + cumulative value, CASH debits (lead: Rs 5 lakh in 24 hours)",T-M06,47,35,11,28,7,80.0,1,1,100.0,6,4,0,7,0,12,-10.3
+2026-09,M06,"M06: High value + cumulative value, CASH debits (lead: Rs 5 lakh in 24 hours)",T-M06,78,56,16,38,18,67.9,4,2,50.0,7,1,0,18,0,22,60.0
+2026-10,M06,"M06: High value + cumulative value, CASH debits (lead: Rs 5 lakh in 24 hours)",T-M06,60,48,15,24,24,50.0,8,7,87.5,2,4,0,24,0,12,-14.3
+2026-11,M06,"M06: High value + cumulative value, CASH debits (lead: Rs 5 lakh in 24 hours)",T-M06,69,54,19,26,28,48.1,4,2,50.0,5,3,2,28,0,15,12.5
+2026-12,M06,"M06: High value + cumulative value, CASH debits (lead: Rs 5 lakh in 24 hours)",T-M06,77,59,22,18,41,30.5,3,3,100.0,4,1,1,39,2,18,9.3
+2026-07,M07,"M07: High value, UPI debits (lead: Rs 0.5 lakh)",T-M07,74,53,17,39,14,73.6,1,1,100.0,10,2,1,14,0,21,
+2026-08,M07,"M07: High value, UPI debits (lead: Rs 0.5 lakh)",T-M07,149,122,28,97,25,79.5,6,5,83.3,13,2,0,25,0,27,130.2
+2026-09,M07,"M07: High value, UPI debits (lead: Rs 0.5 lakh)",T-M07,95,65,24,41,24,63.1,2,2,100.0,11,1,0,24,0,30,-46.7
+2026-10,M07,"M07: High value, UPI debits (lead: Rs 0.5 lakh)",T-M07,119,89,29,64,25,71.9,3,3,100.0,18,1,0,25,0,30,36.9
+2026-11,M07,"M07: High value, UPI debits (lead: Rs 0.5 lakh)",T-M07,127,100,30,81,19,81.0,5,5,100.0,16,3,1,19,0,27,12.4
+2026-12,M07,"M07: High value, UPI debits (lead: Rs 0.5 lakh)",T-M07,62,48,17,36,12,75.0,2,1,50.0,10,4,3,12,0,14,-52.0
+2026-07,M08,"M08: High value + dormant wakes, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M08,34,25,23,24,1,96.0,2,2,100.0,20,3,0,1,0,9,
+2026-08,M08,"M08: High value + dormant wakes, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M08,50,37,34,26,11,70.3,2,2,100.0,21,1,0,6,5,13,48.0
+2026-09,M08,"M08: High value + dormant wakes, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M08,43,34,32,24,10,70.6,2,2,100.0,20,2,2,8,2,9,-8.1
+2026-10,M08,"M08: High value + dormant wakes, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M08,46,35,31,29,6,82.9,3,3,100.0,22,5,3,5,1,11,2.9
+2026-11,M08,"M08: High value + dormant wakes, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M08,40,32,30,27,5,84.4,1,1,100.0,25,1,0,3,2,8,-8.6
+2026-12,M08,"M08: High value + dormant wakes, CASH/IMPS credits/debits (lead: Rs 2 lakh)",T-M08,42,34,33,32,2,94.1,1,1,100.0,30,3,0,2,0,8,6.2
+2026-07,M09,"M09: High value, NEFT debits (lead: Rs 5 lakh)",T-M09,30,26,24,9,17,34.6,1,1,100.0,6,2,1,9,8,4,
+2026-08,M09,"M09: High value, NEFT debits (lead: Rs 5 lakh)",T-M09,33,27,27,14,13,51.9,4,4,100.0,10,2,1,4,9,6,3.8
+2026-09,M09,"M09: High value, NEFT debits (lead: Rs 5 lakh)",T-M09,38,29,28,18,11,62.1,5,5,100.0,12,2,0,5,6,9,7.4
+2026-10,M09,"M09: High value, NEFT debits (lead: Rs 5 lakh)",T-M09,22,20,20,7,13,35.0,2,2,100.0,5,2,1,7,6,2,-31.0
+2026-11,M09,"M09: High value, NEFT debits (lead: Rs 5 lakh)",T-M09,23,19,19,8,11,42.1,1,1,100.0,7,2,1,5,6,4,-5.0
+2026-12,M09,"M09: High value, NEFT debits (lead: Rs 5 lakh)",T-M09,28,26,25,16,10,61.5,2,2,100.0,13,3,2,7,3,2,36.8
+2026-07,M10,"M10: High value, RTGS debits (lead: Rs 10 lakh)",T-M10,787,679,343,196,483,28.9,1,1,100.0,95,3,2,196,287,108,
+2026-08,M10,"M10: High value, RTGS debits (lead: Rs 10 lakh)",T-M10,801,702,355,230,472,32.8,1,1,100.0,102,3,3,180,292,99,3.4
+2026-09,M10,"M10: High value, RTGS debits (lead: Rs 10 lakh)",T-M10,745,657,344,200,457,30.4,2,2,100.0,98,4,3,197,260,88,-6.4
+2026-10,M10,"M10: High value, RTGS debits (lead: Rs 10 lakh)",T-M10,817,702,331,221,481,31.5,1,1,100.0,93,1,1,192,289,115,6.8
+2026-11,M10,"M10: High value, RTGS debits (lead: Rs 10 lakh)",T-M10,692,609,345,172,437,28.2,1,1,100.0,101,3,2,184,253,83,-13.2
+2026-12,M10,"M10: High value, RTGS debits (lead: Rs 10 lakh)",T-M10,801,694,332,211,483,30.4,4,3,75.0,90,2,1,224,259,107,14.0
+2026-07,M11,"M11: Cash under Rs 50,000, CASH credits (lead: 3+ in 7 days)",T-M11,41,19,9,17,2,89.5,3,3,100.0,4,5,1,2,0,22,
+2026-08,M11,"M11: Cash under Rs 50,000, CASH credits (lead: 3+ in 7 days)",T-M11,18,11,4,6,5,54.5,1,1,100.0,1,6,2,5,0,7,-42.1
+2026-09,M11,"M11: Cash under Rs 50,000, CASH credits (lead: 3+ in 7 days)",T-M11,30,17,8,11,6,64.7,6,4,66.7,1,3,1,6,0,13,54.5
+2026-10,M11,"M11: Cash under Rs 50,000, CASH credits (lead: 3+ in 7 days)",T-M11,34,15,5,12,3,80.0,3,3,100.0,1,3,1,3,0,19,-11.8
+2026-11,M11,"M11: Cash under Rs 50,000, CASH credits (lead: 3+ in 7 days)",T-M11,43,13,3,13,0,100.0,2,2,100.0,1,1,0,0,0,30,-13.3
+2026-12,M11,"M11: Cash under Rs 50,000, CASH credits (lead: 3+ in 7 days)",T-M11,23,14,7,9,5,64.3,4,3,75.0,1,2,1,4,1,9,7.7
+2026-07,M12,"M12: Cash under Rs 50,000, CASH credits (lead: 4+ in 7 days)",T-M12,16,10,4,10,0,100.0,4,2,50.0,2,7,0,0,0,6,
+2026-08,M12,"M12: Cash under Rs 50,000, CASH credits (lead: 4+ in 7 days)",T-M12,9,7,4,4,3,57.1,1,1,100.0,1,2,0,3,0,2,-30.0
+2026-09,M12,"M12: Cash under Rs 50,000, CASH credits (lead: 4+ in 7 days)",T-M12,11,8,5,6,2,75.0,1,0,0.0,3,4,1,2,0,3,14.3
+2026-10,M12,"M12: Cash under Rs 50,000, CASH credits (lead: 4+ in 7 days)",T-M12,16,10,4,8,2,80.0,1,0,0.0,3,1,0,2,0,6,25.0
+2026-11,M12,"M12: Cash under Rs 50,000, CASH credits (lead: 4+ in 7 days)",T-M12,17,10,3,10,0,100.0,1,1,100.0,2,2,0,0,0,7,0.0
+2026-12,M12,"M12: Cash under Rs 50,000, CASH credits (lead: 4+ in 7 days)",T-M12,8,6,4,5,1,83.3,1,0,0.0,3,1,0,1,0,2,-40.0
+2026-07,M13,"M13: Cash under Rs 50,000, CASH debits (lead: 3+ in 7 days)",T-M13,31,9,4,9,0,100.0,4,4,100.0,0,2,0,0,0,22,
+2026-08,M13,"M13: Cash under Rs 50,000, CASH debits (lead: 3+ in 7 days)",T-M13,60,17,4,14,3,82.4,3,3,100.0,0,3,1,3,0,43,88.9
+2026-09,M13,"M13: Cash under Rs 50,000, CASH debits (lead: 3+ in 7 days)",T-M13,25,10,4,9,1,90.0,3,3,100.0,0,2,1,1,0,15,-41.2
+2026-10,M13,"M13: Cash under Rs 50,000, CASH debits (lead: 3+ in 7 days)",T-M13,24,5,1,5,0,100.0,1,1,100.0,0,2,0,0,0,19,-50.0
+2026-11,M13,"M13: Cash under Rs 50,000, CASH debits (lead: 3+ in 7 days)",T-M13,35,12,5,9,3,75.0,3,3,100.0,0,4,2,3,0,23,140.0
+2026-12,M13,"M13: Cash under Rs 50,000, CASH debits (lead: 3+ in 7 days)",T-M13,10,5,2,4,1,80.0,1,1,100.0,0,4,1,1,0,5,-58.3
+2026-07,M14,"M14: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 30 min)",T-M14,0,0,0,0,0,,1,0,0.0,0,5,0,0,0,0,
+2026-08,M14,"M14: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 30 min)",T-M14,2,1,1,1,0,100.0,2,0,0.0,1,1,0,0,0,1,
+2026-09,M14,"M14: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 30 min)",T-M14,5,3,3,3,0,100.0,3,3,100.0,0,5,0,0,0,2,200.0
+2026-10,M14,"M14: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 30 min)",T-M14,0,0,0,0,0,,3,0,0.0,0,1,0,0,0,0,-100.0
+2026-11,M14,"M14: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 30 min)",T-M14,6,4,4,4,0,100.0,5,3,60.0,1,1,0,0,0,2,
+2026-12,M14,"M14: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 30 min)",T-M14,0,0,0,0,0,,2,0,0.0,0,4,0,0,0,0,-100.0
+2026-07,M15,"M15: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M15,15,8,8,7,1,87.5,1,1,100.0,6,7,0,1,0,7,
+2026-08,M15,"M15: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M15,14,5,5,5,0,100.0,2,2,100.0,3,2,0,0,0,9,-37.5
+2026-09,M15,"M15: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M15,16,7,7,6,1,85.7,1,1,100.0,5,2,0,1,0,9,40.0
+2026-10,M15,"M15: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M15,26,12,12,11,1,91.7,5,3,60.0,8,2,0,1,0,14,71.4
+2026-11,M15,"M15: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M15,37,15,15,14,1,93.3,2,2,100.0,12,6,0,1,0,22,25.0
+2026-12,M15,"M15: Pass-through, UPI debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M15,18,10,10,9,1,90.0,2,2,100.0,7,1,0,1,0,8,-33.3
+2026-07,M16,"M16: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 30 min)",T-M16,2,2,2,0,2,0.0,1,0,0.0,0,3,0,0,2,0,
+2026-08,M16,"M16: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 30 min)",T-M16,11,10,10,2,8,20.0,1,0,0.0,2,5,0,1,7,1,400.0
+2026-09,M16,"M16: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 30 min)",T-M16,11,10,7,4,6,40.0,2,1,50.0,1,5,0,1,5,1,0.0
+2026-10,M16,"M16: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 30 min)",T-M16,12,11,10,3,8,27.3,2,0,0.0,3,1,0,5,3,1,10.0
+2026-11,M16,"M16: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 30 min)",T-M16,8,7,7,4,3,57.1,2,2,100.0,2,1,0,1,2,1,-36.4
+2026-12,M16,"M16: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 30 min)",T-M16,9,9,9,2,7,22.2,1,0,0.0,2,2,0,3,4,0,28.6
+2026-07,M17,"M17: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M17,48,40,37,16,24,40.0,1,0,0.0,16,2,1,9,15,8,
+2026-08,M17,"M17: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M17,63,49,46,20,29,40.8,2,2,100.0,16,2,0,8,21,14,22.5
+2026-09,M17,"M17: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M17,74,51,44,25,26,49.0,2,1,50.0,19,3,2,12,14,23,4.1
+2026-10,M17,"M17: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M17,76,54,47,25,29,46.3,2,2,100.0,21,3,0,14,15,22,5.9
+2026-11,M17,"M17: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M17,67,48,44,27,21,56.2,2,2,100.0,24,2,0,7,14,19,-11.1
+2026-12,M17,"M17: Pass-through, IMPS debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M17,75,54,45,22,32,40.7,4,4,100.0,17,3,0,16,16,21,12.5
+2026-07,M18,"M18: Pass-through, IMPS debits (lead: Rs 1 lakh credits in 3 hours)",T-M18,12,12,11,8,4,66.7,2,2,100.0,6,2,0,1,3,0,
+2026-08,M18,"M18: Pass-through, IMPS debits (lead: Rs 1 lakh credits in 3 hours)",T-M18,10,10,10,5,5,50.0,1,1,100.0,4,6,1,1,4,0,-16.7
+2026-09,M18,"M18: Pass-through, IMPS debits (lead: Rs 1 lakh credits in 3 hours)",T-M18,12,12,11,11,1,91.7,1,1,100.0,9,3,0,0,1,0,20.0
+2026-10,M18,"M18: Pass-through, IMPS debits (lead: Rs 1 lakh credits in 3 hours)",T-M18,12,12,11,11,1,91.7,1,1,100.0,9,1,1,1,0,0,0.0
+2026-11,M18,"M18: Pass-through, IMPS debits (lead: Rs 1 lakh credits in 3 hours)",T-M18,12,12,12,10,2,83.3,3,2,66.7,8,5,0,1,1,0,0.0
+2026-12,M18,"M18: Pass-through, IMPS debits (lead: Rs 1 lakh credits in 3 hours)",T-M18,16,16,16,13,3,81.2,1,1,100.0,12,5,0,0,3,0,33.3
+2026-07,M19,"M19: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 30 min)",T-M19,108,86,74,32,54,37.2,1,0,0.0,28,3,0,19,35,22,
+2026-08,M19,"M19: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 30 min)",T-M19,121,95,80,26,69,27.4,4,3,75.0,20,4,0,28,41,26,10.5
+2026-09,M19,"M19: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 30 min)",T-M19,84,69,65,16,53,23.2,4,1,25.0,15,1,0,24,29,15,-27.4
+2026-10,M19,"M19: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 30 min)",T-M19,117,95,74,29,66,30.5,3,2,66.7,20,2,0,27,39,22,37.7
+2026-11,M19,"M19: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 30 min)",T-M19,86,65,58,22,43,33.8,4,2,50.0,18,1,0,19,24,21,-31.6
+2026-12,M19,"M19: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 30 min)",T-M19,89,74,65,23,51,31.1,1,0,0.0,21,2,0,26,25,15,13.8
+2026-07,M20,"M20: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 1 hour)",T-M20,205,164,131,64,100,39.0,1,1,100.0,49,5,0,32,68,41,
+2026-08,M20,"M20: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 1 hour)",T-M20,232,179,128,55,124,30.7,2,2,100.0,41,1,1,54,70,53,9.1
+2026-09,M20,"M20: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 1 hour)",T-M20,204,162,128,47,115,29.0,3,3,100.0,38,1,0,51,64,42,-9.5
+2026-10,M20,"M20: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 1 hour)",T-M20,229,188,128,65,123,34.6,2,2,100.0,41,5,1,48,75,41,16.0
+2026-11,M20,"M20: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 1 hour)",T-M20,185,149,112,57,92,38.3,3,2,66.7,41,5,0,31,61,36,-20.7
+2026-12,M20,"M20: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 1 hour)",T-M20,199,166,128,52,114,31.3,2,1,50.0,42,2,0,54,60,33,11.4
+2026-07,M21,"M21: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M21,675,531,254,187,344,35.2,1,1,100.0,86,1,0,145,199,144,
+2026-08,M21,"M21: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M21,610,484,233,158,326,32.6,4,2,50.0,75,3,0,132,194,126,-8.9
+2026-09,M21,"M21: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M21,608,473,233,160,313,33.8,2,1,50.0,78,1,1,129,184,135,-2.3
+2026-10,M21,"M21: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M21,645,506,231,176,330,34.8,1,1,100.0,71,8,0,139,191,139,7.0
+2026-11,M21,"M21: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M21,637,501,233,180,321,35.9,1,0,0.0,87,3,1,130,191,136,-1.0
+2026-12,M21,"M21: Pass-through, NEFT debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M21,641,517,236,159,358,30.8,7,5,71.4,77,2,1,156,202,124,3.2
+2026-07,M22,"M22: Pass-through, CASH debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M22,62,40,38,14,26,35.0,1,0,0.0,13,3,1,12,14,22,
+2026-08,M22,"M22: Pass-through, CASH debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M22,64,47,43,16,31,34.0,5,4,80.0,11,2,0,14,17,17,17.5
+2026-09,M22,"M22: Pass-through, CASH debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M22,90,54,51,25,29,46.3,3,3,100.0,20,2,0,17,12,36,14.9
+2026-10,M22,"M22: Pass-through, CASH debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M22,80,52,47,17,35,32.7,2,1,50.0,15,2,1,14,21,28,-3.7
+2026-11,M22,"M22: Pass-through, CASH debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M22,68,50,45,15,35,30.0,2,2,100.0,13,3,2,17,18,18,-3.8
+2026-12,M22,"M22: Pass-through, CASH debits (lead: Rs 0.5 lakh credits in 3 hours)",T-M22,90,56,50,24,32,42.9,5,3,60.0,21,5,0,10,22,34,12.0
+2026-07,M23,"M23: Pass-through, CASH debits (lead: Rs 1 lakh credits in 3 hours)",T-M23,8,7,7,4,3,57.1,1,0,0.0,4,6,0,1,2,1,
+2026-08,M23,"M23: Pass-through, CASH debits (lead: Rs 1 lakh credits in 3 hours)",T-M23,9,7,7,4,3,57.1,1,0,0.0,4,1,0,1,2,2,0.0
+2026-09,M23,"M23: Pass-through, CASH debits (lead: Rs 1 lakh credits in 3 hours)",T-M23,18,11,11,8,3,72.7,4,3,75.0,5,4,0,3,0,7,57.1
+2026-10,M23,"M23: Pass-through, CASH debits (lead: Rs 1 lakh credits in 3 hours)",T-M23,11,10,10,4,6,40.0,1,1,100.0,3,2,1,2,4,1,-9.1
+2026-11,M23,"M23: Pass-through, CASH debits (lead: Rs 1 lakh credits in 3 hours)",T-M23,13,10,10,7,3,70.0,3,2,66.7,5,2,0,1,2,3,0.0
+2026-12,M23,"M23: Pass-through, CASH debits (lead: Rs 1 lakh credits in 3 hours)",T-M23,19,12,12,11,1,91.7,6,5,83.3,6,1,0,0,1,7,20.0
+2026-07,M24,"M24: Many senders + velocity + cumulative value, any channel/UPI credits (lead: 5+ in 24 hours)",T-M24,2346,927,270,471,456,50.8,1,1,100.0,85,5,5,355,101,1419,
+2026-08,M24,"M24: Many senders + velocity + cumulative value, any channel/UPI credits (lead: 5+ in 24 hours)",T-M24,1704,824,269,379,445,46.0,2,2,100.0,95,1,1,329,116,880,-11.1
+2026-09,M24,"M24: Many senders + velocity + cumulative value, any channel/UPI credits (lead: 5+ in 24 hours)",T-M24,3635,1122,278,605,517,53.9,2,2,100.0,86,1,1,408,109,2513,36.2
+2026-10,M24,"M24: Many senders + velocity + cumulative value, any channel/UPI credits (lead: 5+ in 24 hours)",T-M24,2244,944,291,403,541,42.7,1,1,100.0,105,1,1,422,119,1300,-15.9
+2026-11,M24,"M24: Many senders + velocity + cumulative value, any channel/UPI credits (lead: 5+ in 24 hours)",T-M24,2287,1025,306,575,450,56.1,7,7,100.0,119,7,7,338,112,1262,8.6
+2026-12,M24,"M24: Many senders + velocity + cumulative value, any channel/UPI credits (lead: 5+ in 24 hours)",T-M24,3032,1166,315,685,481,58.7,4,4,100.0,125,2,2,359,122,1866,13.8
+2026-07,M25,"M25: Many senders + velocity, IMPS credits (lead: 5+ in 24 hours)",T-M25,704,152,11,122,30,80.3,1,1,100.0,4,4,4,30,0,552,
+2026-08,M25,"M25: Many senders + velocity, IMPS credits (lead: 5+ in 24 hours)",T-M25,772,173,12,103,70,59.5,1,1,100.0,4,1,1,70,0,599,13.8
+2026-09,M25,"M25: Many senders + velocity, IMPS credits (lead: 5+ in 24 hours)",T-M25,1143,251,17,157,94,62.5,2,2,100.0,5,3,3,94,0,892,45.1
+2026-10,M25,"M25: Many senders + velocity, IMPS credits (lead: 5+ in 24 hours)",T-M25,573,133,17,60,73,45.1,5,4,80.0,2,6,5,72,1,440,-47.0
+2026-11,M25,"M25: Many senders + velocity, IMPS credits (lead: 5+ in 24 hours)",T-M25,816,189,13,150,39,79.4,6,6,100.0,4,2,1,39,0,627,42.1
+2026-12,M25,"M25: Many senders + velocity, IMPS credits (lead: 5+ in 24 hours)",T-M25,1128,268,16,210,58,78.4,6,6,100.0,5,3,1,58,0,860,41.8
+2026-07,M26,"M26: Many senders, any channel/NEFT credits (lead: 5+ in 6 hours)",T-M26,537,452,52,314,138,69.5,1,1,100.0,20,4,2,129,9,85,
+2026-08,M26,"M26: Many senders, any channel/NEFT credits (lead: 5+ in 6 hours)",T-M26,408,378,44,209,169,55.3,3,3,100.0,15,2,1,161,8,30,-16.4
+2026-09,M26,"M26: Many senders, any channel/NEFT credits (lead: 5+ in 6 hours)",T-M26,822,686,43,462,224,67.3,2,2,100.0,19,2,1,218,6,136,81.5
+2026-10,M26,"M26: Many senders, any channel/NEFT credits (lead: 5+ in 6 hours)",T-M26,511,417,54,210,207,50.4,1,1,100.0,23,3,2,200,7,94,-39.2
+2026-11,M26,"M26: Many senders, any channel/NEFT credits (lead: 5+ in 6 hours)",T-M26,515,450,65,346,104,76.9,5,5,100.0,28,1,0,96,8,65,7.9
+2026-12,M26,"M26: Many senders, any channel/NEFT credits (lead: 5+ in 6 hours)",T-M26,873,641,73,472,169,73.6,5,5,100.0,34,1,1,159,10,232,42.4
+2026-07,M27,"M27: Many senders + velocity, any channel credits (lead: 5+ in 1 hour)",T-M27,771,359,12,273,86,76.0,2,2,100.0,6,3,1,86,0,412,
+2026-08,M27,"M27: Many senders + velocity, any channel credits (lead: 5+ in 1 hour)",T-M27,553,297,14,173,124,58.2,1,1,100.0,6,1,1,124,0,256,-17.3
+2026-09,M27,"M27: Many senders + velocity, any channel credits (lead: 5+ in 1 hour)",T-M27,1616,593,12,391,202,65.9,1,1,100.0,7,3,0,202,0,1023,99.7
+2026-10,M27,"M27: Many senders + velocity, any channel credits (lead: 5+ in 1 hour)",T-M27,906,338,18,176,162,52.1,5,5,100.0,7,5,0,162,0,568,-43.0
+2026-11,M27,"M27: Many senders + velocity, any channel credits (lead: 5+ in 1 hour)",T-M27,570,325,21,291,34,89.5,3,3,100.0,15,1,0,34,0,245,-3.8
+2026-12,M27,"M27: Many senders + velocity, any channel credits (lead: 5+ in 1 hour)",T-M27,1086,504,22,391,113,77.6,4,3,75.0,14,2,1,113,0,582,55.1
+2026-07,M28,"M28: Many beneficiaries + velocity, any channel/UPI debits (lead: 5+ in 24 hours)",T-M28,1058,774,337,300,474,38.8,1,1,100.0,108,1,1,292,182,284,
+2026-08,M28,"M28: Many beneficiaries + velocity, any channel/UPI debits (lead: 5+ in 24 hours)",T-M28,1844,1043,390,391,652,37.5,1,1,100.0,120,3,3,454,198,801,34.8
+2026-09,M28,"M28: Many beneficiaries + velocity, any channel/UPI debits (lead: 5+ in 24 hours)",T-M28,1531,938,372,356,582,38.0,2,2,100.0,122,3,3,400,182,593,-10.1
+2026-10,M28,"M28: Many beneficiaries + velocity, any channel/UPI debits (lead: 5+ in 24 hours)",T-M28,1191,852,361,365,487,42.8,1,1,100.0,126,1,1,293,194,339,-9.2
+2026-11,M28,"M28: Many beneficiaries + velocity, any channel/UPI debits (lead: 5+ in 24 hours)",T-M28,1899,1005,364,425,580,42.3,3,3,100.0,122,1,1,349,231,894,18.0
+2026-12,M28,"M28: Many beneficiaries + velocity, any channel/UPI debits (lead: 5+ in 24 hours)",T-M28,1287,881,384,324,557,36.8,5,5,100.0,118,1,1,367,190,406,-12.3
+2026-07,M29,"M29: Many beneficiaries + velocity, any channel/IMPS debits (lead: 5+ in 6 hours)",T-M29,150,149,62,95,54,63.8,2,1,50.0,23,2,1,37,17,1,
+2026-08,M29,"M29: Many beneficiaries + velocity, any channel/IMPS debits (lead: 5+ in 6 hours)",T-M29,278,235,51,112,123,47.7,1,1,100.0,20,3,3,116,7,43,57.7
+2026-09,M29,"M29: Many beneficiaries + velocity, any channel/IMPS debits (lead: 5+ in 6 hours)",T-M29,314,234,46,107,127,45.7,1,1,100.0,20,2,2,117,10,80,-0.4
+2026-10,M29,"M29: Many beneficiaries + velocity, any channel/IMPS debits (lead: 5+ in 6 hours)",T-M29,244,192,60,116,76,60.4,3,3,100.0,26,3,2,66,10,52,-17.9
+2026-11,M29,"M29: Many beneficiaries + velocity, any channel/IMPS debits (lead: 5+ in 6 hours)",T-M29,389,296,65,185,111,62.5,5,5,100.0,23,2,0,92,19,93,54.2
+2026-12,M29,"M29: Many beneficiaries + velocity, any channel/IMPS debits (lead: 5+ in 6 hours)",T-M29,247,196,67,107,89,54.6,1,1,100.0,25,7,7,75,14,51,-33.8
+2026-07,M30,"M30: Many beneficiaries, NEFT debits (lead: 5+ in 24 hours)",T-M30,86,23,2,23,0,100.0,2,2,100.0,0,2,0,0,0,63,
+2026-08,M30,"M30: Many beneficiaries, NEFT debits (lead: 5+ in 24 hours)",T-M30,65,19,3,10,9,52.6,1,1,100.0,0,1,1,9,0,46,-17.4
+2026-09,M30,"M30: Many beneficiaries, NEFT debits (lead: 5+ in 24 hours)",T-M30,163,49,6,32,17,65.3,3,3,100.0,0,2,2,17,0,114,157.9
+2026-10,M30,"M30: Many beneficiaries, NEFT debits (lead: 5+ in 24 hours)",T-M30,133,32,7,30,2,93.8,4,4,100.0,1,1,1,2,0,101,-34.7
+2026-11,M30,"M30: Many beneficiaries, NEFT debits (lead: 5+ in 24 hours)",T-M30,138,38,4,38,0,100.0,4,4,100.0,0,2,0,0,0,100,18.8
+2026-12,M30,"M30: Many beneficiaries, NEFT debits (lead: 5+ in 24 hours)",T-M30,18,6,1,6,0,100.0,1,1,100.0,0,2,0,0,0,12,-84.2
+2026-07,M31,"M31: Many beneficiaries + velocity, any channel debits (lead: 5+ in 1 hour)",T-M31,65,51,6,51,0,100.0,1,1,100.0,5,1,0,0,0,14,
+2026-08,M31,"M31: Many beneficiaries + velocity, any channel debits (lead: 5+ in 1 hour)",T-M31,284,132,7,61,71,46.2,1,1,100.0,5,3,0,71,0,152,158.8
+2026-09,M31,"M31: Many beneficiaries + velocity, any channel debits (lead: 5+ in 1 hour)",T-M31,378,135,9,47,88,34.8,2,2,100.0,4,4,2,88,0,243,2.3
+2026-10,M31,"M31: Many beneficiaries + velocity, any channel debits (lead: 5+ in 1 hour)",T-M31,144,74,10,56,18,75.7,4,3,75.0,4,4,3,18,0,70,-45.2
+2026-11,M31,"M31: Many beneficiaries + velocity, any channel debits (lead: 5+ in 1 hour)",T-M31,363,178,15,125,53,70.2,3,3,100.0,10,2,1,53,0,185,140.5
+2026-12,M31,"M31: Many beneficiaries + velocity, any channel debits (lead: 5+ in 1 hour)",T-M31,86,68,11,56,12,82.4,3,1,33.3,7,4,1,12,0,18,-61.8
+2026-07,M32,"M32: Velocity + cumulative value, any channel/IMPS credits (lead: Rs 10 lakh in 24 hours)",T-M32,341,309,61,202,107,65.4,2,2,100.0,22,2,0,79,28,32,
+2026-08,M32,"M32: Velocity + cumulative value, any channel/IMPS credits (lead: Rs 10 lakh in 24 hours)",T-M32,253,222,72,149,73,67.1,3,3,100.0,33,4,0,40,33,31,-28.2
+2026-09,M32,"M32: Velocity + cumulative value, any channel/IMPS credits (lead: Rs 10 lakh in 24 hours)",T-M32,480,447,81,333,114,74.5,3,2,66.7,34,2,1,64,50,33,101.4
+2026-10,M32,"M32: Velocity + cumulative value, any channel/IMPS credits (lead: Rs 10 lakh in 24 hours)",T-M32,218,218,73,116,102,53.2,1,1,100.0,26,4,1,66,36,0,-51.2
+2026-11,M32,"M32: Velocity + cumulative value, any channel/IMPS credits (lead: Rs 10 lakh in 24 hours)",T-M32,340,318,85,191,127,60.1,4,2,50.0,40,3,0,93,34,22,45.9
+2026-12,M32,"M32: Velocity + cumulative value, any channel/IMPS credits (lead: Rs 10 lakh in 24 hours)",T-M32,422,379,75,262,117,69.1,3,3,100.0,32,3,0,71,46,43,19.2
+2026-07,M33,"M33: Velocity, CASH credits (lead: 3+ in 1 hour)",T-M33,4,3,3,2,1,66.7,1,1,100.0,1,1,0,1,0,1,
+2026-08,M33,"M33: Velocity, CASH credits (lead: 3+ in 1 hour)",T-M33,6,5,4,5,0,100.0,1,1,100.0,3,1,0,0,0,1,66.7
+2026-09,M33,"M33: Velocity, CASH credits (lead: 3+ in 1 hour)",T-M33,43,25,8,23,2,92.0,4,3,75.0,3,3,0,1,1,18,400.0
+2026-10,M33,"M33: Velocity, CASH credits (lead: 3+ in 1 hour)",T-M33,53,29,7,20,9,69.0,2,2,100.0,1,3,0,9,0,24,16.0
+2026-11,M33,"M33: Velocity, CASH credits (lead: 3+ in 1 hour)",T-M33,31,20,8,15,5,75.0,3,1,33.3,4,1,0,5,0,11,-31.0
+2026-12,M33,"M33: Velocity, CASH credits (lead: 3+ in 1 hour)",T-M33,92,59,18,45,14,76.3,5,5,100.0,7,1,0,14,0,33,195.0
+2026-07,M34,"M34: Velocity + cumulative value, any channel/UPI credits (lead: Rs 5 lakh in 7 days)",T-M34,271,152,11,117,35,77.0,2,2,100.0,3,3,0,35,0,119,
+2026-08,M34,"M34: Velocity + cumulative value, any channel/UPI credits (lead: Rs 5 lakh in 7 days)",T-M34,129,90,12,72,18,80.0,2,2,100.0,6,3,1,18,0,39,-40.8
+2026-09,M34,"M34: Velocity + cumulative value, any channel/UPI credits (lead: Rs 5 lakh in 7 days)",T-M34,490,282,14,242,40,85.8,6,5,83.3,4,4,2,40,0,208,213.3
+2026-10,M34,"M34: Velocity + cumulative value, any channel/UPI credits (lead: Rs 5 lakh in 7 days)",T-M34,188,123,15,88,35,71.5,3,3,100.0,7,4,0,35,0,65,-56.4
+2026-11,M34,"M34: Velocity + cumulative value, any channel/UPI credits (lead: Rs 5 lakh in 7 days)",T-M34,343,203,23,129,74,63.5,2,2,100.0,12,3,0,74,0,140,65.0
+2026-12,M34,"M34: Velocity + cumulative value, any channel/UPI credits (lead: Rs 5 lakh in 7 days)",T-M34,372,218,13,181,37,83.0,2,2,100.0,6,1,1,37,0,154,7.4
+2026-07,M35,"M35: Velocity, CASH debits (lead: 3+ in 1 hour)",T-M35,34,17,6,12,5,70.6,1,1,100.0,0,1,0,3,2,17,
+2026-08,M35,"M35: Velocity, CASH debits (lead: 3+ in 1 hour)",T-M35,1,1,1,1,0,100.0,1,1,100.0,0,3,0,0,0,0,-94.1
+2026-09,M35,"M35: Velocity, CASH debits (lead: 3+ in 1 hour)",T-M35,15,14,9,10,4,71.4,5,4,80.0,4,4,0,4,0,1,1300.0
+2026-10,M35,"M35: Velocity, CASH debits (lead: 3+ in 1 hour)",T-M35,44,25,8,16,9,64.0,4,2,50.0,1,2,0,8,1,19,78.6
+2026-11,M35,"M35: Velocity, CASH debits (lead: 3+ in 1 hour)",T-M35,24,13,4,11,2,84.6,1,1,100.0,2,3,0,2,0,11,-48.0
+2026-12,M35,"M35: Velocity, CASH debits (lead: 3+ in 1 hour)",T-M35,43,31,10,24,7,77.4,5,5,100.0,2,1,0,7,0,12,138.5
+2026-07,M36,"M36: Cumulative value, CASH credits (lead: Rs 20 lakh in 7 days)",T-M36,7,7,2,3,4,42.9,1,1,100.0,0,1,1,4,0,0,
+2026-08,M36,"M36: Cumulative value, CASH credits (lead: Rs 20 lakh in 7 days)",T-M36,8,8,4,4,4,50.0,4,3,75.0,0,3,1,4,0,0,14.3
+2026-09,M36,"M36: Cumulative value, CASH credits (lead: Rs 20 lakh in 7 days)",T-M36,19,19,4,19,0,100.0,6,4,66.7,0,1,0,0,0,0,137.5
+2026-10,M36,"M36: Cumulative value, CASH credits (lead: Rs 20 lakh in 7 days)",T-M36,5,5,2,5,0,100.0,1,1,100.0,1,3,0,0,0,0,-73.7
+2026-11,M36,"M36: Cumulative value, CASH credits (lead: Rs 20 lakh in 7 days)",T-M36,6,6,2,6,0,100.0,1,1,100.0,1,1,0,0,0,0,20.0
+2026-12,M36,"M36: Cumulative value, CASH credits (lead: Rs 20 lakh in 7 days)",T-M36,6,6,2,6,0,100.0,1,1,100.0,1,4,0,0,0,0,0.0
+2026-07,M37,"M37: Cumulative value, any channel credits (lead: Rs 25 lakh in 7 days)",T-M37,220,157,17,92,65,58.6,2,1,50.0,5,2,1,46,19,63,
+2026-08,M37,"M37: Cumulative value, any channel credits (lead: Rs 25 lakh in 7 days)",T-M37,122,94,16,38,56,40.4,1,1,100.0,5,1,0,41,15,28,-40.1
+2026-09,M37,"M37: Cumulative value, any channel credits (lead: Rs 25 lakh in 7 days)",T-M37,378,251,24,174,77,69.3,1,1,100.0,12,2,2,61,16,127,167.0
+2026-10,M37,"M37: Cumulative value, any channel credits (lead: Rs 25 lakh in 7 days)",T-M37,135,101,18,67,34,66.3,1,1,100.0,11,3,1,14,20,34,-59.8
+2026-11,M37,"M37: Cumulative value, any channel credits (lead: Rs 25 lakh in 7 days)",T-M37,336,274,37,146,128,53.3,7,5,71.4,14,6,4,96,32,62,171.3
+2026-12,M37,"M37: Cumulative value, any channel credits (lead: Rs 25 lakh in 7 days)",T-M37,341,236,22,148,88,62.7,2,2,100.0,10,2,1,60,28,105,-13.9
+2026-07,M38,"M38: Cumulative value, any channel credits (lead: Rs 50 lakh in 7 days)",T-M38,2,2,1,2,0,100.0,1,0,0.0,1,3,0,0,0,0,
+2026-08,M38,"M38: Cumulative value, any channel credits (lead: Rs 50 lakh in 7 days)",T-M38,21,21,4,11,10,52.4,3,1,33.3,1,2,0,8,2,0,950.0
+2026-09,M38,"M38: Cumulative value, any channel credits (lead: Rs 50 lakh in 7 days)",T-M38,8,8,1,8,0,100.0,1,1,100.0,0,1,0,0,0,0,-61.9
+2026-10,M38,"M38: Cumulative value, any channel credits (lead: Rs 50 lakh in 7 days)",T-M38,16,16,3,13,3,81.2,2,2,100.0,0,1,1,3,0,0,100.0
+2026-11,M38,"M38: Cumulative value, any channel credits (lead: Rs 50 lakh in 7 days)",T-M38,47,47,8,32,15,68.1,3,2,66.7,3,3,1,12,3,0,193.8
+2026-12,M38,"M38: Cumulative value, any channel credits (lead: Rs 50 lakh in 7 days)",T-M38,46,46,6,28,18,60.9,1,1,100.0,3,3,1,10,8,0,-2.1
+2026-07,M39,"M39: Cumulative value, CASH debits (lead: Rs 10 lakh in 7 days)",T-M39,49,33,11,18,15,54.5,3,3,100.0,4,2,1,15,0,16,
+2026-08,M39,"M39: Cumulative value, CASH debits (lead: Rs 10 lakh in 7 days)",T-M39,54,36,9,30,6,83.3,3,3,100.0,4,4,0,6,0,18,9.1
+2026-09,M39,"M39: Cumulative value, CASH debits (lead: Rs 10 lakh in 7 days)",T-M39,66,43,10,37,6,86.0,1,1,100.0,5,3,2,6,0,23,19.4
+2026-10,M39,"M39: Cumulative value, CASH debits (lead: Rs 10 lakh in 7 days)",T-M39,57,33,8,13,20,39.4,1,1,100.0,2,1,0,20,0,24,-23.3
+2026-11,M39,"M39: Cumulative value, CASH debits (lead: Rs 10 lakh in 7 days)",T-M39,65,43,10,26,17,60.5,4,4,100.0,1,3,1,17,0,22,30.3
+2026-12,M39,"M39: Cumulative value, CASH debits (lead: Rs 10 lakh in 7 days)",T-M39,69,44,14,18,26,40.9,3,1,33.3,3,5,2,26,0,25,2.3
+2026-07,M40,"M40: Cumulative value, CASH debits (lead: Rs 20 lakh in 7 days)",T-M40,4,4,2,1,3,25.0,2,1,50.0,0,3,1,3,0,0,
+2026-08,M40,"M40: Cumulative value, CASH debits (lead: Rs 20 lakh in 7 days)",T-M40,21,21,4,19,2,90.5,2,2,100.0,1,2,1,2,0,0,425.0
+2026-09,M40,"M40: Cumulative value, CASH debits (lead: Rs 20 lakh in 7 days)",T-M40,26,26,5,26,0,100.0,5,5,100.0,0,2,0,0,0,0,23.8
+2026-10,M40,"M40: Cumulative value, CASH debits (lead: Rs 20 lakh in 7 days)",T-M40,13,13,4,7,6,53.8,1,1,100.0,1,5,2,6,0,0,-50.0
+2026-11,M40,"M40: Cumulative value, CASH debits (lead: Rs 20 lakh in 7 days)",T-M40,6,6,1,6,0,100.0,1,1,100.0,0,3,0,0,0,0,-53.8
+2026-12,M40,"M40: Cumulative value, CASH debits (lead: Rs 20 lakh in 7 days)",T-M40,5,5,3,1,4,20.0,1,1,100.0,0,8,2,4,0,0,-16.7
+2026-07,M41,"M41: Cumulative value, UPI debits (lead: Rs 2 lakh in 24 hours)",T-M41,103,72,12,57,15,79.2,3,2,66.7,6,1,0,15,0,31,
+2026-08,M41,"M41: Cumulative value, UPI debits (lead: Rs 2 lakh in 24 hours)",T-M41,206,139,19,117,22,84.2,1,1,100.0,11,1,0,22,0,67,93.1
+2026-09,M41,"M41: Cumulative value, UPI debits (lead: Rs 2 lakh in 24 hours)",T-M41,103,84,18,61,23,72.6,4,4,100.0,7,2,0,23,0,19,-39.6
+2026-10,M41,"M41: Cumulative value, UPI debits (lead: Rs 2 lakh in 24 hours)",T-M41,121,90,20,72,18,80.0,6,5,83.3,10,1,0,18,0,31,7.1
+2026-11,M41,"M41: Cumulative value, UPI debits (lead: Rs 2 lakh in 24 hours)",T-M41,216,144,21,128,16,88.9,1,1,100.0,15,5,1,16,0,72,60.0
+2026-12,M41,"M41: Cumulative value, UPI debits (lead: Rs 2 lakh in 24 hours)",T-M41,84,54,8,49,5,90.7,1,0,0.0,6,1,0,5,0,30,-62.5
+2026-07,M42,"M42: Cumulative value, UPI debits (lead: Rs 5 lakh in 7 days)",T-M42,86,66,7,50,16,75.8,1,1,100.0,4,1,0,16,0,20,
+2026-08,M42,"M42: Cumulative value, UPI debits (lead: Rs 5 lakh in 7 days)",T-M42,202,131,11,118,13,90.1,6,6,100.0,3,2,0,13,0,71,98.5
+2026-09,M42,"M42: Cumulative value, UPI debits (lead: Rs 5 lakh in 7 days)",T-M42,79,56,8,46,10,82.1,1,0,0.0,6,1,0,10,0,23,-57.3
+2026-10,M42,"M42: Cumulative value, UPI debits (lead: Rs 5 lakh in 7 days)",T-M42,126,80,11,53,27,66.2,2,1,50.0,7,2,0,27,0,46,42.9
+2026-11,M42,"M42: Cumulative value, UPI debits (lead: Rs 5 lakh in 7 days)",T-M42,206,129,16,115,14,89.1,4,4,100.0,9,1,1,14,0,77,61.3
+2026-12,M42,"M42: Cumulative value, UPI debits (lead: Rs 5 lakh in 7 days)",T-M42,74,56,6,39,17,69.6,2,2,100.0,2,1,0,17,0,18,-56.6
+2026-07,M43,"M43: Cumulative value, any channel debits (lead: Rs 10 lakh in 24 hours)",T-M43,209,167,70,72,95,43.1,2,2,100.0,27,2,1,61,34,42,
+2026-08,M43,"M43: Cumulative value, any channel debits (lead: Rs 10 lakh in 24 hours)",T-M43,215,197,78,101,96,51.3,3,3,100.0,34,6,2,53,43,18,18.0
+2026-09,M43,"M43: Cumulative value, any channel debits (lead: Rs 10 lakh in 24 hours)",T-M43,226,195,75,104,91,53.3,1,1,100.0,33,6,1,60,31,31,-1.0
+2026-10,M43,"M43: Cumulative value, any channel debits (lead: Rs 10 lakh in 24 hours)",T-M43,220,174,69,87,87,50.0,1,0,0.0,32,3,0,50,37,46,-10.8
+2026-11,M43,"M43: Cumulative value, any channel debits (lead: Rs 10 lakh in 24 hours)",T-M43,251,229,85,125,104,54.6,3,3,100.0,38,1,0,66,38,22,31.6
+2026-12,M43,"M43: Cumulative value, any channel debits (lead: Rs 10 lakh in 24 hours)",T-M43,192,171,70,73,98,42.7,2,1,50.0,26,1,0,64,34,21,-25.3
+2026-07,M44,"M44: Cumulative value, any channel debits (lead: Rs 25 lakh in 7 days)",T-M44,179,162,20,63,99,38.9,1,1,100.0,7,2,1,57,42,17,
+2026-08,M44,"M44: Cumulative value, any channel debits (lead: Rs 25 lakh in 7 days)",T-M44,132,121,16,63,58,52.1,1,0,0.0,9,2,0,46,12,11,-25.3
+2026-09,M44,"M44: Cumulative value, any channel debits (lead: Rs 25 lakh in 7 days)",T-M44,155,143,21,97,46,67.8,2,2,100.0,11,2,1,31,15,12,18.2
+2026-10,M44,"M44: Cumulative value, any channel debits (lead: Rs 25 lakh in 7 days)",T-M44,209,179,20,47,132,26.3,3,2,66.7,4,2,1,60,72,30,25.2
+2026-11,M44,"M44: Cumulative value, any channel debits (lead: Rs 25 lakh in 7 days)",T-M44,172,152,19,100,52,65.8,4,4,100.0,9,2,0,52,0,20,-15.1
+2026-12,M44,"M44: Cumulative value, any channel debits (lead: Rs 25 lakh in 7 days)",T-M44,115,87,13,18,69,20.7,1,1,100.0,3,1,0,69,0,28,-42.8
+2026-07,M45,"M45: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 180 days dormant)",T-M45,26,12,12,8,4,66.7,2,2,100.0,6,3,1,4,0,14,
+2026-08,M45,"M45: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 180 days dormant)",T-M45,27,11,11,7,4,63.6,3,3,100.0,4,4,0,4,0,16,-8.3
+2026-09,M45,"M45: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 180 days dormant)",T-M45,30,16,16,10,6,62.5,1,1,100.0,9,3,2,6,0,14,45.5
+2026-10,M45,"M45: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 180 days dormant)",T-M45,33,13,13,6,7,46.2,2,2,100.0,4,3,1,7,0,20,-18.8
+2026-11,M45,"M45: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 180 days dormant)",T-M45,26,13,13,7,6,53.8,3,3,100.0,4,1,1,6,0,13,0.0
+2026-12,M45,"M45: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 180 days dormant)",T-M45,20,9,9,7,2,77.8,2,2,100.0,5,4,1,2,0,11,-30.8
+2026-07,M46,"M46: Dormant wakes, any channel credits (lead: Rs 1 lakh after 180 days dormant)",T-M46,8,7,7,6,1,85.7,3,3,100.0,3,1,0,1,0,1,
+2026-08,M46,"M46: Dormant wakes, any channel credits (lead: Rs 1 lakh after 180 days dormant)",T-M46,12,7,7,6,1,85.7,4,4,100.0,2,1,0,1,0,5,0.0
+2026-09,M46,"M46: Dormant wakes, any channel credits (lead: Rs 1 lakh after 180 days dormant)",T-M46,13,10,10,8,2,80.0,3,3,100.0,5,3,2,2,0,3,42.9
+2026-10,M46,"M46: Dormant wakes, any channel credits (lead: Rs 1 lakh after 180 days dormant)",T-M46,13,6,6,4,2,66.7,1,1,100.0,3,2,0,2,0,7,-40.0
+2026-11,M46,"M46: Dormant wakes, any channel credits (lead: Rs 1 lakh after 180 days dormant)",T-M46,6,4,4,4,0,100.0,1,1,100.0,3,3,0,0,0,2,-33.3
+2026-12,M46,"M46: Dormant wakes, any channel credits (lead: Rs 1 lakh after 180 days dormant)",T-M46,10,6,6,6,0,100.0,3,3,100.0,3,1,0,0,0,4,50.0
+2026-07,M47,"M47: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 365 days dormant)",T-M47,15,8,8,5,3,62.5,2,2,100.0,3,1,1,3,0,7,
+2026-08,M47,"M47: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 365 days dormant)",T-M47,17,8,8,5,3,62.5,1,0,0.0,5,3,2,3,0,9,0.0
+2026-09,M47,"M47: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 365 days dormant)",T-M47,27,13,13,9,4,69.2,6,5,83.3,4,1,1,4,0,14,62.5
+2026-10,M47,"M47: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 365 days dormant)",T-M47,22,10,10,3,7,30.0,2,2,100.0,1,4,2,7,0,12,-23.1
+2026-11,M47,"M47: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 365 days dormant)",T-M47,21,11,11,6,5,54.5,2,2,100.0,4,6,2,5,0,10,10.0
+2026-12,M47,"M47: Dormant wakes, any channel/CASH credits (lead: Rs 0.5 lakh after 365 days dormant)",T-M47,20,9,9,7,2,77.8,3,2,66.7,5,3,0,2,0,11,-18.2
+2026-07,M48,"M48: New account, any channel credits (lead: Rs 1 lakh in 24 hours under 90 days old)",T-M48,66,43,11,36,7,83.7,4,4,100.0,4,1,1,7,0,23,
+2026-08,M48,"M48: New account, any channel credits (lead: Rs 1 lakh in 24 hours under 90 days old)",T-M48,98,63,22,37,26,58.7,3,3,100.0,9,1,1,26,0,35,46.5
+2026-09,M48,"M48: New account, any channel credits (lead: Rs 1 lakh in 24 hours under 90 days old)",T-M48,91,50,20,27,23,54.0,2,2,100.0,8,2,2,23,0,41,-20.6
+2026-10,M48,"M48: New account, any channel credits (lead: Rs 1 lakh in 24 hours under 90 days old)",T-M48,59,48,17,27,21,56.2,2,2,100.0,8,1,1,21,0,11,-4.0
+2026-11,M48,"M48: New account, any channel credits (lead: Rs 1 lakh in 24 hours under 90 days old)",T-M48,109,64,19,47,17,73.4,5,4,80.0,8,4,4,17,0,45,33.3
+2026-12,M48,"M48: New account, any channel credits (lead: Rs 1 lakh in 24 hours under 90 days old)",T-M48,40,34,12,24,10,70.6,1,0,0.0,6,2,2,10,0,6,-46.9
+2026-07,M49,"M49: New account, any channel credits (lead: Rs 2 lakh in 24 hours under 90 days old)",T-M49,36,26,9,23,3,88.5,1,1,100.0,6,1,1,3,0,10,
+2026-08,M49,"M49: New account, any channel credits (lead: Rs 2 lakh in 24 hours under 90 days old)",T-M49,51,40,14,21,19,52.5,3,3,100.0,4,6,6,19,0,11,53.8
+2026-09,M49,"M49: New account, any channel credits (lead: Rs 2 lakh in 24 hours under 90 days old)",T-M49,39,27,11,19,8,70.4,4,4,100.0,3,3,2,8,0,12,-32.5
+2026-10,M49,"M49: New account, any channel credits (lead: Rs 2 lakh in 24 hours under 90 days old)",T-M49,29,23,9,13,10,56.5,1,1,100.0,3,5,4,10,0,6,-14.8
+2026-11,M49,"M49: New account, any channel credits (lead: Rs 2 lakh in 24 hours under 90 days old)",T-M49,32,25,9,21,4,84.0,4,3,75.0,4,2,1,4,0,7,8.7
+2026-12,M49,"M49: New account, any channel credits (lead: Rs 2 lakh in 24 hours under 90 days old)",T-M49,25,17,7,14,3,82.4,7,5,71.4,0,2,2,3,0,8,-32.0
+2026-07,M50,"M50: High-risk jurisdiction, SWIFT credits (lead: any amount)",T-M50,32,17,9,15,2,88.2,7,7,100.0,0,2,2,2,0,15,
+2026-08,M50,"M50: High-risk jurisdiction, SWIFT credits (lead: any amount)",T-M50,15,10,7,7,3,70.0,4,4,100.0,0,3,3,3,0,5,-41.2
+2026-09,M50,"M50: High-risk jurisdiction, SWIFT credits (lead: any amount)",T-M50,31,17,10,15,2,88.2,8,8,100.0,0,2,2,2,0,14,70.0
+2026-10,M50,"M50: High-risk jurisdiction, SWIFT credits (lead: any amount)",T-M50,16,9,8,2,7,22.2,1,1,100.0,0,7,7,7,0,7,-47.1
+2026-11,M50,"M50: High-risk jurisdiction, SWIFT credits (lead: any amount)",T-M50,15,12,9,8,4,66.7,5,5,100.0,0,4,4,4,0,3,33.3
+2026-12,M50,"M50: High-risk jurisdiction, SWIFT credits (lead: any amount)",T-M50,8,4,2,3,1,75.0,1,1,100.0,0,1,1,1,0,4,-66.7
+2026-07,M51,"M51: High-risk jurisdiction, SWIFT debits (lead: any amount)",T-M51,15,8,5,6,2,75.0,3,3,100.0,0,2,2,2,0,7,
+2026-08,M51,"M51: High-risk jurisdiction, SWIFT debits (lead: any amount)",T-M51,7,4,3,3,1,75.0,2,2,100.0,0,1,1,1,0,3,-50.0
+2026-09,M51,"M51: High-risk jurisdiction, SWIFT debits (lead: any amount)",T-M51,10,6,4,4,2,66.7,2,2,100.0,0,2,2,2,0,4,50.0
+2026-10,M51,"M51: High-risk jurisdiction, SWIFT debits (lead: any amount)",T-M51,10,5,3,3,2,60.0,1,1,100.0,0,2,2,2,0,5,-16.7
+2026-11,M51,"M51: High-risk jurisdiction, SWIFT debits (lead: any amount)",T-M51,15,9,5,8,1,88.9,4,4,100.0,0,1,1,1,0,6,80.0
+2026-12,M51,"M51: High-risk jurisdiction, SWIFT debits (lead: any amount)",T-M51,7,4,2,3,1,75.0,1,1,100.0,0,1,1,1,0,3,-55.6
+2026-07,M52,"M52: Round figures, any channel in and out (lead: 3+ Rs 0.5 lakh in 7 days)",T-M52,50,15,5,14,1,93.3,4,4,100.0,0,4,1,1,0,35,
+2026-08,M52,"M52: Round figures, any channel in and out (lead: 3+ Rs 0.5 lakh in 7 days)",T-M52,10,5,4,3,2,60.0,1,1,100.0,1,1,1,2,0,5,-66.7
+2026-09,M52,"M52: Round figures, any channel in and out (lead: 3+ Rs 0.5 lakh in 7 days)",T-M52,20,5,2,5,0,100.0,1,1,100.0,1,1,0,0,0,15,0.0
+2026-10,M52,"M52: Round figures, any channel in and out (lead: 3+ Rs 0.5 lakh in 7 days)",T-M52,4,1,1,1,0,100.0,1,1,100.0,0,1,0,0,0,3,-80.0
+2026-11,M52,"M52: Round figures, any channel in and out (lead: 3+ Rs 0.5 lakh in 7 days)",T-M52,82,14,4,13,1,92.9,3,3,100.0,0,3,0,1,0,68,1300.0
+2026-12,M52,"M52: Round figures, any channel in and out (lead: 3+ Rs 0.5 lakh in 7 days)",T-M52,72,20,5,16,4,80.0,2,2,100.0,1,1,0,4,0,52,42.9
+2026-07,M53,"M53: New beneficiary, Individual debits (lead: Rs 0.5 lakh)",T-M53,834,474,356,190,284,40.1,1,1,100.0,123,3,3,165,119,360,
+2026-08,M53,"M53: New beneficiary, Individual debits (lead: Rs 0.5 lakh)",T-M53,1003,591,419,264,327,44.7,4,4,100.0,154,2,2,185,142,412,24.7
+2026-09,M53,"M53: New beneficiary, Individual debits (lead: Rs 0.5 lakh)",T-M53,891,494,379,212,282,42.9,1,1,100.0,157,5,4,177,105,397,-16.4
+2026-10,M53,"M53: New beneficiary, Individual debits (lead: Rs 0.5 lakh)",T-M53,888,511,381,227,284,44.4,4,4,100.0,149,3,2,180,104,377,3.4
+2026-11,M53,"M53: New beneficiary, Individual debits (lead: Rs 0.5 lakh)",T-M53,1052,602,432,284,318,47.2,6,6,100.0,167,4,4,192,126,450,17.8
+2026-12,M53,"M53: New beneficiary, Individual debits (lead: Rs 0.5 lakh)",T-M53,936,535,423,249,286,46.5,4,4,100.0,175,1,1,169,117,401,-11.1
+2026-07,M54,"M54: New beneficiary, Non-individual debits (lead: Rs 0.5 lakh)",T-M54,2891,1292,446,380,912,29.4,1,1,100.0,100,1,1,411,501,1599,
+2026-08,M54,"M54: New beneficiary, Non-individual debits (lead: Rs 0.5 lakh)",T-M54,2954,1324,442,379,945,28.6,3,3,100.0,101,1,1,426,519,1630,2.5
+2026-09,M54,"M54: New beneficiary, Non-individual debits (lead: Rs 0.5 lakh)",T-M54,2637,1217,439,367,850,30.2,4,4,100.0,100,3,3,387,463,1420,-8.1
+2026-10,M54,"M54: New beneficiary, Non-individual debits (lead: Rs 0.5 lakh)",T-M54,2925,1304,429,406,898,31.1,2,2,100.0,96,2,2,372,526,1621,7.1
+2026-11,M54,"M54: New beneficiary, Non-individual debits (lead: Rs 0.5 lakh)",T-M54,2817,1242,427,339,903,27.3,3,3,100.0,97,2,2,379,524,1575,-4.8
+2026-12,M54,"M54: New beneficiary, Non-individual debits (lead: Rs 0.5 lakh)",T-M54,3035,1377,447,384,993,27.9,3,3,100.0,103,4,4,437,556,1658,10.9
+2026-07,M55,"M55: Profile mismatch, Student credits (lead: Rs 1 lakh in 7 days)",T-M55,12,10,7,8,2,80.0,1,1,100.0,4,3,1,2,0,2,
+2026-08,M55,"M55: Profile mismatch, Student credits (lead: Rs 1 lakh in 7 days)",T-M55,31,21,12,18,3,85.7,4,4,100.0,5,4,2,2,1,10,110.0
+2026-09,M55,"M55: Profile mismatch, Student credits (lead: Rs 1 lakh in 7 days)",T-M55,44,29,11,28,1,96.6,1,1,100.0,9,1,0,0,1,15,38.1
+2026-10,M55,"M55: Profile mismatch, Student credits (lead: Rs 1 lakh in 7 days)",T-M55,23,13,6,10,3,76.9,1,1,100.0,2,5,0,0,3,10,-55.2
+2026-11,M55,"M55: Profile mismatch, Student credits (lead: Rs 1 lakh in 7 days)",T-M55,29,21,12,18,3,85.7,1,1,100.0,9,1,0,2,1,8,61.5
+2026-12,M55,"M55: Profile mismatch, Student credits (lead: Rs 1 lakh in 7 days)",T-M55,54,40,15,34,6,85.0,1,1,100.0,10,5,2,4,2,14,90.5
+2026-07,M56,"M56: Profile mismatch, Salaried credits (lead: Rs 1 lakh in 7 days)",T-M56,93,78,50,47,31,60.3,2,2,100.0,22,2,1,5,26,15,
+2026-08,M56,"M56: Profile mismatch, Salaried credits (lead: Rs 1 lakh in 7 days)",T-M56,143,97,48,37,60,38.1,3,3,100.0,15,3,1,32,28,46,24.4
+2026-09,M56,"M56: Profile mismatch, Salaried credits (lead: Rs 1 lakh in 7 days)",T-M56,112,90,53,34,56,37.8,1,1,100.0,22,1,0,26,30,22,-7.2
+2026-10,M56,"M56: Profile mismatch, Salaried credits (lead: Rs 1 lakh in 7 days)",T-M56,164,124,65,44,80,35.5,1,1,100.0,22,3,1,44,36,40,37.8
+2026-11,M56,"M56: Profile mismatch, Salaried credits (lead: Rs 1 lakh in 7 days)",T-M56,124,93,46,39,54,41.9,1,1,100.0,16,1,0,30,24,31,-25.0
+2026-12,M56,"M56: Profile mismatch, Salaried credits (lead: Rs 1 lakh in 7 days)",T-M56,140,111,51,63,48,56.8,2,2,100.0,25,2,0,27,21,29,19.4
+2026-07,M57,"M57: Profile mismatch, Homemaker credits (lead: Rs 1 lakh in 7 days)",T-M57,28,17,9,13,4,76.5,5,5,100.0,0,8,4,4,0,11,
+2026-08,M57,"M57: Profile mismatch, Homemaker credits (lead: Rs 1 lakh in 7 days)",T-M57,2,2,2,2,0,100.0,1,1,100.0,1,2,0,0,0,0,-88.2
+2026-09,M57,"M57: Profile mismatch, Homemaker credits (lead: Rs 1 lakh in 7 days)",T-M57,8,8,3,7,1,87.5,2,2,100.0,0,1,0,1,0,0,300.0
+2026-10,M57,"M57: Profile mismatch, Homemaker credits (lead: Rs 1 lakh in 7 days)",T-M57,4,4,3,2,2,50.0,2,1,50.0,0,3,1,1,1,0,-50.0
+2026-11,M57,"M57: Profile mismatch, Homemaker credits (lead: Rs 1 lakh in 7 days)",T-M57,11,9,6,4,5,44.4,3,2,66.7,0,3,1,2,3,2,125.0
+2026-12,M57,"M57: Profile mismatch, Homemaker credits (lead: Rs 1 lakh in 7 days)",T-M57,8,6,3,2,4,33.3,1,1,100.0,0,3,1,3,1,2,-33.3
+2026-07,M58,"M58: Profile mismatch, Pensioner credits (lead: Rs 1 lakh in 7 days)",T-M58,14,12,9,1,11,8.3,1,1,100.0,0,3,3,8,3,2,
+2026-08,M58,"M58: Profile mismatch, Pensioner credits (lead: Rs 1 lakh in 7 days)",T-M58,10,8,6,3,5,37.5,1,1,100.0,0,1,0,2,3,2,-33.3
+2026-09,M58,"M58: Profile mismatch, Pensioner credits (lead: Rs 1 lakh in 7 days)",T-M58,25,21,12,8,13,38.1,3,3,100.0,1,3,2,8,5,4,162.5
+2026-10,M58,"M58: Profile mismatch, Pensioner credits (lead: Rs 1 lakh in 7 days)",T-M58,10,7,4,4,3,57.1,1,1,100.0,0,1,1,3,0,3,-66.7
+2026-11,M58,"M58: Profile mismatch, Pensioner credits (lead: Rs 1 lakh in 7 days)",T-M58,18,15,10,6,9,40.0,2,2,100.0,1,3,1,3,6,3,114.3
+2026-12,M58,"M58: Profile mismatch, Pensioner credits (lead: Rs 1 lakh in 7 days)",T-M58,15,12,7,7,5,58.3,1,1,100.0,2,4,3,3,2,3,-20.0
