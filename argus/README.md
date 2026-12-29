@@ -82,6 +82,10 @@ The add-on strip opens:
 
 ![Money flow](docs/images/03_money_flow.png)
 
+**Hub map & details: hubs by money received, what drove the score, and hub tiers (Tier 3 = flagged, lower score)**
+
+![Hub tiers](docs/images/05_hub_tiers.png)
+
 ## Architecture and tech stack
 
 ```
