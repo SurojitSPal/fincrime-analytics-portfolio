@@ -221,7 +221,7 @@ def hub_bubble(v, show_ids=False, score_line=60, complaint_line=50, log_x=True, 
         marker=dict(size=size, color=h["mule_hub_score"], cmin=0, cmax=100, colorscale=SCORE_SCALE, opacity=0.82,
                     line=dict(color="#0B1530", width=1),
                     colorbar=dict(title=dict(text="Hub score", side="top", font=dict(size=14, color=T.TEXT)),
-                                  tickvals=[25, 62.5, 87.5], ticktext=["Watch<br>under 50", "Medium<br>50 to 74", "High<br>75+"],
+                                  tickvals=[25, 62.5, 87.5], ticktext=["Flagged, lower<br>under 50","Medium<br>50 to 74", "High<br>75+"],
                                   tickfont=dict(size=13, color=T.TEXT), thickness=12, len=0.85, x=1.01, xpad=6)),
         customdata=np.c_[lab, h["fan_in_unique_count"], h["received"] / div, h["hub_label"]],
         hovertemplate="<b>%{customdata[0]}</b><br>Complaints: %{x:,}<br>Hub score: %{y:.1f}<br>Unique senders: %{customdata[1]:,}"
