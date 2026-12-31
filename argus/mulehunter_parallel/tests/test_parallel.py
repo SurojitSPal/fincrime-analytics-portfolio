@@ -149,10 +149,35 @@ def test_app_runs_headless(source):
     assert not at.exception, at.exception
     assert any("simulated" in c.value.lower() for c in at.caption)
     pages = at.radio(key="page")
-    assert len(pages.options) == 5
+    assert len(pages.options) == 6
     for p in pages.options:                       # every page draws without an error
         pages.set_value(p).run()
         assert not at.exception, (p, at.exception)
+
+
+def test_typology_mi_adds_up(run):
+    a, t = run["accounts_scored"], run["typology_mi"]
+    assert t["planted_mules"].sum() == a["confirmed_mule"].sum()
+    assert t["planted_mules"].sum() + t["other_accounts"].sum() == len(a)
+    assert (t["argus_caught"] + t["missed_by_argus"] == t["planted_mules"]).all()
+    assert (t["mh_caught"] + t["missed_by_mh"] == t["planted_mules"]).all()
+    assert (t["either_caught"] >= t[["argus_caught", "mh_caught"]].max(axis=1)).all()
+    cc = run["champion_challenger"].set_index("view")
+    assert t["argus_false_flags"].sum() == cc.loc["Argus (champion)", "false_flags"]
+    assert t["mh_false_flags"].sum() == cc.loc["MuleHunter-style, simulated (challenger)", "false_flags"]
+
+
+def test_typology_mi_covers_the_planted_patterns(run):
+    t = run["typology_mi"].set_index("typology")
+    for name in ["Fan-in hub", "Rapid layering", "Quick cash-out", "Fan-out split", "Dormant or new account burst",
+                 "Structuring"]:
+        assert t.loc[name, "planted_mules"] > 0, name
+    assert t.loc["Ordinary (no typology)", "planted_mules"] == 0
+
+
+def test_typology_mi_needs_a_key():
+    a = C.flags(M.score(L.load_sample(L.sample_files()[0]).accounts)).drop(columns=["typology"])
+    assert C.typology_mi(a) is None
 
 
 def test_no_workbook_in_the_folder():

@@ -1,6 +1,6 @@
 """ARGUS MuleHunter parallel run - the screens (Streamlit, http://127.0.0.1:8780).
 
-Five tabs: Side by side, Agreement matrix, Disagreement queue, Monthly MI, How it works and limits.
+Six tabs: Side by side, Agreement matrix, Disagreement queue, Monthly MI, Typology MI, How it works and limits.
 The MuleHunter-style score is SIMULATED: MuleHunter.AI runs inside each bank and has no public API.
 Synthetic data only. Leads, never verdicts. Nothing is saved or sent anywhere.
 """
@@ -20,7 +20,7 @@ import simulated_mh as M
 
 st.set_page_config(page_title="ARGUS · MuleHunter parallel run (simulated)", page_icon="🧭", layout="wide")
 K.apply()
-TABS = ["Side by side", "Agreement matrix", "Disagreement queue", "Monthly MI", "How it works and limits"]
+TABS = ["Side by side", "Agreement matrix", "Disagreement queue", "Monthly MI", "Typology MI", "How it works and limits"]
 ALL = "All 8 demo sheets (monthly run)"
 ONE = "One demo sheet"
 UP = "Upload a synthetic file"
@@ -197,12 +197,49 @@ if page == TABS[3]:
         C.queue(a, show_ids).to_excel(xw, sheet_name="Disagreement queue", index=False)
         if has_key:
             C.champion_challenger(a).to_excel(xw, sheet_name="Champion challenger", index=False)
+        tmi = C.typology_mi(a, L.TYPOLOGY_ORDER)
+        if tmi is not None:
+            tmi.to_excel(xw, sheet_name="Typology MI", index=False)
         pd.DataFrame({"About": ["MuleHunter-style score is SIMULATED. MuleHunter.AI has no public API.",
                                 "Synthetic data only. Leads, never verdicts."]}).to_excel(xw, sheet_name="About", index=False)
     st.download_button("Download the MI pack (Excel)", buf.getvalue(), "mulehunter_parallel_MI.xlsx")
 
-# ---------------------------------------------------------------- 5 how it works
+# ---------------------------------------------------------------- 5 typology MI
 if page == TABS[4]:
+    tmi = C.typology_mi(a, L.TYPOLOGY_ORDER)
+    if tmi is None:
+        st.info("Typology MI needs an answer key that names each account's role, as the 8 demo sheets have. "
+                "Real data has no answer key: in a bank, confirmed outcomes and analyst decisions take its place.")
+    else:
+        st.markdown("Planted mules caught by **Argus**, by the **MuleHunter-style score (simulated)** and by **both "
+                    "together**, pattern by pattern. This shows where each method is weak, not only that two catch more "
+                    "than one. False flags are flagged accounts of that pattern the answer key does not call mules "
+                    "(downstream one-off accounts, or ordinary accounts in the last row).")
+        planted = tmi[tmi["planted_mules"] > 0]
+        fig = go.Figure()
+        for col, name, colour in (("argus_catch_pct", "Argus", K.ARGUS_C), ("mh_catch_pct", M.SHORT, K.MH_C),
+                                  ("either_catch_pct", "Both together (either flags)", K.BOTH_C)):
+            fig.add_bar(x=planted["typology"], y=planted[col], name=name, marker_color=colour,
+                        text=planted[col].map(lambda v: f"{v:.0f}%"), textposition="outside")
+        K.style(fig, "Catch rate by typology", h=400, legend=True)
+        fig.update_layout(barmode="group", yaxis=dict(title="Planted mules caught (%)", range=[0, 115]))
+        st.plotly_chart(fig, width="stretch")
+        st.dataframe(tmi.rename(columns={"planted_mules": "planted mules", "argus_caught": "Argus caught",
+                                         "mh_caught": "MH-style caught", "either_caught": "either caught",
+                                         "argus_catch_pct": "Argus %", "mh_catch_pct": "MH-style %",
+                                         "either_catch_pct": "either %", "missed_by_argus": "missed by Argus",
+                                         "missed_by_mh": "missed by MH-style", "missed_by_both": "missed by both",
+                                         "other_accounts": "other accounts", "argus_false_flags": "Argus false flags",
+                                         "mh_false_flags": "MH-style false flags"}),
+                     hide_index=True, width="stretch")
+        st.markdown("**What it says**")
+        for line in C.typology_findings(tmi):
+            st.markdown(f"- {line}")
+        st.caption("Small counts: some patterns have only 1 to 5 planted mules, so one account moves the rate a lot. "
+                   "The demo sheets were built to show Argus's patterns. The MuleHunter-style score is simulated.")
+
+# ---------------------------------------------------------------- 6 how it works
+if page == TABS[5]:
     st.markdown(Path(__file__).with_name("docs").joinpath("HOW_IT_WORKS.md").read_text(encoding="utf-8"))
     st.markdown("**Simulated score weights** (edit `config/simulated_mh_weights.csv`)")
     st.dataframe(pd.read_csv(M.WEIGHTS_FILE), hide_index=True, width="stretch")

@@ -19,7 +19,7 @@ Argus is changed. The simulated score keeps away from complaint counts and fan-i
 for real reasons. That split is a choice for the simulation, not a claim about which signals MuleHunter uses.
 A fixed per-account "model noise", worked out from the account number, stands for a model trained on other data.
 
-### The four views
+### The five views
 
 1. **Side by side:** every account with both scores and both sets of reasons.
 2. **Agreement matrix:** both flag, only MuleHunter-style flags, only Argus flags, neither.
@@ -27,6 +27,10 @@ A fixed per-account "model noise", worked out from the account number, stands fo
    where the analyst's time goes, and their decisions show which method to trust for which pattern.
 4. **Monthly MI:** flags by each, overlap rate (both flag out of either flags), and, where an answer key exists,
    confirmed mules caught and missed by each, false flags by each, and the champion / challenger scorecard.
+5. **Typology MI:** the same catches, misses and false flags pattern by pattern (fan-in hub, rapid layering,
+   quick cash-out, fan-out split, dormant or new account burst, structuring, slow collector), with a catch-rate chart.
+   It shows where each method is weak, which is what a controls tester needs, not only that two catch more than one.
+   Needs an answer key, so it runs on the demo sheets only.
 
 ### What the 8 demo sheets show (default cut-offs)
 
@@ -36,6 +40,9 @@ A fixed per-account "model noise", worked out from the account number, stands fo
   and on accounts with many complaints but little movement.
 - The simulated score wins on **layering accounts in their first few complaints** (fast pass-through, network still
   thin), which Argus ranks below its cut-off.
+- By typology: the simulated score caught 2 of 5 quick cash-out mules and 0 of 1 slow collector; Argus caught 22 of 26
+  rapid layering accounts against the simulated score's 24. Its 7 false flags sit under fan-out split (2), structuring (2)
+  and ordinary accounts (3). Counts are small, so one account moves a rate a lot.
 
 ### Limits, said plainly
 

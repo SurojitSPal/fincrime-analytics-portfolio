@@ -3,7 +3,7 @@
     python run_all.py
 
 Writes to results/: accounts_scored.csv, agreement_matrix.csv, disagreement_queue.csv, monthly_mi.csv, champion_challenger.csv,
-per_sheet_summary.csv. The Excel pack, MuleHunter_parallel_pack.xlsx, goes to state/ instead, which git ignores:
+typology_mi.csv, per_sheet_summary.csv. The Excel pack, MuleHunter_parallel_pack.xlsx, goes to state/ instead, which git ignores:
 the repository's real-data check treats any new .xlsx as possible real data, so no workbook is committed.
 Same files in, same results out (no randomness).
 Synthetic data only. The MuleHunter-style score is simulated.
@@ -32,6 +32,7 @@ def run(mh_cut: float = C.MH_CUT) -> dict:
         "disagreement_queue": C.queue(a),
         "monthly_mi": C.monthly_mi(a),
         "champion_challenger": C.champion_challenger(a),
+        "typology_mi": C.typology_mi(a, L.TYPOLOGY_ORDER),
     }
     per = []
     for b, g in a.groupby("batch", sort=True):
@@ -61,4 +62,6 @@ if __name__ == "__main__":
     print(o["per_sheet_summary"].to_string(index=False))
     print()
     print(o["champion_challenger"].to_string(index=False))
+    print()
+    print(o["typology_mi"].to_string(index=False))
     print(f"\nSaved in {RESULTS} (Excel pack in {PACK_DIR}, not committed)")

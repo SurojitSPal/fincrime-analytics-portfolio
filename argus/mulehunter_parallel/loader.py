@@ -38,6 +38,32 @@ CONFIRMED_WORDS = ("hub", "mule", "splitter", "layering ring", "dormant account"
 NOT_CONFIRMED_WORDS = ("onward", "receiver", "ordinary")
 
 
+# Typology of each answer-key role, for the typology MI. Downstream one-off accounts take the typology of the
+# pattern they sit under; they are not confirmed mules, so they can only show up as false flags.
+TYPOLOGY_WORDS = [
+    ("fan-in hub", "Fan-in hub"), ("hub's onward", "Fan-in hub"),
+    ("cash-out mule", "Quick cash-out"),
+    ("layering ring", "Rapid layering"),
+    ("structuring mule", "Structuring"),
+    ("dormant account", "Dormant or new account burst"), ("new account", "Dormant or new account burst"),
+    ("burst account", "Dormant or new account burst"),
+    ("fan-out splitter", "Fan-out split"), ("splitter's receiver", "Fan-out split"),
+    ("slow collector", "Slow collector"),
+]
+TYPOLOGY_ORDER = ["Fan-in hub", "Rapid layering", "Quick cash-out", "Fan-out split", "Dormant or new account burst",
+                  "Structuring", "Slow collector", "Other labelled mule", "Ordinary (no typology)"]
+
+
+def typology(role: str) -> str:
+    r = str(role).lower()
+    for word, name in TYPOLOGY_WORDS:
+        if word in r:
+            return name
+    if "ordinary" in r or r in ("", "nan", "none"):
+        return "Ordinary (no typology)"
+    return "Other labelled mule" if any(w in r for w in CONFIRMED_WORDS) else "Ordinary (no typology)"
+
+
 @dataclass
 class Batch:
     name: str            # file name, shown on screen
@@ -165,8 +191,13 @@ def load(name: str, data: bytes, profile: tuple[str, bytes] | None = None,
     if key is not None:
         conf = confirmed_from_key(key)
         acc["confirmed_mule"] = acc["account_id"].astype(str).map(conf).fillna(False).astype(bool)
+        roles = pd.Series(key["role"].astype(str).values, index=key["account"].astype(str))
+        acc["role"] = acc["account_id"].astype(str).map(roles).fillna("ordinary")
+        acc["typology"] = acc["role"].map(typology)
     else:
         acc["confirmed_mule"] = pd.NA
+        acc["role"] = pd.NA
+        acc["typology"] = pd.NA
     return Batch(name=name, accounts=acc, notes=list(ds.notes), has_key=key is not None, has_profile=prof is not None)
 
 

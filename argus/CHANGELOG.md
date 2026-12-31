@@ -5,6 +5,14 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 31 Dec 2026
 
+### Typology MI in the MuleHunter parallel run pane
+
+- New "Typology MI" tab: planted mules caught and missed by Argus, by the simulated score and by both together,
+  pattern by pattern (fan-in hub, rapid layering, quick cash-out, fan-out split, dormant or new account burst,
+  structuring, slow collector), with false flags per pattern and a catch-rate chart. Also in the MI Excel pack.
+- On the 8 demo sheets: the simulated score is weak on quick cash-out (2 of 5) and the slow collector (0 of 1);
+  Argus is weaker on rapid layering (22 of 26, against 24 of 26). Small counts, synthetic data.
+
 ### MuleHunter parallel run pane (simulated score)
 
 - New add-on `argus/mulehunter_parallel` (http://127.0.0.1:8780), linked from the main dashboard by one row under the add-on buttons.

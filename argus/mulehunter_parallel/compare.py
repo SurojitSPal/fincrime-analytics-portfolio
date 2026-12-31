@@ -6,6 +6,9 @@ Plain words:
 - matrix():       the 2 x 2 agreement matrix: both flag, only MuleHunter-style flags, only Argus flags, neither.
 - queue():        the disagreement queue for analysts: every account only one side flags, with Argus's network
                   reasons and the MuleHunter-style drivers next to each other, and what to check first.
+- typology_mi():  pattern by pattern (needs an answer key): planted mules caught and missed by Argus, by the
+                  simulated score and by both together, and false flags on the downstream or ordinary accounts of
+                  that pattern. It shows where each method is weak, not just that two catch more than one.
 - monthly_mi():   month by month: accounts, flags by each, overlap rate, and, where an answer key exists,
                   confirmed mules caught and missed by each (the champion / challenger view).
 
@@ -145,3 +148,50 @@ def champion_challenger(a: pd.DataFrame) -> pd.DataFrame | None:
                     "false_flags": fp, "catch_rate_pct": round(100 * tp / c.sum(), 1) if c.sum() else None,
                     "precision_pct": round(100 * tp / f.sum(), 1) if f.sum() else None})
     return pd.DataFrame(out)
+
+
+def typology_mi(a: pd.DataFrame, order: list | None = None) -> pd.DataFrame | None:
+    """One row per typology. Needs the answer key's typology column; None without one.
+    Catch rates count planted (confirmed) mules only. False flags count flagged accounts of that typology that
+    the key does not confirm (downstream one-off accounts, or ordinary accounts in the last row)."""
+    if "typology" not in a or a["typology"].isna().any():
+        return None
+    rows = []
+    for t, g in a.groupby("typology", sort=False):
+        c = g["confirmed_mule"].astype(bool)
+        n = int(c.sum())
+        ar, mh = g["argus_flag"], g["mh_flag"]
+        either = ar | mh
+
+        def rate(f):
+            return round(100 * int((f & c).sum()) / n, 1) if n else None
+        rows.append({"typology": t, "planted_mules": n, "argus_caught": int((ar & c).sum()),
+                     "mh_caught": int((mh & c).sum()), "either_caught": int((either & c).sum()),
+                     "argus_catch_pct": rate(ar), "mh_catch_pct": rate(mh), "either_catch_pct": rate(either),
+                     "missed_by_argus": int((~ar & c).sum()), "missed_by_mh": int((~mh & c).sum()),
+                     "missed_by_both": int((~either & c).sum()),
+                     "other_accounts": int((~c).sum()), "argus_false_flags": int((ar & ~c).sum()),
+                     "mh_false_flags": int((mh & ~c).sum())})
+    t = pd.DataFrame(rows)
+    if order:
+        t["_o"] = t["typology"].map({k: i for i, k in enumerate(order)}).fillna(len(order))
+        t = t.sort_values("_o").drop(columns="_o")
+    return t.reset_index(drop=True)
+
+
+def typology_findings(t: pd.DataFrame) -> list[str]:
+    """Plain-words lines: where each side is weaker than the other (planted typologies only)."""
+    out = []
+    for _, r in t[t["planted_mules"] > 0].iterrows():
+        if r["argus_caught"] > r["mh_caught"]:
+            out.append(f"{r['typology']}: Argus caught {r['argus_caught']} of {r['planted_mules']}, the simulated score "
+                       f"{r['mh_caught']}. Weak spot for the behaviour score.")
+        elif r["mh_caught"] > r["argus_caught"]:
+            out.append(f"{r['typology']}: the simulated score caught {r['mh_caught']} of {r['planted_mules']}, Argus "
+                       f"{r['argus_caught']}. Weak spot for Argus.")
+        else:
+            out.append(f"{r['typology']}: both caught {r['argus_caught']} of {r['planted_mules']}.")
+    for _, r in t[t["mh_false_flags"] + t["argus_false_flags"] > 0].iterrows():
+        out.append(f"{r['typology']}: false flags, Argus {r['argus_false_flags']}, simulated score {r['mh_false_flags']} "
+                   f"(accounts the answer key does not call mules).")
+    return out
