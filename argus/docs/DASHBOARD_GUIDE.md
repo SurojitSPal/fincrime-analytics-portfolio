@@ -45,7 +45,7 @@ Account numbers are matched after removing spaces, dashes, apostrophes and leadi
 | deepest layer | highest layer recorded in the complaint | engine.prepare |
 | has onward | any row of the complaint has a Money transfer TO account or amount | engine.prepare |
 | probable hub | hub score ≥ 70 or 5+ complaints touch the account (sidebar can change both) | engine.apply_hub_rule |
-| hub score | 0.4 × fan-in + 0.4 × complaints + 0.2 × speed, each scaled 0 to 100 | engine.score_accounts |
+| hub score | 0.4 × fan-in + 0.4 × complaints + 0.2 × speed, each on a fixed 0 to 100 log scale (full points at 20 unique senders, 20 complaints and an instant pass-through; no speed points at 7 days or when not measured), so an account scores the same whatever else is in the file (method phase3_v4) | engine.score_accounts |
 | hub-linked | any transfer of the complaint is to or from a probable hub | engine.build_view |
 | action group | Action text mapped to Held, Moved on, Cashed out, Sent back, Other, No action (edit `reference/ncrp_action_groups.csv`) | panels.action_group |
 

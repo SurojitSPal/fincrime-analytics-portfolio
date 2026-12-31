@@ -13,7 +13,8 @@ GREEN = "#22C58B"
 BLUE = "#3B8CF6"
 VIOLET = "#A26BFA"
 ORANGE = "#F7863A"
-BAND = {"High": RED, "Medium": AMBER, "Low": GREEN}
+# the ARGUS dashboard's one risk colour set (red, amber, grey), so High/Medium/Low match Tier 1 to 3 there
+BAND = {"High": "#FF4D4D", "Medium": "#FFC83D", "Low": "#8C9AC0"}
 KPI_COLOURS = {"alerts": GREEN, "high": ORANGE, "str": BLUE, "txns": TEAL, "score": VIOLET}
 MAP_SCALE = [[0, "#173A46"], [0.2, "#145A5C"], [0.45, "#11897A"], [0.7, "#1FD1A5"], [0.86, "#F5A524"], [1, "#F0484F"]]
 FONT = "Inter, 'Segoe UI', Roboto, Arial, sans-serif"

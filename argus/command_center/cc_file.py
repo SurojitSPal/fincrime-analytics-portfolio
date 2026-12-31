@@ -186,9 +186,9 @@ def overview(ui, fd: dict, status: dict, source: str = "", query: str | None = N
     p = r2[1].panel("f_donut")
     p.html(V.head("Complaints by risk level"))
     c1, c2 = p.columns([1, 1], vertical_alignment="center")
-    c1.chart(C.donut(["High", "Medium", "Low"], [bc["High"], bc["Medium"], bc["Low"]], [T.RED, T.AMBER, T.GREEN],
+    c1.chart(C.donut(["High", "Medium", "Low"], [bc["High"], bc["Medium"], bc["Low"]], [T.BAND["High"], T.BAND["Medium"], T.BAND["Low"]],
                      f"{len(comp):,}", "Complaints", h=230), "f_donut")
-    c2.html(V.legend([("High", bc["High"], T.RED), ("Medium", bc["Medium"], T.AMBER), ("Low", bc["Low"], T.GREEN)]))
+    c2.html(V.legend([("High", bc["High"], T.BAND["High"]), ("Medium", bc["Medium"], T.BAND["Medium"]), ("Low", bc["Low"], T.BAND["Low"])]))
     p = r2[1].panel("f_aot")
     s = comp.dropna(subset=["ts"]).set_index("ts").resample(freq).size()
     p.html(V.head("Complaints over time") + f'<div class="th"><b>{len(comp):,}</b>{V.E(when)}</div>')
@@ -243,9 +243,9 @@ def overview(ui, fd: dict, status: dict, source: str = "", query: str | None = N
     ab = D.band_counts(sall)
     p.html(V.head("Account risk distribution", "user"))
     c1, c2 = p.columns([1, 1], vertical_alignment="center")
-    c1.chart(C.donut(["Hub", "Medium", "Low"], [ab["High"], ab["Medium"], ab["Low"]], [T.RED, T.AMBER, T.GREEN],
+    c1.chart(C.donut(["Hub", "Medium", "Low"], [ab["High"], ab["Medium"], ab["Low"]], [T.BAND["High"], T.BAND["Medium"], T.BAND["Low"]],
                      f"{len(sall):,}", "Accounts", h=240), "f_acc")
-    c2.html(V.legend([("Hub", ab["High"], T.RED), ("Medium", ab["Medium"], T.AMBER), ("Low", ab["Low"], T.GREEN)]))
+    c2.html(V.legend([("Hub", ab["High"], T.BAND["High"]), ("Medium", ab["Medium"], T.BAND["Medium"]), ("Low", ab["Low"], T.BAND["Low"])]))
 
     p = r5[1].panel("f_trend")
     tr = comp.dropna(subset=["ts"]).set_index("ts").resample(freq)["score"].mean().dropna()

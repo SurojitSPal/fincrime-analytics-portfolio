@@ -39,8 +39,8 @@ on the address is left alone, and the Hub says so.
 
 The move pack carries only this laptop's records: AEGIS sign-off trail, THEMIS reports, Review desk decisions, QC,
 STR drafts, desk states and Hub settings. Spreadsheets, the dashboard's upload copies (`excel_cache`) and any path
-that looks like real or raw data are never packed, and are refused on restore. Real NCRP exports are moved by hand,
-and only to a laptop the bank allows for them.
+that looks like real or raw data are never packed, and are refused on restore. ARGUS works on synthetic data only
+(see `docs/DATA-GOVERNANCE.md` at the repository root), so there is no real NCRP export to move.
 
 ## Linking into the dashboard
 

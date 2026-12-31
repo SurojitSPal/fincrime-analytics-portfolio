@@ -1,0 +1,112 @@
+# ARGUS changelog
+
+What was added or changed, newest first. Every part runs on synthetic or fictional data only. ARGUS output is an
+investigative lead, never a verdict. Each entry matches a commit on main, so the history can be checked.
+
+## 31 Dec 2026
+
+### Dashboard layout tidy, visual home and steady risk scores
+
+- New Home screen of 9 tiles with mini charts, a hub risk gauge and an India hotspot map, in three looks (Cards, Grid, Split).
+- One text size scale, one tab bar, the same 4 summary tiles and one red / amber / grey risk colour set on every page.
+- Risk scores now use a fixed scale instead of being stretched within each file, so an account in 2 or fewer complaints
+  stays under 40 in a file of any size (method phase3_v4). Weights and cut-offs are unchanged. Scores differ from
+  earlier screenshots and story cards.
+- Hub list back-test on synthetic data (docs/HUB_BACKTEST.md). Runbooks now describe synthetic data only.
+
+## Earlier changes (from the commit history)
+
+### 2026-12-29
+
+- Match hub map colour bar to the new Tier 3 wording
+- Add hub tiers screenshot showing the new Tier 3 label
+
+### 2026-12-28
+
+- Add scenario merge (200 to 58) and monthly Scenario MI pane
+- Correct README, data rules, roadmap and hub tier label
+- Add ARGUS Hub: one screen to start, open and stop every Argus part
+
+### 2026-12-27
+
+- README: add the 3-minute ARGUS demo video to Start here
+
+### 2026-12-26
+
+- LEA desk: act from the inbox table with one Action select per row (maker-checker, conflict checks, audit log)
+- Hub map: how-to-read guide, priority triage zone, log scale, top 10 by money, score breakdown, tiers
+- README: add Command Center, LEA requests desk and today's dashboard changes
+- Add ARGUS LEA requests desk: freeze, lien and unfreeze queue from fictional LEA mails, maker-checker, conflict checks
+- Dashboard: file load progress bar with stages and time remaining
+- Command Center: sharper India map, view locked to India
+- Command Center: larger, readable text and map in the dashboard tab
+- ARGUS Command Center update: tab inside the dashboard filled from the loaded file, guided tour, working search, layout fixes
+- Add ARGUS Command Center front page: main dashboard plus 8 theme screens, India state heatmap, add-on links (synthetic data)
+- ARGUS screening: NA reasons, Escalate to field, wider Lists filter, read-only tick note
+
+### 2026-12-24
+
+- TM alerts demo: match the ARGUS dashboard look (navy panels, gold titles, dark theme, chart template, tab-style choices)
+- TM alerts demo: threshold watch, live limit highlight, demo analyst login, analyst desk screens, Txn Time and Txn Channel
+- TM alerts demo: analyst-entered checks with no defaults, account-spread check, alert list in the familiar layout
+- TM alerts demo: 200-scenario alert engine, mock case manager, TM analytics dashboard and MIS report (fictional data)
+
+### 2026-12-22
+
+- ARGUS screening: Update lists now button, automatic refresh at ARGUS start-up when lists are over 24 hours old, keep the old lists if a download fails
+- ARGUS screening: public list snapshot (UN, OFAC, UAPA) and synthetic screening results
+- ARGUS screening: accept Treasury's OFAC file store (Sanctions List Service on Amazon, US-government region)
+- ARGUS screening: record only the host a list is served from (UN uses Azure file storage), never the link's access key
+- ARGUS: add Sanctions screening add-on (UN, OFAC, UAPA lists vs synthetic customers; code, SOP, tests)
+- ARGUS: add Power BI MI report add-on (synthetic data, star schema, 28 DAX measures, sidebar link)
+
+### 2026-12-21
+
+- README: add Start here block with the ARGUS article, screenshots and run guide
+
+### 2026-12-20
+
+- Tighten .gitignore for real-data paths
+
+### 2026-12-17
+
+- ARGUS dashboard: plain labels, shorter chart titles, one title style, even chart heights
+- AEGIS fixes: live Argus profile declares the STR drafter, scans skip secrets and local data, newer runs supersede unsigned proposals
+
+### 2026-12-16
+
+- AEGIS: say fraud risk reviewers instead of FRMC reviewers
+
+### 2026-12-15
+
+- Review desk: four-eyes QC sample of closed alerts (scoring sheet, pass rates by investigator and scenario, rework list)
+- README: target roles in India, East Asia and Europe
+- README: ARGUS as lead project with add-ons; remove TYPHON and NEMESIS
+- Review desk: tuning memo pack (one page of evidence per threshold change, AEGIS sign-off read only)
+- Review desk: alert disposition loop, below-the-line testing, STR drafter (AEGIS sign-off)
+- Argus: Scenario lab button in sidebar, launcher starts lab, tidy file settings
+- Scenario lab: synthetic typology testing, tuning, versions and AEGIS sign-off
+
+### 2026-12-13
+
+- Correct ARGUS README and overview to match Phases 1 to 11
+- Add THEMIS: agentic TM scenario tuning with ATLAS data-quality check
+- Add AEGIS: agentic AI governance for financial-crime models
+
+### 2026-12-12
+
+- Dashboard: serve on 127.0.0.1 only (not on the network)
+- Dashboard: add Download PDF beside each report download
+- Fix mixed-format date reading in dashboard
+- Dashboard: fix 4 layout glitches (layout only, no figure changes)
+- ARGUS Phase 11: add runbook
+- ARGUS Phase 11: NCRP layer linking, 115 questions, fit-to-screen dashboard
+
+### 2026-12-11
+
+- ARGUS Phase 8: work with the Phase 5 database roles
+- ARGUS Phases 8 to 10: AI risk score, dashboard restyle, NCRP loader note
+
+### 2026-12-10
+
+- FinCrime Analytics Portfolio: ARGUS Phases 1 to 7 and project documentation

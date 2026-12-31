@@ -43,6 +43,61 @@ def _base(fig, title=None, h=330, legend=False):
     return fig
 
 
+# ---- one type scale for every chart (Phase 12): title, axis titles, ticks/legends/labels, small notes, centre numbers
+FS = {"title": 14, "axis": 12, "tick": 11, "note": 11, "label": 11, "big": 15}
+
+
+def _fs(n):
+    """A chart font size on the screen-fit scale (kept readable on Compact, not oversized on Large)."""
+    return round(n * min(max(_SCALE[0], 0.9), 1.12), 1)
+
+
+def _snap(size, default):
+    """Map any font size a chart set by hand onto the scale: 15+ stays a centre number, 12 to 14 is a label, under 12 small."""
+    if size is None:
+        return _fs(default)
+    size = float(size)
+    return _fs(FS["big"] if size >= 15 else (FS["axis"] if size >= 12 else FS["note"]))
+
+
+def tidy(fig):
+    """Last step before any chart is drawn: same fonts, title place, legend corner and margins on every pane.
+    Content, data and colours are not touched."""
+    lay = fig.layout
+    fig.update_layout(font=dict(family=T.FONT, size=_fs(FS["tick"])), hoverlabel=dict(font_size=_fs(12)))
+    if lay.title and lay.title.text:
+        fig.update_layout(title=dict(x=0.01, xanchor="left", y=1, yref="container", yanchor="top", pad=dict(t=8, l=2),
+                                     font=dict(size=_fs(FS["title"]), color=T.GOLD_T)))
+        m = lay.margin
+        legend_on_top = bool(lay.showlegend) and (lay.legend.orientation != "v")
+        # title line, then (if any) the legend line under it, then the plot: they never overlap
+        fig.update_layout(margin=dict(t=max(m.t or 0, int(_fs(FS["title"]) * (4.2 if legend_on_top else 2.6)))))
+    if lay.legend and lay.legend.orientation != "v":   # horizontal legends: always the top-right corner
+        fig.update_layout(legend=dict(x=1, xanchor="right", y=1.0, yanchor="bottom", font=dict(size=_fs(FS["label"]))))
+    elif lay.legend:
+        fig.update_layout(legend=dict(font=dict(size=_fs(FS["label"]))))
+    fig.update_xaxes(tickfont_size=_fs(FS["tick"]), title_font_size=_fs(FS["axis"]), automargin=True)
+    fig.update_yaxes(tickfont_size=_fs(FS["tick"]), title_font_size=_fs(FS["axis"]), automargin=True)
+    for a in lay.annotations or ():
+        a.font.size = _snap(a.font.size, FS["note"])
+    if any(getattr(tr, "type", "") == "bar" and tr.orientation == "h" and tr.textposition == "outside" for tr in fig.data):
+        m = fig.layout.margin   # room on the right for the value written after the longest bar
+        fig.update_layout(margin=dict(r=max(m.r or 0, 44)))
+    for tr in fig.data:
+        tf = getattr(tr, "textfont", None)
+        if tf is not None and "textfont" in tr:
+            try:
+                tr.textfont.size = _snap(tf.size, FS["label"])
+            except (ValueError, TypeError):
+                pass
+        mk = getattr(tr, "marker", None)
+        cb = getattr(mk, "colorbar", None) if mk is not None else None
+        if cb is not None and (cb.title.text or cb.tickvals is not None):
+            cb.tickfont.size = _fs(FS["tick"])
+            cb.title.font.size = _fs(FS["axis"])
+    return fig
+
+
 def empty(msg="Not enough data in the file for this chart", h=330):
     fig = go.Figure()
     fig.add_annotation(text=msg, showarrow=False, font=dict(color=T.MUTED, size=13))
@@ -79,13 +134,13 @@ def _pct_of_max(s):
 
 
 def india_map(v, unit="lakh", metric="complaints", show_districts=True):
-    """Static map. Colour = intensity as % of the busiest state: under 40% green, 40-80% yellow, over 80% red."""
+    """Static map. Colour = intensity as % of the busiest state: under 40% grey, 40-80% amber, over 80% red."""
     st = v["states"].set_index("state")
     geo = {"type": "FeatureCollection", "features": [f for f in _geo()["features"] if f["properties"].get("kind") == "state"]}
     names = [f["properties"]["name"] for f in geo["features"]]
     pct = _pct_of_max(st[metric]).reindex(names)
     label = {"complaints": "complaints", "loss": "loss", "hub_linked": "hub-linked complaints"}[metric]
-    G, Y, R = T.GREEN, T.YELLOW, T.RED
+    G, Y, R = T.RISK_T3, T.RISK_T2, T.RISK_T1
     fig = go.Figure()
     fig.add_trace(go.Choropleth(geojson=geo, locations=names, z=[0] * len(names), featureidkey="properties.name",
                                 colorscale=[[0, "#2A3F82"], [1, "#2A3F82"]], showscale=False, marker_line_color="#C9D6FF",
@@ -159,23 +214,23 @@ def top_hubs(v, unit="lakh", n=10, show_ids=False):
 
 
 # ---------------------------------------------------------------- hub map & details (one hub-score colour scale)
-TIERS = (("Tier 1 · high priority", 75, 101, T.RED), ("Tier 2 · medium", 50, 75, T.YELLOW), ("Tier 3 · flagged, lower score", 0, 50, "#5BA8E8"))
-# the same stepped scale on the bubbles, the money bars and the tier chart: under 50 blue, 50 to 74 amber, 75 and over red
-SCORE_SCALE = [[0, "#5BA8E8"], [0.5, "#5BA8E8"], [0.5, T.YELLOW], [0.75, T.YELLOW], [0.75, T.RED], [1, T.RED]]
+TIERS = (("Tier 1 · high priority", 75, 101, T.RISK_T1), ("Tier 2 · medium", 50, 75, T.RISK_T2), ("Tier 3 · flagged, lower score", 0, 50, T.RISK_T3))
+# the one risk colour set on the bubbles, the money bars and the tier chart: under 50 grey, 50 to 74 amber, 75 and over red
+SCORE_SCALE = [[0, T.RISK_T3], [0.5, T.RISK_T3], [0.5, T.RISK_T2], [0.75, T.RISK_T2], [0.75, T.RISK_T1], [1, T.RISK_T1]]
 SIGNAL_PARTS = (("sig_complaints", "Complaint volume", "#E879F9", 40), ("sig_fan_in", "Unique senders", "#22D3EE", 40),
                 ("sig_velocity", "Pass-through speed", "#A3E635", 20))
 HL = "#FFFFFF"   # ring around the hub picked in the table or a chart
 
 
 def score_colour(s: float) -> str:
-    return next(c for _, lo, hi, c in TIERS if lo <= s < hi) if s < 101 else T.RED
+    return next(c for _, lo, hi, c in TIERS if lo <= s < hi) if s < 101 else T.RISK_T1
 
 
 def _hub_text(fig, h=360):
     _base(fig, None, h)
-    fig.update_layout(font=dict(size=14), hoverlabel=dict(font_size=14))
-    fig.update_xaxes(tickfont=dict(size=14), title_font=dict(size=14, color=T.TEXT), automargin=True)
-    fig.update_yaxes(tickfont=dict(size=14), title_font=dict(size=14, color=T.TEXT), automargin=True)
+    fig.update_layout(font=dict(size=FS["axis"]), hoverlabel=dict(font_size=12))
+    fig.update_xaxes(tickfont=dict(size=FS["axis"]), title_font=dict(size=FS["axis"], color=T.TEXT), automargin=True)
+    fig.update_yaxes(tickfont=dict(size=FS["axis"]), title_font=dict(size=FS["axis"], color=T.TEXT), automargin=True)
     return fig
 
 
@@ -444,7 +499,7 @@ def layers_chart(v):
                            customdata=np.c_[d["complaints"], d["accounts"]],
                            hovertemplate="%{x}<br>%{customdata[0]} complaints reach this layer (%{y:.0f}%)<br>%{customdata[1]} accounts<extra></extra>"))
     fig.update_yaxes(title="% of complaints reaching the layer", range=[0, 118], ticksuffix="%")
-    return _base(fig, "Share of complaints reaching each layer (green under 40%, yellow 40 to 80%, red over 80%)", 340)
+    return _base(fig, "Share of complaints reaching each layer (grey under 40%, amber 40 to 80%, red over 80%)", 340)
 
 
 # ---------------------------------------------------------------- hub profile page
@@ -502,7 +557,7 @@ def hub_gaps(p):
     edges = [0, 300, 1800, 7200, 21600, 86400, 259200, float("inf")]
     names = ["< 5 min", "5-30 min", "30 min-2 h", "2-6 h", "6-24 h", "1-3 days", "> 3 days"]
     cnt = pd.cut(g, bins=edges, labels=names, right=False).value_counts().reindex(names).fillna(0).astype(int)
-    fig = go.Figure(go.Bar(x=names, y=cnt.values, marker_color=[T.RED, T.RED, T.YELLOW, T.YELLOW, T.GREEN, T.GREEN, T.GREEN],
+    fig = go.Figure(go.Bar(x=names, y=cnt.values, marker_color=[T.RISK_T1, T.RISK_T1, T.RISK_T2, T.RISK_T2, T.RISK_T3, T.RISK_T3, T.RISK_T3],
                            text=cnt.values, textposition="outside", cliponaxis=False, textfont=dict(color=T.TEXT)))
     fig.update_xaxes(title="Time from credit to next debit (red = fastest)")
     fig.update_yaxes(title="Credits")

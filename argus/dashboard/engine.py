@@ -2,7 +2,7 @@
 
 No database and no Streamlit in this file, so every function can be tested on its own.
 Scoring uses the SAME formulas and weights as the governed Phase 3 scorer
-(argus/analysis/score_network.py, method phase3_v3), written with pandas so it needs
+(argus/analysis/score_network.py, method phase3_v4), written with pandas so it needs
 neither PostgreSQL nor NetworkX.
 
 HONEST LIMITS
@@ -28,12 +28,16 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 REF = HERE / "reference"
 
-# ---- Phase 3 (phase3_v3) scoring constants: change in ONE place only ---------------
+# ---- Phase 3 (phase3_v4) scoring constants: change in ONE place only ---------------
 FAN_IN_WEIGHT = 0.4
 COMPLAINT_WEIGHT = 0.4
 VELOCITY_WEIGHT = 0.2
 DEFAULT_SCORE_CUTOFF = 70
 DEFAULT_COMPLAINT_CUTOFF = 5
+# fixed scale per signal (phase3_v4): the same account scores the same whatever the file size
+FAN_IN_CAP = 20                 # unique senders for full fan-in points
+COMPLAINT_CAP = 20              # distinct complaints for full complaint points
+SPEED_CAP_SECONDS = 7 * 86400   # slower than 7 days (or not measured) = no speed points
 
 # ---------------------------------------------------------------------------------
 # Column mapping
@@ -636,12 +640,11 @@ def prepare(hops_df: pd.DataFrame, mapping: dict, complaints_df: pd.DataFrame | 
 
 
 # ---------------------------------------------------------------------------------
-# Scoring (phase3_v3 formulas)
+# Scoring (phase3_v4 formulas: fixed-scale signals)
 # ---------------------------------------------------------------------------------
-def _log1p_minmax(series: pd.Series, invert=False) -> pd.Series:
-    t = np.log1p(series.astype(float))
-    lo, hi = t.min(), t.max()
-    scaled = t * 0 if hi == lo else (t - lo) / (hi - lo) * 100
+def _log1p_fixed(series: pd.Series, cap: float, invert=False) -> pd.Series:
+    """0 to 100 on a fixed log scale, log1p(x) / log1p(cap) capped at 100, so it does not depend on the batch."""
+    scaled = (np.log1p(series.astype(float).clip(lower=0)) / np.log1p(cap)).clip(upper=1.0) * 100
     return (100 - scaled) if invert else scaled
 
 
@@ -677,12 +680,10 @@ def score_accounts(hops: pd.DataFrame, ncrp: bool = False, progress=None) -> pd.
         "account_id": acc, "fan_in_unique_count": fan_in_unique.values, "fan_in_total_hops": fan_in_total.values,
         "distinct_complaint_count": complaints.values, "min_drain_seconds": drain.values,
     })
-    fallback = df["min_drain_seconds"].max()
-    fallback = 0 if pd.isna(fallback) else fallback
-    filled = df["min_drain_seconds"].fillna(fallback)
-    df["sig_fan_in"] = FAN_IN_WEIGHT * _log1p_minmax(df["fan_in_unique_count"])
-    df["sig_complaints"] = COMPLAINT_WEIGHT * _log1p_minmax(df["distinct_complaint_count"])
-    df["sig_velocity"] = VELOCITY_WEIGHT * _log1p_minmax(filled, invert=True)
+    filled = df["min_drain_seconds"].fillna(SPEED_CAP_SECONDS)     # not measured = no speed points
+    df["sig_fan_in"] = FAN_IN_WEIGHT * _log1p_fixed(df["fan_in_unique_count"], FAN_IN_CAP)
+    df["sig_complaints"] = COMPLAINT_WEIGHT * _log1p_fixed(df["distinct_complaint_count"], COMPLAINT_CAP)
+    df["sig_velocity"] = VELOCITY_WEIGHT * _log1p_fixed(filled, SPEED_CAP_SECONDS, invert=True)
     df["mule_hub_score"] = df["sig_fan_in"] + df["sig_complaints"] + df["sig_velocity"]
     _tick(progress, "score", 1)
     return df

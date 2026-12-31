@@ -184,17 +184,16 @@ Things to try:
 - On **Response time**, change the target hours and watch "% within" change.
 - On **Mule watchlist**, raise "Complaints at least" and read the **Why** column. Use **Download this watchlist (CSV)**.
 
-## Step 8. Using a real NCRP dump
+## Step 8. Synthetic data only
 
-- Do this only where your bank's data policy allows NCRP data on this PC.
-- Keep real dump files **outside** the repo folder (for example `C:\Users\Administrator\Documents\NCRP_dumps`), so GitHub Desktop never sees them.
-- Load it the same way, with the full path in quotes:
+- This project runs on **synthetic NCRP-style dumps only** (made by the generator in step 5). It follows `docs/DATA-GOVERNANCE.md` at the repository root: no real customer, complaint, account or transaction data is ever loaded into, committed to or described in this repository.
+- To try another layout, make a new synthetic file with the same NCRP column headers and load it the same way, with the full path in quotes:
 
 ```
-python load_ncrp_dump.py "C:\Users\Administrator\Documents\NCRP_dumps\week_dump.xlsx"
+python load_ncrp_dump.py "..\data\synthetic_ncrp_dump_v2.xlsx"
 ```
 
-- If it says `These NCRP columns are missing from the file`, the header row differs from the list in `load_ncrp_dump.py`. Paste me the message (just the column names, never rows).
+- If it says `These NCRP columns are missing from the file`, the header row differs from the list in `load_ncrp_dump.py`. Paste me the message (just the column names).
 - After loading, look at the warnings on the page: unknown Action values and districts the map can't place are listed, never silently dropped.
 
 ## Step 9. Push
@@ -205,7 +204,7 @@ In GitHub Desktop tick only the nine Phase 7 files in the table above. Commit me
 ARGUS Phase 7: NCRP dump loader (pseudonymised), fraud types, money trail, response time, mule watchlist, branch hotspots (Claude-authored)
 ```
 
-Leave unticked: `argus\data\synthetic_ncrp_dump.xlsx` and `.csv` (anyone can regenerate them), any `.env`, the four modified seed CSVs, anything in `argus\reports\`, and any real dump.
+Leave unticked: `argus\data\synthetic_ncrp_dump.xlsx` and `.csv` (anyone can regenerate them), any `.env`, the four modified seed CSVs and anything in `argus\reports\`.
 
 ## If something goes wrong
 

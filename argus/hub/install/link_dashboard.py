@@ -31,7 +31,7 @@ STRIP_BLOCK = (
     "            c.link_button(\"🧭 ARGUS Hub ↗\", HUB.URL, width=\"stretch\",\n"
     "                          help=\"One screen to start, open and stop every Argus part. The dashboard sends it no data.\")\n"
     "        else:\n"
-    "            _start_button(c, \"🧭 Start ARGUS Hub\", \"hub_start\", \"Starts the ARGUS Hub in a minimised window.\", HUB.start,\n"
+    "            _start_button(c, \"🧭 ARGUS Hub\", \"hub_start\", \"Starts the ARGUS Hub in a minimised window.\", HUB.start,\n"
     "                          \"The ARGUS Hub did not start. Try argus\\\\hub\\\\ARGUS_Hub.bat.\", note)\n")
 ADDON_BEFORE = '    AddOn("themis",'
 ADDON_LINE = ('    AddOn("hub", "ARGUS Hub", "🧭", "argus/hub", "hub_app.py", 8760,\n'

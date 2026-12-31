@@ -227,7 +227,7 @@ def test_link_and_undo_dashboard(tmp_path):
     assert L.link(argus, bk).startswith("Linked")
     strip = (argus / "dashboard/addon_strip.py").read_text(encoding="utf-8")
     ast.parse(strip)
-    assert "import hub_link as HUB" in strip and '("ARGUS Hub", HUB.installed())' in strip and "Start ARGUS Hub" in strip
+    assert "import hub_link as HUB" in strip and '("ARGUS Hub", HUB.installed())' in strip and '"🧭 ARGUS Hub"' in strip
     ast.parse((argus / "command_center/addons.py").read_text(encoding="utf-8"))
     assert '"hub"' in (argus / "command_center/addons.py").read_text(encoding="utf-8")
     assert (argus / "dashboard/hub_link.py").exists()

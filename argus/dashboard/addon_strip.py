@@ -3,7 +3,7 @@
 One compact row of buttons, so the sidebar starts with "1 · Load your file" and the main area keeps its full width.
 It reuses each add-on's own module (screening_link, command_center_link, lab_link, powerbi_link, tm_alerts_link):
 the same running checks, the same start functions and the same button keys. An add-on that is running shows an
-Open button (or a drop-down with one link per tab); one that is not running shows its Start button.
+Open button (or a drop-down with one link per tab); one that is not running shows its start button (named without the word Start, so it fits).
 The dashboard sends no data to any add-on: each link only opens that add-on in a new browser tab.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ CSS = """<style>
 
 def _start_button(col, label: str, key: str, tip: str, starter, fail_msg: str, note) -> None:
     if col.button(label, key=key, width="stretch", help=tip):
-        with st.spinner(f"{label.replace('Start ', 'Starting ')}..."):
+        with st.spinner(f"Starting {label.split(' ', 1)[-1]}..."):
             ok = starter()
         if ok:
             st.rerun()
@@ -67,7 +67,7 @@ def render(target=st) -> None:
             pop.caption(f"Lists: {d}. They refresh when ARGUS starts if over 24 hours old." if d
                         else "Lists not downloaded yet: press Update lists now on the Lists tab.")
         else:
-            _start_button(c, "🛡️ Start Sanctions screening", "scr_start",
+            _start_button(c, "🛡️ Sanctions", "scr_start",
                           "Starts the screening app (public lists, synthetic customers) in a minimised window.",
                           SCR.start, "Sanctions screening did not start. Try argus\\screening\\ARGUS_Screening.bat.", note)
 
@@ -77,7 +77,7 @@ def render(target=st) -> None:
             c.link_button("🛰️ Command Center ↗", CC.URL, width="stretch",
                           help="Front page: KPI tiles, India heatmap and one screen per theme. Synthetic data. The dashboard sends it no data.")
         else:
-            _start_button(c, "🛰️ Start Command Center", "cc_start", "Starts the Command Center (synthetic data only) in a minimised window.",
+            _start_button(c, "🛰️ Command Center", "cc_start", "Starts the Command Center (synthetic data only) in a minimised window.",
                           CC.start, "The Command Center did not start. Try argus\\command_center\\ARGUS_Command_Center.bat.", note)
 
     if LAB.lab_installed():
@@ -86,7 +86,7 @@ def render(target=st) -> None:
             c.link_button("🧪 Scenario lab ↗", LAB.URL, width="stretch",
                           help="Test scenario rules on fictional data with a known answer key.")
         else:
-            _start_button(c, "🧪 Start Scenario lab", "lab_start", "Starts the Scenario lab server (synthetic data only) in a minimised window.",
+            _start_button(c, "🧪 Scenario lab", "lab_start", "Starts the Scenario lab server (synthetic data only) in a minimised window.",
                           LAB.start_lab, "The Scenario lab did not start. Try argus\\scenario_lab\\ARGUS_Scenario_Lab.bat.", note)
 
     if LAB.desk_installed():
@@ -97,12 +97,12 @@ def render(target=st) -> None:
                 pop.link_button(f"{label} ↗", f"{LAB.DESK_URL}/?tab={key}", width="stretch", help=tip)
             pop.caption("Each opens in a new tab, on fictional data.")
         else:
-            _start_button(c, "🔎 Start Review desk", "desk_start", "Starts the Review desk server (synthetic data only) in a minimised window.",
+            _start_button(c, "🔎 Review desk", "desk_start", "Starts the Review desk server (synthetic data only) in a minimised window.",
                           LAB.start_desk, "The Review desk did not start. Try argus\\scenario_lab\\ARGUS_Review_Desk.bat.", note)
 
     if PBI.installed():
         c = next(cols)
-        pop = c.popover("📊 Power BI MI report", width="stretch", help="The management report in Power BI Desktop (synthetic data only)")
+        pop = c.popover("📊 Power BI", width="stretch", help="The management report in Power BI Desktop (synthetic data only)")
         if pop.button("📊 Open in Power BI Desktop", key="pbi_open", width="stretch", type="primary",
                       help="Opens the management report in Power BI Desktop (synthetic data only)."):
             ok, msg = PBI.open_report()
@@ -120,7 +120,7 @@ def render(target=st) -> None:
             c.link_button("📈 TM alerts ↗", TM.URL, width="stretch",
                           help="Alert engine, mock case manager, TM analytics dashboard and MIS. Fictional bank. The dashboard sends it no data.")
         else:
-            _start_button(c, "📈 Start TM alerts", "tm_start", "Starts the TM alerts app (fictional data only) in a minimised window.",
+            _start_button(c, "📈 TM alerts", "tm_start", "Starts the TM alerts app (fictional data only) in a minimised window.",
                           TM.start, "TM alerts did not start. Try argus\\tm_alerts\\ARGUS_TM_Alerts.bat.", note)
 
     if LEA.installed():
@@ -130,7 +130,7 @@ def render(target=st) -> None:
                           help="Police and cyber cell mails into freeze, lien and unfreeze actions, maker-checker. "
                                "Fictional mails. The dashboard sends it no data.")
         else:
-            _start_button(c, "🚔 Start LEA desk", "lea_start", "Starts the LEA requests desk (fictional mails only) in a "
+            _start_button(c, "🚔 LEA desk", "lea_start", "Starts the LEA requests desk (fictional mails only) in a "
                           "minimised window.", LEA.start,
                           "The LEA requests desk did not start. Try argus\\lea_desk\\ARGUS_LEA_Desk.bat.", note)
 
@@ -140,5 +140,5 @@ def render(target=st) -> None:
             c.link_button("🧭 ARGUS Hub ↗", HUB.URL, width="stretch",
                           help="One screen to start, open and stop every Argus part. The dashboard sends it no data.")
         else:
-            _start_button(c, "🧭 Start ARGUS Hub", "hub_start", "Starts the ARGUS Hub in a minimised window.", HUB.start,
+            _start_button(c, "🧭 ARGUS Hub", "hub_start", "Starts the ARGUS Hub in a minimised window.", HUB.start,
                           "The ARGUS Hub did not start. Try argus\\hub\\ARGUS_Hub.bat.", note)

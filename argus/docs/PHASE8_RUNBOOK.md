@@ -255,7 +255,7 @@ It refuses if the approver is the person running it, or if the challenger does n
 
 **The rule for replacing a model** (setting `challenger_min_gain_pts`, 1): the challenger must meet your false-flag cap and precision mark, must not fail any pass mark the current model meets, and must catch at least 1 point more mules (or as many, with at least 1 point fewer false flags).
 
-**Read real-data catch rates with care.** Mules nobody has found yet count as "no sign so far", not as missed, so on real data the catch rate looks better than it is. The 2% random quality check of cleared accounts is what finds the missed ones; record those reviews too.
+**Read catch rates with care on any file without an answer key.** Mules nobody has found yet count as "no sign so far", not as missed, so without an answer key the catch rate looks better than it is. The 2% random quality check of cleared accounts is what finds the missed ones; record those reviews too.
 
 ## Every setting, in plain words (`app\config\ai_risk_settings.csv`)
 
@@ -286,17 +286,17 @@ PSI (population stability index) is the usual drift measure in model risk manage
 
 If you change a setting, train and score again: the run record keeps which settings each run used.
 
-## Using real NCRP data
+## Data used: synthetic only
 
-Steps 5-10 and the monthly routine work the same on real dumps. The real account profile file needs these columns (any others are dropped): Account Number, Account Open Date, Last Mobile Change Date, Last Email Change Date, Reactivated From Dormant Date, Device ID, Mobile Number, IP Address. Only Account Number and Account Open Date are required; a blank column just leaves that signal neutral. Cautions:
-1. Real data has no answer key, so step 4 (validate) is for fictional data only. On real data, the analyst outcomes, the 2% quality sample and the monthly comparison are how you measure the model over time.
-2. **Never push** `ml\models\`, `argus\reports\` or `ml\validation\` made from real data. They hold fingerprints and last 4 digits of real accounts.
-3. Never switch models by copying files by hand: use the monthly routine, so every switch has a comparison, a second approver and an audit entry.
-4. The real profile file holds customer contact data. It must stay inside the bank's systems and never be pushed or emailed.
+Everything in this runbook runs on the **fictional** NCRP dumps and the fictional account profile file made by `argus/generator/generate_ml_data.py`. It follows `docs/DATA-GOVERNANCE.md` at the repository root: no real customer, complaint, account or transaction data is loaded into, committed to or described in this repository. Notes:
+1. The account profile file has these columns (any others are dropped): Account Number, Account Open Date, Last Mobile Change Date, Last Email Change Date, Reactivated From Dormant Date, Device ID, Mobile Number, IP Address. Only Account Number and Account Open Date are required; a blank column just leaves that signal neutral. To test a new layout, make another fictional file with the generator.
+2. Step 4 (validate) needs the generator's answer key. On a fictional file made without one, use the analyst outcomes, the 2% quality sample and the monthly comparison to measure the model over time.
+3. Push only code, docs and the fictional seed files listed below. Model files, reports and validation output stay on the laptop (`ml\models\`, `argus\reports\`, `ml\validation\` are not pushed).
+4. Never switch models by copying files by hand: use the monthly routine, so every switch has a comparison, a second approver and an audit entry.
 
 ## Push (fictional data only)
 
-Push these: everything in the table "The new files" above. Do not push `argus\data\`, `ml\models\`, `argus\reports\`, `ml\validation\` made from real data, or `ingest\.env`.
+Push these: everything in the table "The new files" above. Do not push `argus\data\`, `ml\models\`, `argus\reports\`, `ml\validation\` or `ingest\.env`. Everything pushed is synthetic, as `docs/DATA-GOVERNANCE.md` requires.
 
 ## If something goes wrong
 
@@ -310,9 +310,9 @@ Push these: everything in the table "The new files" above. Do not push `argus\da
 
 ## Open questions (yours to decide)
 
-1. **A real account profile file.** Version 2 is ready for it. Can you get, for the accounts in the NCRP dump, the columns listed under "Using real NCRP data"? Even opening date and last mobile change alone would help.
+1. **A richer fictional account profile file.** Version 2 can use every column listed under "Data used: synthetic only". Should the generator add more varied opening dates and mobile changes, so those signals are tested harder?
 2. **Main audit log.** The account profile loader writes to the main `audit_log` through `governance/audit_chain.py`. The model runs keep their own hash chain (`verify_ai_chain.py`). Should they go into the main log too? That would need new event types in the Phase 5 rules.
-3. **Link rule threshold on real data.** The rule is on at 2 confirmed mules. Once real data runs, check in the analyst outcomes how many link-rule accounts go for deeper investigation; if few do, raise the setting to 3.
+3. **Link rule threshold.** The rule is on at 2 confirmed mules. The fictional data was built with mule groups sharing devices, so the next test is a fictional run with weaker device sharing; if few link-rule accounts then go for deeper investigation, raise the setting to 3.
 
 ## Questions to be able to answer unaided
 

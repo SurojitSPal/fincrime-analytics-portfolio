@@ -207,12 +207,12 @@ def channel_donut(v, unit):
                            marker=dict(colors=cols[:len(c)], line=dict(color=T.PANEL, width=2)),
                            texttemplate="%{percent:.0%}", textposition="inside", textfont=dict(color="#0B1530", size=11),
                            customdata=c["hops"], hovertemplate="%{label}<br>%{value:,.2f} " + C.UNITS[unit][1] +
-                           "<br>%{customdata} transfers<extra></extra>", domain=dict(x=[0, 0.56], y=[0, 1])))
-    fig.add_annotation(x=0.28, y=0.5, xref="paper", yref="paper", xanchor="center", yanchor="middle", showarrow=False,
+                           "<br>%{customdata} transfers<extra></extra>", domain=dict(x=[0, 1], y=[0.42, 1])))
+    fig.add_annotation(x=0.5, y=0.71, xref="paper", yref="paper", xanchor="center", yanchor="middle", showarrow=False,
                        text=f"<b>{C.money(c['amount'].sum(), unit, 0)}</b><br><span style='font-size:11px;color:{T.MUTED}'>moved</span>",
                        font=dict(size=13, color=T.TEXT))
-    fig = _panel(fig, f"Money moved by channel ({C.UNITS[unit][1]})", PANEL_H, legend=True)
-    fig.update_layout(legend=dict(orientation="v", x=0.6, y=0.5, xanchor="left", yanchor="middle", font=dict(color=T.TEXT, size=11)))
+    fig = _panel(fig, f"Money by channel ({C.UNITS[unit][1]})", PANEL_H, legend=True)
+    fig.update_layout(legend=dict(orientation="v", x=0.02, y=0.38, xanchor="left", yanchor="top", font=dict(color=T.TEXT, size=11)))
     return fig
 
 
@@ -240,7 +240,7 @@ def top_hub_bars(v, unit, show_ids, n=10):
         return C.empty("No hub received money from these complaints")
     div = C.UNITS[unit][0]
     lab = h["account_id"] if show_ids else h["hub_label"]
-    fig = go.Figure(go.Bar(y=lab, x=h["received"] / div, orientation="h", marker=dict(color="#F08080"),
+    fig = go.Figure(go.Bar(y=lab, x=h["received"] / div, orientation="h", marker=dict(color=[C.score_colour(x) for x in h["mule_hub_score"]]),   # the risk colour set
                            text=[f"{x / div:,.1f}" for x in h["received"]], textposition="outside", cliponaxis=False,
                            textfont=dict(color=T.TEXT, size=11), customdata=np.c_[h["complaints"], h["mule_hub_score"], h["hub_label"]],
                            hovertemplate="%{y}<br>Received %{x:,.2f}<br>Complaints %{customdata[0]}<br>Score %{customdata[1]:.1f}"
@@ -296,12 +296,12 @@ def action_donut(v):
                            marker=dict(colors=[cols[x] for x in g.index], line=dict(color=T.PANEL, width=2)),
                            texttemplate="%{percent:.0%}", textposition="inside", textfont=dict(color="#0B1530", size=11),
                            hovertemplate="%{label}<br>%{value:,} records (%{percent})<extra></extra>",
-                           domain=dict(x=[0, 0.58], y=[0, 1])))
-    fig.add_annotation(x=0.29, y=0.5, xref="paper", yref="paper", showarrow=False, xanchor="center", yanchor="middle",
+                           domain=dict(x=[0, 1], y=[0.42, 1])))
+    fig.add_annotation(x=0.5, y=0.71, xref="paper", yref="paper", showarrow=False, xanchor="center", yanchor="middle",
                        text=f"<b>{int(g.sum()):,}</b><br><span style='font-size:11px;color:{T.MUTED}'>records</span>",
                        font=dict(size=15, color=T.TEXT))
     fig = _panel(fig, "What happened to the money (records)", PANEL_H, legend=True)
-    fig.update_layout(legend=dict(orientation="v", x=0.62, y=0.5, xanchor="left", yanchor="middle", font=dict(color=T.TEXT, size=11)))
+    fig.update_layout(legend=dict(orientation="v", x=0.02, y=0.38, xanchor="left", yanchor="top", font=dict(color=T.TEXT, size=11)))
     return fig
 
 
@@ -418,3 +418,20 @@ def style_subcat(t, unit, ncrp=True):
         return out
     return show.style.apply(f, axis=1).format({"Complaints": "{:,.0f}", "Records": "{:,.0f}", mcol: "{:,.2f}",
                                                 "Hub-linked": "{:,.0f}", "Hub-linked %": "{:.0f}%", "Avg deepest layer": "{:.1f}"}, na_rep="")
+
+
+# ------------------------------------------------------------------ summary strip (Phase 12): the same 4 tiles on every page
+def summary_strip_html(kp, unit, ncrp=False):
+    """The 4 headline tiles shown under the tile bar on every page, same size and place.
+    The two numbers the old 6-cell band also showed (loss reaching hubs, receiving accounts) sit in the small lines."""
+    num, lab = C.UNITS[unit][0], C.UNITS[unit][1].split()[1]
+    items = [
+        ("Complaints in view", f"{kp['complaints'][0]:,}", kp["complaints"][1], T.CYAN),
+        ("Disputed amount" if ncrp else "Reported loss", f'₹{kp["loss"][0] / num:,.1f}<span class="kb-u">{lab}</span>', kp["loss"][1], T.GOLD),
+        ("Probable hubs in view", f"{kp['hubs'][0]:,}", f"{kp['hubs'][1]} · {kp['receivers'][0]:,} receiving accounts", T.RISK_T1),
+        ("Hub-linked complaints", f"{kp['linked'][0]:,}",
+         f"{kp['linked'][1]} · {kp['linked_loss'][0]:.1f}% of the {'amount' if ncrp else 'loss'} reaches hubs", T.VIOLET),
+    ]
+    cells = "".join(f'<div class="ss-i" style="--c:{c}"><div class="ss-l" title="{l}">{l}</div><div class="ss-v">{val}</div>'
+                    f'<div class="ss-s" title="{s}">{s}</div></div>' for l, val, s, c in items)
+    return f'<div class="ss">{cells}</div>'

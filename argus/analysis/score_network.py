@@ -33,13 +33,21 @@ COMPLAINT_WEIGHT = 0.4
 VELOCITY_WEIGHT = 0.2
 HUB_SCORE_THRESHOLD = 70
 HUB_COMPLAINT_THRESHOLD = 5
+# phase3_v4 (2026-12-30): each signal is scored on a FIXED scale, not stretched across the batch.
+# The old min-max scaling gave the busiest account in any file 100 points, so in a small file an
+# account with 2 complaints could score 80. Now a value at or above its cap earns the full points,
+# and the same account gets the same score whatever else is in the file.
+FAN_IN_CAP = 20               # unique senders for full fan-in points
+COMPLAINT_CAP = 20            # distinct complaints for full complaint points
+SPEED_CAP_SECONDS = 7 * 86400 # a pass-through slower than 7 days earns no speed points
 
 # phase3_v3 = Phase 5 change set, shipped as ONE version bump (not two):
 #   (a) only APPROVED batches enter a run (maker-checker now gates scoring);
 #   (b) "fastest drain" pairs a credit with a debit of the SAME complaint
 #       (the old method paired it with any later debit of the account, in any
 #       complaint, so on hourly timestamps a busy hub got a coincidental 0 seconds).
-METHOD_VERSION = "phase3_v3"
+# phase3_v4 = fixed-scale signals (see FAN_IN_CAP above); weights, cut-offs and drain rule unchanged.
+METHOD_VERSION = "phase3_v4"
 DRAIN_SCOPE = "same_complaint"
 
 
@@ -207,24 +215,19 @@ def compute_scores(account_ids, fan_in_unique_count, distinct_complaint_count, m
         "min_drain_seconds": [min_drain_seconds[a] for a in account_ids],
     })
 
-    fallback = df["min_drain_seconds"].max()
-    if pd.isna(fallback):
-        fallback = 0
-    df["min_drain_seconds_filled"] = df["min_drain_seconds"].fillna(fallback)
+    # no measured pass-through = no speed evidence = 0 speed points (fixed scale, not the batch's slowest)
+    df["min_drain_seconds_filled"] = df["min_drain_seconds"].fillna(SPEED_CAP_SECONDS)
 
-    def log1p_minmax(series, invert=False):
-        transformed = series.apply(lambda x: math.log1p(x))
-        lo, hi = transformed.min(), transformed.max()
-        if hi == lo:
-            scaled = transformed * 0  # every account identical on this signal — no information to score
-        else:
-            scaled = (transformed - lo) / (hi - lo) * 100
+    def log1p_fixed(series, cap, invert=False):
+        """0 to 100 on a fixed log scale: log1p(x) / log1p(cap), capped at 100. Does not depend on the batch."""
+        top = math.log1p(cap)
+        scaled = series.apply(lambda x: min(math.log1p(max(float(x), 0.0)) / top, 1.0) * 100)
         return (100 - scaled) if invert else scaled
 
-    df["fan_in_percentile"] = log1p_minmax(df["fan_in_unique_count"])
-    df["distinct_complaint_percentile"] = log1p_minmax(df["distinct_complaint_count"])
+    df["fan_in_percentile"] = log1p_fixed(df["fan_in_unique_count"], FAN_IN_CAP)
+    df["distinct_complaint_percentile"] = log1p_fixed(df["distinct_complaint_count"], COMPLAINT_CAP)
     # velocity: SMALL min_drain_seconds = fast drain = should score HIGH, so invert
-    df["velocity_percentile"] = log1p_minmax(df["min_drain_seconds_filled"], invert=True)
+    df["velocity_percentile"] = log1p_fixed(df["min_drain_seconds_filled"], SPEED_CAP_SECONDS, invert=True)
 
     df["mule_hub_score"] = (
         FAN_IN_WEIGHT * df["fan_in_percentile"]
@@ -344,6 +347,9 @@ def run_parameters(batch_ids):
         "fan_in_weight": FAN_IN_WEIGHT,
         "complaint_weight": COMPLAINT_WEIGHT,
         "velocity_weight": VELOCITY_WEIGHT,
+        "fan_in_cap": FAN_IN_CAP,
+        "complaint_cap": COMPLAINT_CAP,
+        "speed_cap_seconds": SPEED_CAP_SECONDS,
         "hub_score_threshold": HUB_SCORE_THRESHOLD,
         "hub_complaint_threshold": HUB_COMPLAINT_THRESHOLD,
         "min_complaints_for_device_link": MIN_COMPLAINTS_FOR_DEVICE_LINK,

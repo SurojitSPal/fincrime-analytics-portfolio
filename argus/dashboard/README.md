@@ -35,4 +35,4 @@ Under the Review desk links the sidebar has **📊 Open Power BI MI report**. On
 
 Install with `pip install -r requirements.txt`.
 
-The scoring uses the same signals and weights as `analysis/score_network.py` (phase3_v3). A test compares the two on the synthetic seed data.
+The scoring uses the same signals, weights and fixed scales as `analysis/score_network.py` (phase3_v4: each signal on a fixed scale, so a score does not depend on the size of the file). A test compares the two on the synthetic seed data.

@@ -248,3 +248,55 @@ def test_hub_profile_reconciles_and_masks():
     assert p["ledger"]["Complaint"].str.startswith("Cmp").all()
     real = engine.hub_profile(ds, s, alias, hid, show_ids=True)
     assert real["display"] == hid
+
+
+# ---- phase3_v4: fixed-scale scores (30 Dec 2026) -------------------------------------------
+def _hops(rows):
+    """Tiny synthetic transfer list in the engine's cleaned shape: (complaint, from, to, timestamp)."""
+    df = pd.DataFrame(rows, columns=["complaint_id", "from_id", "to_id", "ts"])
+    df["ts"] = pd.to_datetime(df["ts"])
+    return df
+
+
+def test_an_account_scores_the_same_whatever_else_is_in_the_batch():
+    ds, _ = _seed_dataset()
+    full = engine.score_accounts(ds.hops, ds.ncrp).set_index("account_id")
+    hub = full["distinct_complaint_count"].idxmax()
+    own = ds.hops[ds.hops["complaint_id"].isin(ds.hops.loc[ds.hops["to_id"] == hub, "complaint_id"])]
+    alone = engine.score_accounts(own, ds.ncrp).set_index("account_id")
+    assert len(alone) < len(full) / 3                               # a much smaller batch
+    assert alone.loc[hub, "mule_hub_score"] == pytest.approx(full.loc[hub, "mule_hub_score"])
+
+
+def test_a_two_complaint_account_cannot_score_high_in_a_small_batch():
+    # two victims pay the same account, which passes the money on within a minute: the busiest account in this file
+    h = _hops([("C1", None, "M1", "2026-01-01 10:00:00"), ("C1", "M1", "X1", "2026-01-01 10:01:00"),
+               ("C2", None, "M1", "2026-01-02 11:00:00"), ("C2", "M1", "X2", "2026-01-02 11:00:30")])
+    s = engine.score_accounts(h, ncrp=True).set_index("account_id")
+    assert s.loc["M1", "mule_hub_score"] < 50                       # min-max scaling used to give it about 80
+    assert s["mule_hub_score"].max() == s.loc["M1", "mule_hub_score"]
+
+
+def test_full_points_only_at_the_caps():
+    rows = []
+    for i in range(engine.COMPLAINT_CAP):
+        rows += [(f"C{i}", None, "HUBX", f"2026-01-01 10:{i:02d}:00"), (f"C{i}", "HUBX", f"OUT{i}", f"2026-01-01 10:{i:02d}:00")]
+    s = engine.score_accounts(_hops(rows), ncrp=True).set_index("account_id")
+    assert s.loc["HUBX", "sig_fan_in"] == pytest.approx(40) and s.loc["HUBX", "sig_complaints"] == pytest.approx(40)
+    assert s.loc["HUBX", "sig_velocity"] == pytest.approx(20)       # 0 seconds = instant pass-through
+    assert s["mule_hub_score"].between(0, 100).all()
+    # no measured pass-through earns no speed points
+    assert s.loc["OUT0", "sig_velocity"] == pytest.approx(0)
+
+
+def test_hub_backtest_report_runs_on_the_synthetic_seed(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("backtest_hub_list", ARGUS / "analysis" / "backtest_hub_list.py")
+    bt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bt)
+    res = bt.run(SEED)
+    assert res["tp"] + res["fn"] == res["planted"] and res["tp"] + res["fp"] == res["flagged"]
+    assert res["tp"] >= 0.8 * res["planted"]                         # the rule finds most planted hubs
+    assert all(m < 50 for *_, m in res["slices"])                    # 2-complaint accounts stay low in every slice
+    md = bt.write(res, tmp_path / "HUB_BACKTEST.md")
+    assert "Synthetic data only" in md and "False positives" in md

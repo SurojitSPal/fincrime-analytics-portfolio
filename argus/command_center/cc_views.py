@@ -195,9 +195,9 @@ def overview(ui, ctx: Ctx):
     p = r2[1].panel("donut")
     p.html(head("Alerts by risk level", None, link(ctx, "tm", "View all")))
     c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
-    c1.chart(C.donut(["High", "Medium", "Low"], [bc["High"], bc["Medium"], bc["Low"]], [T.RED, T.AMBER, T.GREEN],
+    c1.chart(C.donut(["High", "Medium", "Low"], [bc["High"], bc["Medium"], bc["Low"]], [T.BAND["High"], T.BAND["Medium"], T.BAND["Low"]],
                      f"{sum(bc.values()):,}", "Total", h=140), "donut")
-    c2.html(legend([("High", bc["High"], T.RED), ("Medium", bc["Medium"], T.AMBER), ("Low", bc["Low"], T.GREEN)]))
+    c2.html(legend([("High", bc["High"], T.BAND["High"]), ("Medium", bc["Medium"], T.BAND["Medium"]), ("Low", bc["Low"], T.BAND["Low"])]))
     p = r2[1].panel("aot")
     s = D.alerts_over_time(cur, ctx.days)
     kk = D.kpis(w, ctx.days, ctx.bands)[0]
@@ -255,7 +255,7 @@ def overview(ui, ctx: Ctx):
     cb = D.band_counts(w.customers)
     p.html(head("Customer risk distribution", "user", link(ctx, "dashboard", "View all")))
     c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
-    c1.chart(C.donut(["High", "Medium", "Low"], [cb["High"], cb["Medium"], cb["Low"]], [T.RED, T.AMBER, T.GREEN],
+    c1.chart(C.donut(["High", "Medium", "Low"], [cb["High"], cb["Medium"], cb["Low"]], [T.BAND["High"], T.BAND["Medium"], T.BAND["Low"]],
                      f"{len(w.customers):,}", "Customers", h=150), "cust")
     c2.html(legend([("High", cb["High"], T.RED), ("Medium", cb["Medium"], T.AMBER), ("Low", cb["Low"], T.GREEN)]))
 
@@ -338,7 +338,7 @@ def tm_screen(ui, ctx: Ctx):
     b = d["bands"]
     p.html(head("Alerts by risk level"))
     c1, c2 = p.columns([1, 1.1], vertical_alignment="center")
-    c1.chart(C.donut(["High", "Medium", "Low"], [b["High"], b["Medium"], b["Low"]], [T.RED, T.AMBER, T.GREEN],
+    c1.chart(C.donut(["High", "Medium", "Low"], [b["High"], b["Medium"], b["Low"]], [T.BAND["High"], T.BAND["Medium"], T.BAND["Low"]],
                      f"{b['High'] / max(sum(b.values()), 1) * 100:.0f}%", "High risk", h=160), "tm_band")
     c2.html(legend([("High", b["High"], T.RED), ("Medium", b["Medium"], T.AMBER), ("Low", b["Low"], T.GREEN)]))
     p = r[2].panel("tm_tat")

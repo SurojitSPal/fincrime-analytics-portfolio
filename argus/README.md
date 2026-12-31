@@ -39,7 +39,7 @@ All features below run on synthetic data in this repository.
 |---|---|
 | 1 | PostgreSQL schema for complaints, accounts and hop-by-hop money trails. Synthetic generator with five mule typologies: fan-in hub, rapid pass-through, dormant reactivation, structuring and device/IP reuse. Seed dataset of 800 made-up complaints. |
 | 2 | Repeatable batch ingestion that appends rather than replaces, with a data-quality score per batch and a hash-chained audit log. |
-| 3 | Network scoring with NetworkX: fan-in, distinct complaints and pass-through speed combined into a mule-hub score; device/IP clusters. |
+| 3 | Network scoring with NetworkX: fan-in, distinct complaints and pass-through speed combined into a mule-hub score, each signal on a fixed scale so a score does not depend on the size of the file; device/IP clusters. |
 | 4 | Streamlit command centre: ranked hubs, account drill-down, what-if threshold sliders, Benford's Law first-digit check, and "Ask ARGUS", a question box limited to approved questions (no free-text SQL is ever run). |
 | 5 | Governance: maker-checker batch approval with a data-quality gate, separate database roles, tamper-evident audit chain, run parameters stored with every run, and an investigator lead pack (HTML) whose hash is written to the audit log. |
 | 6 | District view: victim-side district map with small-cell suppression and reconciliation checks, schematic flow-of-funds arrows, and a standalone click-and-upload dashboard (Excel or CSV in, charts out, nothing stored). |
@@ -152,11 +152,12 @@ What I can explain unaided: why each signal and weight was chosen, why scores ar
 
 ## Roadmap
 
-1. Back-test the hub list against labelled synthetic cases and report false positives.
-2. Network growth over time, once more than one batch is loaded.
-3. Check the AI risk score and its link rule on real data inside an approved environment before relying on its catch rates.
+1. Network growth over time, once more than one batch is loaded.
+2. Check the AI risk score and its link rule on real data inside an approved environment before relying on its catch rates.
 
-Done since this roadmap was first written: the [3-minute demo video](https://youtu.be/HYs_BQLfdA4) on synthetic data.
+Done since this roadmap was first written: the [3-minute demo video](https://youtu.be/HYs_BQLfdA4) on synthetic data, and the
+[hub list back-test](docs/HUB_BACKTEST.md) against the generator's planted hubs, with false positives and misses listed
+(synthetic data only; `analysis/backtest_hub_list.py` makes it again).
 
 ---
 
