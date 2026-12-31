@@ -5,6 +5,19 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 31 Dec 2026
 
+### MuleHunter parallel run pane (simulated score)
+
+- New add-on `argus/mulehunter_parallel` (http://127.0.0.1:8780), linked from the main dashboard by one row under the add-on buttons.
+- Argus's own hub score side by side with a **MuleHunter-style score (simulated)**. MuleHunter.AI (RBI Innovation
+  Hub) runs inside each bank and has no public API, so this is a simulated parallel run, not an integration: it
+  shows the design a bank would use, with a simulated score in MuleHunter's place.
+- Views: side by side, 2 x 2 agreement matrix, disagreement queue for analysts (Argus network reasons beside the
+  simulated drivers, what to check first), monthly MI with a champion / challenger scorecard.
+- Same look as the Argus dashboard: it uses the dashboard's own theme file and Streamlit theme (navy background, panels,
+  gold titles, KPI band, page tabs, chart colours), so the two always match.
+- Argus's scoring is not changed: the pane calls the dashboard engine read-only, and a test checks the scores match.
+- Run on the 8 synthetic demo sheets: 45 planted mules; Argus caught 41, the simulated score 39, both together 44.
+
 ### One sidebar box for file and column settings
 
 - File settings, column matching and complaint sheet matching are now one sidebar box, closed unless a required column

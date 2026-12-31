@@ -1,0 +1,7 @@
+month,accounts,argus_flags,mh_flags,both,only_mh,only_argus,overlap_rate_pct,confirmed_mules,argus_caught,mh_caught,missed_by_argus,missed_by_mh,missed_by_both,argus_false_flags,mh_false_flags
+2026-07,135,7,6,4,2,3,44.4,7,7,4,0,3,0,0,2
+2026-08,124,6,9,6,3,0,66.7,6,6,6,0,0,0,0,3
+2026-09,235,10,12,8,4,2,57.1,12,10,10,2,2,0,0,2
+2026-10,103,0,0,0,0,0,,0,0,0,0,0,0,0,0
+2026-11,74,18,19,18,1,0,94.7,20,18,19,2,1,1,0,0
+No date,1,0,0,0,0,0,,0,0,0,0,0,0,0,0

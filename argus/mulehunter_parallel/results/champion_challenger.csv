@@ -1,0 +1,5 @@
+view,flags,confirmed_caught,confirmed_missed,false_flags,catch_rate_pct,precision_pct
+Argus (champion),41,41,4,0,91.1,100.0
+"MuleHunter-style, simulated (challenger)",46,39,6,7,86.7,84.8
+Parallel run: either flags,51,44,1,7,97.8,86.3
+Both must agree,36,36,9,0,80.0,100.0

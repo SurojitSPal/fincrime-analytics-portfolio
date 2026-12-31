@@ -1,0 +1,5 @@
+state/
+__pycache__/
+.pytest_cache/
+# no workbooks in git: the real-data check treats any new .xlsx under argus/ as possible real data
+*.xlsx
