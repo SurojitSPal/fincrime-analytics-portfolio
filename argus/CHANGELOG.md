@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 31 Dec 2026
 
+### One sidebar box for file and column settings
+
+- File settings, column matching and complaint sheet matching are now one sidebar box, closed unless a required column
+  is missing.
+
 ### Dashboard layout tidy, visual home and steady risk scores
 
 - New Home screen of 9 tiles with mini charts, a hub risk gauge and an India hotspot map, in three looks (Cards, Grid, Split).

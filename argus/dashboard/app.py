@@ -129,8 +129,12 @@ if up is not None:
         st.error(f"Could not read this file: {e}")
         st.stop()
     names = list(tables)
-    # Sheets and header row are auto-detected; the controls stay tucked away unless someone needs to correct them.
-    with sb.expander("File settings (only if something looks wrong)", expanded=False):
+    # Sheets, header row and columns are auto-detected; one box holds every correction, closed unless a required column is missing.
+    auto_raw = tables[auto_h]
+    auto_cols = E.with_header(auto_raw, E.detect_header_row(auto_raw)).columns
+    with sb.expander("File and column settings (only if something looks wrong)",
+                     expanded=bool(E.missing_required(E.guess_mapping(auto_cols)))):
+        st.markdown("**Sheet and header row**")
         if len(names) > 1:
             hs = st.selectbox("Sheet with the transfers", names, index=names.index(auto_h))
             cs_opts = ["(none)"] + [n for n in names if n != hs]
@@ -141,22 +145,24 @@ if up is not None:
             st.caption(f"One sheet in this file: {hs}")
         raw = tables[hs]
         hr = st.number_input("Header row", 1, max(1, min(30, len(raw))), E.detect_header_row(raw) + 1, key=f"hr_{up.name}_{hs}") - 1
-    hops_raw = E.with_header(raw, hr)
-    LP.set_rows(len(hops_raw))
-    LP.mark("match")
-    guess = E.guess_mapping(hops_raw.columns)
-    opts = ["(not in file)"] + list(hops_raw.columns)
-    with sb.expander("Column matching (auto-guessed, change if wrong)", expanded=bool(E.missing_required(guess))):
+        hops_raw = E.with_header(raw, hr)
+        LP.set_rows(len(hops_raw))
+        LP.mark("match")
+        guess = E.guess_mapping(hops_raw.columns)
+        opts = ["(not in file)"] + list(hops_raw.columns)
+        st.divider()
+        st.markdown("**Column matching** (auto-guessed)")
         for f in E.HOP_FIELDS:
             label = E.FIELDS[f][0] + (" *" if E.FIELDS[f][1] else "")
             pick = st.selectbox(label, opts, index=opts.index(guess[f]) if guess[f] in opts else 0, key=f"m_{up.name}_{hs}_{f}")
             mapping[f] = None if pick == "(not in file)" else pick
-    if cs != "(none)":
-        craw = tables[cs]
-        comp_raw = E.with_header(craw, E.detect_header_row(craw))
-        cg = E.guess_mapping(comp_raw.columns, E.COMPLAINT_FIELDS)
-        copts = ["(not in file)"] + list(comp_raw.columns)
-        with sb.expander("Complaint sheet matching"):
+        if cs != "(none)":
+            craw = tables[cs]
+            comp_raw = E.with_header(craw, E.detect_header_row(craw))
+            cg = E.guess_mapping(comp_raw.columns, E.COMPLAINT_FIELDS)
+            copts = ["(not in file)"] + list(comp_raw.columns)
+            st.divider()
+            st.markdown("**Complaint sheet columns**")
             for f in E.COMPLAINT_FIELDS:
                 pick = st.selectbox(E.FIELDS[f][0], copts, index=copts.index(cg[f]) if cg[f] in copts else 0, key=f"cm_{up.name}_{cs}_{f}")
                 comp_mapping[f] = None if pick == "(not in file)" else pick
