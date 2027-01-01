@@ -16,6 +16,7 @@ import streamlit as st
 import charts as C
 import panels as P
 import engine as E
+import dormant as DM
 import lab_link
 import command_center_link
 import command_center_page
@@ -71,6 +72,11 @@ def read_workbook(name: str, data: bytes):
     return E.read_tables(name, data)
 
 
+@st.cache_data(show_spinner=False, max_entries=4)
+def read_profile(name: str, data: bytes):          # keeps only account number and reactivation date
+    return DM.read_profile(name, data)
+
+
 @st.cache_data(show_spinner="Cleaning and scoring...")
 def build(hops_raw: pd.DataFrame, mapping_json: str, comp_raw, comp_mapping_json: str, _progress=None):
     # _progress: the load progress bar's callback. Streamlit leaves arguments starting with "_" out of the cache key,
@@ -115,6 +121,23 @@ if use_demo:
     st.session_state["demo"] = True
 if up is not None:
     st.session_state["demo"] = False
+# optional account profile file: only for the "Woken from dormant" column in the hub list (dormant.py)
+pf = sb.file_uploader("Account profile file (optional): dormant accounts woken up", type=["xlsx", "xlsm", "xls", "csv"],
+                      key="profile_file", help="Reads Account Number and Reactivated From Dormant Date, and shows them in the "
+                                               "hub list. Every other column is ignored. Scores do not change.")
+if pf is None and os.environ.get("ARGUS_TEST_PROFILE"):      # automated tests only
+    class _P:
+        name = Path(os.environ["ARGUS_TEST_PROFILE"]).name
+
+        def getvalue(self):
+            return Path(os.environ["ARGUS_TEST_PROFILE"]).read_bytes()
+    pf = _P()
+profile = None
+if pf is not None:
+    try:
+        profile = read_profile(pf.name, pf.getvalue())
+    except Exception as e:  # unreadable file or wrong columns
+        sb.error(f"Could not read the profile file: {e}")
 
 hops_raw = comp_raw = None
 source_label = ""
@@ -761,6 +784,9 @@ elif page == PAGES[2]:
     else:
         hero("Hub map & details", f"{k['hubs']:,} probable mule hubs · click a bubble, a bar or a table row to open a hub's profile",
              "Investigative leads, not verdicts")
+        first_seen = DM.first_complaints(ds.hops, ds.complaints) if profile is not None else {}
+        if profile is not None:
+            st.info(DM.summary(v["hubs"]["hub_label"].tolist(), DM.statuses(v["hubs"]["account_id"], profile, first_seen)))
         sel_hub = st.session_state.get("hub_sel") if st.session_state.get("hub_sel") in alias else None
         st.markdown(
             '<div class="howto" style="color:#EAF0FF;background:rgba(255,255,255,.035);'
@@ -813,14 +839,15 @@ elif page == PAGES[2]:
             st.plotly_chart(C.tidy(C.hub_tiers(v)), width="stretch", config=PLAIN, key=f"hubtiers_{st.session_state['nav_n']}")
         st.markdown('<div class="note">Each row is an <b>investigative lead</b>: an account whose pattern matches the mule-hub rule. '
                     'It is not a finding that the account holder committed an offence.</div>', unsafe_allow_html=True)
-        with st.expander(f"Show details · hub leads table ({len(v['hubs']):,} hubs) · click a row to open a hub", expanded=False):
+        with st.expander(f"Show details · hub leads table ({len(v['hubs']):,} hubs) · click a row to open a hub", expanded=profile is not None):
             h = v["hubs"].copy()
             n_out = int((~h["in_view"]).sum())
             if n_out and not st.toggle(f"Also show the {n_out:,} hubs with no complaint in the current filters", key="hub_all"):
                 h = h[h["in_view"]]
             div = C.UNITS[unit][0]
             out = pd.DataFrame({
-                "Hub": h["hub_label"], "Hub score": h["mule_hub_score"].round(1), "Complaints (in view)": h["complaints"],
+                "Hub": h["hub_label"], "Hub score": h["mule_hub_score"].round(1),
+                DM.COLUMN: DM.statuses(h["account_id"], profile, first_seen), "Complaints (in view)": h["complaints"],
                 "Complaints (whole file)": h["complaints_all"],
                 "Unique senders": h["fan_in_unique_count"], f"Received ({C.UNITS[unit][1]})": (h["received"] / div).round(2),
                 f"Sent on ({C.UNITS[unit][1]})": (h["sent_on"] / div).round(2), "Fastest pass-through": h["min_drain_seconds"].map(fmt_drain)})

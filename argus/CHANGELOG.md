@@ -5,6 +5,12 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Hub list shows dormant accounts that woke up
+
+- Dashboard: a second, optional upload takes the account profile file beside the complaint file. The hub list on Hub map & details then has a column "Woken from dormant" (Yes with the date, No, or Not known) and a line above it with the count. It uses the AI risk score's rule: woken in the 90 days before the account's first complaint. Without a profile file, or a row for the account, it reads Not known, never No.
+- Only Account Number and Reactivated From Dormant Date are read, and the file is not saved. No score, flag or cut-off changed.
+- Why: dormancy is in the bank's own records, not in the complaint file, so checking it meant opening a second sheet.
+
 ### Donut legends no longer hide slices
 
 - Dashboard: clicking or double-clicking a legend entry on the three donuts (What happened to the money, Money by channel, Hub-linked share by trail length or deepest layer) no longer hides a slice. No figure changed.
