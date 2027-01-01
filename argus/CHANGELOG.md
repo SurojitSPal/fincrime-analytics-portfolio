@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### README footer: defence sheets
+
+- README footer: written defence sheets exist for THEMIS and ATLAS only. Wording only.
+- Why: the footer claimed every phase had one.
+
 ### THEMIS: run on pandas 2
 
 - THEMIS: measures run on pandas 2 as well as pandas 3.

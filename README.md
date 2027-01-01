@@ -64,4 +64,4 @@ Throughout this portfolio: confirmed fact, observed pattern, statistical associa
 
 ---
 
-*This repository is updated as each project phase is built and defended. A phase is only marked complete here once it has been built, re-run by the author on a clean copy with its tests passing, and defended in writing against its own defence sheet. No phase has been independently validated.*
+*This repository is updated as each project phase is built. A phase is only marked complete here once it has been built and re-run by the author on a clean copy with its tests passing. Written defence sheets exist for THEMIS and ATLAS only. No phase has been independently validated.*
