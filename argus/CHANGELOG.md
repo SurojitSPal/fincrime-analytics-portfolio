@@ -9,20 +9,24 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 - Data check to dashboard details: the reason for going on with failed controls must be at least 50 characters, both the one logged for medium or low failures and the one sent to the second line for high failures. Spaces at either end and repeated spaces are not counted. A count under the box shows how far it is, and a shorter reason is neither logged nor sent, so Continue stays locked.
 - Reasons for corrections and approver comments keep their own minimums. Reasons already on record are unchanged.
+- Why (added 1 Jan 2027): An override needs a reason a reviewer can act on.
 
 ### Money flow chart: transfers per complaint
 
 - The chart titled "Complaints by number of layers" counts transfer rows in each complaint, not how many layers deep the money went. It is now "Complaints by number of transfers", and its axis shows whole values only.
 - The Ask ARGUS layers answer now says transfers per complaint for the same average, and the two READMEs name the chart the same way. No figure or calculation changed. The Layers page, which does show layer depth, is unchanged.
+- Why (added 1 Jan 2027): The title said layers but counted transfers.
 
 ### Data check: Accuracy card removed
 
 - The Accuracy card ran no rules, so it is gone. Eight quality cards remain, four to a row.
 - A drop-down under them, What cannot be tested, lists accuracy (it needs a trusted source to compare with, and none is connected) and any rule that could not run on the loaded file. The 21 rules and their results are unchanged.
+- Why (added 1 Jan 2027): It ran no rules, so it could mislead.
 
 ### Enter signs in on the passcode box
 
 - Data check and data management sign-in: pressing Enter in the passcode box now does the same as the button (Sign in, or Set and sign in the first time). The passcode rules, refusals and approval record are unchanged. Demo logins only.
+- Why (added 1 Jan 2027): One less click at sign-in.
 
 ### Screen fixes: data check cards, state headings, risk levels, dashboard charts
 
@@ -32,14 +36,17 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 - The same page no longer shows small trend lines on its five number cards. They had no axis, each was scaled to its own range, the Hub accounts line counted transfers into hubs, and empty periods in the score line showed as 0. "Complaints over time" stays.
 - Dashboard tab: the complaints and amount chart is now two bar rows, each from zero and labelled, with the totals in words. A file covering up to 45 days is shown by day, up to 200 days by week, longer by month, so a one-month file is no longer one giant bar. Clicking a bar still filters the page.
 - Dashboard tab: the weekday and hour grid runs from green (few transfers) to red (most); empty cells stay blank.
+- Why (added 1 Jan 2027): Clipped or unlabelled screens lead to wrong reading.
 
 ### Data check: the controls behind each failed box
 
 - Pointing the mouse at High failed, Medium failed or Low failed (or clicking the box) lists every control of that priority with its ID, what is checked, score, pass mark and PASS or FAIL. Each box also shows "N of M passed". No score or pass mark changed. Synthetic data only.
+- Why (added 1 Jan 2027): See what failed before going on.
 
 ### Scenario MI button on the dashboard
 
 - The main dashboard now has a Scenario MI (monthly) row with Start / Open under the add-on buttons, linking to the merged TM scenario library's monthly MI pane (`argus/scenario_merge`, http://127.0.0.1:8779). Synthetic data only.
+- Why (added 1 Jan 2027): Scenario review one click away.
 
 ### Data check and data management before the dashboard details
 
@@ -53,6 +60,7 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 - A made-up demo sheet with planted errors and an answer key. In it, one account split in two by a space is not flagged until the space is fixed.
 - The dashboard's "data quality" score is now called "field completeness", because it only counts filled fields. Wording only, no change to the number.
 - The loaded file and the Argus score are never changed.
+- Why (added 1 Jan 2027): Don't score data nobody has checked.
 
 ## 31 Dec 2026
 
@@ -63,6 +71,7 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
   structuring, slow collector), with false flags per pattern and a catch-rate chart. Also in the MI Excel pack.
 - On the 8 demo sheets: the simulated score is weak on quick cash-out (2 of 5) and the slow collector (0 of 1);
   Argus is weaker on rapid layering (22 of 26, against 24 of 26). Small counts, synthetic data.
+- Why (added 1 Jan 2027): See which patterns each score misses.
 
 ### MuleHunter parallel run pane (simulated score)
 
@@ -76,11 +85,13 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
   gold titles, KPI band, page tabs, chart colours), so the two always match.
 - Argus's scoring is not changed: the pane calls the dashboard engine read-only, and a test checks the scores match.
 - Run on the 8 synthetic demo sheets: 45 planted mules; Argus caught 41, the simulated score 39, both together 44.
+- Why (added 1 Jan 2027): Test a second score without claiming integration.
 
 ### One sidebar box for file and column settings
 
 - File settings, column matching and complaint sheet matching are now one sidebar box, closed unless a required column
   is missing.
+- Why (added 1 Jan 2027): Less clutter for the analyst.
 
 ### Dashboard layout tidy, visual home and steady risk scores
 
@@ -90,6 +101,7 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
   stays under 40 in a file of any size (method phase3_v4). Weights and cut-offs are unchanged. Scores differ from
   earlier screenshots and story cards.
 - Hub list back-test on synthetic data (docs/HUB_BACKTEST.md). Runbooks now describe synthetic data only.
+- Why (added 1 Jan 2027): An account shouldn't score differently by file size.
 
 ## Earlier changes (from the commit history)
 
