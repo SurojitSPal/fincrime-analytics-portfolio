@@ -5,6 +5,10 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Data check: the controls behind each failed box
+
+- Pointing the mouse at High failed, Medium failed or Low failed (or clicking the box) lists every control of that priority with its ID, what is checked, score, pass mark and PASS or FAIL. Each box also shows "N of M passed". No score or pass mark changed. Synthetic data only.
+
 ### Scenario MI button on the dashboard
 
 - The main dashboard now has a Scenario MI (monthly) row with Start / Open under the add-on buttons, linking to the merged TM scenario library's monthly MI pane (`argus/scenario_merge`, http://127.0.0.1:8779). Synthetic data only.

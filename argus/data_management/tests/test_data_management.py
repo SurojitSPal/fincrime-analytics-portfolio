@@ -21,6 +21,7 @@ import fix
 import issues
 import lineage
 import marked
+import popup
 import quality
 from conftest import TODAY
 
@@ -196,6 +197,29 @@ def test_control_table_gap_and_rows_to_fix(results):
     assert r["Rows to fix to pass"] == 4 - int(results["DQ02"].tests * 0.01)
     assert t.loc["DQ07", "Rows to fix to pass"] == t.loc["DQ07", "Rows failed"]
     assert t.loc["DQ05", "Gap (points)"] == 0 and t.loc["DQ05", "Rows to fix to pass"] == 0
+
+
+def test_failed_boxes_list_their_controls(results):
+    rs = list(results.values())
+    html_ = popup.band_html(rs)
+    assert "\n" not in html_                                    # Markdown must pass it through as one HTML block
+    boxes = html_.split('<div class="kb-i fh"')[1:]
+    assert len(boxes) == 3
+    for box, severity in zip(boxes, ("high", "medium", "low")):
+        mine = [r for r in rs if r.severity == severity]
+        tested = [r for r in mine if r.verdict != "NOT TESTED"]
+        line = f"{sum(r.verdict == 'PASS' for r in tested)} of {len(tested)} passed"
+        assert popup.passed_line(rs, severity).startswith(line) and box.count(line) == 2      # on the box and the pop-up
+        assert f'<div class="kb-v">{sum(r.verdict == "FAIL" for r in mine)}</div>' in box    # big number stays failures
+        for r in rs:
+            assert box.count(f"<span>{r.rule_id}</span>") == (r.severity == severity)
+
+
+def test_failed_box_escapes_text_and_counts_not_tested_apart():
+    bad = quality.Result("DQ99", "<script>x</script>\n\nsecond & line", "Validity", ["a"], "high", 100.0, "", tests=0)
+    out = popup.band_html([bad])
+    assert "<script>" not in out and "&lt;script&gt;x&lt;/script&gt; second &amp; line" in out and "\n" not in out
+    assert popup.passed_line([bad], "high") == "none tested, 1 not tested"
 
 
 def test_marked_copy_colours_and_links_the_failing_cells(messy, results):

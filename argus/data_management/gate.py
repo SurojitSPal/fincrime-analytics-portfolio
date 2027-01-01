@@ -19,6 +19,7 @@ import core
 import issues as I
 import look
 import pane
+import popup
 import quality as Q
 
 STATE_KEY = "dg_gate"
@@ -95,10 +96,7 @@ def run(name: str, data: bytes, sheet=None, header_row=None, mapping: dict | Non
     if applied:
         st.warning(A.summary(applied))
     if s["stage"] == 1:
-        count = lambda p: sum(r.severity == p for r in failed)
-        look.band([("Controls tested", len(tested), f"of {len(results)}"), ("Passed", len(tested) - len(failed), "at or above pass mark"),
-                   ("High failed", count("high"), "fix, or second line"), ("Medium failed", count("medium"), "fix, or log a reason"),
-                   ("Low failed", count("low"), "fix, or log a reason")])
+        st.markdown(popup.band_html(results), unsafe_allow_html=True)
         pane.controls_and_cells(f, results, "dg", original, applied)
         st.button("Continue to data management →", type="primary", width="stretch", key="dg_to_2", on_click=_go, args=(s, 2))
     else:
