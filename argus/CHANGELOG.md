@@ -5,6 +5,10 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Enter signs in on the passcode box
+
+- Data check and data management sign-in: pressing Enter in the passcode box now does the same as the button (Sign in, or Set and sign in the first time). The passcode rules, refusals and approval record are unchanged. Demo logins only.
+
 ### Screen fixes: data check cards, state headings, risk levels, dashboard charts
 
 - Data check: the quality-dimension cards grow to fit their text, so titles and rule counts are no longer clipped and NOT TESTABLE stays inside its card. The four summary tiles above every dashboard page use the same card and no longer squeeze their lines either.

@@ -280,6 +280,7 @@ def test_flow_maker_checker_then_dashboard(tmp_path, monkeypatch):
             button("dm_out").click().run()
         at.selectbox(key="dm_uid").set_value(user).run()
         at.text_input(key=f"dm_code_{user}").input(codes[user])
+        assert at.text_input(key=f"dm_code_{user}").form_id == button("dm_in").form_id != ""   # Enter signs in
         button("dm_in").click().run()
         assert not at.exception and at.session_state["dm_user"] == user
 

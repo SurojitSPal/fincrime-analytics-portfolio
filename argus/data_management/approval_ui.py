@@ -64,11 +64,16 @@ def sign_in() -> None:
     with st.expander("🔐 Sign in: analyst, supervisor or senior", expanded=True):
         st.caption("Demo logins only: a demonstration of maker and checker, not real access control. Each user picks a passcode the "
                    "first time; only a scrambled form of it is kept on this computer. Do not use a real password.")
-        a, b, c = st.columns([2, 2, 1], vertical_alignment="bottom")
+        a, b = st.columns([2, 3], vertical_alignment="bottom")
         uid = a.selectbox("User", list(A.users()), format_func=A.who, key="dm_uid")
         new = not A.has_passcode(uid)
-        b.text_input("Choose a passcode (first time)" if new else "Passcode", type="password", key=f"dm_code_{uid}")
-        c.button("Set and sign in" if new else "Sign in", width="stretch", key="dm_in", on_click=_try_sign_in, args=(uid, new))
+        # A form, so that Enter in the passcode box does what the button does. The user list stays outside it,
+        # so that the labels change as soon as another user is picked.
+        with b.form(f"dm_sign_{uid}", border=False):
+            c, d = st.columns([2, 1], vertical_alignment="bottom")
+            c.text_input("Choose a passcode (first time)" if new else "Passcode", type="password", key=f"dm_code_{uid}")
+            d.form_submit_button("Set and sign in" if new else "Sign in", width="stretch", key="dm_in",
+                                 on_click=_try_sign_in, args=(uid, new))
         if st.session_state.get("dm_sign_err"):
             st.error(st.session_state.pop("dm_sign_err"))
 
