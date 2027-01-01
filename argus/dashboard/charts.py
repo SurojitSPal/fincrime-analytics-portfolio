@@ -424,9 +424,9 @@ def depth(v):
         return empty()
     fig = go.Figure(go.Bar(x=d["layers"].astype(str), y=d["complaints"], marker=dict(color=d["layers"], colorscale=[[0, T.TEAL], [1, T.PINK]]),
                            text=d["complaints"], textposition="outside", cliponaxis=False, textfont=dict(color=T.TEXT)))
-    fig.update_xaxes(title="Layers (hops) per complaint")
-    fig.update_yaxes(title="Complaints")
-    return _base(fig, "Complaints by number of layers", 320)
+    fig.update_xaxes(title="Transfers per complaint", type="category")     # whole values only, never 1.5
+    fig.update_yaxes(title="Complaints", dtick=1 if d["complaints"].max() < 10 else None)
+    return _base(fig, "Complaints by number of transfers", 320)
 
 
 TRAFFIC = ["#2ECC71", "#F5D547", "#FF8C42", "#E5383B"]          # few to many: green, yellow, orange, red

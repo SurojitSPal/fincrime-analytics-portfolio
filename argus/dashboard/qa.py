@@ -148,7 +148,7 @@ def answer(qid: str, v: dict, unit: str = "lakh", show_ids: bool = False, health
                           "% of complaints": d["complaints_pct"].round(0).astype(int).astype(str) + "%",
                           f"Money ({UNITS[unit][1]})": (d["money"] / div).round(2), "% of reported loss": d["money_pct"].round(0).astype(int).astype(str) + "%"})
         deep = d.iloc[3:]["complaints_pct"]
-        return (f"Average trail is {k['avg_layers']:.1f} layers. {d.iloc[3]['complaints_pct']:.0f}% of complaints reach Layer 3 and "
+        return (f"Average is {k['avg_layers']:.1f} transfers per complaint. {d.iloc[3]['complaints_pct']:.0f}% of complaints reach Layer 3 and "
                 f"{d.iloc[4]['complaints_pct']:.0f}% go beyond it."), t
 
     if qid == "benford":

@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Money flow chart: transfers per complaint
+
+- The chart titled "Complaints by number of layers" counts transfer rows in each complaint, not how many layers deep the money went. It is now "Complaints by number of transfers", and its axis shows whole values only.
+- The Ask ARGUS layers answer now says transfers per complaint for the same average, and the two READMEs name the chart the same way. No figure or calculation changed. The Layers page, which does show layer depth, is unchanged.
+
 ### Data check: Accuracy card removed
 
 - The Accuracy card ran no rules, so it is gone. Eight quality cards remain, four to a row.

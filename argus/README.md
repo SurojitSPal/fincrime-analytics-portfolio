@@ -55,7 +55,7 @@ All features below run on synthetic data in this repository.
 - **Dashboard:** filters for victim state, sub category, modus operandi and complaint date; KPI band; layer bars; five donuts; sub-category table; top hubs; monthly trend; weekday and hour heatmap; top 10 hotspot states on the right.
 - **Ask ARGUS:** ready-made questions in boxes (115 for an NCRP-format file, 15 for the demo layout). Each is answered by a fixed calculation on the loaded file; a missing column is named, never guessed. No AI service is called.
 - **Hub map & details:** hub bubble map, hub lead table and each hub's profile (who sent money in, where it went, every transfer), with CSV and PDF downloads.
-- **Money flow & checks:** flow-of-funds chart, top states, pass-through speed, layer depth, Pareto and a Benford first-digit check.
+- **Money flow & checks:** flow-of-funds chart, top states, pass-through speed, transfers per complaint, Pareto and a Benford first-digit check.
 - **Layers:** how far the money travels from the victim, layer by layer.
 - **About & limits:** what the dashboard is and is not.
 
