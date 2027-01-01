@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Donut legends no longer hide slices
+
+- Dashboard: clicking or double-clicking a legend entry on the three donuts (What happened to the money, Money by channel, Hub-linked share by trail length or deepest layer) no longer hides a slice. No figure changed.
+- Why: a hidden slice re-based the percentages while the centre total stayed the same, which could mislead.
+
 ### Heatmap title: day and hour
 
 - Dashboard: the heatmap "Transfers by weekday and hour" is now "Transfers by day and hour", and "Transfers by weekday (file has dates, no times)" is now "Transfers by day (file has dates, no times)". The READMEs and the dashboard guide say "day and hour" too. Titles only, no figure changed.

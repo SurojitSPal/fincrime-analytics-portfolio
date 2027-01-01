@@ -212,7 +212,8 @@ def channel_donut(v, unit):
                        text=f"<b>{C.money(c['amount'].sum(), unit, 0)}</b><br><span style='font-size:11px;color:{T.MUTED}'>moved</span>",
                        font=dict(size=13, color=T.TEXT))
     fig = _panel(fig, f"Money by channel ({C.UNITS[unit][1]})", PANEL_H, legend=True)
-    fig.update_layout(legend=dict(orientation="v", x=0.02, y=0.38, xanchor="left", yanchor="top", font=dict(color=T.TEXT, size=11)))
+    fig.update_layout(legend=dict(orientation="v", x=0.02, y=0.38, xanchor="left", yanchor="top", font=dict(color=T.TEXT, size=11),
+                                  itemclick=False, itemdoubleclick=False))
     return fig
 
 
@@ -279,7 +280,8 @@ def depth_donuts(dg, ncrp=False):
     title = "Hub-linked share by deepest layer (centre = complaints)" if ncrp else "Hub-linked share by trail length (centre = complaints)"
     fig = _panel(fig, title, PANEL_H, legend=True)
     fig.update_layout(margin=dict(l=6, r=6, t=56, b=6),
-                      legend=dict(orientation="h", x=1, y=1.0, xanchor="right", yanchor="bottom", font=dict(color=T.MUTED, size=11)))
+                      legend=dict(orientation="h", x=1, y=1.0, xanchor="right", yanchor="bottom", font=dict(color=T.MUTED, size=11),
+                                  itemclick=False, itemdoubleclick=False))
     return fig
 
 
@@ -301,7 +303,8 @@ def action_donut(v):
                        text=f"<b>{int(g.sum()):,}</b><br><span style='font-size:11px;color:{T.MUTED}'>records</span>",
                        font=dict(size=15, color=T.TEXT))
     fig = _panel(fig, "What happened to the money (records)", PANEL_H, legend=True)
-    fig.update_layout(legend=dict(orientation="v", x=0.02, y=0.38, xanchor="left", yanchor="top", font=dict(color=T.TEXT, size=11)))
+    fig.update_layout(legend=dict(orientation="v", x=0.02, y=0.38, xanchor="left", yanchor="top", font=dict(color=T.TEXT, size=11),
+                                  itemclick=False, itemdoubleclick=False))
     return fig
 
 
