@@ -215,6 +215,8 @@ def test_file_mode_fills_from_the_dashboard_and_masks_ids():
     cc_file.overview(ui, fd, {}, source="test file", query="Cmp0001")
     html = ui.render()
     assert "from your file" in html and "Search results" in html
+    assert "How High, Medium and Low are decided" in html and "not account tiers" in html
+    assert 'class="sp"' not in html.split('class="cck"', 1)[1].split("India risk heatmap")[0]      # no small lines on the cards
     real_ids = set(ds.complaints["complaint_id"].astype(str)) | set(scores["account_id"].astype(str))
     leaked = [x for x in list(real_ids)[:400] if x and f">{x}<" in html]
     assert not leaked, leaked[:5]

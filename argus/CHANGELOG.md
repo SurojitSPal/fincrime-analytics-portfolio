@@ -5,6 +5,15 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Screen fixes: data check cards, state headings, risk levels, dashboard charts
+
+- Data check: the quality-dimension cards grow to fit their text, so titles and rule counts are no longer clipped and NOT TESTABLE stays inside its card. The four summary tiles above every dashboard page use the same card and no longer squeeze their lines either.
+- Dashboard: the state list beside the hotspot map now has column headings, State and Hub-linked complaints.
+- Command Center filled from your file: a pop-up by "Complaints by risk level" states how High, Medium and Low are decided, with a line that these are complaint levels and not account tiers. The rules are unchanged.
+- The same page no longer shows small trend lines on its five number cards. They had no axis, each was scaled to its own range, the Hub accounts line counted transfers into hubs, and empty periods in the score line showed as 0. "Complaints over time" stays.
+- Dashboard tab: the complaints and amount chart is now two bar rows, each from zero and labelled, with the totals in words. A file covering up to 45 days is shown by day, up to 200 days by week, longer by month, so a one-month file is no longer one giant bar. Clicking a bar still filters the page.
+- Dashboard tab: the weekday and hour grid runs from green (few transfers) to red (most); empty cells stay blank.
+
 ### Data check: the controls behind each failed box
 
 - Pointing the mouse at High failed, Medium failed or Low failed (or clicking the box) lists every control of that priority with its ID, what is checked, score, pass mark and PASS or FAIL. Each box also shows "N of M passed". No score or pass mark changed. Synthetic data only.

@@ -183,7 +183,8 @@ def top_states_list(v, metric="hub_linked", n=3) -> str:
     s = C.hotspot_states(v, metric, n)
     if s.empty:
         return ""
-    return "".join(f'<div class="ts"><span class="ts-r" style="background:{T.band_colour(p)}">{int(r)}</span>{escape(st)}'
+    head = f'<div class="ts-h"><span>State</span><span>{escape(C.HOTSPOT_LABEL.get(metric, metric).capitalize())}</span></div>'
+    return head + "".join(f'<div class="ts"><span class="ts-r" style="background:{T.band_colour(p)}">{int(r)}</span>{escape(st)}'
                    f'<b>{int(val):,}</b></div>' for r, st, val, p in zip(s["rank"], s["state"], s[metric], s["pct_of_top"]))
 
 

@@ -30,6 +30,7 @@ def test_mini_charts_draw_from_the_view():
     m = V.india_map(v)
     assert m.startswith("<svg") and m.count("<path") >= 20
     assert V.top_states_list(v).count('class="ts"') == 3
+    assert "<span>State</span><span>Hub-linked complaints</span>" in V.top_states_list(v)
 
 
 def test_every_home_look_and_split_style_draws(monkeypatch):
@@ -75,3 +76,20 @@ def test_ranked_states_carry_numbered_badges_on_the_map():
         assert m.count('class="rk"') == len(ranked)
         for rk, st in zip(ranked["rank"], ranked["state"]):
             assert f"<title>{int(rk)}. {st}</title>" in m
+
+
+def test_trend_reads_plainly_on_a_short_file_and_grid_runs_green_to_red():
+    import pandas as pd
+    import charts as C
+    import panels as P
+    v = _view()
+    c = v["complaints"].dropna(subset=["reported"]).head(40).copy()
+    c["reported"] = pd.Timestamp("2026-11-02") + pd.to_timedelta([i % 10 for i in range(len(c))], unit="D")
+    fig = P.month_trend({**v, "complaints": c}, "lakh")
+    assert [t.type for t in fig.data] == ["bar", "bar"] and len(fig.data[0].x) == 10
+    assert sum(fig.data[0].y) == len(c) and "40 complaints" in fig.layout.title.text
+    assert fig.layout.yaxis.range[0] == 0 and fig.layout.yaxis2.range[0] == 0
+    assert P.period_label(fig.data[0].customdata[0]) == "02 Nov 2026"
+    assert P.period_label("2026-11-01|2026-11-30") == "Nov 2026"
+    scale = C.traffic_scale(5)
+    assert scale[0][1] == scale[1][1] and scale[-1] == [1.0, "#E5383B"] and scale[2][1] == "#2ECC71"

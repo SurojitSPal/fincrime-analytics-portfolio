@@ -18,7 +18,7 @@ def installed() -> bool:
     return (CC_DIR / "cc_file.py").exists()
 
 
-def render(ds, scores, alias, view, show_ids: bool = False, source: str = "") -> None:
+def render(ds, scores, alias, view, show_ids: bool = False, source: str = "", cuts: tuple | None = None) -> None:
     if not installed():
         st.info("The Command Center add-on is not in argus/command_center.")
         return
@@ -29,5 +29,5 @@ def render(ds, scores, alias, view, show_ids: bool = False, source: str = "") ->
     import cc_theme as T
     from ui import StUI
     st.markdown(T.PANEL_CSS, unsafe_allow_html=True)
-    fd = cc_file.build(ds, scores, alias, view, show_ids=show_ids)
+    fd = cc_file.build(ds, scores, alias, view, show_ids=show_ids, cuts=cuts)
     cc_file.overview(StUI(st), fd, A.status(), source=source)

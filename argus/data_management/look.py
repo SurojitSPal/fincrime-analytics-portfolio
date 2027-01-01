@@ -34,13 +34,22 @@ def note(text: str) -> None:
     st.markdown(f'<div class="note">{html.escape(text)}</div>', unsafe_allow_html=True)
 
 
+# A long result such as NOT TESTABLE is set smaller and may wrap, so it stays inside its card.
+TILE_CSS = (
+    "<style>"
+    ".ss.ss-dq .ss-i{padding:9px 11px}"
+    ".ss.ss-dq .ss-i .ss-v{font-size:clamp(1.05rem,1.4vw,1.5rem)}"
+    ".ss.ss-dq .ss-i .ss-v.long{font-size:clamp(.9rem,1.05vw,1.15rem);white-space:normal}"
+    "</style>")
+
+
 def tiles(rows) -> None:
     """One coloured card per quality dimension."""
     cards = "".join(
         f'<div class="ss-i" style="--c:{COLOURS.get(r["Result"], T.MUTED)}"><div class="ss-l">{html.escape(r["Dimension"])}</div>'
-        f'<div class="ss-v" style="color:{COLOURS.get(r["Result"], T.MUTED)}">{html.escape(r["Result"])}</div>'
+        f'<div class="ss-v{" long" if len(r["Result"]) > 8 else ""}" style="color:{COLOURS.get(r["Result"], T.MUTED)}">{html.escape(r["Result"])}</div>'
         f'<div class="ss-s">{r["Rules failed"]} of {r["Rules run"]} rules failed</div></div>' for r in rows)
-    st.markdown(f'<div class="ss" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">{cards}</div>',
+    st.markdown(f'{TILE_CSS}<div class="ss ss-dq" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">{cards}</div>',
                 unsafe_allow_html=True)
 
 

@@ -429,6 +429,16 @@ def depth(v):
     return _base(fig, "Complaints by number of layers", 320)
 
 
+TRAFFIC = ["#2ECC71", "#F5D547", "#FF8C42", "#E5383B"]          # few to many: green, yellow, orange, red
+
+
+def traffic_scale(top: float) -> list:
+    """Colour scale from 0 to top: 0 stays the panel colour, 1 is green and the busiest cell is red."""
+    one = 1 / top
+    stops = [one + (1 - one) * f for f in (0, 0.4, 0.7, 1)]
+    return [[0, T.PANEL], [one / 2, T.PANEL], [one / 2, TRAFFIC[0]]] + [[s, c] for s, c in zip(stops, TRAFFIC)]
+
+
 def heatmap(v):
     h = v["heat"]
     if h is None:
@@ -436,9 +446,10 @@ def heatmap(v):
     days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     if not v["heat_has_hours"]:
         s = h.sum(axis=1)
-        fig = go.Figure(go.Bar(x=days, y=s.values, marker=dict(color=s.values, colorscale=T.SCALE_HEAT)))
+        fig = go.Figure(go.Bar(x=days, y=s.values, marker=dict(color=s.values, colorscale=TRAFFIC)))
         return _base(fig, "Transfers by weekday (file has dates, no times)", 320)
-    fig = go.Figure(go.Heatmap(z=h.values, x=[f"{i:02d}" for i in range(24)], y=days, colorscale=T.SCALE_HEAT, xgap=2, ygap=2,
+    top = max(float(h.values.max()), 2.0)
+    fig = go.Figure(go.Heatmap(z=h.values, x=[f"{i:02d}" for i in range(24)], y=days, colorscale=traffic_scale(top), zmin=0, zmax=top, xgap=2, ygap=2,
                                colorbar=dict(thickness=8, tickfont=dict(color=T.MUTED)), hovertemplate="%{y} %{x}:00<br>%{z} transfers<extra></extra>"))
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(title="Hour of day")

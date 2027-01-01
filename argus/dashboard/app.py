@@ -292,8 +292,9 @@ if xf.get("state"):
 if xf.get("subcat"):
     col_, val_ = xf["subcat"]
     ok &= comp[col_].fillna("(not recorded)") == val_
-if xf.get("month"):
-    ok &= comp["reported"].dt.to_period("M").dt.to_timestamp() == pd.Timestamp(xf["month"])
+if xf.get("period"):
+    from_, to_ = xf["period"].split("|")
+    ok &= comp["reported"].dt.normalize().between(pd.Timestamp(from_), pd.Timestamp(to_))
 if xf.get("layer") is not None:
     Lb = int(xf["layer"])
     if ds.ncrp:
@@ -305,8 +306,8 @@ if xf.get("layer") is not None:
 ids = comp.loc[ok, "complaint_id"]
 
 if xf:
-    names = {"state": "State", "month": "Month", "layer": "Layer", "subcat": "Category"}
-    shown = {"state": lambda x: x, "month": lambda x: pd.Timestamp(x).strftime("%b %Y"),
+    names = {"state": "State", "period": "Dates", "layer": "Layer", "subcat": "Category"}
+    shown = {"state": lambda x: x, "period": P.period_label,
              "layer": lambda x: P.LAYER_NAMES[min(int(x), 4)], "subcat": lambda x: x[1]}
     xc = st.columns([6, 1])
     xc[0].markdown("Cross-filter from chart clicks: " + "".join(chip(f"{names[key]}: {shown[key](val)}", "warn")
@@ -403,8 +404,8 @@ def filters_used(whole_file: bool = False) -> list[str]:
         for key, val in xf.items():
             if key == "state":
                 out.append(f"Chart click: state {val}")
-            elif key == "month":
-                out.append(f"Chart click: month {pd.Timestamp(val).strftime('%b %Y')}")
+            elif key == "period":
+                out.append(f"Chart click: dates {P.period_label(val)}")
             elif key == "layer" and val is not None:
                 out.append(f"Chart click: layer {P.LAYER_NAMES[min(int(val), 4)]}")
             elif key == "subcat":
@@ -551,7 +552,7 @@ if page == HOME:                                           # home screen: one ti
     st.caption("Click Open on a tile, or use the tabs above to move between parts on any page. "
                "Home look changes only this screen's layout.")
 elif page == command_center_page.LABEL:                   # Command Center filled from this file (argus/command_center)
-    command_center_page.render(ds, scores, alias, v, show_ids=show_ids, source=source_label)
+    command_center_page.render(ds, scores, alias, v, show_ids=show_ids, source=source_label, cuts=(s_cut, c_cut))
     st.stop()
 elif page == PAGES[0]:
     main, right = st.columns([3.3, 1], gap="medium")
@@ -618,15 +619,15 @@ elif page == PAGES[0]:
 
         r3 = st.columns([1.3, 1], gap="small")
         with r3[0].container(key="pnl_r3a"):
-            ev = st.plotly_chart(C.tidy(P.month_trend(v, unit, xf.get("month"))), width="stretch", on_select="rerun",
+            ev = st.plotly_chart(C.tidy(P.month_trend(v, unit, xf.get("period"))), width="stretch", on_select="rerun",
                                  selection_mode="points", key=f"month_{nk}", config=PLAIN)
             pt = picked(ev)
             if pt and pt.get("customdata"):
                 cd = pt["customdata"]
-                set_xf("month", cd[0] if isinstance(cd, (list, tuple)) else cd)
+                set_xf("period", cd[0] if isinstance(cd, (list, tuple)) else cd)
         with r3[1].container(key="pnl_r3b"):
             st.plotly_chart(C.tidy(P.hour_heat(v)), width="stretch", config=PLAIN)
-        st.caption("Click a layer bar, a month bar or a table row to filter every number on this page; click a hub bar to open its profile. "
+        st.caption("Click a layer bar, a date bar or a table row to filter every number on this page; click a hub bar to open its profile. "
                    "Use Clear clicks above to undo.")
 
     with right:

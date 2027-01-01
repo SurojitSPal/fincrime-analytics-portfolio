@@ -35,7 +35,39 @@ def _band(score: float, hub: bool) -> str:
     return "High" if hub else ("Medium" if score >= MED else "Low")
 
 
-def build(ds, scores: pd.DataFrame, alias: dict, v: dict, show_ids: bool = False) -> dict:
+def levels_html(counts: dict, cuts: tuple | None = None) -> str:
+    """The rule behind High / Medium / Low, as a line on screen and a pop-up (mouse over it or click it). It only
+    describes _band and the dashboard's hub rule; nothing is changed here."""
+    hub = (f"hub score {cuts[0]} or more, or linked to {cuts[1]} or more complaints (set in the sidebar)"
+           if cuts else "by the hub rule set in the sidebar")
+    rows = [("High", f"A hub account is on the complaint's money trail: {hub}."),
+            ("Medium", f"No hub reached, but a receiving account has a hub score of {MED} or more."),
+            ("Low", "Everything else.")]
+    body = "".join(f'<span class="rl-r"><b style="color:{T.BAND[n]}">{n} · {counts.get(n, 0):,}</b><span>{V.E(t)}</span></span>'
+                   for n, t in rows)
+    return (f'{LEVELS_CSS}<div class="rl" tabindex="0"><span class="rl-h">How High, Medium and Low are decided ▾</span>'
+            f'<div class="rl-p">{body}<span class="rl-n">Checked in this order. A complaint\'s score is the highest hub score among '
+            'the accounts that received its money. The Risk column under Latest transfers uses the same rule on the receiving '
+            'account.</span></div></div>'
+            '<div class="rl-s">These are complaint levels, not account tiers (the dashboard\'s hub tiers are 75+, 50 to 74 and '
+            'under 50).</div>')
+
+
+LEVELS_CSS = (
+    "<style>"
+    ".rl{position:relative;cursor:pointer;outline:none;font-size:14px}"
+    ".rl .rl-h{color:#F5C451;font-weight:700}"
+    ".rl .rl-p{display:none;position:absolute;left:0;right:0;top:100%;z-index:1000;cursor:default;background:#111E42;"
+    "border:1px solid #F5C451;border-radius:10px;padding:8px 12px;box-shadow:0 14px 34px rgba(0,0,0,.6)}"
+    ".rl:hover .rl-p,.rl:focus .rl-p,.rl:focus-within .rl-p{display:block}"
+    ".rl .rl-r{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:10px;padding:5px 0;color:#EAF0FF;"
+    "border-bottom:1px solid rgba(160,180,230,.18);line-height:1.4}"
+    ".rl .rl-n{display:block;color:#9FB1DD;font-size:12.5px;padding-top:6px;line-height:1.4}"
+    ".rl-s{color:#9FB1DD;font-size:12.5px;line-height:1.4;margin-top:2px}"
+    "</style>")
+
+
+def build(ds, scores: pd.DataFrame, alias: dict, v: dict, show_ids: bool = False, cuts: tuple | None = None) -> dict:
     """Everything the page needs, from the dashboard's own objects. Pure pandas, no I/O."""
     comp = v["complaints"].copy()
     ids = set(comp["complaint_id"])
@@ -99,7 +131,7 @@ def build(ds, scores: pd.DataFrame, alias: dict, v: dict, show_ids: bool = False
                                    ("Complaints", f"linked to {int(r.distinct_complaint_count)} complaints", float(r.sig_complaints)),
                                    ("Speed", speed, float(r.sig_velocity))]))
     span = (comp["ts"].min(), comp["ts"].max()) if comp["ts"].notna().any() else (None, None)
-    return dict(comp=comp, hops=h, scores=sall, trans=trans, cards=cards, span=span, health=ds.health,
+    return dict(comp=comp, hops=h, scores=sall, trans=trans, cards=cards, span=span, health=ds.health, cuts=cuts,
                 drain=v.get("drain"), ncrp=ds.ncrp, n_records=len(v["rows"]) if v.get("rows") is not None else len(h))
 
 
@@ -117,17 +149,6 @@ def _freq(span) -> str:
         return "D"
     days = (b - a).days
     return "D" if days <= 45 else ("W-MON" if days <= 400 else "MS")
-
-
-def _series(comp: pd.DataFrame, mask=None, how="size", col=None, freq="D") -> list[float]:
-    d = comp.dropna(subset=["ts"])
-    if mask is not None:
-        d = d[mask.reindex(d.index, fill_value=False)]
-    if not len(d):
-        return []
-    g = d.set_index("ts").resample(freq)
-    s = g.size() if how == "size" else g[col].mean()
-    return s.fillna(0).tolist()[-40:]
 
 
 def state_table(comp: pd.DataFrame) -> pd.DataFrame:
@@ -156,16 +177,13 @@ def overview(ui, fd: dict, status: dict, source: str = "", query: str | None = N
 
     hl = comp["band"] == "High"
     n_hubs = int(sall["is_hub"].sum())
-    to_hub = fd["hops"]["to_hub"]
+    # no small trend lines on these cards: they had no axis and each was stretched to its own range
     kp = [
-        dict(key="alerts", label="Complaints", value=f"{len(comp):,}", delta=None, spark=_series(comp, freq=freq)),
-        dict(key="high", label="Hub-linked complaints", value=f"{int(hl.sum()):,}", delta=None, spark=_series(comp, hl, freq=freq)),
-        dict(key="str", label="Hub accounts", value=f"{n_hubs:,}", delta=None,
-             spark=_series(fd["hops"].rename(columns={"ts": "ts"}).assign(ts=pd.to_datetime(fd["hops"]["ts"])), to_hub, freq=freq)),
-        dict(key="txns", label="Records" if fd["ncrp"] else "Transfers", value=D.fmt_count(fd["n_records"]), delta=None,
-             spark=_series(fd["hops"].assign(ts=pd.to_datetime(fd["hops"]["ts"])), freq=freq)),
-        dict(key="score", label="Avg. risk score", value=f"{comp['score'].mean():.0f}" if len(comp) else "0", delta=None,
-             spark=_series(comp, how="mean", col="score", freq=freq)),
+        dict(key="alerts", label="Complaints", value=f"{len(comp):,}", delta=None),
+        dict(key="high", label="Hub-linked complaints", value=f"{int(hl.sum()):,}", delta=None),
+        dict(key="str", label="Hub accounts", value=f"{n_hubs:,}", delta=None),
+        dict(key="txns", label="Records" if fd["ncrp"] else "Transfers", value=D.fmt_count(fd["n_records"]), delta=None),
+        dict(key="score", label="Avg. risk score", value=f"{comp['score'].mean():.0f}" if len(comp) else "0", delta=None),
     ]
     V.kpi_row(ui, ctx, kp, unit="in this view")
 
@@ -185,6 +203,7 @@ def overview(ui, fd: dict, status: dict, source: str = "", query: str | None = N
     bc = D.band_counts(comp)
     p = r2[1].panel("f_donut")
     p.html(V.head("Complaints by risk level"))
+    p.html(levels_html(bc, fd.get("cuts")))
     c1, c2 = p.columns([1, 1], vertical_alignment="center")
     c1.chart(C.donut(["High", "Medium", "Low"], [bc["High"], bc["Medium"], bc["Low"]], [T.BAND["High"], T.BAND["Medium"], T.BAND["Low"]],
                      f"{len(comp):,}", "Complaints", h=230), "f_donut")

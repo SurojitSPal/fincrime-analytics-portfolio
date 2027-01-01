@@ -161,11 +161,14 @@ h1,h2,h3,h4,p,span,label,div {{ font-family: {FONT}; }}
 /* summary strip: the same 4 tiles, same size and place, under the tile bar on every page */
 .ss {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 8px 0 10px; }}
 .ss-i {{ background: linear-gradient(180deg,#1B2D5E 0%,#111E42 100%); border: 1px solid #2E4A8F; border-left: 5px solid var(--c);
-  border-radius: 10px; padding: 8px 12px; height: calc(78px * var(--k,1)); min-height: 66px; display: flex; flex-direction: column;
+  border-radius: 10px; padding: 8px 12px; min-height: max(66px, calc(78px * var(--k,1))); display: flex; flex-direction: column;
   justify-content: center; min-width: 0; box-shadow: 0 4px 16px rgba(0,0,0,.22); }}
 .ss-l {{ color: {GOLD_T}; font-weight: 700; font-size: var(--fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .ss-v {{ color: #fff; font-weight: 800; font-size: var(--fs-kpi); line-height: 1.15; white-space: nowrap; }}
 .ss-v .kb-u {{ font-size: .5em; }}
+/* the card grows with its three lines: a squeezed line was cut at the top or bottom */
+.ss-l, .ss-v, .ss-s {{ flex: none; line-height: 1.35; }}
+.ss-v {{ line-height: 1.2; }}
 .ss-s {{ color: {MUTED}; font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 /* home screen: one large tile per part */
 [class*="st-key-hometile_"] {{ background: linear-gradient(180deg, rgba(27,45,94,.95) 0%, rgba(17,30,66,.95) 100%) !important;
@@ -216,6 +219,9 @@ h1,h2,h3,h4,p,span,label,div {{ font-family: {FONT}; }}
 .hb-ts {{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }}
 .hb-ts .ts {{ color: {TEXT}; font-size: var(--fs-sm); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }}
 .hb-ts .ts b {{ margin-left: auto; color: #fff; }}
+.hb-ts .ts-h {{ display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; color: {GOLD_T}; font-size: var(--fs-xs);
+  font-weight: 700; line-height: 1.2; border-bottom: 1px solid rgba(160,180,230,.3); padding-bottom: 3px; }}
+.hb-ts .ts-h span:last-child {{ text-align: right; }}
 .hb-ts .ts-r {{ color: #0B1530; font-weight: 800; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center;
   justify-content: center; font-size: var(--fs-xs); flex: none; }}
 .hb-note {{ color: {MUTED}; font-size: var(--fs-xs); margin-top: 2px; }}

@@ -330,25 +330,55 @@ def layer_bars(lc, measure, unit, selected=None):
     return _panel(fig, f"{ytitle} by layer", PANEL_H - 44)
 
 
+def trend_grain(reported) -> str:
+    """How the trend chart groups dates: a short file by day or week, so it never shows as one giant bar."""
+    days = (reported.max() - reported.min()).days
+    return "day" if days <= 45 else ("week" if days <= 200 else "month")
+
+
+def period_label(key: str) -> str:
+    """A clicked bar's "start|end" dates in words."""
+    a, b = (pd.Timestamp(x) for x in key.split("|"))
+    if a == b:
+        return f"{a:%d %b %Y}"
+    if a.day == 1 and b == a + pd.offsets.MonthEnd(0):
+        return f"{a:%b %Y}"
+    return f"{a:%d %b} to {b:%d %b %Y}"
+
+
 def month_trend(v, unit, selected=None):
-    m = v["monthly"]
-    if m.empty:
+    """Complaints and the disputed (or lost) amount over time: two bar rows on the same dates, each from zero."""
+    c = v["complaints"].dropna(subset=["reported"])
+    if c.empty:
         return C.empty("No usable dates")
+    grain = trend_grain(c["reported"])
+    per = c["reported"].dt.to_period({"day": "D", "week": "W-SUN", "month": "M"}[grain])
+    g = c.groupby(per).agg(complaints=("complaint_id", "count"), loss=("loss", "sum"))
+    g = g.reindex(pd.period_range(g.index.min(), g.index.max(), freq=g.index.freq), fill_value=0)
+    start = [p.start_time for p in g.index]
+    keys = [f"{p.start_time:%Y-%m-%d}|{p.end_time:%Y-%m-%d}" for p in g.index]
+    lab = [f"{d:%b %y}" if grain == "month" else f"{d:%d %b}" for d in start]
     div = C.UNITS[unit][0]
-    lab = m["month"].dt.strftime("%b %y")
-    sel = None if selected is None else pd.Timestamp(selected)
-    cols = ["#22C7FF" if (sel is not None and mm == sel) else "#2F6BFF" for mm in m["month"]]
-    fig = go.Figure()
-    fig.add_trace(go.Bar(x=lab, y=m["complaints"], name="Complaints", marker_color=cols, customdata=m["month"].dt.strftime("%Y-%m-01"),
-                         text=m["complaints"], textposition="inside", textfont=dict(color="#fff", size=10),
-                         hovertemplate="%{x}<br>%{y} complaints<br><i>Click to filter the dashboard</i><extra></extra>"))
-    fig.add_trace(go.Scatter(x=lab, y=m["loss"] / div, name=f"{'Disputed' if v.get('ncrp') else 'Loss'} ({C.UNITS[unit][1]})", yaxis="y2", mode="lines+markers",
-                             line=dict(color=GOLD_T, width=3), marker=dict(size=7, color=GOLD_T), hoverinfo="skip"))
-    fig.update_layout(clickmode="event+select", yaxis2=dict(overlaying="y", side="right", gridcolor="rgba(0,0,0,0)", tickfont=dict(color=GOLD_T)))
-    title = ("Monthly complaints (bars) and disputed amount (line)" if v.get("ncrp")
-             else "Monthly complaints (bars) and reported loss (line)")
-    fig = _panel(fig, title, PANEL_H, legend=True)
-    fig.update_layout(legend=dict(orientation="h", x=1, y=1.02, xanchor="right", yanchor="bottom"))
+    money = g["loss"] / div
+    word = "disputed" if v.get("ncrp") else "reported lost"
+    dec = 1 if float(money.max()) >= 1 else 2
+    few = len(g) <= 20                       # values written on the bars only while they have room
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.2,
+                        subplot_titles=("Number of complaints", f"Amount {word}, ₹ {unit}"))
+    for row, vals, colour, text, what in ((1, g["complaints"], "#2F6BFF", [f"{x:,.0f}" for x in g["complaints"]], "%{y:,.0f} complaints"),
+                                          (2, money, GOLD_T, [f"{x:.{dec}f}" for x in money], "₹ %{y:,.2f} " + unit + " " + word)):
+        fig.add_trace(go.Bar(x=lab, y=vals, customdata=keys, marker_color=["#22C7FF" if k == selected else colour for k in keys],
+                             text=text if few else None, textposition="outside", cliponaxis=False, textfont=dict(color=T.TEXT, size=10),
+                             hovertemplate="%{x}<br>" + what + "<br><i>Click to filter the dashboard</i><extra></extra>"), row=row, col=1)
+        fig.update_yaxes(range=[0, max(float(vals.max()), 0.01) * 1.3], nticks=3, row=row, col=1)
+    first, last = c["reported"].min(), c["reported"].max()
+    total = (f"{len(c):,} complaints, ₹ {c['loss'].sum() / div:,.{1 if c['loss'].sum() / div >= 1 else 2}f} {unit} {word}, "
+             + (f"on {first:%d %b %Y}" if first.date() == last.date() else f"{first:%d %b %Y} to {last:%d %b %Y}"))
+    fig = _panel(fig, f"Complaints by {grain}: how many and how much<br><span style='font-size:12px;color:{T.TEXT}'>{total}</span>",
+                 PANEL_H)
+    fig.update_layout(clickmode="event+select", bargap=0.25, margin=dict(t=82))
+    fig.update_annotations(x=0, xanchor="left", font=dict(color=T.MUTED, size=12))
+    fig.update_xaxes(type="category")
     return fig
 
 
