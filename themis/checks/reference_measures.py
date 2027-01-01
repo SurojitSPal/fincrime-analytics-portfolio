@@ -59,7 +59,7 @@ def m_cum_sub_ceiling(sc, txn, acc):
     f = _chan(txn, sc)
     f = f[(f["direction"] == sc.direction_filter) & (f["amount"] >= sc.per_txn_floor) & (f["amount"] < sc.per_txn_ceiling)]
     out = {}
-    win = pd.Timedelta(days=int(sc.window_days))
+    win = pd.Timedelta(days=int(sc.window_days)).to_timedelta64()
     for a, g in _per_account(f):
         t = g["ts"].values
         v = g["amount"].values
@@ -76,7 +76,7 @@ def m_cum_sub_ceiling(sc, txn, acc):
 
 def m_pass_through(sc, txn, acc):
     out = {}
-    h = pd.Timedelta(hours=int(sc.window_hours))
+    h = pd.Timedelta(hours=int(sc.window_hours)).to_timedelta64()     # numpy value: on pandas 2 a pd.Timedelta turns t + h into a Timestamp that searchsorted rejects
     need = sc.ratio_pct / 100
     for a, g in _per_account(txn):
         cr = g[g["direction"] == "C"]
@@ -97,7 +97,7 @@ def m_pass_through(sc, txn, acc):
 
 def _fan_in(sc, txn, cashout=False):
     out = {}
-    win = pd.Timedelta(days=int(sc.window_days))
+    win = pd.Timedelta(days=int(sc.window_days)).to_timedelta64()
     for a, g in _per_account(txn):
         cr = g[g["direction"] == "C"]
         if cr.empty:
@@ -136,8 +136,8 @@ def m_fan_in_cashout(sc, txn, acc):
 
 def _dormant(sc, txn, pass_out=False):
     out = {}
-    gap = pd.Timedelta(days=int(sc.dormancy_days))
-    win = pd.Timedelta(days=int(sc.window_days))
+    gap = pd.Timedelta(days=int(sc.dormancy_days)).to_timedelta64()
+    win = pd.Timedelta(days=int(sc.window_days)).to_timedelta64()
     for a, g in _per_account(txn):
         t = g["ts"].values
         if len(t) < 2:
@@ -172,7 +172,7 @@ def m_band_hugging(sc, txn, acc):
     lo_amt = sc.ref_limit * sc.band_low_pct / 100
     f = f[(f["direction"] == sc.direction_filter) & (f["amount"] >= lo_amt) & (f["amount"] < sc.ref_limit)]
     out = {}
-    win = pd.Timedelta(days=int(sc.window_days))
+    win = pd.Timedelta(days=int(sc.window_days)).to_timedelta64()
     for a, g in _per_account(f):
         t = g["ts"].values
         best, lo = 0, 0

@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### THEMIS: run on pandas 2
+
+- THEMIS: measures run on pandas 2 as well as pandas 3.
+- Why: the measures failed on a computer with pandas 2.
+
 ### Supporting document on a correction
 
 - Data management, Fix and approve: the analyst can attach one optional supporting document to a correction (PDF, PNG, JPG, DOCX, XLSX, TXT, CSV or EML, up to 5 MB). The supervisor opens it from the approval queue; the second line can open it when testing a sample. It stays on the computer, outside git.
