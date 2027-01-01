@@ -25,6 +25,7 @@ import screening_link
 import addon_strip
 import mulehunter_parallel_link
 import data_gate_link
+import scenario_mi_link
 import load_progress
 import pdf_report as PR
 import home
@@ -95,6 +96,7 @@ sb.caption("Mule-network intelligence | exploration mode")
 # the top of the page, so the sidebar starts with loading the file and the main area keeps its full width.
 # addon_strip.py reuses screening_link, command_center_link, lab_link, powerbi_link and tm_alerts_link (same Start buttons).
 addon_strip.render(st)
+scenario_mi_link.render(st)  # Scenario MI (argus/scenario_merge), on every screen
 mulehunter_parallel_link.render(st)  # MuleHunter parallel run (argus/mulehunter_parallel), simulated score
 sb.markdown("### 1 · Load your file")
 up = sb.file_uploader("Excel or CSV (.xlsx, .xls, .csv)", type=["xlsx", "xlsm", "xls", "csv"], label_visibility="collapsed")

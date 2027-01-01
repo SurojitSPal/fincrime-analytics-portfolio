@@ -5,6 +5,10 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Scenario MI button on the dashboard
+
+- The main dashboard now has a Scenario MI (monthly) row with Start / Open under the add-on buttons, linking to the merged TM scenario library's monthly MI pane (`argus/scenario_merge`, http://127.0.0.1:8779). Synthetic data only.
+
 ### Data check and data management before the dashboard details
 
 - New add-on `argus/data_management`. A file loaded in ARGUS now goes to a data check, then data management, then the dashboard details.
