@@ -384,7 +384,7 @@ def month_trend(v, unit, selected=None):
 
 def hour_heat(v):
     fig = C.heatmap(v)
-    t = "Transfers by weekday and hour" if v.get("heat_has_hours") else "Transfers by weekday (file has dates, no times)"
+    t = "Transfers by day and hour" if v.get("heat_has_hours") else "Transfers by day (file has dates, no times)"
     fig.update_layout(height=PANEL_H, title=dict(text=t, x=0.01, font=dict(color=GOLD_T, size=14)),
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", margin=dict(l=10, r=10, t=40, b=10))
     return fig

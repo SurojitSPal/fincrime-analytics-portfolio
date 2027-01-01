@@ -72,7 +72,7 @@ The test file reuses a small pool of mule accounts on purpose, so nearly every c
 | Top 10 hubs by money received | horizontal bars | Account Number, Transaction Amount, hub rule |
 | Hub-linked share by deepest layer | 5 donuts, number in the centre, label and % under each | deepest layer, hub-linked |
 | Monthly complaints (bars) and disputed amount (line) | bars plus line | Complaint Date, complaint loss |
-| Transfers by weekday and hour | heatmap | Transaction Date (weekday, hour) |
+| Transfers by day and hour | heatmap | Transaction Date (weekday, hour) |
 | Top 10 mule hotspot states (right column) | state sketches, ranked by the selector under the title | State, District, hub-linked |
 
 ## 6. Interactions

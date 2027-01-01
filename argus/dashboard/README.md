@@ -6,7 +6,7 @@ Exploration mode: nothing is stored, audit-chained or approved. Leads, never ver
 
 ## Tabs
 
-- **Dashboard:** header filters (victim state, sub category, modus operandi, complaint date), KPI band, layer bars, five donuts, sub-category table, top hubs, monthly trend, weekday and hour heatmap, and the top 10 mule hotspot states on the right. Click a bar or row to filter.
+- **Dashboard:** header filters (victim state, sub category, modus operandi, complaint date), KPI band, layer bars, five donuts, sub-category table, top hubs, monthly trend, day and hour heatmap, and the top 10 mule hotspot states on the right. Click a bar or row to filter.
 - **Ask ARGUS:** ready-made questions in boxes: 115 in 8 groups for an NCRP-format file, 15 for the demo layout. Each answer is a fixed calculation on the loaded file. A missing column is named, never guessed. No AI service is called.
 - **Hub map & details:** hub bubble map, hub lead table and each hub's profile, with CSV and PDF downloads.
 - **Money flow & checks:** flow-of-funds chart, top states, pass-through speed, transfers per complaint, Pareto and a Benford first-digit check.

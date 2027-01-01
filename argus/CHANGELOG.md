@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Heatmap title: day and hour
+
+- Dashboard: the heatmap "Transfers by weekday and hour" is now "Transfers by day and hour", and "Transfers by weekday (file has dates, no times)" is now "Transfers by day (file has dates, no times)". The READMEs and the dashboard guide say "day and hour" too. Titles only, no figure changed.
+- Why: the grid includes Saturday and Sunday, so weekday was misleading.
+
 ### A reason for going on needs at least 50 characters
 
 - Data check to dashboard details: the reason for going on with failed controls must be at least 50 characters, both the one logged for medium or low failures and the one sent to the second line for high failures. Spaces at either end and repeated spaces are not counted. A count under the box shows how far it is, and a shorter reason is neither logged nor sent, so Continue stays locked.

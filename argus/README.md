@@ -52,7 +52,7 @@ All features below run on synthetic data in this repository.
 **The dashboard today** (`argus/dashboard`, opens at http://localhost:8765 on your own computer only) has an add-on strip along the top (Start or Open buttons for each add-on below) and seven tabs. Loading a file shows a progress bar with the current step, percent done and time remaining, then a one-line summary (rows loaded, checks passed or data warnings); reloading the same file is instant.
 
 - **Command Center:** the Command Center's dashboard view, filled from the loaded file.
-- **Dashboard:** filters for victim state, sub category, modus operandi and complaint date; KPI band; layer bars; five donuts; sub-category table; top hubs; monthly trend; weekday and hour heatmap; top 10 hotspot states on the right.
+- **Dashboard:** filters for victim state, sub category, modus operandi and complaint date; KPI band; layer bars; five donuts; sub-category table; top hubs; monthly trend; day and hour heatmap; top 10 hotspot states on the right.
 - **Ask ARGUS:** ready-made questions in boxes (115 for an NCRP-format file, 15 for the demo layout). Each is answered by a fixed calculation on the loaded file; a missing column is named, never guessed. No AI service is called.
 - **Hub map & details:** hub bubble map, hub lead table and each hub's profile (who sent money in, where it went, every transfer), with CSV and PDF downloads.
 - **Money flow & checks:** flow-of-funds chart, top states, pass-through speed, transfers per complaint, Pareto and a Benford first-digit check.

@@ -447,13 +447,13 @@ def heatmap(v):
     if not v["heat_has_hours"]:
         s = h.sum(axis=1)
         fig = go.Figure(go.Bar(x=days, y=s.values, marker=dict(color=s.values, colorscale=TRAFFIC)))
-        return _base(fig, "Transfers by weekday (file has dates, no times)", 320)
+        return _base(fig, "Transfers by day (file has dates, no times)", 320)
     top = max(float(h.values.max()), 2.0)
     fig = go.Figure(go.Heatmap(z=h.values, x=[f"{i:02d}" for i in range(24)], y=days, colorscale=traffic_scale(top), zmin=0, zmax=top, xgap=2, ygap=2,
                                colorbar=dict(thickness=8, tickfont=dict(color=T.MUTED)), hovertemplate="%{y} %{x}:00<br>%{z} transfers<extra></extra>"))
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(title="Hour of day")
-    return _base(fig, "Transfers by weekday and hour", 320)
+    return _base(fig, "Transfers by day and hour", 320)
 
 
 def drain(v):
