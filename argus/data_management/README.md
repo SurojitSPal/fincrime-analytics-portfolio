@@ -12,8 +12,8 @@ Load a file in ARGUS, then:
    marked Excel copy whose links jump to each cell.
 2. **Data management.** The five sub-tabs below.
 3. **Dashboard details.** What it takes to get there depends on what is still failing:
-   - a **high** control: the analyst gives a reason and the second line (senior) accepts it;
-   - only **medium or low** controls: the analyst's reason is logged, no approval;
+   - a **high** control: the analyst gives a reason of at least 50 characters and the second line (senior) accepts it;
+   - only **medium or low** controls: the analyst's reason (at least 50 characters) is logged, no approval;
    - nothing failing: straight on.
 
 It can also run on its own at http://127.0.0.1:8781 (`ARGUS_Data_Management.bat`), where you load the file there.

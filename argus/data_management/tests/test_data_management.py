@@ -301,7 +301,12 @@ def test_flow_maker_checker_then_dashboard(tmp_path, monkeypatch):
     sign_in("analyst1")
     at.text_input(key="dm_why_fix").input("Standard cleaning checked against the source file")
     button("dm_send_fix").click().run()
-    at.text_area(key="dg_reason").input("Source cannot supply these fields this week")
+    at.text_area(key="dg_reason").input("Source cannot supply these")
+    button("dg_ask").click().run()                                          # too short: nothing is sent
+    assert any("at least 50 characters. This one has 26." in e.value for e in at.error)
+    assert any(c.value.startswith("26 of 50 characters: 24 more needed") for c in at.caption)
+    assert not any(r["kind"] == "continue" for r in A.requests()) and button("dg_to_3").disabled
+    at.text_area(key="dg_reason").input("Source cannot supply these fields this week; raised with the source team")
     button("dg_ask").click().run()
     reqs = A.requests()
     fixes = [r for r in reqs if r["kind"] == "fix"]
@@ -359,6 +364,27 @@ def test_demo_button_goes_through_the_check(tmp_path, monkeypatch):
 
 
 # ------------------------------------------------------------------ maker and checker
+
+@pytest.mark.parametrize("severity", ["low", "high"])
+def test_going_on_needs_a_reason_of_50_characters(messy, severity):
+    people()
+    failing = [fake("DQ21" if severity == "low" else "DQ02", severity)]
+    send = A.log_reason if severity == "low" else A.propose_continue
+    for short in ("", "Known export problem", "x" * 49, "   " + "x" * 49 + "   ", "short" + " " * 60 + "padded"):
+        with pytest.raises(A.Refused, match="at least 50 characters"):
+            send("analyst1", messy, failing, short)
+    assert A.noted(messy, failing) is None and A.requests() == []
+    assert not any(e["event"] == "REASON LOGGED" for e in A.read_log())
+    send("analyst1", messy, failing, "  " + "x" * 50 + "  ")
+    stored = [e for e in A.read_log() if e["event"] in ("REASON LOGGED", "PROPOSED")]
+    assert len(stored) == 1
+
+
+def test_other_reasons_keep_their_own_minimum(messy):
+    people()
+    i, column, _ = a_cell(messy)
+    assert A.propose_cell("analyst1", messy, i, column, "1", "Branch mail on file")
+
 
 def people():
     for u in A.users():
@@ -441,13 +467,13 @@ def test_high_needs_second_line_and_lower_needs_only_a_logged_reason(messy):
     with pytest.raises(A.Refused):
         A.propose_continue("analyst1", messy, lower_only, "Nothing high here at all")
     assert A.noted(messy, lower_only) is None
-    A.log_reason("analyst1", messy, lower_only, "Known export problem, raised with the source")
+    A.log_reason("analyst1", messy, lower_only, "Known export problem, raised with the source team today")
     assert A.noted(messy, lower_only)["made_by"] == "analyst1"
     assert A.noted(messy, lower_only + [fake("DQ12", "medium")]) is None          # a new failure needs a new reason
     results = lower_only + [fake("DQ02", "high", 5)]
     with pytest.raises(A.Refused):
         A.log_reason("analyst1", messy, results, "Trying to log past a high failure")
-    rid = A.propose_continue("analyst1", messy, results, "Source cannot supply these this week")
+    rid = A.propose_continue("analyst1", messy, results, "Source cannot supply these fields this week; raised with them")
     assert A.cover(messy, results) is None
     with pytest.raises(A.Refused):
         A.decide("supervisor1", rid, True)
@@ -503,9 +529,9 @@ def test_supervisor_can_return_and_senior_sees_the_control(messy):
     assert A.requests()[0]["status"] == "Returned" and A.current(messy)[1] == []
     A.propose_cell("analyst1", messy, i, column, "2", "Branch mail now on file")          # the cell is free again
     lower_only = [fake("DQ08", "medium", 3)]
-    A.log_reason("analyst1", messy, lower_only, "Known export problem, raised with the source")
-    A.log_reason("analyst1", messy, lower_only, "Same export problem again this week")
-    go = A.propose_continue("analyst1", messy, [fake("DQ02", "high")], "Source cannot supply these this week")
+    A.log_reason("analyst1", messy, lower_only, "Known export problem, raised with the source team today")
+    A.log_reason("analyst1", messy, lower_only, "Same export problem again this week, source team is chasing it")
+    go = A.propose_continue("analyst1", messy, [fake("DQ02", "high")], "Source cannot supply these fields this week; raised with them")
     with pytest.raises(A.Refused):
         A.decide("senior1", go, False, "Not good enough", send_back=True)
     s = A.control_summary(now=datetime.now() + timedelta(hours=2))

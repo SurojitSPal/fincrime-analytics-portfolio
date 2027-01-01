@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### A reason for going on needs at least 50 characters
+
+- Data check to dashboard details: the reason for going on with failed controls must be at least 50 characters, both the one logged for medium or low failures and the one sent to the second line for high failures. Spaces at either end and repeated spaces are not counted. A count under the box shows how far it is, and a shorter reason is neither logged nor sent, so Continue stays locked.
+- Reasons for corrections and approver comments keep their own minimums. Reasons already on record are unchanged.
+
 ### Money flow chart: transfers per complaint
 
 - The chart titled "Complaints by number of layers" counts transfer rows in each complaint, not how many layers deep the money went. It is now "Complaints by number of transfers", and its axis shows whole values only.

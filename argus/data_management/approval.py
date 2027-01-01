@@ -38,6 +38,7 @@ PENDING, APPROVED, REJECTED, RETURNED = "Pending", "Approved", "Rejected", "Retu
 OUTCOMES = {"ACCEPTED": APPROVED, "REJECTED": REJECTED, "RETURNED": RETURNED}
 KINDS = {"cell": "Cell correction", "fix": "Standard fixes", "continue": "Go on with failures open"}
 MIN_PASSCODE, MIN_REASON, MIN_COMMENT = 6, 10, 5
+MIN_GO_ON = 50     # the reason for going on to the dashboard with failures open
 ROUNDS = 200_000
 ROW = "(whole row)"
 _LOCK = threading.Lock()
@@ -273,10 +274,22 @@ def onto(rows: pd.DataFrame, original: core.Loaded, applied: list) -> pd.DataFra
 
 
 # ------------------------------------------------------------------ propose
+def tidy(text: str) -> str:
+    """A reason as it is stored and counted: no spaces at either end, and a run of spaces or line breaks is one space."""
+    return " ".join((text or "").split())
+
+
 def _reason(text: str) -> str:
-    text = " ".join((text or "").split())
+    text = tidy(text)
     if len(text) < MIN_REASON:
         raise Refused(f"Write a reason of at least {MIN_REASON} characters.")
+    return text
+
+
+def _go_on_reason(text: str) -> str:
+    text = tidy(text)
+    if len(text) < MIN_GO_ON:
+        raise Refused(f"Write a reason of at least {MIN_GO_ON} characters. This one has {len(text)}.")
     return text
 
 
@@ -369,7 +382,7 @@ def propose_continue(user_id: str, f: core.Loaded, results, reason: str) -> str:
     _need(user_id, ANALYST)
     if not high(results):
         raise Refused("No high control is failing, so no approval is needed.")
-    return _propose(user_id, f, "continue", _reason(reason), {"rules": _open(results)})
+    return _propose(user_id, f, "continue", _go_on_reason(reason), {"rules": _open(results)})
 
 
 def log_reason(user_id: str, f: core.Loaded, results, reason: str) -> None:
@@ -379,7 +392,7 @@ def log_reason(user_id: str, f: core.Loaded, results, reason: str) -> None:
         raise Refused("A high control is failing: the reason has to go to the second line.")
     if not lower(results):
         raise Refused("Nothing is failing, so no reason is needed.")
-    reason = _reason(reason)
+    reason = _go_on_reason(reason)
     with _locked():
         _append(user_id, "REASON LOGGED", {"file": f.name, "sha": f.sha, "sheet": f.sheet, "header": f.header_number,
                                            "rules": _open(results), "reason": reason})

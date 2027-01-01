@@ -52,6 +52,16 @@ def _stepper(stage: int) -> None:
     st.markdown(f'<div class="ss" style="grid-template-columns:repeat(3,minmax(0,1fr))">{boxes}</div>', unsafe_allow_html=True)
 
 
+def _reason_box() -> str:
+    """The reason for going on, with how far it is towards the minimum length."""
+    reason = st.text_area("Reason for going on", key="dg_reason")
+    n = len(A.tidy(reason))
+    count = (f"{n} characters: the minimum of {A.MIN_GO_ON} is met." if n >= A.MIN_GO_ON
+             else f"{n} of {A.MIN_GO_ON} characters: {A.MIN_GO_ON - n} more needed.")
+    st.caption(f"{count} Extra spaces are not counted. The count updates when you click outside the box.")
+    return reason
+
+
 def run(name: str, data: bytes, sheet=None, header_row=None, mapping: dict | None = None, on_hold=None):
     """Returns (loaded file, approved copy, applied changes) once the user is at step 3. Otherwise draws step 1 or 2
     and stops the page."""
@@ -112,7 +122,7 @@ def run(name: str, data: bytes, sheet=None, header_row=None, mapping: dict | Non
             st.caption(f"Open high failures: {ids(high)}. The dashboard opens once they are corrected, or the second line "
                        "accepts a reason for going on." + (f" The reason also covers {ids(low)}." if low else ""))
             if U.role() == A.ANALYST:
-                reason = st.text_area("Reason for going on", key="dg_reason")
+                reason = _reason_box()
                 if st.button("Send this reason to the second line", key="dg_ask"):
                     U._submit(A.propose_continue, f, results, reason)
             else:
@@ -121,7 +131,7 @@ def run(name: str, data: bytes, sheet=None, header_row=None, mapping: dict | Non
             st.caption(f"Open medium or low failures: {ids(low)}. No approval is needed; write why it is acceptable to go "
                        "on and it is logged under your name.")
             if U.role() == A.ANALYST:
-                reason = st.text_area("Reason for going on", key="dg_reason")
+                reason = _reason_box()
                 if st.button("Log this reason", key="dg_log"):
                     try:
                         A.log_reason(U.user(), f, results, reason)
