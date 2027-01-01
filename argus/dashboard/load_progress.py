@@ -26,7 +26,7 @@ STAGES = [
     ("clean", "Checking columns and dates", 0.20),
     ("trail", "Building transfers", 0.10),
     ("complaints", "Building the complaint table (states, loss, layers)", 0.12),
-    ("health", "Data-quality checks", 0.03),
+    ("health", "Field completeness checks", 0.03),
     ("score", "Scoring accounts (fan-in, complaints, pass-through speed)", 0.12),
     ("hub", "Applying the hub rule", 0.03),
 ]

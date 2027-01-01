@@ -1,0 +1,24 @@
+field,meaning,critical,why,sensitivity,owner_role,steward_role
+complaint_id,Reference number of the victim's complaint,Yes,Feeds the complaint count in the hub score,Confidential,Complaint intake data owner,Fraud data analyst
+to_account,Account that received the money at this layer,Yes,Feeds fan-in complaint count and speed,Confidential,Fraud monitoring data owner,Fraud data analyst
+from_account,Account that sent the money,Yes,Feeds fan-in and speed,Confidential,Fraud monitoring data owner,Fraud data analyst
+amount,Amount of the transfer into the account,Yes,Decides if a transfer is counted and drives money totals,Confidential,Fraud monitoring data owner,Fraud data analyst
+timestamp,Date and time of the transaction,Yes,Feeds pass-through speed and trends,Internal,Fraud monitoring data owner,Fraud data analyst
+hop_sequence,Layer of the account counted from the victim,Yes,Used to link sender to receiver,Internal,Fraud monitoring data owner,Fraud data analyst
+onward_account,Account the money was sent on to,Yes,Used to link sender to receiver,Confidential,Fraud monitoring data owner,Fraud data analyst
+onward_amount,Amount sent on to the next account,No,Money totals on onward transfers,Confidential,Fraud monitoring data owner,Fraud data analyst
+victim_state,State of the victim,Yes,Drives the state map and hotspot report,Internal,Complaint intake data owner,Fraud data analyst
+victim_district,District of the victim,No,District map only,Internal,Complaint intake data owner,Fraud data analyst
+reported_date,Date the complaint was made,No,Date filter and trend,Internal,Complaint intake data owner,Fraud data analyst
+escalation_date,Date and time the case was reported or escalated,No,Timeliness measure,Internal,Complaint intake data owner,Fraud data analyst
+action_date,Date the bank took action,No,Response time,Internal,Bank response data owner,Fraud data analyst
+action,Action taken on the transaction,No,Action chart,Internal,Bank response data owner,Fraud data analyst
+utr,Transaction reference number,No,Backup link between sender and receiver,Confidential,Fraud monitoring data owner,Fraud data analyst
+onward_utr,Reference number of the onward transfer,No,Backup link between sender and receiver,Confidential,Fraud monitoring data owner,Fraud data analyst
+onward_bank,Bank the money was sent on to,No,Context only,Internal,Fraud monitoring data owner,Fraud data analyst
+channel,Payment mode,No,Payment mode chart,Internal,Fraud monitoring data owner,Fraud data analyst
+disputed,Amount under dispute,No,Disputed money totals,Confidential,Complaint intake data owner,Fraud data analyst
+subcategory,Type of fraud complained of,No,Category table and filter,Internal,Complaint intake data owner,Fraud data analyst
+modus,Method used by the fraudster,No,Category table and filter,Internal,Complaint intake data owner,Fraud data analyst
+ifsc,Branch code of the receiving account,No,Reference only,Internal,Reference data owner,Fraud data analyst
+card,Card number involved,No,Not used by the score,Restricted,Card operations data owner,Fraud data analyst

@@ -1,0 +1,78 @@
+data_row,column,rule_id,planted
+4,District,DQ06,in the source sheet: district blank
+6,Layers,DQ11,in the source sheet: layer as text
+10,Complaint Date,DQ10,in the source sheet: impossible date
+12,State,DQ12,in the source sheet: state in lower case
+343,(whole row),DQ07,in the source sheet: row repeated
+24,Account Number,DQ02,receiving account left blank
+34,Account Number,DQ02,receiving account left blank
+35,Account Number,DQ02,receiving account left blank
+40,Account Number,DQ02,receiving account left blank
+41,State,DQ05,state left blank
+42,State,DQ05,state left blank
+43,State,DQ05,state left blank
+44,Transaction Amount,DQ09,negative amount
+45,Transaction Amount,DQ09,negative amount
+48,Transaction Amount,DQ09,negative amount
+53,Transaction Amount,DQ09,amount typed as words
+54,Transaction Amount,DQ09,amount typed as words
+55,Complaint Date,DQ10,date that does not exist
+56,Complaint Date,DQ10,date that does not exist
+57,Complaint Date,DQ10,date that does not exist
+58,Layers,DQ11,layer written as text
+59,Layers,DQ11,layer written as text
+60,Layers,DQ11,layer written as text
+68,State,DQ12,state spelt another way
+71,State,DQ12,state spelt another way
+72,State,DQ12,state spelt another way
+73,State,DQ12,state spelt another way
+74,IFSC Code,DQ13,broken IFSC code
+75,IFSC Code,DQ13,broken IFSC code
+76,IFSC Code,DQ13,broken IFSC code
+77,Mode of Payment,DQ15,payment mode written another way
+78,Mode of Payment,DQ15,payment mode written another way
+79,Mode of Payment,DQ15,payment mode written another way
+80,Mode of Payment,DQ15,payment mode written another way
+81,Mode of Payment,DQ15,payment mode written another way
+82,Disputed Amount,DQ16,disputed above the amount
+83,Disputed Amount,DQ16,disputed above the amount
+84,Disputed Amount,DQ16,disputed above the amount
+85,Transaction Date,DQ17,transaction dated after the complaint
+86,Transaction Date,DQ17,transaction dated after the complaint
+87,Transaction Date,DQ17,transaction dated after the complaint
+91,Transaction Date,DQ19,reported more than 30 days later
+92,Transaction Date,DQ19,reported more than 30 days later
+93,Transaction Date,DQ19,reported more than 30 days later
+94,Transaction Amount,DQ20,amount far above the rest (extra zeros)
+95,Transaction Amount,DQ20,amount far above the rest (extra zeros)
+17,Account Number,DQ14,same account with leading zeros
+20,Account Number,DQ14,same account with leading zeros
+21,Account Number,DQ14,same account with leading zeros
+44,Account Number,DQ14,same account with leading zeros
+48,Account Number,DQ14,same account with leading zeros
+55,Account Number,DQ14,same account with leading zeros
+59,Account Number,DQ14,same account with leading zeros
+60,Account Number,DQ14,same account with leading zeros
+69,Account Number,DQ14,same account with a space
+74,Account Number,DQ14,same account with a space
+80,Account Number,DQ14,same account with a space
+102,Account Number,DQ14,same account with a space
+162,Account Number,DQ14,same account with a space
+163,Account Number,DQ14,same account with a space
+166,Account Number,DQ14,same account with a space
+168,Account Number,DQ14,same account with a space
+25,Account Number,DQ14,small account split in two by a space
+172,Account Number,DQ14,small account split in two by a space
+9,Account Number,DQ18,layer 2 account nobody sent money to
+9,Transaction Id / UTR Number,DQ18,and a transaction ID nobody sent
+12,Account Number,DQ18,layer 2 account nobody sent money to
+12,Transaction Id / UTR Number,DQ18,and a transaction ID nobody sent
+14,Account Number,DQ18,layer 2 account nobody sent money to
+14,Transaction Id / UTR Number,DQ18,and a transaction ID nobody sent
+97,Transaction Id / UTR Number,DQ08,transaction ID reused
+96,Transaction Id / UTR Number,DQ08,the first use of that ID
+344,(whole row),DQ07,row repeated exactly
+345,(whole row),DQ07,row repeated exactly
+346,(whole row),DQ07,row repeated exactly
+347,(whole row),DQ07,row repeated exactly
+348,(whole row),DQ07,row repeated exactly

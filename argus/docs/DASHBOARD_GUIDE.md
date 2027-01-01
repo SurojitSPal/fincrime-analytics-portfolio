@@ -23,7 +23,7 @@ Phase 11 makes the dashboard read an NCRP export as it comes (the ViewTransactio
 | Action Taken Date | action_date | kept for later; not on the dashboard |
 
 Columns that NCRP does **not** have, and what that means:
-- **Payment channel (UPI, IMPS...)**: not in the export. The Channel chip says "not in file" and is left out of the data quality score. The channel donut is replaced by the Action donut.
+- **Payment channel (UPI, IMPS...)**: not in the export. The Channel chip says "not in file" and is left out of the field completeness score. The channel donut is replaced by the Action donut.
 - **Sender account on the same row**: NCRP never puts the sender on the row. ARGUS rebuilds it (section 2).
 - **Time of day**: if Transaction Date has no time, the hour chart is not meaningful and pass-through speed is shown in days ("same day").
 

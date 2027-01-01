@@ -3,6 +3,21 @@
 What was added or changed, newest first. Every part runs on synthetic or fictional data only. ARGUS output is an
 investigative lead, never a verdict. Each entry matches a commit on main, so the history can be checked.
 
+## 1 Jan 2027
+
+### Data check and data management before the dashboard details
+
+- New add-on `argus/data_management`. A file loaded in ARGUS now goes to a data check, then data management, then the dashboard details.
+- Data check: each control's score against its pass mark, the gap, rows to fix, and the exact cell of every failure (Excel column letter and row number), with a marked Excel copy whose links jump to each cell.
+- Five tabs: Quality (21 rules in eight dimensions, reconciliation, profile), Lineage (column to score signal, failed rules ranked by effect on detection), Dictionary (critical data elements, owners, stewards), Fix and approve (a new copy only, after approval), Issue log.
+- Maker and checker on every correction: an analyst proposes a cell or a group of similar fixes; a first-line supervisor accepts, rejects or returns it. Nothing applies until accepted, and only to a copy, which the dashboard uses without a re-upload.
+- A high control failing needs the second line's approval to go on; medium and low need a logged reason.
+- Second-line screen: full trace, pass or fail testing of a random sample, and a summary (pending age, rejections, overrides by analyst, repeat failures).
+- Hash-chained approval record. Changed data is labelled "modified, approved by" on the dashboard and in PDFs; changed cells are marked in the Excel copy. Demo logins only, not real access control.
+- A made-up demo sheet with planted errors and an answer key. In it, one account split in two by a space is not flagged until the space is fixed.
+- The dashboard's "data quality" score is now called "field completeness", because it only counts filled fields. Wording only, no change to the number.
+- The loaded file and the Argus score are never changed.
+
 ## 31 Dec 2026
 
 ### Typology MI in the MuleHunter parallel run pane

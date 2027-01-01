@@ -24,7 +24,7 @@ QUESTIONS = {
     "hours": "At what times of day does money move most?",
     "layers": "How far do the money trails go?",
     "benford": "Do the amounts look unusual (Benford check)?",
-    "quality": "How good is the data in this file?",
+    "quality": "How complete are the fields in this file?",
 }
 
 
@@ -165,6 +165,6 @@ def answer(qid: str, v: dict, unit: str = "lakh", show_ids: bool = False, health
         t = pd.DataFrame({"Check": ["Rows used", "State known", "District known", "Time known", "Channel known", "Overall score"],
                           "Result": [f"{health['rows_used']:,} of {health['rows_read']:,}", f"{health['state_known_pct']:.0f}%", f"{health['district_known_pct']:.0f}%",
                                      f"{health['time_known_pct']:.0f}%", f"{health['channel_known_pct']:.0f}%", f"{health['score']:.0f}/100"]})
-        return f"Overall data quality score is {health['score']:.0f} out of 100.", t
+        return f"Overall field completeness score is {health['score']:.0f} out of 100.", t
 
     return "Please pick a question from the list.", None

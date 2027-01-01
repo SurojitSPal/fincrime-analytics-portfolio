@@ -1,0 +1,22 @@
+rule_id,rule,dimension,columns,severity,threshold_pct,why
+DQ01,Complaint ID is filled,Completeness,complaint_id,high,100,Complaint counts and the money trail need it
+DQ02,Receiving account is filled,Completeness,to_account,high,99,A blank account drops out of the money trail
+DQ03,Transaction amount is filled,Completeness,amount,high,99.5,A transfer with no amount is not counted
+DQ04,Transaction date is filled,Completeness,timestamp,medium,99,Pass-through speed cannot be measured without it
+DQ05,Victim state is filled,Completeness,victim_state,low,95,The state map and hotspot list depend on it
+DQ06,Victim district is filled,Completeness,victim_district,low,95,The district map depends on it
+DQ07,No row is repeated exactly,Uniqueness,all,high,100,A repeated row doubles money and counts
+DQ08,One transaction ID means one transfer,Uniqueness,utr;to_account;amount,medium,99.5,A reused ID links the wrong sender to a receiver
+DQ09,Amount is a number above zero,Validity,amount;disputed;onward_amount,high,100,Text or negative amounts break totals
+DQ10,Dates are real calendar dates,Validity,timestamp;reported_date;escalation_date;action_date,high,100,An impossible date is read as blank
+DQ11,Layer is a plain number,Validity,hop_sequence,medium,100,The layer decides who sent money to whom
+DQ12,State is a recognised state,Validity,victim_state,low,99,An unknown spelling falls off the map
+DQ13,IFSC code has the right shape,Validity,ifsc,low,99,A wrong code points to the wrong branch
+DQ14,One account is written one way,Consistency,to_account;onward_account;from_account,high,100,The score treats each spelling as a separate account
+DQ15,Payment mode is written one way,Consistency,channel,low,100,One mode split in two distorts the channel view
+DQ16,Disputed amount is not above the transaction amount,Consistency,disputed;amount,medium,100,The disputed money cannot exceed what moved
+DQ17,Transaction date is not after the complaint date,Consistency,timestamp;reported_date,medium,99,A complaint cannot come before the fraud
+DQ18,A layer 2 or later row traces back to the layer above,Integrity,hop_sequence;to_account;onward_account,high,98,A broken link hides part of the mule chain
+DQ19,Reported within 30 days of the transaction,Timeliness,timestamp;escalation_date;reported_date,low,95,Late reports leave little money to freeze
+DQ20,Amount is not far outside the usual spread,Reasonableness,amount,low,100,An outlier needs a second look before it drives a total
+DQ21,Latest transaction is no older than 90 days,Currency,timestamp,low,100,An old file should not be read as today's picture

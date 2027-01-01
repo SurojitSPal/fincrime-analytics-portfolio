@@ -24,6 +24,7 @@ import tm_alerts_link
 import screening_link
 import addon_strip
 import mulehunter_parallel_link
+import data_gate_link
 import load_progress
 import pdf_report as PR
 import home
@@ -189,7 +190,7 @@ if hops_raw is None:
                 '<span class="badge">Investigative leads, never verdicts</span></div>', unsafe_allow_html=True)
     a, b, c = st.columns(3)
     for col, n, h, t, colr in [(a, "1", "Load", "Upload your Excel or CSV in the left panel. Not sure of the layout? Download the template.", T.CYAN),
-                               (b, "2", "Check", "ARGUS guesses which column is which. Confirm the matching and read the data-quality chips.", T.GOLD),
+                               (b, "2", "Check", "ARGUS guesses which column is which. Confirm the matching and read the field completeness chips.", T.GOLD),
                                (c, "3", "Read", "Maps, hubs, money flow, timing and a Benford check appear instantly. Hubs are masked as Hub01, Hub02.", T.MINT)]:
         col.markdown(f'<div class="kpi" style="--c:{colr};min-height:150px"><div class="l">Step {n}</div><div class="v">{h}</div>'
                      f'<div class="s" style="color:{T.TEXT}">{t}</div></div>', unsafe_allow_html=True)
@@ -207,6 +208,7 @@ if miss:
     LP.clear()
     st.warning("Please match these required columns in the left panel: " + ", ".join(miss))
     st.stop()
+hops_raw, source_label = data_gate_link.run(up, mapping, DEMO_DIRS, LP, hops_raw, source_label, sheet=hs if up is not None else None, header=hr if up is not None else None)  # data check and data management first (argus/data_management)
 mapping_json = json.dumps(mapping, sort_keys=True)
 comp_mapping_json = json.dumps(comp_mapping, sort_keys=True) if comp_mapping else ""
 LP.ensure(f"{LP.file_key}#{zlib.crc32((mapping_json + comp_mapping_json).encode())}")   # new matching on the same file: show again
@@ -234,7 +236,7 @@ scores, alias = E.apply_hub_rule(scores_all, s_cut, c_cut)
 CLOCK["known"] = bool(ds.health.get("clock_known", True))
 _h, _n = ds.health, len(ds.notes)
 LP.finish(f"Loaded {_h['rows_read']:,} rows from {source_label}: {_h['rows_used']:,} used, {_h['complaints']:,} complaints, "
-          f"{len(scores_all):,} accounts scored, {int(scores['is_hub'].sum()):,} hubs · data quality {_h['score']:.0f}/100 · "
+          f"{len(scores_all):,} accounts scored, {int(scores['is_hub'].sum()):,} hubs · field completeness {_h['score']:.0f}/100 · "
           + ("all checks passed" if not _n else f"{_n} data warning{'s' if _n > 1 else ''} (see the Dashboard tab)"),
           level="success" if not _n else "warning")
 
@@ -496,7 +498,7 @@ if page == HOME:                                           # home screen: one ti
                   "Screening, scenario lab, review desk, Power BI, TM alerts: start them from the strip at the top.", T.PINK,
                   None, None, "Use the strip at the top", chart=chip_row(addon_strip.entries()[:4] + ([f"+{n_addons - 4} more"] if n_addons > 4 else [])),
                   chart_label="installed"),
-        home.Tile("about", "ℹ️", "About & limits", f"{ds.health['score']:.0f}/100", "data quality score",
+        home.Tile("about", "ℹ️", "About & limits", f"{ds.health['score']:.0f}/100", "field completeness",
                   "What this dashboard is and is not: leads for an investigator, never verdicts.", T.BLUE, PAGES[5],
                   chart=f'<div class="tl-ring">{V.ring(ds.health["score"], T.MINT)}<span>Rows used {ds.health["rows_used"]:,} of '
                         f'{ds.health["rows_read"]:,}<br>Leads, never verdicts</span></div>', chart_label=""),
@@ -566,7 +568,7 @@ elif page == PAGES[0]:
         chips.append(pct_chip("Channel known", hl["channel_known_pct"]))
         if not hl.get("clock_known", True):
             chips.append(chip("Dates have no time of day", "warn"))
-        chips.append(chip(f"Data quality score {hl['score']:.0f}/100", "ok" if hl["score"] >= 90 else "warn" if hl["score"] >= 70 else "bad"))
+        chips.append(chip(f"Field completeness {hl['score']:.0f}/100", "ok" if hl["score"] >= 90 else "warn" if hl["score"] >= 70 else "bad"))
         st.markdown("".join(chips), unsafe_allow_html=True)
         for n in ds.notes:
             st.caption("ℹ️ " + n)
