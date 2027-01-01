@@ -59,8 +59,9 @@ The trace covers changes made inside ARGUS. A file edited in Excel before it is 
 | Fix and approve | Propose a cell correction or the standard fixes; see the record; download the approved copy | New copy only, after approval |
 | Issue log | One issue per failed rule: root cause, owner, due date, status; closes only when the rule passes | Its own log |
 
-Accuracy is listed as not testable: it needs a trusted source to compare with. There is no single overall score,
-because an average hides a bad column.
+Accuracy is not tested here and has no card: it needs a trusted source to compare with. The drop-down **What cannot
+be tested**, under the cards, says so, and also lists any rule that could not run on the loaded file. There is no
+single overall score, because an average hides a bad column.
 
 ## Kept to on purpose
 

@@ -126,6 +126,9 @@ def render(loaded: core.Loaded) -> None:
     # ------------------------------------------------------------------ Quality
     with tab_q:
         look.tiles(Q.by_dimension(results).to_dict("records"))
+        with st.expander("What cannot be tested"):
+            for what, why in Q.not_testable(results):
+                st.markdown(f"**{what}.** {why}")
         controls_and_cells(f, results, "q", loaded, applied)
         look.title("Reconciliation: every row counted once")
         st.dataframe(Q.reconcile(f), hide_index=True, width="stretch")

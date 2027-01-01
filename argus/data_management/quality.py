@@ -11,7 +11,7 @@ import core
 from core import E
 
 DIMENSIONS = ["Completeness", "Uniqueness", "Validity", "Consistency", "Integrity", "Timeliness",
-              "Reasonableness", "Currency", "Accuracy"]
+              "Reasonableness", "Currency"]   # no Accuracy: nothing trusted to compare the file with
 IFSC_RE = re.compile(r"^[A-Z]{4}0[A-Z0-9]{6}$")
 
 
@@ -388,15 +388,19 @@ def by_dimension(results) -> pd.DataFrame:
     rows = []
     for d in DIMENSIONS:
         rs = [r for r in results if r.dimension == d and r.tests]
-        if d == "Accuracy":
-            rows.append({"Dimension": d, "Rules run": 0, "Rules failed": 0, "Result": "NOT TESTABLE",
-                         "Why": "Needs a trusted source to compare with"})
-            continue
         bad = [r for r in rs if r.verdict == "FAIL"]
         rows.append({"Dimension": d, "Rules run": len(rs), "Rules failed": len(bad),
                      "Result": "NOT TESTED" if not rs else ("FAIL" if bad else "PASS"),
                      "Why": "; ".join(r.rule for r in bad)})
     return pd.DataFrame(rows)
+
+
+def not_testable(results) -> list:
+    """(what, why) for everything the screen cannot test: accuracy always, then any rule that had nothing to run on."""
+    out = [("Accuracy", "Needs a trusted source to compare with, such as core banking records, KYC or CKYC records, "
+                        "PAN verification, a company registry or the NCRP complaint record. None is connected here.")]
+    out += [(f"{r.rule_id}: {r.rule}", f"Could not run on this file. {r.note or 'No rows to test'}.") for r in results if not r.tests]
+    return out
 
 
 def profile(f: core.Loaded) -> pd.DataFrame:

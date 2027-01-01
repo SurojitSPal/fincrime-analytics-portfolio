@@ -8,7 +8,7 @@ import streamlit as st
 import core  # noqa: F401  (puts argus/dashboard on the import path)
 import theme as T
 
-COLOURS = {"PASS": T.MINT, "FAIL": T.CORAL, "NOT TESTED": T.MUTED, "NOT TESTABLE": T.GOLD}
+COLOURS = {"PASS": T.MINT, "FAIL": T.CORAL, "NOT TESTED": T.MUTED}
 
 
 def apply() -> None:
@@ -34,7 +34,7 @@ def note(text: str) -> None:
     st.markdown(f'<div class="note">{html.escape(text)}</div>', unsafe_allow_html=True)
 
 
-# A long result such as NOT TESTABLE is set smaller and may wrap, so it stays inside its card.
+# A long result such as NOT TESTED is set smaller and may wrap, so it stays inside its card.
 TILE_CSS = (
     "<style>"
     ".ss.ss-dq .ss-i{padding:9px 11px}"
@@ -49,7 +49,7 @@ def tiles(rows) -> None:
         f'<div class="ss-i" style="--c:{COLOURS.get(r["Result"], T.MUTED)}"><div class="ss-l">{html.escape(r["Dimension"])}</div>'
         f'<div class="ss-v{" long" if len(r["Result"]) > 8 else ""}" style="color:{COLOURS.get(r["Result"], T.MUTED)}">{html.escape(r["Result"])}</div>'
         f'<div class="ss-s">{r["Rules failed"]} of {r["Rules run"]} rules failed</div></div>' for r in rows)
-    st.markdown(f'{TILE_CSS}<div class="ss ss-dq" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">{cards}</div>',
+    st.markdown(f'{TILE_CSS}<div class="ss ss-dq">{cards}</div>',
                 unsafe_allow_html=True)
 
 

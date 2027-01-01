@@ -44,9 +44,18 @@ def test_every_planted_error_is_caught_and_nothing_else(results, rule):
 def test_dimensions_and_no_single_score(results):
     t = quality.by_dimension(list(results.values())).set_index("Dimension")
     assert list(t.index) == quality.DIMENSIONS
-    assert t.loc["Accuracy", "Result"] == "NOT TESTABLE"
+    assert len(t) == 8 and "Accuracy" not in t.index and (t["Rules run"] > 0).all()   # no card with nothing to run
     for d in ("Completeness", "Uniqueness", "Validity", "Consistency", "Integrity"):
         assert t.loc[d, "Result"] == "FAIL"
+
+
+def test_what_cannot_be_tested(results):
+    assert [w for w, _ in quality.not_testable(list(results.values()))] == ["Accuracy"]
+    f = small([{"Complaint ID": "C1", "Account No": "111122223333", "Amount": "500"}])
+    rs = quality.run_rules(f)
+    listed = dict(quality.not_testable(rs))
+    assert set(listed) == {"Accuracy"} | {f"{r.rule_id}: {r.rule}" for r in rs if not r.tests}
+    assert len(listed) > 1 and all(listed.values())
 
 
 def test_reconciliation_counts_each_row_once(messy):
