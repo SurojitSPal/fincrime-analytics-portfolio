@@ -34,6 +34,11 @@ Two screens, three logins (`config/users.csv`). The login decides which screen y
 The second line does not approve routine corrections, so that it can still test them independently.
 
 - A correction is one cell, or a group of similar standard fixes (one request for each kind).
+- The analyst may attach one supporting document to a correction (PDF, PNG, JPG, DOCX, XLSX, TXT, CSV or EML, up to
+  5 MB), so the approver can open the proof. It is optional; the reason is still required. The copy is kept in
+  `state/evidence/`, which git ignores, and its name and SHA-256 fingerprint go into the log. If the file is later
+  changed or removed, the screen says so and the request cannot be accepted, only rejected or returned. The type check
+  is basic and nothing is scanned for viruses. Demo data only: attach made-up documents.
 - A pending, rejected or returned request changes nothing. Accepted changes go onto a **copy**, which the dashboard
   uses at once, with no re-upload. The file name on screen and in PDFs then says the data was modified and who
   approved it, and the marked Excel copy colours each changed cell with its old value.

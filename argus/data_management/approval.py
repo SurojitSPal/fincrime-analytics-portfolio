@@ -3,6 +3,9 @@
   * An analyst proposes a correction: one cell, or a group of similar standard fixes. A first-line supervisor, never
     the same person, accepts it, rejects it or returns it to be redone. They cannot edit it, and rejecting or
     returning needs a comment.
+  * A correction may carry one supporting document, so the approver can open the proof behind the new value. A copy
+    is kept under state/ and its name and fingerprint go into the log, so a file that was later changed or removed
+    is noticed and that request cannot be accepted.
   * A pending request changes nothing. Accepted changes are applied to a COPY, in the order they were accepted.
     The loaded file is never written to.
   * Going on to the dashboard with a HIGH control failing needs the second line to accept the analyst's reason.
@@ -41,6 +44,10 @@ MIN_PASSCODE, MIN_REASON, MIN_COMMENT = 6, 10, 5
 MIN_GO_ON = 50     # the reason for going on to the dashboard with failures open
 ROUNDS = 200_000
 ROW = "(whole row)"
+MAX_EVIDENCE = 5 * 1024 * 1024
+# Allowed types of supporting document, each with the bytes its content must start with (None: plain text).
+EVIDENCE_TYPES = {"pdf": b"%PDF", "png": b"\x89PNG\r\n\x1a\n", "jpg": b"\xff\xd8\xff", "jpeg": b"\xff\xd8\xff",
+                  "docx": b"PK\x03\x04", "xlsx": b"PK\x03\x04", "txt": None, "csv": None, "eml": None}
 _LOCK = threading.Lock()
 
 
@@ -246,7 +253,7 @@ def current(f: core.Loaded) -> tuple[core.Loaded, list]:
                   key=lambda r: r["order"])
     if not done:
         return f, []
-    changes = [{**c, "request": r["id"], "reason": r["reason"], "made_by": r["made_by"], "made_at": r["made_at"],
+    changes = [{**c, "request": r["id"], "reason": r["reason"], "evidence": r.get("evidence"), "made_by": r["made_by"], "made_at": r["made_at"],
                 "decided_by": r["decided_by"], "decided_at": r["decided_at"]} for r in done for c in r["changes"]]
     out, applied, _ = apply_changes(f, changes)
     return replace(out, version=",".join(r["id"] for r in done)), applied
@@ -293,7 +300,52 @@ def _go_on_reason(text: str) -> str:
     return text
 
 
-def _propose(user_id: str, f: core.Loaded, kind: str, reason: str, extra: dict) -> str:
+# ------------------------------------------------------------------ supporting documents
+def _document(evidence) -> tuple | None:
+    """(name, bytes) as attached, checked for type and size and with the name cleaned. None when nothing is attached."""
+    if evidence is None:
+        return None
+    name, data = evidence
+    name = "".join(ch for ch in str(name).replace("\\", "/").split("/")[-1] if ch.isprintable()).strip()
+    name = name.lstrip("=+-@. ")
+    stem, dot, ext = name.rpartition(".")
+    ext = ext.lower()
+    if not dot or ext not in EVIDENCE_TYPES:
+        raise Refused(f"Attach one of these types: {', '.join(EVIDENCE_TYPES)}.")
+    if not data:
+        raise Refused("The attached file is empty.")
+    if len(data) > MAX_EVIDENCE:
+        raise Refused(f"The attached file is over {MAX_EVIDENCE // (1024 * 1024)} MB.")
+    start = EVIDENCE_TYPES[ext]
+    if (start is None and b"\x00" in data) or (start is not None and not data.startswith(start)):
+        raise Refused(f"The attached file is not really a .{ext} file.")
+    return f"{stem[:80]}.{ext}", bytes(data)
+
+
+def _evidence_path(request_id: str, name: str):
+    return core.STATE / "evidence" / f"{request_id}.{name.rpartition('.')[2]}"
+
+
+def evidence_bytes(request_id: str, evidence: dict | None) -> bytes | None:
+    """The kept copy of a request's document, or None if it is missing or no longer matches its fingerprint."""
+    if not evidence:
+        return None
+    try:
+        data = _evidence_path(request_id, evidence["name"]).read_bytes()
+    except OSError:
+        return None
+    return data if hashlib.sha256(data).hexdigest() == evidence["sha256"] else None
+
+
+def evidence_state(request_id: str, evidence: dict | None) -> str:
+    """What the record shows: nothing attached, the file's name, or the name with a warning."""
+    if not evidence:
+        return ""
+    ok = evidence_bytes(request_id, evidence) is not None
+    return evidence["name"] if ok else f"{evidence['name']} (MISSING OR CHANGED)"
+
+
+def _propose(user_id: str, f: core.Loaded, kind: str, reason: str, extra: dict, document: tuple | None = None) -> str:
     with _locked():
         log = read_log()
         rs = requests(log)
@@ -304,6 +356,15 @@ def _propose(user_id: str, f: core.Loaded, kind: str, reason: str, extra: dict) 
         if any((c["i"], c["column"]) in taken for c in extra.get("changes", [])):
             raise Refused("A request on one of these cells is already waiting for the supervisor.")
         rid = f"REQ-{len(rs) + 1:03d}"
+        if document:
+            bad = verify(log)           # keep no file for a request that cannot be recorded
+            if bad:
+                raise Refused(bad)
+            name, data = document
+            path = _evidence_path(rid, name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            extra = {**extra, "evidence": {"name": name, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}}
         _append(user_id, "PROPOSED", {"id": rid, "kind": kind, "file": f.name, "sha": f.sha, "sheet": f.sheet,
                                       "header": f.header_number, "reason": reason, **extra})
     return rid
@@ -320,21 +381,21 @@ def change(f: core.Loaded, i: int, column: str, after: str, step: str = "Typed b
             "before": core.text(f.df[column].iloc[n]), "after": after, "step": step}
 
 
-def propose_cell(user_id: str, f: core.Loaded, i: int, column: str, after: str, reason: str) -> str:
-    """f is the approved copy as it stands now."""
+def propose_cell(user_id: str, f: core.Loaded, i: int, column: str, after: str, reason: str, evidence=None) -> str:
+    """f is the approved copy as it stands now. evidence is an optional (file name, bytes) supporting document."""
     _need(user_id, ANALYST)
     if column not in f.df.columns or not 0 <= i < len(f.df):
         raise Refused("That cell is not in the file.")
     c = change(f, i, column, (after or "").strip())
     if c["before"] == c["after"]:
         raise Refused("The new value is the same as the old one.")
-    return _propose(user_id, f, "cell", _reason(reason), {"changes": [c]})
+    return _propose(user_id, f, "cell", _reason(reason), {"changes": [c]}, _document(evidence))
 
 
-def propose_fixes(user_id: str, f: core.Loaded, fixes: pd.DataFrame, reason: str) -> list:
+def propose_fixes(user_id: str, f: core.Loaded, fixes: pd.DataFrame, reason: str, evidence=None) -> list:
     """fixes is the change list from fix.apply() on the copy f. Similar fixes go together, one request per kind of
     fix, so the supervisor can accept one kind and reject another. The exact cells are frozen into each request.
-    Returns the request numbers."""
+    An optional supporting document is kept with each of the requests. Returns the request numbers."""
     _need(user_id, ANALYST)
     if fixes.empty:
         raise Refused("The chosen fixes change nothing.")
@@ -358,11 +419,12 @@ def propose_fixes(user_id: str, f: core.Loaded, fixes: pd.DataFrame, reason: str
     if not groups:
         raise Refused("The chosen fixes change nothing.")
     reason = _reason(reason)
+    document = _document(evidence)
     waiting = {(c["i"], c["column"]) for r in requests() if r["status"] == PENDING and same_file(r, f)
                for c in r.get("changes", [])}
     if any((c["i"], c["column"]) in waiting for g in groups.values() for c in g):
         raise Refused("A request on one of these cells is already waiting for the supervisor.")
-    return [_propose(user_id, f, "fix", reason, {"label": label, "changes": g}) for label, g in groups.items()]
+    return [_propose(user_id, f, "fix", reason, {"label": label, "changes": g}, document) for label, g in groups.items()]
 
 
 def high(results) -> list:
@@ -481,6 +543,9 @@ def decide(user_id: str, request_id: str, accept: bool, comment: str = "", copy:
         if accept and r["kind"] != "continue":
             if copy is None or not same_file(r, copy):
                 raise Refused(f"Load {r['file']} before accepting, so the old values can be checked.")
+            if r.get("evidence") and evidence_bytes(request_id, r["evidence"]) is None:
+                raise Refused("The supporting document is missing or has changed since it was attached. "
+                              "Reject it or return it.")
             if apply_changes(copy, r["changes"])[2]:
                 raise Refused("The file has moved on since this was proposed. Reject it and ask for a new request.")
         _append(user_id, "ACCEPTED" if accept else "RETURNED" if send_back else "REJECTED", {"id": request_id, "comment": comment})
@@ -563,7 +628,10 @@ def trace() -> pd.DataFrame:
         base = {"Seq": e.get("seq"), "When": str(e.get("when", "")).replace("T", " "), "Who": who(e.get("user", "")),
                 "Role": e.get("role", ""), "Event": e.get("event", "UNREADABLE LINE"), "Request": d.get("id", ""),
                 "Type": KINDS.get(r.get("kind"), ""), "File": r.get("file", ""), "Cell": "", "Column name": "",
-                "Old value": "", "New value": "", "Reason or comment": d.get("reason", "") or d.get("comment", "")}
+                "Old value": "", "New value": "", "Reason or comment": d.get("reason", "") or d.get("comment", ""),
+                "Supporting document": ""}
+        if e.get("event") == "PROPOSED" and d.get("evidence"):
+            base["Supporting document"] = f"{d['evidence']['name']} (SHA-256 {d['evidence']['sha256']})"
         if e.get("event") == "SAMPLE TESTED":
             base.update({"Cell": d["cell"], "Column name": d["column"],
                          "Reason or comment": ("Pass. " if d["passed"] else "FAIL. ") + d["comment"]})
@@ -577,4 +645,5 @@ def trace() -> pd.DataFrame:
                 base["Cell"] = ", ".join(d.get("rules", {}))
             out.append(base)
     return pd.DataFrame(out, columns=["Seq", "When", "Who", "Role", "Event", "Request", "Type", "File", "Cell",
-                                      "Column name", "Old value", "New value", "Reason or comment"])
+                                      "Column name", "Old value", "New value", "Reason or comment",
+                                      "Supporting document"])

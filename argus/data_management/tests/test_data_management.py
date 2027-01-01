@@ -386,6 +386,56 @@ def test_other_reasons_keep_their_own_minimum(messy):
     assert A.propose_cell("analyst1", messy, i, column, "1", "Branch mail on file")
 
 
+PDF = b"%PDF-1.4\nmade-up branch letter for the demo\n"
+
+
+def test_supporting_document_is_kept_named_and_fingerprinted(messy):
+    people()
+    i, column, _ = a_cell(messy)
+    rid = A.propose_cell("analyst1", messy, i, column, "1", "Branch mail on file", ("C:\\mail\\=branch letter.PDF", PDF))
+    r = A.requests()[0]
+    assert r["evidence"]["name"] == "branch letter.pdf" and r["evidence"]["size"] == len(PDF)
+    assert A.evidence_bytes(rid, r["evidence"]) == PDF and (core.STATE / "evidence" / f"{rid}.pdf").exists()
+    assert "branch letter.pdf (SHA-256 " in " ".join(A.trace()["Supporting document"])
+    A.decide("supervisor1", rid, True, copy=messy)
+    assert A.current(messy)[1][0]["evidence"] == r["evidence"] and not A.verify()
+
+
+def test_changed_or_removed_document_cannot_be_accepted(messy):
+    people()
+    i, column, _ = a_cell(messy)
+    rid = A.propose_cell("analyst1", messy, i, column, "1", "Branch mail on file", ("letter.pdf", PDF))
+    path = core.STATE / "evidence" / f"{rid}.pdf"
+    path.write_bytes(PDF + b"edited later")
+    r = A.requests()[0]
+    assert A.evidence_bytes(rid, r["evidence"]) is None and "CHANGED" in A.evidence_state(rid, r["evidence"])
+    with pytest.raises(A.Refused, match="supporting document"):
+        A.decide("supervisor1", rid, True, copy=messy)
+    path.unlink()
+    with pytest.raises(A.Refused, match="supporting document"):
+        A.decide("supervisor1", rid, True, copy=messy)
+    A.decide("supervisor1", rid, False, "Attach the letter again", send_back=True)
+    assert A.requests()[0]["status"] == "Returned" and A.current(messy)[1] == []
+
+
+@pytest.mark.parametrize("doc", [("run.exe", b"MZ"), ("noext", PDF), ("empty.pdf", b""), ("fake.pdf", b"MZ\x90\x00"),
+                                 ("bin.txt", b"a\x00b"), ("big.txt", b"a" * (A.MAX_EVIDENCE + 1))])
+def test_wrong_type_or_size_of_document_is_refused(messy, doc):
+    people()
+    i, column, _ = a_cell(messy)
+    with pytest.raises(A.Refused):
+        A.propose_cell("analyst1", messy, i, column, "1", "Branch mail on file", doc)
+    assert A.requests() == [] and not (core.STATE / "evidence").exists()
+
+
+def test_document_goes_with_every_grouped_request(messy):
+    people()
+    _, fixes = fix.apply(messy, list(fix.STEPS))
+    ids = A.propose_fixes("analyst1", messy, fixes, "Standard cleaning checked against source", ("check.csv", b"a,b\n1,2\n"))
+    assert all(A.evidence_bytes(r["id"], r["evidence"]) == b"a,b\n1,2\n" for r in A.requests())
+    assert len(list((core.STATE / "evidence").iterdir())) == len(ids)
+
+
 def people():
     for u in A.users():
         A.set_passcode(u, secrets.token_hex(8))

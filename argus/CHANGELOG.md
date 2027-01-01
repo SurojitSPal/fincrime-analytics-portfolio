@@ -5,6 +5,12 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 1 Jan 2027
 
+### Supporting document on a correction
+
+- Data management, Fix and approve: the analyst can attach one optional supporting document to a correction (PDF, PNG, JPG, DOCX, XLSX, TXT, CSV or EML, up to 5 MB). The supervisor opens it from the approval queue; the second line can open it when testing a sample. It stays on the computer, outside git.
+- Its name and SHA-256 fingerprint go into the approval record. A request whose document was later changed or removed cannot be accepted. Reasons, approval rules and the score are unchanged.
+- Why: a typed reason says what the proof is, but an approver could not open it to check.
+
 ### Hub list shows dormant accounts that woke up
 
 - Dashboard: a second, optional upload takes the account profile file beside the complaint file. The hub list on Hub map & details then has a column "Woken from dormant" (Yes with the date, No, or Not known) and a line above it with the count. It uses the AI risk score's rule: woken in the 90 days before the account's first complaint. Without a profile file, or a row for the account, it reads Not known, never No.

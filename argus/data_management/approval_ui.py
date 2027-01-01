@@ -100,6 +100,30 @@ def _effect(key: str, today: str, _cur: core.Loaded, _changes: list):
     return failing, hubs, bool(stale)
 
 
+def _attach(key: str):
+    """The optional upload on a correction. The key changes after each send, so a file is never carried over."""
+    up = st.file_uploader("Supporting document (optional)", type=list(A.EVIDENCE_TYPES),
+                          key=f"{key}_{st.session_state.get('dm_sent', 0)}")
+    st.caption(f"Up to {A.MAX_EVIDENCE // (1024 * 1024)} MB. Demo data only: attach a made-up document, never a real "
+               "customer's. A copy stays on this computer, outside git.")
+    return None if up is None else (up.name, up.getvalue())
+
+
+def _open_document(request_id: str, evidence: dict | None, key: str) -> None:
+    """A button to open the proof behind a request, only if it is still the file that was attached."""
+    if not evidence:
+        st.caption("No supporting document attached.")
+        return
+    data = A.evidence_bytes(request_id, evidence)
+    if data is None:
+        st.error(f"{request_id}: the supporting document {evidence['name']} is missing or has changed since it was attached.")
+        return
+    st.download_button(f"Open supporting document: {evidence['name']}", data, evidence["name"],
+                       "application/octet-stream", key=key)
+    if evidence["name"].rpartition(".")[2] in ("png", "jpg", "jpeg"):
+        st.image(data, width=420)
+
+
 def waiting_note(f0: core.Loaded) -> None:
     """On the analyst's screen: what is still waiting, and what came back."""
     rs = A.requests()
@@ -129,6 +153,8 @@ def queue(f0: core.Loaded) -> None:
             st.markdown(f"**{r['id']} · {what}** · {r['file']}")
             st.caption(f"Proposed by {A.who(r['made_by'])} on {r['made_at'].replace('T', ' ')}")
             st.text(f"Reason: {r['reason']}")
+            if r["kind"] != "continue":
+                _open_document(r["id"], r.get("evidence"), f"dm_doc_{r['id']}")
             here = A.same_file(r, cur)
             if r["kind"] == "continue":
                 rules = Q.load_rules().set_index("rule_id")["rule"].to_dict()
@@ -166,6 +192,7 @@ def _submit(fn, *args) -> None:
     except A.Refused as e:
         st.error(str(e))
     else:
+        st.session_state["dm_sent"] = st.session_state.get("dm_sent", 0) + 1     # empties the upload boxes
         many = isinstance(rid, list)
         to = "the second line" if fn is A.propose_continue else "the supervisor"
         _flash(f"{', '.join(rid) if many else rid} sent to {to}. Nothing changes until "
@@ -199,8 +226,9 @@ def propose(f0: core.Loaded, results) -> None:
     st.text(f"Cell {cur.letter(column)}{cur.row_no(i)} · {column} · value now: {shown or '(blank)'}")
     after = st.text_input("New value (empty makes the cell blank)", key=f"dm_new_{i}_{column}")
     why = st.text_input("Reason and evidence", key="dm_why")
+    proof = _attach(f"dm_file_{cur.sha[:8]}_{i}_{column}")
     if st.button("Send this correction for approval", type="primary", key="dm_send_cell"):
-        _submit(A.propose_cell, cur, i, column, after, why)
+        _submit(A.propose_cell, cur, i, column, after, why, proof)
 
     look.title("Or send the standard fixes, grouped by kind")
     steps = [k for k, v in X.STEPS.items() if st.checkbox(v, value=True, key=f"step_{k}")]
@@ -216,8 +244,9 @@ def propose(f0: core.Loaded, results) -> None:
                 view.loc[hide, c] = view.loc[hide, c].map(core.mask)
         st.dataframe(view, hide_index=True, width="stretch", height=220)
     why_all = st.text_input("Reason for these fixes", key="dm_why_fix")
+    proof_all = _attach(f"dm_file_fix_{cur.sha[:8]}")
     if st.button("Send these fixes for approval", disabled=fixes.empty, key="dm_send_fix"):
-        _submit(A.propose_fixes, cur, fixes, why_all)
+        _submit(A.propose_fixes, cur, fixes, why_all, proof_all)
 
 
 def testing(f0: core.Loaded, applied: list) -> None:
@@ -244,6 +273,7 @@ def testing(f0: core.Loaded, applied: list) -> None:
             st.markdown(f"**{c['request']} · cell {c['cell']}** · {c['column']}")
             st.text(f"Was: {old or '(blank)'}   Now: {new or '(blank)'}")
             st.text(f"Reason: {c['reason']}")
+            _open_document(c["request"], c.get("evidence"), f"dm_sdoc_{key}")
             st.caption(f"Proposed by {A.who(c['made_by'])}, accepted by {A.who(c['decided_by'])}.")
             note = st.text_input("Finding (needed to fail it)", key=f"dm_n_{key}")
             x, y = st.columns(2)
@@ -272,7 +302,13 @@ def record(f0: core.Loaded) -> None:
             "Request": r["id"], "Type": r.get("label") or A.KINDS[r["kind"]], "File": r["file"], "Status": r["status"],
             "Cells": len(r.get("changes", [])), "Proposed by": A.who(r["made_by"]), "Proposed on": r["made_at"].replace("T", " "),
             "Decided by": A.who(r["decided_by"]) if r["decided_by"] else "", "Decided on": r["decided_at"].replace("T", " "),
-            "Reason": r["reason"], "Approver comment": r["comment"]} for r in rs]), hide_index=True, width="stretch")
+            "Reason": r["reason"], "Supporting document": A.evidence_state(r["id"], r.get("evidence")),
+            "Approver comment": r["comment"]} for r in rs]), hide_index=True, width="stretch")
+        with_proof = {r["id"]: r for r in rs if r.get("evidence")}
+        if with_proof and user():
+            rid = st.selectbox("Open the document for request", list(with_proof), key="dm_doc_pick",
+                               index=len(with_proof) - 1)
+            _open_document(rid, with_proof[rid]["evidence"], f"dm_rdoc_{rid}")
     else:
         st.caption("No request yet.")
     base = I.stem(f0.name)
