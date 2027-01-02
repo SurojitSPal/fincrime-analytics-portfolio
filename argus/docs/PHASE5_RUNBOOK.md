@@ -16,7 +16,7 @@ cd C:\Users\Administrator\Documents\GitHub\fincrime-analytics-portfolio\argus
 python phase5_apply.py
 ```
 Type the postgres password once (hidden). The script backs up the database, applies the migration and roles, generates random passwords for the three new roles and writes them only into gitignored `.env` files, proves the role separation with real forbidden writes, approves the seed batch, rejects the empty reloads, runs the gated scorer, generates the report and verifies it. It stops with `STOPPED:` on the first problem; send that text to Claude. Safe to re-run. Old `.env` files are copied to `%USERPROFILE%\argus_env_backup_phase5`.
-Then only: `cd app` then `streamlit run app.py`, and commit/push (section 11). The detailed steps below explain what the script does, for study.
+On a new computer, also give `argus_app` a password (note under section 2). Then only: `cd app` then `streamlit run app.py`, and commit/push (section 11). The detailed steps below explain what the script does, for study.
 
 ---------------------------------------------------------------------------
 ## 0. What Phase 5 added
@@ -67,6 +67,10 @@ Set the three new passwords. psql prompts you twice and does not echo or log the
 ```
 
 Use three different passwords and keep them for step 3.
+
+On a new computer only: `roles_phase5.sql` also creates the app's read-only role `argus_app` if it is missing. Give it
+its own password with `\password argus_app`, then put `APP_DB_USER=argus_app` and `APP_DB_PASSWORD=<that password>`
+in `argus/app/.env`.
 
 ---------------------------------------------------------------------------
 ## 3. Point each folder at the right role (edit the `.env` files yourself)

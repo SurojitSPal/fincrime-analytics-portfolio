@@ -11,7 +11,7 @@
 --   argus_maker    loads batches, runs the scorer. CANNOT approve a batch.
 --   argus_checker  approves / rejects batches, annotates runs. CANNOT load data.
 --   argus_reporter generates reports. Reads results, appends report events only.
---   argus_app      Streamlit app. Read-only. (already existed from Phase 4)
+--   argus_app      Streamlit app. Read-only. Created here if this computer does not have it yet.
 -- Row-level security on audit_log means each role can append ONLY its own event
 -- types, so the maker cannot write a forged "batch_approved" row.
 -- Nobody except the superuser can UPDATE or DELETE audit_log rows.
@@ -78,8 +78,19 @@ GRANT INSERT ON audit_log TO argus_reporter;
 GRANT USAGE ON SEQUENCE audit_log_log_id_seq TO argus_reporter;
 
 -- ------------------------------------------------------------------ argus_app
--- Phase 4 gave it SELECT on six tables. The governance page needs three more.
--- Still read-only: no INSERT, UPDATE or DELETE anywhere.
+-- On a new computer the role does not exist yet, so create it (idempotent, no password
+-- here; set one with \password argus_app). It reads six tables for the app, and the
+-- governance page needs three more. Read-only: no INSERT, UPDATE or DELETE anywhere.
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'argus_app') THEN
+        CREATE ROLE argus_app LOGIN;
+    END IF;
+END
+$$;
+
+GRANT SELECT ON accounts, complaints, complaint_hops, run_manifest,
+                account_scores, benford_results TO argus_app;
 GRANT SELECT ON audit_log, ingestion_batches, run_annotations TO argus_app;
 
 -- 3. Row-level security on audit_log: each writer may append only its own events.

@@ -3,6 +3,13 @@
 What was added or changed, newest first. Every part runs on synthetic or fictional data only. ARGUS output is an
 investigative lead, never a verdict. Each entry matches a commit on main, so the history can be checked.
 
+## 2 Jan 2027
+
+### Fresh install creates the app's read-only role
+
+- `sql/roles_phase5.sql` now creates the role `argus_app` if it is missing, without a password, and gives it read access to the six tables the app reads (the governance grants are as before). It stays read-only. The Phase 5 runbook says how to set its password. On a computer that already has the role, nothing changes.
+- Why: on an empty database the setup stopped, because no file created the role (defect D-01).
+
 ## 1 Jan 2027
 
 ### README footer: defence sheets
