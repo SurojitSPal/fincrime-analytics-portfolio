@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 2 Jan 2027
 
+### Scenario MI library check passes on Windows
+
+- The fingerprint check on the frozen copy of the TM scenario library ignores Windows line endings. The library and the results are unchanged.
+- Why: Git on Windows checks the files out with different line endings, so the test failed with nothing edited (defect D-06).
+
 ### AEGIS tests skip without the optional paid SDK
 
 - The tests that need `claude_agent_sdk` (the Claude backend tests and one server-build test) now skip when it is not installed, and run as before when it is. Tests only.

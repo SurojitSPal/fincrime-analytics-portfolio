@@ -31,7 +31,8 @@ VENDOR_SHA256 = {  # fingerprints of the frozen copy, so a test can prove it was
 
 
 def _sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """SHA-256 of the file with Unix line endings, so a Windows checkout (CRLF) gives the same fingerprint."""
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def check_drift() -> str:

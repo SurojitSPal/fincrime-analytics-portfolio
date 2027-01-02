@@ -1,5 +1,4 @@
 """Checks for the scenario merge and the monthly MI (synthetic data only)."""
-import hashlib
 import json
 import os
 import runpy
@@ -20,7 +19,7 @@ SHIPPED = HERE / "results"           # the results that come with the add-on (bu
 # ------------------------------------------------------------------ the library is used unchanged
 def test_library_copy_is_unchanged():
     for f, sha in scenario_library.VENDOR_SHA256.items():
-        assert hashlib.sha256((scenario_library.VENDOR / f).read_bytes()).hexdigest() == sha, f
+        assert scenario_library._sha(scenario_library.VENDOR / f) == sha, f
 
 
 def test_library_has_200_scenarios():
