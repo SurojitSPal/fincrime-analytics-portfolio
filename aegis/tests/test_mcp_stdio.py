@@ -3,7 +3,9 @@ import asyncio
 import os
 import sys
 
-import mcp
+import pytest
+
+mcp = pytest.importorskip("mcp", reason="the mcp package is not installed")
 from mcp import StdioServerParameters
 
 from .conftest import FIXTURE, REPO

@@ -1,12 +1,10 @@
 import asyncio
 
-import mcp
 import pytest
 
 from agentcore.audit import AuditTrail
 from agentcore.grounding import check_claims, check_text, figures_in_text
 from agentcore.guardrails import Budget, BudgetExceeded, scan_text, wrap_untrusted
-from agentcore.mcp_server import build_mcp_server, build_sdk_server
 from agentcore.tools import ToolDenied, ToolRegistry
 
 
@@ -64,6 +62,8 @@ def test_allowlist_and_schema(reg):
 
 
 def test_mcp_server_shows_only_allowlist(reg):
+    mcp = pytest.importorskip("mcp", reason="the mcp package is not installed")
+    from agentcore.mcp_server import build_mcp_server
     server = build_mcp_server(reg, ["add"], agent="mcp-test")
 
     async def go():
@@ -81,6 +81,8 @@ def test_mcp_server_shows_only_allowlist(reg):
 
 def test_sdk_server_builds(reg):
     pytest.importorskip("claude_agent_sdk", reason="optional paid SDK is not installed")
+    pytest.importorskip("mcp", reason="the mcp package is not installed")
+    from agentcore.mcp_server import build_sdk_server
     cfg = build_sdk_server(reg, ["add"], agent="t")
     assert cfg["type"] == "sdk" and cfg["name"] == "tools"
 

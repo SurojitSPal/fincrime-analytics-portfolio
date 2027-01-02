@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 2 Jan 2027
 
+### AEGIS MCP tests skip without the mcp package
+
+- The two AEGIS test files that use `mcp` now load on a computer without that package: the MCP server tests skip, and the other guardrail tests in the same file still run. Tests only.
+- Why: without the package both files failed to load, so none of their tests ran (found in the laptop UAT run, defect D-09).
+
 ### Known limit on About & limits: date-only files and speed points
 
 - About & limits now says that in a file whose dates have no clock time, money forwarded on the same day reads as 0 seconds and gets the full 20 speed points, so the hub score can be higher than the real timing would give. Wording only: no score, weight, flag or cut-off changed.
