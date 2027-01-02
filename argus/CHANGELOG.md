@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 2 Jan 2027
 
+### Two link-installer tests start from an unlinked copy
+
+- Hub and LEA desk tests: each now takes the add-on's own additions out of the copied dashboard before it checks link and undo. Tests only; the installers and the dashboard are unchanged.
+- Why: the live dashboard is already linked, so both tests failed although the installers worked (defect D-02).
+
 ### Fresh install creates the app's read-only role
 
 - `sql/roles_phase5.sql` now creates the role `argus_app` if it is missing, without a password, and gives it read access to the six tables the app reads (the governance grants are as before). It stays read-only. The Phase 5 runbook says how to set its password. On a computer that already has the role, nothing changes.

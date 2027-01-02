@@ -216,12 +216,32 @@ def test_restore_needs_a_move_pack():
 
 
 # ------------------------------------------------------------------ dashboard link
+def _without_block(code: str, name: str) -> str:
+    """The add-on strip without one add-on's button block, whatever the button is labelled today."""
+    start = code.find(f"\n    if {name}.installed():\n")
+    if start < 0:
+        return code
+    end = code.find("\n    if ", start + 1)
+    return (code[:start] + (code[end:] if end >= 0 else "")).rstrip() + "\n"
+
+
+def _unlink_hub(mod, argus: Path) -> None:
+    """Take the Hub's own additions back out of a copied dashboard (no-op on one that was never linked)."""
+    strip, addons = argus / "dashboard" / "addon_strip.py", argus / "command_center" / "addons.py"
+    s = strip.read_text(encoding="utf-8")
+    s = s.replace(mod.STRIP_IMPORT_AFTER + mod.STRIP_IMPORT, mod.STRIP_IMPORT_AFTER).replace(mod.STRIP_ENTRY_NEW, mod.STRIP_ENTRY_OLD)
+    strip.write_text(_without_block(s, "HUB"), encoding="utf-8")
+    addons.write_text(addons.read_text(encoding="utf-8").replace(mod.ADDON_LINE, ""), encoding="utf-8")
+    (argus / "dashboard" / "hub_link.py").unlink(missing_ok=True)
+
+
 def test_link_and_undo_dashboard(tmp_path):
     sys.path.insert(0, str(HUB / "install"))
     import link_dashboard as L
     argus = tmp_path / "argus"
     shutil.copytree(REPO / "argus" / "dashboard", argus / "dashboard", ignore=shutil.ignore_patterns("tests", "__pycache__"))
     shutil.copytree(REPO / "argus" / "command_center", argus / "command_center", ignore=shutil.ignore_patterns("tests", "__pycache__"))
+    _unlink_hub(L, argus)       # the real dashboard may already be linked: test on an unlinked copy
     before = {p: (argus / p).read_bytes() for p in ("dashboard/addon_strip.py", "command_center/addons.py", "dashboard/ARGUS_Dashboard.bat")}
     bk = tmp_path / "bk"
     assert L.link(argus, bk).startswith("Linked")
