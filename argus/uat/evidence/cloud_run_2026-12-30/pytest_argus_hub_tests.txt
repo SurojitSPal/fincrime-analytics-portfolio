@@ -1,0 +1,3 @@
+=========================== short test summary info ============================
+FAILED argus/hub/tests/test_hub.py::test_link_and_undo_dashboard - AssertionE...
+1 failed, 27 passed in 2.01s

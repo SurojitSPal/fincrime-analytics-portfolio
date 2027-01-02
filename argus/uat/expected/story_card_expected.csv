@@ -1,0 +1,43 @@
+sheet,label,account_ends,planted_as,card_score,complaints,senders,flagged_by
+ARGUS_demo_01_fan_in_hub,Hub01,0002,fan-in hub B,92.2,30,30,score and count
+ARGUS_demo_01_fan_in_hub,Hub02,0001,fan-in hub A,90.7,46,46,score and count
+ARGUS_demo_01_fan_in_hub,Hub03,0003,fan-in hub C,87.3,18,18,score and count
+ARGUS_demo_02_rapid_layering,Hub01,0012,layering ring L2,75.1,14,7,score and count
+ARGUS_demo_02_rapid_layering,Hub02,0014,layering ring L3,69.8,16,4,count only
+ARGUS_demo_02_rapid_layering,Hub03,0011,layering ring L2,69.3,10,6,count only
+ARGUS_demo_02_rapid_layering,Hub04,0009,layering ring L2,68.4,8,7,count only
+ARGUS_demo_02_rapid_layering,Hub05,0010,layering ring L2,66.2,8,6,count only
+ARGUS_demo_02_rapid_layering,Hub06,0013,layering ring L3,65.2,11,4,count only
+ARGUS_demo_02_rapid_layering,Hub07,0015,layering ring L3,64.0,11,4,count only
+ARGUS_demo_02_rapid_layering,Hub08,0002,layering ring L1,63.9,6,6,count only
+ARGUS_demo_02_rapid_layering,Hub09,0008,layering ring L1,63.9,6,6,count only
+ARGUS_demo_02_rapid_layering,Hub10,0004,layering ring L1,59.9,5,5,count only
+ARGUS_demo_02_rapid_layering,Hub11,0001,layering ring L1,59.3,5,5,count only
+ARGUS_demo_02_rapid_layering,Hub12,0006,layering ring L1,58.2,5,5,count only
+ARGUS_demo_02_rapid_layering,Hub13,0003,layering ring L1,57.5,5,5,count only
+ARGUS_demo_02_rapid_layering,Hub14,0017,layering ring L4,56.2,17,3,count only
+ARGUS_demo_02_rapid_layering,Hub15,0016,layering ring L4,55.4,16,3,count only
+ARGUS_demo_03_clean_low_risk,(none),,no hub expected,,,,
+ARGUS_demo_04_mixed_month,Hub01,0001,fan-in hub A,92.2,24,24,score and count
+ARGUS_demo_04_mixed_month,Hub02,0002,fan-in hub B,81.4,14,14,score and count
+ARGUS_demo_04_mixed_month,Hub03,0013,layering ring L1,63.9,6,6,count only
+ARGUS_demo_04_mixed_month,Hub04,0017,layering ring L3,63.6,17,2,count only
+ARGUS_demo_04_mixed_month,Hub05,0016,layering ring L2,61.9,10,3,count only
+ARGUS_demo_04_mixed_month,Hub06,0014,layering ring L1,59.9,5,5,count only
+ARGUS_demo_04_mixed_month,Hub07,0015,layering ring L2,58.5,8,3,count only
+ARGUS_demo_04_mixed_month,Hub08,0020,slow collector,51.1,6,6,count only
+ARGUS_demo_04_mixed_month,Hub09,0018,layering ring L4,39.4,9,1,count only
+ARGUS_demo_04_mixed_month,Hub10,0019,layering ring L4,32.6,5,1,count only
+ARGUS_demo_05_quick_cash_out,Hub01,0001,cash-out mule A,71.2,14,14,score and count
+ARGUS_demo_05_quick_cash_out,Hub02,0002,cash-out mule B,65.3,11,11,count only
+ARGUS_demo_05_quick_cash_out,Hub03,0003,cash-out mule C,60.5,9,9,count only
+ARGUS_demo_05_quick_cash_out,Hub04,0004,cash-out mule D,54.6,7,7,count only
+ARGUS_demo_05_quick_cash_out,Hub05,0005,cash-out mule E,51.1,6,6,count only
+ARGUS_demo_06_fan_out_split,Hub01,0001,fan-out splitter A,63.9,6,6,count only
+ARGUS_demo_06_fan_out_split,Hub02,0002,fan-out splitter B,63.9,6,6,count only
+ARGUS_demo_07_dormant_reactivation,Hub01,0001,dormant account A,71.7,9,9,score and count
+ARGUS_demo_07_dormant_reactivation,Hub02,0005,dormant account B,63.5,7,7,count only
+ARGUS_demo_07_dormant_reactivation,Hub03,0009,new account C,51.1,6,6,count only
+ARGUS_demo_08_structuring,Hub01,0002,structuring mule B,74.6,7,7,score and count
+ARGUS_demo_08_structuring,Hub02,0001,structuring mule A,68.5,7,7,count only
+ARGUS_demo_08_structuring,Hub03,0003,structuring mule C,68.5,7,7,count only

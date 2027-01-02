@@ -1,0 +1,14 @@
+ARGUS UAT evidence: each screen opened headless with Streamlit AppTest, 30 Dec 2026 (no browser in the cloud).
+argus/dashboard/app.py                     opens, no error (9 buttons)
+argus/command_center/cc_app.py             opens, no error (8 buttons)
+argus/hub/hub_app.py                       opens, no error (33 buttons)
+argus/screening/screening_app.py           opens, no error
+argus/lea_desk/lea_app.py                  opens, no error
+argus/tm_alerts/tm_app.py                  opens, no error (first try in a shared process clashed with the LEA desk's
+                                           module of the same name; run on its own it opens. Runner now opens each screen in its own process)
+argus/scenario_lab/lab_app.py              opens, no error (5 tabs)
+argus/scenario_lab/review_desk_app.py      opens, no error
+argus/scenario_merge/mi_app.py             opens, no error
+argus/mulehunter_parallel/mh_app.py        opens, no error (6 tabs)
+Self-checks: check_screening 8 of 8; check_powerbi 6 of 6; check_ncrp_loader, check_ncrp_analysis,
+check_district_map, check_ai_risk_score: ALL CHECKS PASSED.

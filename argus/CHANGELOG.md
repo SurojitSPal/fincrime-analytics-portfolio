@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 2 Jan 2027
 
+### UAT pack for Argus and the add-ons
+
+- Added `argus/uat/`: UAT plan with entry and exit criteria and maker, checker and approver roles, 95 test cases with expected and actual results, defect log, sign-off sheet, evidence, and a one-click `Run_UAT.bat` for regression. Cloud runs on synthetic data (30 and 31 Dec 2026): 71 pass, 5 fail, 3 blocked, 16 to run. Ten defects logged: the High one is fixed by the layout update, D-01, D-02, D-03, D-06, D-07, D-09 and D-10 were fixed on 1 Jan 2027, D-08 is accepted as a known limit and D-05 is still open.
+- Why: so a reader can see what was tested, what failed and what was done about it.
+
 ### AEGIS MCP tests skip without the mcp package
 
 - The two AEGIS test files that use `mcp` now load on a computer without that package: the MCP server tests skip, and the other guardrail tests in the same file still run. Tests only.

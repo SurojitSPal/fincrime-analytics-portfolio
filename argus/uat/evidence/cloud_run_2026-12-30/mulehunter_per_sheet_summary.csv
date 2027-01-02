@@ -1,0 +1,9 @@
+sheet,accounts,both,only_mh,only_argus,neither,confirmed,argus_caught,mh_caught,either_caught,argus_false,mh_false
+ARGUS_demo_01_fan_in_hub,57,3,0,0,54,3,3,3,3,0,0
+ARGUS_demo_02_rapid_layering,17,15,1,0,1,17,15,16,16,0,0
+ARGUS_demo_03_clean_low_risk,95,0,0,0,95,0,0,0,0,0,0
+ARGUS_demo_04_mixed_month,243,8,4,2,229,12,10,10,12,0,2
+ARGUS_demo_05_quick_cash_out,34,2,0,3,29,5,5,2,5,0,0
+ARGUS_demo_06_fan_out_split,101,2,2,0,97,2,2,2,2,0,2
+ARGUS_demo_07_dormant_reactivation,53,3,1,0,49,3,3,3,3,0,1
+ARGUS_demo_08_structuring,72,3,2,0,67,3,3,3,3,0,2

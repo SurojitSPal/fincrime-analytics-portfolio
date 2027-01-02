@@ -1,0 +1,50 @@
+ARGUS UAT evidence: governance cases on PostgreSQL 16 (throwaway cloud test database "argus"), 30 Dec 2026.
+Synthetic seed data from argus/data. Output copied as printed. Passwords were random and never printed.
+
+GOV-01  Fresh install
+  sql/schema.sql, schema_phase3.sql, schema_phase5.sql applied; ingest/load_batch.py:
+    dq_score: 100.0 (completeness 100.00%, referential integrity 100.00%, duplicate rate 0.00%)
+    row_count (actually new rows this batch): 7324
+    Batch BATCH_20261230091711 is PENDING. It is not scored until a checker approves it
+  phase5_apply.py --skip-backup, first try:
+    === 2. Roles + row-level security (roles_phase5.sql) ===
+    psycopg2.errors.UndefinedObject: role "argus_app" does not exist          -> Fail, defect D-01
+  Workaround: CREATE ROLE argus_app LOGIN ...; second try ran to "DONE" (see governance_phase5_apply.log)
+
+GOV-04/05/06  Second load of the same seed (zero new rows), checker "checker2"
+  review_batch.py approve BATCH_20261230091751 --checker checker2
+    BLOCK: composite DQ 66.67 is below 70
+    warn : duplicate rate 100.00% (rows already loaded earlier were skipped)
+    REFUSED: the DQ gate blocks approval. Reject the batch, or fix the data and load a new one.
+  review_batch.py reject BATCH_20261230091751 --checker checker2
+    REFUSED: rejecting needs --reason.
+  review_batch.py reject BATCH_20261230091751 --checker checker2 --reason "UAT: resend added no new rows"
+    BATCH_20261230091751 -> rejected by checker2
+    audit_log #8: prev_hash=17a221520ca9...  this_hash=bf3d82380262...
+  review_batch.py approve BATCH_20261230091751 --checker checker2 --reason x
+    REFUSED: batch is already 'rejected'. A review decision is final.
+
+GOV-07  Self-decision on BATCH_20261230091800 (maker surojit)
+  ALLOW_SELF_APPROVAL = False (test copy of governance/config.py):
+    REFUSED: maker and checker must be different people (ALLOW_SELF_APPROVAL is off).
+  ALLOW_SELF_APPROVAL = True (as shipped):
+    note : self-rejected (solo simulation)
+    BATCH_20261230091800 -> rejected by surojit
+    audit_log #10: prev_hash=af6e82bcb020...  this_hash=c09965af72be...
+
+GOV-08  Tamper test (as database superuser)
+  UPDATE audit_log SET actor='someone_else' WHERE log_id=4;  then audit_chain.py --verify:
+    BROKEN [hash] at log_id=4: stored this_hash does not match a fresh recomputation
+  Put back the original actor; verify:
+    Chain verified OK: 8 audit_log row(s) (0 v1, 8 v2), no tampering detected.
+
+GOV-09  Lead pack integrity (reporting/generate_report.py --verify-report)
+  Original ARGUS_leadpack_run1_20261230_091729.html:
+    MATCH: byte-identical to the report generated for run 1 by surojit at 2026-12-30 09:17:29 (audit_log #6).
+  Copy with one HTML comment added:
+    UNKNOWN: no audit record for this file. It was not produced by this system, or its record is gone.
+
+TH-02  THEMIS SQL engine against its Python reference (database themis_uat)
+  Phase 1 loaded by the test; themis/sql/schema_phase2.sql applied; then
+  THEMIS_TEST_DB=1 pytest themis/tests/test_phase1.py themis/tests/test_phase2_engine.py
+    20 passed in 89.14s   (tuning, held-out and full periods reconcile; production run refuses overrides)

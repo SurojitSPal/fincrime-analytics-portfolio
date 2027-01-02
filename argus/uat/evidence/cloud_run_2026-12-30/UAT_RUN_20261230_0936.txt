@@ -1,0 +1,62 @@
+ARGUS UAT run 2026-12-30 09:24  (synthetic data only)
+
+1. Demo-sheet checks (details: results/demo_checks.csv)
+PASS  DASH-01  ARGUS_demo_01_fan_in_hub: flagged accounts match the story card
+PASS  DET-01  ARGUS_demo_01_fan_in_hub: same file twice gives the same scores
+PASS  DASH-02  ARGUS_demo_02_rapid_layering: flagged accounts match the story card
+PASS  DET-02  ARGUS_demo_02_rapid_layering: same file twice gives the same scores
+PASS  DASH-03  ARGUS_demo_03_clean_low_risk: flagged accounts match the story card
+PASS  DET-03  ARGUS_demo_03_clean_low_risk: same file twice gives the same scores
+PASS  DASH-04  ARGUS_demo_04_mixed_month: flagged accounts match the story card
+PASS  DET-04  ARGUS_demo_04_mixed_month: same file twice gives the same scores
+PASS  DASH-05  ARGUS_demo_05_quick_cash_out: flagged accounts match the story card
+PASS  DET-05  ARGUS_demo_05_quick_cash_out: same file twice gives the same scores
+PASS  DASH-06  ARGUS_demo_06_fan_out_split: flagged accounts match the story card
+PASS  DET-06  ARGUS_demo_06_fan_out_split: same file twice gives the same scores
+PASS  DASH-07  ARGUS_demo_07_dormant_reactivation: flagged accounts match the story card
+PASS  DET-07  ARGUS_demo_07_dormant_reactivation: same file twice gives the same scores
+PASS  DASH-08  ARGUS_demo_08_structuring: flagged accounts match the story card
+PASS  DET-08  ARGUS_demo_08_structuring: same file twice gives the same scores
+PASS  DASH-17  All 8 sheets: planted mules caught, against the answer keys
+PASS  DASH-10  Sheet 1: score cut-off 95 and complaint cut-off 50 leave only Hub01
+PASS  DASH-11  Sheet 2: complaint cut-off 10 leaves 8; out of reach leaves the 3 layer-2 collectors
+PASS  DASH-12  Sheet 4: complaint cut-off 10 leaves 4; score only leaves the 2 fan-in hubs
+PASS  DASH-13  Sheet 4 untidy rows: Ask ARGUS question 70 finds the one duplicate UTR
+PASS  DASH-14  Sheet 6: note on 63 transfers with no amount; question 22 widest fan-out is 39
+PASS  DASH-15  Sheet 5: question 110 finds 31 ATM withdrawals (41%), question 113 finds 11 AePS
+PASS  DASH-16  Benford: sheet 8 MAD 0.17, first digit 9 on 59% and 4 on 30%; clean sheet MAD 0.02
+FAIL  DASH-22  Clean sheet copy: an account in just 2 complaints should not be flagged
+
+24 of 25 passed. Results written to /tmp/mhcopy/repo/argus/uat/results/demo_checks.csv
+
+2. Add-on automated tests
+DASH-20  Dashboard                      47 passed, 23 warnings in 50.53s
+CC-01    Command Center                 19 passed, 1 warning in 14.43s
+HUB-01   Hub                            1 failed, 27 passed in 2.22s
+SCR-01   Sanctions screening            28 passed in 2.84s
+LEA-01   LEA requests desk              1 failed, 33 passed in 7.13s
+TM-01    TM alerts                      39 passed in 46.47s
+SL-01    Scenario lab and Review desk   71 passed, 3 skipped, 60 warnings in 91.55s (0:01:31)
+SM-01    Scenario MI                    25 passed in 48.41s
+MH-01    MuleHunter parallel run        18 passed in 15.17s
+TH-01    THEMIS and ATLAS               57 passed, 4 skipped in 381.09s (0:06:21)
+AE-01    AEGIS                          1 error in 0.81s
+ING-03   District logic                 10 passed in 0.37s
+SCR-02   argus/screening/check_screening.py            7 of 8 checks passed.
+PBI-01   argus/powerbi/check_powerbi.py                6 of 6 checks passed.
+ING-01   argus/ingest/check_ncrp_loader.py             ALL CHECKS PASSED
+ING-02   argus/app/check_ncrp_analysis.py              ALL CHECKS PASSED
+ING-02b  argus/app/check_district_map.py               ALL CHECKS PASSED
+ML-01    argus/ml/check_ai_risk_score.py               ALL CHECKS PASSED
+
+3. Screens opened headless
+DASH-18  argus/dashboard/app.py                        OPENS
+CC-02    argus/command_center/cc_app.py                OPENS
+HUB-02   argus/hub/hub_app.py                          OPENS
+SCR-03   argus/screening/screening_app.py              OPENS
+LEA-02   argus/lea_desk/lea_app.py                     OPENS
+TM-02    argus/tm_alerts/tm_app.py                     OPENS
+SL-02    argus/scenario_lab/lab_app.py                 OPENS
+RD-01    argus/scenario_lab/review_desk_app.py         OPENS
+SM-02    argus/scenario_merge/mi_app.py                OPENS
+MH-02    argus/mulehunter_parallel/mh_app.py           OPENS

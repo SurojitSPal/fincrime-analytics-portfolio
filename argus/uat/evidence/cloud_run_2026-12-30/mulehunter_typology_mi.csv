@@ -1,0 +1,9 @@
+typology,planted_mules,argus_caught,mh_caught,either_caught,argus_catch_pct,mh_catch_pct,either_catch_pct,missed_by_argus,missed_by_mh,missed_by_both,other_accounts,argus_false_flags,mh_false_flags
+Fan-in hub,5,5,5,5,100.0,100.0,100.0,0,0,0,32,0,0
+Rapid layering,26,22,24,25,84.6,92.3,96.2,4,2,1,0,0,0
+Quick cash-out,5,5,2,5,100.0,40.0,100.0,0,3,0,0,0,0
+Fan-out split,2,2,2,2,100.0,100.0,100.0,0,0,0,75,0,2
+Dormant or new account burst,3,3,3,3,100.0,100.0,100.0,0,0,0,6,0,0
+Structuring,3,3,3,3,100.0,100.0,100.0,0,0,0,43,0,2
+Slow collector,1,1,0,1,100.0,0.0,100.0,0,1,0,0,0,0
+Ordinary (no typology),0,0,0,0,,,,0,0,0,471,0,3
