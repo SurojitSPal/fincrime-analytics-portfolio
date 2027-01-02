@@ -956,6 +956,8 @@ checked against that scorer on synthetic data by an automated test.
   account (or UTR) matches it, so a "sender" exists only where the file records that onward transfer. Each victim counts as its own sender.
 - The disputed amount of a complaint is counted once (its first-layer rows), never added down the layers.
 - If the dates carry no time of day, pass-through speed is shown in days and the hour chart is not meaningful.
+- Known limit: in such a date-only file, money forwarded on the same day reads as 0 seconds and gets the full 20 speed
+  points, so the hub score can be higher than the real timing would give.
 - State outlines are approximate and for display only, not survey-grade.
 - Money values are as reported in the file (no reconciliation to bank ledgers).
 - Output is a lead for an investigator, never a verdict on a person.

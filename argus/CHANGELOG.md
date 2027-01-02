@@ -5,6 +5,12 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 2 Jan 2027
 
+### Known limit on About & limits: date-only files and speed points
+
+- About & limits now says that in a file whose dates have no clock time, money forwarded on the same day reads as 0 seconds and gets the full 20 speed points, so the hub score can be higher than the real timing would give. Wording only: no score, weight, flag or cut-off changed.
+- The score cut-off stays at 70 after a back-test on synthetic data.
+- Why: a reader of a date-only result should know the speed part can be overstated. It is recorded as a limit instead of changing the score just before Argus is frozen.
+
 ### Scenario MI library check passes on Windows
 
 - The fingerprint check on the frozen copy of the TM scenario library ignores Windows line endings. The library and the results are unchanged.
