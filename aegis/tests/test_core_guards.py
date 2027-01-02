@@ -80,6 +80,7 @@ def test_mcp_server_shows_only_allowlist(reg):
 
 
 def test_sdk_server_builds(reg):
+    pytest.importorskip("claude_agent_sdk", reason="optional paid SDK is not installed")
     cfg = build_sdk_server(reg, ["add"], agent="t")
     assert cfg["type"] == "sdk" and cfg["name"] == "tools"
 

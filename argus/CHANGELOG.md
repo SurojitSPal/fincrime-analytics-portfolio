@@ -5,6 +5,11 @@ investigative lead, never a verdict. Each entry matches a commit on main, so the
 
 ## 2 Jan 2027
 
+### AEGIS tests skip without the optional paid SDK
+
+- The tests that need `claude_agent_sdk` (the Claude backend tests and one server-build test) now skip when it is not installed, and run as before when it is. Tests only.
+- Why: the SDK is optional and paid, so on a computer without it the AEGIS tests could not pass (defect D-03).
+
 ### Two link-installer tests start from an unlinked copy
 
 - Hub and LEA desk tests: each now takes the add-on's own additions out of the copied dashboard before it checks link and undo. Tests only; the installers and the dashboard are unchanged.

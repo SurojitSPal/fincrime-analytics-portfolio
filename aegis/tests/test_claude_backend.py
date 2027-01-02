@@ -2,6 +2,8 @@
 call or API key is needed. Checks the lock-down and the fallback."""
 import anyio
 import pytest
+
+pytest.importorskip("claude_agent_sdk", reason="optional paid SDK is not installed")
 from claude_agent_sdk import ResultMessage
 
 from agentcore.backends import BackendError, ClaudeAgentSDKBackend
